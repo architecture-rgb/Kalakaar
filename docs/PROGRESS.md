@@ -2,7 +2,7 @@
 
 ## Completed tasks
 
-### Step 1 — Foundation (this commit)
+### Step 1 — Foundation (commit `875a613`)
 
 - Inspected repo: Next.js 16.5.1 + Tailwind 4 scaffold in `web/`, Django 5.2.20
   project in `api/` (SQLite default, DRF/cors/environ already in requirements).
