@@ -107,6 +107,11 @@ export function ProcessReveal({
           sizes={large ? "(max-width: 1024px) 100vw, 80vw" : "(max-width: 640px) 100vw, 30vw"}
           className="object-cover"
         />
+        {stage.media.placeholder && (
+          <span className="absolute bottom-2.5 left-2.5 max-w-[calc(100%-1.25rem)] bg-charcoal/85 px-2 py-1 text-[0.65rem] font-semibold uppercase leading-tight tracking-[0.12em] text-paper">
+            {tMedia("disclosure")}
+          </span>
+        )}
       </div>
       <figcaption className="mt-3 flex items-baseline justify-between text-[0.7rem] uppercase tracking-[0.18em] text-charcoal/60">
         <span>

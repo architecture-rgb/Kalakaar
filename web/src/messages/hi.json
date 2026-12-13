@@ -39,21 +39,21 @@
       "sampleBadge": "Sample",
       "viewAll": "Saare projects dekhein",
       "items": {
-        "courtyard": {
-          "title": "Courtyard Study",
+        "modern": {
+          "title": "Modern Residence",
           "category": "Residential"
         },
-        "stepwell": {
-          "title": "Stepwell House",
+        "project": {
+          "title": "House Study",
           "category": "Residential"
         },
-        "kerala": {
-          "title": "Kerala Residence",
-          "category": "Residential"
+        "village": {
+          "title": "Village Home",
+          "category": "Vernacular"
         },
-        "kandalama": {
-          "title": "Garden Retreat",
-          "category": "Hospitality"
+        "hillside": {
+          "title": "Hillside Homes",
+          "category": "Residential"
         }
       }
     },
@@ -150,16 +150,17 @@
     },
     "media": {
       "placeholderCaption": "Temporary imagery — Kalakaar ka kaam nahi",
-      "hero": "Dramatic geometric forms wala modern concrete institutional building — temporary placeholder photo",
-      "workCourtyard": "Modern museum ka open-air courtyard — temporary placeholder photo",
-      "workStepwell": "Zameen ke andar utarta hua ornate carved stone stepwell — temporary placeholder photo",
-      "workKerala": "Clean lines wala modern tropical house exterior — temporary placeholder photo",
-      "workKandalama": "Tropical landscape mein mila hua lakeside hotel building — temporary placeholder photo",
+      "hero": "Mysore, India mein curved exposed-brick facade wala modern house — temporary placeholder photo",
+      "workKerala": "Kerala mein modern house exterior — temporary placeholder photo",
       "philosophySeagram": "Seagram Building floor plan — ek classic modernist architectural drawing",
       "philosophyToowoomba": "Public offices building ka historical architectural drawing, 1887",
       "architectSketch": "Columns ke saath building elevation ka pencil sketch — temporary placeholder sketch",
       "turnkeyIitMandi": "Construction ke dauran university campus — temporary placeholder photo",
-      "turnkeyKolkata": "Exposed concrete frame ke saath construction mein building — temporary placeholder photo"
+      "turnkeyKolkata": "Exposed concrete frame ke saath construction mein building — temporary placeholder photo",
+      "disclosure": "Temporary reference — Kalakaar ka kaam nahi",
+      "workBaithurahma": "Kerala mein house project ki photo — temporary placeholder photo",
+      "workKeralaVillage": "Kerala ke gaon ka traditional ghar — temporary placeholder photo",
+      "workHillside": "Green pahadon par bane homes — temporary placeholder photo"
     }
   },
   "placeholder": {

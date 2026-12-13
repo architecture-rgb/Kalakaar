@@ -39,21 +39,21 @@
       "sampleBadge": "Sample",
       "viewAll": "View all projects",
       "items": {
-        "courtyard": {
-          "title": "Courtyard Study",
+        "modern": {
+          "title": "Modern Residence",
           "category": "Residential"
         },
-        "stepwell": {
-          "title": "Stepwell House",
+        "project": {
+          "title": "House Study",
           "category": "Residential"
         },
-        "kerala": {
-          "title": "Kerala Residence",
-          "category": "Residential"
+        "village": {
+          "title": "Village Home",
+          "category": "Vernacular"
         },
-        "kandalama": {
-          "title": "Garden Retreat",
-          "category": "Hospitality"
+        "hillside": {
+          "title": "Hillside Homes",
+          "category": "Residential"
         }
       }
     },
@@ -150,16 +150,17 @@
     },
     "media": {
       "placeholderCaption": "Temporary imagery — not Kalakaar work",
-      "hero": "Modern concrete institutional building with dramatic geometric forms — temporary placeholder photograph",
-      "workCourtyard": "Open-air courtyard of a modern museum — temporary placeholder photograph",
-      "workStepwell": "Ornate carved stone stepwell descending into the earth — temporary placeholder photograph",
-      "workKerala": "Modern tropical house exterior with clean lines — temporary placeholder photograph",
-      "workKandalama": "Lakeside hotel building blending into tropical landscape — temporary placeholder photograph",
+      "hero": "Modern house with a curved exposed-brick facade in Mysore, India — temporary placeholder photograph",
+      "workKerala": "Modern house exterior in Kerala — temporary placeholder photograph",
       "philosophySeagram": "Seagram Building floor plan — a classic modernist architectural drawing",
       "philosophyToowoomba": "Historical architectural drawing of a public offices building, 1887",
       "architectSketch": "Pencil sketch of a building elevation with columns — temporary placeholder sketch",
       "turnkeyIitMandi": "University campus under construction — temporary placeholder photograph",
-      "turnkeyKolkata": "Building under construction with exposed concrete frame — temporary placeholder photograph"
+      "turnkeyKolkata": "Building under construction with exposed concrete frame — temporary placeholder photograph",
+      "disclosure": "Temporary reference — not Kalakaar work",
+      "workBaithurahma": "House project photograph in Kerala — temporary placeholder photograph",
+      "workKeralaVillage": "Traditional house in a Kerala village — temporary placeholder photograph",
+      "workHillside": "Homes on a green mountainside — temporary placeholder photograph"
     }
   },
   "placeholder": {

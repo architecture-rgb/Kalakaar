@@ -17,10 +17,10 @@ export const serviceIds = [
 export const featuredServiceId = "turnkey";
 
 export const workIds = [
-  "courtyard",
-  "stepwell",
-  "kerala",
-  "kandalama",
+  "modern",
+  "project",
+  "village",
+  "hillside",
 ] as const;
 
 /**

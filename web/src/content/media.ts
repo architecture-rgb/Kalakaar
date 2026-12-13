@@ -27,37 +27,21 @@ export interface MediaItem {
   credit: string;
   /** True while the file is placeholder imagery, not Kalakaar work. */
   placeholder: true;
+  /** AI-generated assets must carry the blueprint §5 disclosure. */
+  aiGenerated: boolean;
 }
 
 export const media = {
   hero: {
-    src: "/images/tmp/hero-iucaa.jpg",
+    src: "/images/tmp/hero-mysore-brick.jpg",
     mediaKind: "photo",
     altKey: "hero",
     source:
-      "Wikimedia Commons — File:Architecture of IUCAA 02.jpg (Inter-University Centre for Astronomy & Astrophysics, Pune)",
-    license: "CC BY 4.0",
-    credit: "DesiBoy101",
+      "Wikimedia Commons — File:Modern residential architecture with curved design and exposed brick in Mysore, India.jpg",
+    license: "CC BY 2.0",
+    credit: "Evan Lovely",
     placeholder: true,
-  },
-  workCourtyard: {
-    src: "/images/tmp/work-courtyard.jpg",
-    mediaKind: "photo",
-    altKey: "workCourtyard",
-    source: "Wikimedia Commons — File:Courtyard of Irish Museum of Modern Art (cropped).jpg",
-    license: "CC BY-SA 2.0",
-    credit: "William Murphy",
-    placeholder: true,
-  },
-  workStepwell: {
-    src: "/images/tmp/work-stepwell.jpg",
-    mediaKind: "photo",
-    altKey: "workStepwell",
-    source:
-      "Wikimedia Commons — File:Adalaj Stepwell-Adalaj Ahmedabad-Gujarat-O0A0201.jpg",
-    license: "CC BY-SA 4.0",
-    credit: "Shivajidesai29",
-    placeholder: true,
+    aiGenerated: false,
   },
   workKerala: {
     src: "/images/tmp/work-kerala-house.jpg",
@@ -67,16 +51,37 @@ export const media = {
     license: "CC BY-SA 4.0",
     credit: "Kottakkalnet",
     placeholder: true,
+    aiGenerated: false,
   },
-  workKandalama: {
-    src: "/images/tmp/work-kandalama.jpg",
+  workBaithurahma: {
+    src: "/images/tmp/work-baithurahma.jpg",
     mediaKind: "photo",
-    altKey: "workKandalama",
-    source:
-      "Wikimedia Commons — File:Kandalama Hotel, Dambulla-Arch.GeoffreyBawa-SriLanka.jpg",
+    altKey: "workBaithurahma",
+    source: "Wikimedia Commons — File:Baithurahma - House Project.jpg",
     license: "CC BY-SA 4.0",
-    credit: "JanManu",
+    credit: "Msp7com",
     placeholder: true,
+    aiGenerated: false,
+  },
+  workKeralaVillage: {
+    src: "/images/tmp/work-kerala-village.jpg",
+    mediaKind: "photo",
+    altKey: "workKeralaVillage",
+    source: "Wikimedia Commons — File:A Typical House in Kerala.JPG",
+    license: "CC BY-SA 3.0",
+    credit: "Rameshng",
+    placeholder: true,
+    aiGenerated: false,
+  },
+  workHillside: {
+    src: "/images/tmp/work-hillside.jpg",
+    mediaKind: "photo",
+    altKey: "workHillside",
+    source: "Wikimedia Commons — File:Beautiful Houses Mountainside.jpg",
+    license: "CC BY-SA 3.0",
+    credit: "Pdpics",
+    placeholder: true,
+    aiGenerated: false,
   },
   philosophySeagram: {
     src: "/images/tmp/philosophy-seagram-plan.png",
@@ -86,6 +91,7 @@ export const media = {
     license: "CC BY-SA 4.0",
     credit: "Ludwig Mies van der Rohe",
     placeholder: true,
+    aiGenerated: false,
   },
   philosophyToowoomba: {
     src: "/images/tmp/philosophy-toowoomba-drawing.jpg",
@@ -96,6 +102,7 @@ export const media = {
     license: "CC BY 4.0",
     credit: "Unknown author",
     placeholder: true,
+    aiGenerated: false,
   },
   architectSketch: {
     src: "/images/tmp/architect-sketch.jpg",
@@ -106,6 +113,7 @@ export const media = {
     license: "Public domain",
     credit: "Federal Bureau of Investigation (released file)",
     placeholder: true,
+    aiGenerated: false,
   },
   turnkeyIitMandi: {
     src: "/images/tmp/turnkey-iit-mandi.jpg",
@@ -116,6 +124,7 @@ export const media = {
     license: "CC BY-SA 4.0",
     credit: "Tagooty",
     placeholder: true,
+    aiGenerated: false,
   },
   turnkeyKolkata: {
     src: "/images/tmp/turnkey-kolkata.jpg",
@@ -125,6 +134,7 @@ export const media = {
     license: "CC BY-SA 4.0",
     credit: "Sumasa",
     placeholder: true,
+    aiGenerated: false,
   },
 } as const satisfies Record<string, MediaItem>;
 

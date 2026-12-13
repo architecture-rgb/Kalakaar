@@ -16,10 +16,10 @@ export async function SelectedWork() {
   const tMedia = await getTranslations("home.media");
 
   const items = [
-    { id: workIds[0], media: media.workCourtyard, ratio: "aspect-[4/3]", span: "lg:col-span-7" },
-    { id: workIds[1], media: media.workStepwell, ratio: "aspect-[3/4]", span: "lg:col-span-5 lg:mt-20" },
-    { id: workIds[2], media: media.workKerala, ratio: "aspect-[3/2]", span: "lg:col-span-5 lg:-mt-10" },
-    { id: workIds[3], media: media.workKandalama, ratio: "aspect-[4/3]", span: "lg:col-span-7 lg:mt-14" },
+    { id: workIds[0], media: media.workKerala, ratio: "aspect-[4/3]", span: "lg:col-span-7" },
+    { id: workIds[1], media: media.workBaithurahma, ratio: "aspect-[4/5]", span: "lg:col-span-5 lg:mt-20" },
+    { id: workIds[2], media: media.workKeralaVillage, ratio: "aspect-[3/2]", span: "lg:col-span-5 lg:-mt-10" },
+    { id: workIds[3], media: media.workHillside, ratio: "aspect-[4/3]", span: "lg:col-span-7 lg:mt-14" },
   ];
 
   return (

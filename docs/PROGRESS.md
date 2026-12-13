@@ -2,6 +2,28 @@
 
 ## Completed tasks
 
+### Step 3 visual review fixes
+
+- Visible disclosure: every `placeholder` media item now renders an
+  overlay chip "TEMPORARY REFERENCE — NOT KALAKAAR WORK" (Hinglish on
+  `/hi`) via `MediaFigure` and `ProcessReveal` — driven by the manifest
+  flag, so real client media drops the chip automatically.
+- Image reselection: hero replaced (IUCAA institutional photo → Mysore
+  exposed-brick contemporary residence, closer to the client's design
+  vocabulary); Selected Work rebuilt around residential imagery —
+  removed museum courtyard, Adalaj stepwell monument and the Kandalama
+  hotel (recognisable landmark/heritage). Retained: Kerala modern house,
+  Kerala house project, Kerala village house, mountainside homes.
+- `media.ts`: added `aiGenerated` flag to every entry (all `false`);
+  manifest remains the single source for src/kind/source/licence/credit.
+- Turnkey capability claims flagged for client confirmation in
+  CLIENT-DATA.md (no stats or guarantees added).
+- Verification: lint/tsc/build clean; Playwright at 360/375/768/1440 on
+  `/en` + `/hi` — 10 disclosure chips with consistent wording per
+  locale, 0 broken images, no horizontal overflow, no chip overflow at
+  360px (10.4px), 0 console errors, locale-aware nav links intact, no
+  wa.me links. Screenshots: `/tmp/kalaka-verify/fix-*.png`.
+
 ### Step 3 — Homepage implementation (commit `e625aa4`)
 
 - All seven homepage sections built as server components under

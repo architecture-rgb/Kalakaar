@@ -1,12 +1,17 @@
 import Image from "next/image";
+import { getTranslations } from "next-intl/server";
 import type { MediaItem } from "@/content/media";
 
 /**
- * Renders a manifest media item with next/image. All current assets are
- * placeholders — when real client media replaces them the `placeholder`
- * flag and caption handling stay correct automatically.
+ * Renders a manifest media item with next/image.
+ *
+ * When `media.placeholder` is true a restrained disclosure chip
+ * ("TEMPORARY REFERENCE — NOT KALAKAAR WORK") is overlaid on the image
+ * so temporary/reference imagery is never mistaken for studio work.
+ * Remove `placeholder` from the manifest entry when real client media
+ * replaces the file.
  */
-export function MediaFigure({
+export async function MediaFigure({
   media,
   alt,
   sizes,
@@ -27,6 +32,10 @@ export function MediaFigure({
   /** Caption legibility on charcoal backgrounds. */
   dark?: boolean;
 }) {
+  const tMedia = media.placeholder
+    ? await getTranslations("home.media")
+    : null;
+
   return (
     <figure className={className}>
       <div className={`relative overflow-hidden bg-stone/25 ${imgClassName}`}>
@@ -38,6 +47,14 @@ export function MediaFigure({
           preload={priority}
           className="object-cover"
         />
+        {media.placeholder && tMedia && (
+          <span
+            className="absolute bottom-2.5 left-2.5 max-w-[calc(100%-1.25rem)] bg-charcoal/85 px-2 py-1 text-[0.65rem] font-semibold uppercase leading-tight tracking-[0.12em] text-paper"
+            role="note"
+          >
+            {tMedia("disclosure")}
+          </span>
+        )}
       </div>
       {caption && (
         <figcaption
