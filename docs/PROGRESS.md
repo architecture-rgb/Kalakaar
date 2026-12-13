@@ -2,6 +2,47 @@
 
 ## Completed tasks
 
+### Step 3 — Homepage implementation
+
+- All seven homepage sections built as server components under
+  `web/src/components/home/`: `hero` (cinematic asymmetric opening, one
+  dominant image, `preload` LCP image per Next 16), `selected-work`
+  (4 clearly-badged SAMPLE entries, asymmetric varied-aspect grid),
+  `philosophy` (idea→drawing→space annotations + plan/drawing figures),
+  `services` (6 confirmed services as editorial index; Turnkey pulled
+  out as charcoal feature panel), `architect` (sketch stands in for
+  portrait; NIT Jaipur as supplied education only), `turnkey`
+  (charcoal execution band, construction imagery, no invented stats),
+  `closing-cta`.
+- Central content layers: `src/content/media.ts` (every image's src,
+  media_kind, licence, credit, provenance, placeholder flag — one-folder
+  replacement) and `src/content/home.ts` (section ordering, service
+  ids, `processRevealEnabled` flag).
+- Imagery: 10 temporary files in `web/public/images/tmp/` sourced from
+  Wikimedia Commons (CC BY / CC BY-SA / public domain) — full provenance
+  in docs/CLIENT-DATA.md. None are Kalakaar work; visible "Sample" /
+  "Temporary imagery" labels and alt text say so.
+- Signature sketch→render→built: `ProcessReveal` component built
+  (sticky scroll track + passive scroll driver, static fallback,
+  reduced-motion safe) but DISABLED — no verified same-project triplet
+  exists. Flip `processRevealEnabled` when client media arrives.
+- i18n: all homepage strings in `messages/en.json` + `hi.json`
+  (Hinglish, Roman script, `lang="hi-Latn"` preserved).
+- `WhatsAppButton` gained optional `label` prop; still renders the
+  aria-disabled demo badge while `NEXT_PUBLIC_WHATSAPP_NUMBER` is unset
+  — no fake wa.me links.
+- Motion: single orchestrated moment = hero entrance (CSS keyframes,
+  `prefers-reduced-motion` disables it — verified animationName "none").
+  No GSAP added (no scroll-driven need while ProcessReveal is off).
+- Verification: `npm run lint` clean, `npx tsc --noEmit` clean,
+  `npm run build` OK (21 routes). Playwright MCP on production build:
+  `/en` + `/hi` 200; `lang` = en / hi-Latn; no horizontal overflow at
+  360/375/768/1440; all 10 images load (0 broken after scroll); 0 console
+  errors/warnings; 4 "Sample" badges render; mobile menu opens
+  (aria-expanded + dialog); Tab focus shows 2px charcoal outline;
+  reduced-motion emulation disables hero animation; no wa.me links.
+  Screenshots: `/tmp/kalaka-verify/verify-{360,375,768,1440}-*.png`.
+
 ### Step 2 — Final interaction verification
 
 Re-verified the shipped shell (no code changes required):

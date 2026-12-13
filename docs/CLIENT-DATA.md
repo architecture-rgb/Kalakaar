@@ -43,3 +43,41 @@ Nothing here may be presented as real on the public site.
 
 - `assets-raw/` is empty — awaiting client originals.
 - `assets/` is empty — optimised derivatives go here, never edit `assets-raw/`.
+
+### Temporary homepage imagery (Step 3)
+
+All files in `web/public/images/tmp/` are **temporary placeholders — not
+Kalakaar work**. Sourced from Wikimedia Commons under the licences below;
+each is listed in `web/src/content/media.ts` with full provenance. They
+are visibly labelled ("Sample" badges, "Temporary imagery" captions, alt
+text) and must be replaced by client-supplied photography, sketches and
+renders. Replacing = overwrite the folder + update the manifest.
+
+| File | Used in | Source (Wikimedia Commons file) | Licence | Credit |
+|---|---|---|---|---|
+| `hero-iucaa.jpg` | Hero | File:Architecture of IUCAA 02.jpg (I.U.C.A.A., Pune) | CC BY 4.0 | DesiBoy101 |
+| `work-courtyard.jpg` | Selected Work | File:Courtyard of Irish Museum of Modern Art (cropped).jpg | CC BY-SA 2.0 | William Murphy |
+| `work-stepwell.jpg` | Selected Work | File:Adalaj Stepwell-Adalaj Ahmedabad-Gujarat-O0A0201.jpg | CC BY-SA 4.0 | Shivajidesai29 |
+| `work-kerala-house.jpg` | Selected Work | File:Modern house in kerala.jpg | CC BY-SA 4.0 | Kottakkalnet |
+| `work-kandalama.jpg` | Selected Work | File:Kandalama Hotel, Dambulla-Arch.GeoffreyBawa-SriLanka.jpg | CC BY-SA 4.0 | JanManu |
+| `philosophy-seagram-plan.png` | Philosophy | File:Seagram Building Floor Plan.png | CC BY-SA 4.0 | Ludwig Mies van der Rohe |
+| `philosophy-toowoomba-drawing.jpg` | Philosophy | File:Architectural drawing of the Public Offices, Toowoomba, 1887.jpg | CC BY 4.0 | Unknown author |
+| `architect-sketch.jpg` | Architect intro | File:EFTA00002676 pencil sketch (South Elevation) | Public domain | FBI released file |
+| `turnkey-iit-mandi.jpg` | Turnkey | File:IIT Mandi South Campus under construction Dec 2012 | CC BY-SA 4.0 | Tagooty |
+| `turnkey-kolkata.jpg` | Turnkey | File:A Building construction in Kolkata 2.jpg | CC BY-SA 4.0 | Sumasa |
+
+### Sample homepage entries (Step 3)
+
+The four Selected Work cards ("Courtyard Study", "Stepwell House",
+"Kerala Residence", "Garden Retreat") are **sample entries for layout
+preview only** — names, categories and order are placeholders pending
+the real project list. They carry a visible "Sample" badge and link to
+`/projects` (no detail routes exist yet).
+
+### Disabled signature interaction
+
+`ProcessReveal` (sketch → render → built scroll sequence) is implemented
+in `web/src/components/home/process-reveal.tsx` but **disabled** via
+`processRevealEnabled = false` in `web/src/content/home.ts`. Enabling
+requires three verified images of the SAME Kalakaar project (sketch,
+render, built photo) with provenance — none exist yet.

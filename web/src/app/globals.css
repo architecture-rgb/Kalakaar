@@ -42,3 +42,56 @@ body {
     scroll-behavior: smooth;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Homepage motion — the single orchestrated moment is the hero        */
+/* entrance. Everything here is disabled under prefers-reduced-motion. */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-rise {
+    animation: hero-rise 0.9s var(--ease-editorial) both;
+  }
+  .hero-rise:nth-child(2) { animation-delay: 0.08s; }
+  .hero-rise:nth-child(3) { animation-delay: 0.16s; }
+  .hero-rise:nth-child(4) { animation-delay: 0.24s; }
+
+  .hero-image {
+    animation: hero-image-in 1.4s var(--ease-editorial) both;
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes hero-image-in {
+    from {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+/* ProcessReveal (sketch → render → built): the scroll track only
+   appears once the client-side scroll driver activates it; otherwise
+   the static three-image fallback remains visible. */
+.process-track {
+  display: none;
+}
+.process-track[data-active="true"] {
+  display: block;
+}
+.process-track[data-active="true"] ~ .process-fallback {
+  display: none;
+}

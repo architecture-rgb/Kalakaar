@@ -12,11 +12,15 @@ import { buttonClasses, type ButtonVariant } from "./ui/button-classes";
 export function WhatsAppButton({
   variant = "secondary",
   className = "",
+  label,
 }: {
   variant?: ButtonVariant;
   className?: string;
+  /** Optional label override; defaults to the shared whatsapp.cta string. */
+  label?: string;
 }) {
   const t = useTranslations("whatsapp");
+  const text = label ?? t("cta");
   const number = siteConfig.contact.whatsappNumber;
   const message = siteConfig.contact.whatsappMessage;
 
@@ -27,7 +31,7 @@ export function WhatsAppButton({
         aria-disabled="true"
         title={t("demoNote")}
       >
-        {t("cta")}
+        {text}
         <span className="rounded-full border border-current/40 px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wider">
           Demo
         </span>
@@ -44,7 +48,7 @@ export function WhatsAppButton({
       rel="noopener noreferrer"
       className={buttonClasses(variant, className)}
     >
-      {t("cta")}
+      {text}
     </a>
   );
 }

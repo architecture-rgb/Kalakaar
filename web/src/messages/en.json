@@ -24,10 +24,143 @@
     "demoNote": "Demo — WhatsApp number coming soon"
   },
   "home": {
-    "heading": "Kalakaar Design Studios",
-    "subheading": "A placeholder homepage for the studio of Ar. Anurag Aman. Full content is pending client approval.",
-    "ctaProjects": "View projects",
-    "ctaContact": "Start a conversation"
+    "hero": {
+      "eyebrow": "Architecture · Interior Design · Turnkey Solutions",
+      "heading": "Spaces shaped by imagination.",
+      "subheading": "Kalakaar Design Studios is an architecture and interior design practice based in Darbhanga, Bihar — shaping homes, workplaces and shared spaces with aesthetics at the centre.",
+      "ctaProjects": "Explore Projects",
+      "ctaWhatsApp": "Discuss Your Project on WhatsApp",
+      "imageCaption": "Placeholder photograph — pending client project imagery"
+    },
+    "work": {
+      "eyebrow": "Selected Work",
+      "title": "A glimpse of the kind of spaces we shape.",
+      "note": "Sample entries shown for layout preview — the final portfolio will feature verified Kalakaar projects only.",
+      "sampleBadge": "Sample",
+      "viewAll": "View all projects",
+      "items": {
+        "courtyard": {
+          "title": "Courtyard Study",
+          "category": "Residential"
+        },
+        "stepwell": {
+          "title": "Stepwell House",
+          "category": "Residential"
+        },
+        "kerala": {
+          "title": "Kerala Residence",
+          "category": "Residential"
+        },
+        "kandalama": {
+          "title": "Garden Retreat",
+          "category": "Hospitality"
+        }
+      }
+    },
+    "philosophy": {
+      "eyebrow": "Design Philosophy",
+      "title": "Every space begins with an idea.",
+      "body": "We believe every space begins with an idea. Our approach puts aesthetics first, while shaping the experience around the way people live, work and interact with their surroundings.",
+      "steps": {
+        "idea": {
+          "label": "Idea",
+          "text": "Every project starts as a conversation and a sketch."
+        },
+        "drawing": {
+          "label": "Drawing",
+          "text": "Ideas take form through plans, sections and models."
+        },
+        "space": {
+          "label": "Space",
+          "text": "Drawings become places people actually inhabit."
+        }
+      },
+      "figPlan": "Fig. 01 — Floor plan study",
+      "figDrawing": "Fig. 02 — Perspective drawing",
+      "figNote": "Drawings and sketches — temporary imagery pending client work"
+    },
+    "services": {
+      "eyebrow": "What We Do",
+      "title": "One studio, from first line to final space.",
+      "description": "Six disciplines under one roof, so your project is guided by a single team from the first conversation to the final finish.",
+      "featuredLabel": "Signature Service",
+      "turnkeyCta": "Plan a turnkey project",
+      "turnkeyPoints": {
+        "oneTeam": "A single team carries your project from concept to completion.",
+        "accountability": "One point of contact — no handoffs, no lost details.",
+        "coordination": "Design intent and site execution stay aligned throughout."
+      },
+      "servicesLink": "Explore all services",
+      "items": {
+        "architecture": {
+          "name": "Architecture",
+          "description": "Site-responsive design for homes, workplaces and public spaces — from concept to technical drawings."
+        },
+        "interior": {
+          "name": "Interior Design",
+          "description": "Interiors shaped around how people live and work, with attention to light, material and proportion."
+        },
+        "turnkey": {
+          "name": "Turnkey Solutions",
+          "description": "Design and execution together under one roof — a single team takes your space from first sketch to final finish."
+        },
+        "visualization": {
+          "name": "3D Visualization",
+          "description": "Photorealistic renders and walkthroughs that let you see and refine a space before it is built."
+        },
+        "renovation": {
+          "name": "Renovation",
+          "description": "Reimagining existing spaces while respecting their structure, character and memory."
+        },
+        "consultancy": {
+          "name": "Consultancy",
+          "description": "Guidance on design decisions, materials and approvals for your project."
+        }
+      }
+    },
+    "architect": {
+      "eyebrow": "The Architect",
+      "role": "Founder & Principal Architect",
+      "bio": "Ar. Anurag Aman founded Kalakaar Design Studios with an aesthetics-first approach — where every space begins with an idea and ends with a place worth inhabiting.",
+      "education": "He studied at NIT Jaipur.",
+      "cta": "More about the studio",
+      "imageCaption": "Concept sketch — temporary imagery pending client photography"
+    },
+    "turnkey": {
+      "eyebrow": "Design + Execution",
+      "title": "From concept to completion, under one roof.",
+      "body": "Because Kalakaar handles both design and execution, your project stays with one team from the first sketch to the final finish — fewer handoffs, clearer accountability, and a built result that matches the vision.",
+      "points": {
+        "oneTeam": "Design and site execution coordinated by the same studio.",
+        "accountability": "A single point of contact from concept to handover.",
+        "coordination": "What you approve on paper is what gets built on site."
+      },
+      "cta": "Plan a turnkey project"
+    },
+    "process": {
+      "eyebrow": "From Sketch to Structure",
+      "sketch": "Sketch",
+      "render": "Render",
+      "built": "Built"
+    },
+    "closing": {
+      "title": "Have a space in mind? Let's bring it to life.",
+      "ctaWhatsApp": "Discuss a project on WhatsApp",
+      "ctaServices": "Explore services"
+    },
+    "media": {
+      "placeholderCaption": "Temporary imagery — not Kalakaar work",
+      "hero": "Modern concrete institutional building with dramatic geometric forms — temporary placeholder photograph",
+      "workCourtyard": "Open-air courtyard of a modern museum — temporary placeholder photograph",
+      "workStepwell": "Ornate carved stone stepwell descending into the earth — temporary placeholder photograph",
+      "workKerala": "Modern tropical house exterior with clean lines — temporary placeholder photograph",
+      "workKandalama": "Lakeside hotel building blending into tropical landscape — temporary placeholder photograph",
+      "philosophySeagram": "Seagram Building floor plan — a classic modernist architectural drawing",
+      "philosophyToowoomba": "Historical architectural drawing of a public offices building, 1887",
+      "architectSketch": "Pencil sketch of a building elevation with columns — temporary placeholder sketch",
+      "turnkeyIitMandi": "University campus under construction — temporary placeholder photograph",
+      "turnkeyKolkata": "Building under construction with exposed concrete frame — temporary placeholder photograph"
+    }
   },
   "placeholder": {
     "title": "Coming soon",

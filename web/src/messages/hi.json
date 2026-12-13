@@ -24,10 +24,143 @@
     "demoNote": "Demo — WhatsApp number jald aa raha hai"
   },
   "home": {
-    "heading": "Kalakaar Design Studios",
-    "subheading": "Ar. Anurag Aman ke studio ke liye ek placeholder homepage. Poora content client approval ke baad add hoga.",
-    "ctaProjects": "Projects dekhein",
-    "ctaContact": "Baat shuru karein"
+    "hero": {
+      "eyebrow": "Architecture · Interior Design · Turnkey Solutions",
+      "heading": "Imagination se bani hui spaces.",
+      "subheading": "Kalakaar Design Studios Darbhanga, Bihar mein ek architecture aur interior design practice hai — homes, workplaces aur shared spaces ko aesthetics ko beech mein rakhte hue shape karta hai.",
+      "ctaProjects": "Projects dekhein",
+      "ctaWhatsApp": "Apna project discuss karein — WhatsApp par",
+      "imageCaption": "Placeholder photo — client project imagery ka intezaar hai"
+    },
+    "work": {
+      "eyebrow": "Selected Work",
+      "title": "Aisi spaces ka ek jhalak jo hum shape karte hain.",
+      "note": "Layout preview ke liye sample entries dikhayi ja rahi hain — final portfolio mein sirf verified Kalakaar projects honge.",
+      "sampleBadge": "Sample",
+      "viewAll": "Saare projects dekhein",
+      "items": {
+        "courtyard": {
+          "title": "Courtyard Study",
+          "category": "Residential"
+        },
+        "stepwell": {
+          "title": "Stepwell House",
+          "category": "Residential"
+        },
+        "kerala": {
+          "title": "Kerala Residence",
+          "category": "Residential"
+        },
+        "kandalama": {
+          "title": "Garden Retreat",
+          "category": "Hospitality"
+        }
+      }
+    },
+    "philosophy": {
+      "eyebrow": "Design Philosophy",
+      "title": "Har space ek idea se shuru hota hai.",
+      "body": "Hum maanate hain ki har space ek idea se shuru hota hai. Hamara approach aesthetics ko pehle rakhta hai, aur experience ko us hisaab se shape karta hai jisme log rehte hain, kaam karte hain aur apne surroundings ke saath interact karte hain.",
+      "steps": {
+        "idea": {
+          "label": "Idea",
+          "text": "Har project ek baatcheet aur ek sketch se shuru hota hai."
+        },
+        "drawing": {
+          "label": "Drawing",
+          "text": "Ideas plans, sections aur models ke through roop lete hain."
+        },
+        "space": {
+          "label": "Space",
+          "text": "Drawings aisi jagah ban jaati hain jahan log sach mein rehte hain."
+        }
+      },
+      "figPlan": "Fig. 01 — Floor plan study",
+      "figDrawing": "Fig. 02 — Perspective drawing",
+      "figNote": "Drawings aur sketches — client work ka intezaar hai"
+    },
+    "services": {
+      "eyebrow": "Hum Kya Karte Hain",
+      "title": "Ek studio — pehli line se aakhri space tak.",
+      "description": "Ek hi chhat ke neeche chhe disciplines — aapka project pehli baatcheet se lekar final finish tak ek hi team ke saath chalta hai.",
+      "featuredLabel": "Signature Service",
+      "turnkeyCta": "Turnkey project plan karein",
+      "turnkeyPoints": {
+        "oneTeam": "Ek hi team aapka project concept se completion tak le jaati hai.",
+        "accountability": "Ek hi point of contact — na handoffs, na khoyi details.",
+        "coordination": "Design intent aur site execution poore time aligned rehte hain."
+      },
+      "servicesLink": "Saare services dekhein",
+      "items": {
+        "architecture": {
+          "name": "Architecture",
+          "description": "Homes, workplaces aur public spaces ke liye site-responsive design — concept se technical drawings tak."
+        },
+        "interior": {
+          "name": "Interior Design",
+          "description": "Logon ke rehne aur kaam karne ke tareeke ke around bane interiors — light, material aur proportion par dhyan."
+        },
+        "turnkey": {
+          "name": "Turnkey Solutions",
+          "description": "Design aur execution ek hi chhat ke neeche — ek hi team aapki space ko pehli sketch se final finish tak le jaati hai."
+        },
+        "visualization": {
+          "name": "3D Visualization",
+          "description": "Photorealistic renders aur walkthroughs — banne se pehle space ko dekhein aur refine karein."
+        },
+        "renovation": {
+          "name": "Renovation",
+          "description": "Maujooda spaces ko unke structure, character aur yaadon ka respect karte hue dobara imagine karna."
+        },
+        "consultancy": {
+          "name": "Consultancy",
+          "description": "Aapke project ke design decisions, materials aur approvals par guidance."
+        }
+      }
+    },
+    "architect": {
+      "eyebrow": "The Architect",
+      "role": "Founder & Principal Architect",
+      "bio": "Ar. Anurag Aman ne Kalakaar Design Studios ki foundation aesthetics-first approach ke saath rakhi — jahan har space ek idea se shuru hota hai aur ek aisi jagah par khatam hota hai jahan rehna mazaak ho.",
+      "education": "Unhone NIT Jaipur se padhai ki.",
+      "cta": "Studio ke baare mein aur",
+      "imageCaption": "Concept sketch — client photography ka intezaar hai"
+    },
+    "turnkey": {
+      "eyebrow": "Design + Execution",
+      "title": "Concept se completion tak — ek hi chhat ke neeche.",
+      "body": "Chunki Kalakaar design aur execution dono sambhalta hai, aapka project pehli sketch se lekar final finish tak ek hi team ke paas rehta hai — kam handoffs, saaf accountability, aur ek aisa built result jo vision se milta hai.",
+      "points": {
+        "oneTeam": "Design aur site execution ek hi studio dwara coordinate.",
+        "accountability": "Concept se handover tak ek hi point of contact.",
+        "coordination": "Paper par jo aap approve karte hain, wahi site par banta hai."
+      },
+      "cta": "Turnkey project plan karein"
+    },
+    "process": {
+      "eyebrow": "Sketch se Structure tak",
+      "sketch": "Sketch",
+      "render": "Render",
+      "built": "Built"
+    },
+    "closing": {
+      "title": "Koi space dimag mein hai? Chaliye use zinda karein.",
+      "ctaWhatsApp": "WhatsApp par project discuss karein",
+      "ctaServices": "Services dekhein"
+    },
+    "media": {
+      "placeholderCaption": "Temporary imagery — Kalakaar ka kaam nahi",
+      "hero": "Dramatic geometric forms wala modern concrete institutional building — temporary placeholder photo",
+      "workCourtyard": "Modern museum ka open-air courtyard — temporary placeholder photo",
+      "workStepwell": "Zameen ke andar utarta hua ornate carved stone stepwell — temporary placeholder photo",
+      "workKerala": "Clean lines wala modern tropical house exterior — temporary placeholder photo",
+      "workKandalama": "Tropical landscape mein mila hua lakeside hotel building — temporary placeholder photo",
+      "philosophySeagram": "Seagram Building floor plan — ek classic modernist architectural drawing",
+      "philosophyToowoomba": "Public offices building ka historical architectural drawing, 1887",
+      "architectSketch": "Columns ke saath building elevation ka pencil sketch — temporary placeholder sketch",
+      "turnkeyIitMandi": "Construction ke dauran university campus — temporary placeholder photo",
+      "turnkeyKolkata": "Exposed concrete frame ke saath construction mein building — temporary placeholder photo"
+    }
   },
   "placeholder": {
     "title": "Jaldi aa raha hai",

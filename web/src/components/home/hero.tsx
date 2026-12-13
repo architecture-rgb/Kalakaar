@@ -1,0 +1,54 @@
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
+import { media } from "@/content/media";
+import { Container } from "@/components/ui/container";
+import { buttonClasses } from "@/components/ui/button-classes";
+import { WhatsAppButton } from "@/components/whatsapp-button";
+import { MediaFigure } from "@/components/media-figure";
+
+/**
+ * Cinematic opening — one dominant image, editorial headline, restrained
+ * entrance reveal (CSS only, disabled under prefers-reduced-motion).
+ */
+export async function Hero() {
+  const t = await getTranslations("home.hero");
+  const tMedia = await getTranslations("home.media");
+
+  return (
+    <section aria-labelledby="hero-heading" className="border-b border-charcoal/10">
+      <Container className="grid gap-10 pt-10 pb-12 md:pt-16 lg:grid-cols-12 lg:gap-12 lg:pt-20 lg:pb-16">
+        <div className="flex flex-col justify-center lg:col-span-5">
+          <p className="hero-rise mb-6 text-xs font-medium uppercase tracking-[0.28em] text-charcoal/60">
+            {t("eyebrow")}
+          </p>
+          <h1
+            id="hero-heading"
+            className="hero-rise font-display text-5xl font-medium leading-[1.02] tracking-tight text-charcoal md:text-6xl lg:text-[4.25rem]"
+          >
+            {t("heading")}
+          </h1>
+          <p className="hero-rise mt-6 max-w-md text-base leading-relaxed text-charcoal/75 md:text-lg">
+            {t("subheading")}
+          </p>
+          <div className="hero-rise mt-9 flex flex-wrap items-center gap-4">
+            <Link href="/projects" className={buttonClasses("primary")}>
+              {t("ctaProjects")}
+            </Link>
+            <WhatsAppButton variant="secondary" label={t("ctaWhatsApp")} />
+          </div>
+        </div>
+
+        <div className="lg:col-span-7">
+          <MediaFigure
+            media={media.hero}
+            alt={tMedia(media.hero.altKey)}
+            sizes="(max-width: 1024px) 100vw, 58vw"
+            priority
+            imgClassName="hero-image aspect-[4/3] w-full sm:aspect-[16/10] lg:aspect-auto lg:h-[78vh]"
+            caption={t("imageCaption")}
+          />
+        </div>
+      </Container>
+    </section>
+  );
+}
