@@ -9,7 +9,7 @@ export function Container({
 }) {
   return (
     <div
-      className={`mx-auto w-full max-w-[110rem] px-[clamp(1.25rem,4vw,5rem)] ${className}`}
+      className={`mx-auto w-full px-[clamp(1.5rem,4vw,5rem)] ${className}`}
     >
       {children}
     </div>

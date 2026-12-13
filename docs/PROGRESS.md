@@ -53,6 +53,32 @@
   non-hero image is a pre-existing `sizes` quirk unrelated to this
   change. Screenshots in `shots/` (before/after, untracked).
 
+#### Step 13 follow-up — removed remaining width cap
+
+- User review showed gutters still ~128px at large viewports: the
+  `max-w-[110rem]` (1760px) cap on `Container` re-engaged above ~1900px,
+  producing (viewport−1760)/2 + 80px side space. Verified live: only
+  `Container` constrains page width — all section `max-w-*` classes are
+  intentional reading widths on text blocks.
+- `Container` is now `w-full px-[clamp(1.5rem,4vw,5rem)]` — no max-width
+  cap. Measured: 65px gutters at 1636px, 57.6px at 1440px, 76.8px at
+  1920px (container 1905px, was 1760px); 24px mobile gutters unchanged
+  in spirit (was 20px). Header/footer inherit automatically.
+- Studio hero rebalanced 6/6 → text `col-span-5` / image `col-span-7`
+  (matches the 5/7 split used by all other page heroes); image `sizes`
+  updated to `58vw`. Image render width at 1636px: 717px → 846px.
+- Verified on prod build: no horizontal overflow at 1440/1636/1920/390;
+  `tsc --noEmit` + `eslint` clean; `next build` clean.
+- Known minor: project-detail hero (`sizes="100vw"` + `priority`)
+  emits a Chrome "preloaded but not used" warning — the preload picks
+  w=640 while the img correctly fetches w=1920 for its ~1750px render.
+  Pre-existing Next/Image behaviour on prior-step page code, not a
+  regression from the width change; actual fetch size is correct.
+- Commit scope: `container.tsx` + this file. The `studio-hero.tsx`
+  grid tweak is applied in the working tree but left uncommitted —
+  that file is part of the still-uncommitted studio-page work and
+  cannot be committed without bundling it.
+
 ### Consultation form — form-level validation warning
 
 - Extracted client-side field rules into pure
