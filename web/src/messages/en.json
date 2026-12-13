@@ -562,13 +562,23 @@
       },
       "submit": "Send enquiry",
       "submitting": "Sending…",
+      "retry": "Try again",
+      "status": {
+        "connecting": "Connecting to the studio — this can take up to a minute on a cold start…",
+        "database": "Almost there — the studio's records are waking up…",
+        "submitting": "Sending your enquiry…",
+        "retrying": "Connection hiccup — trying again…"
+      },
       "privacyNote": "Your details are shared only with the studio and used solely to respond to your enquiry.",
       "errors": {
         "required": "This field is required.",
         "nameShort": "Please enter your full name.",
         "phoneInvalid": "Enter a valid phone number.",
         "emailInvalid": "Enter a valid email address or leave it blank.",
-        "serverError": "We couldn't send your enquiry right now. Please try again in a moment."
+        "serverError": "We couldn't send your enquiry right now. Please try again in a moment.",
+        "checkField": "Please check this field.",
+        "reviewFields": "Some details need a second look — please check the highlighted fields.",
+        "unavailable": "We couldn't confirm your enquiry just now. Please try again — retrying is safe and won't create a duplicate."
       },
       "success": {
         "eyebrow": "Enquiry received",

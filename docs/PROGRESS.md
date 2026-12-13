@@ -2,6 +2,46 @@
 
 ## Completed tasks
 
+### Step 12F — frontend consultation wake-up & retry
+
+- New `web/src/lib/submission.ts`: pure, injectable submission engine —
+  no React/Next imports. Phase 1 polls `GET {API}/health/` until
+  `database:"ok"` (non-2xx, non-JSON interstitial HTML, timeouts and
+  network errors all count as "down"; valid JSON with degraded DB counts
+  as "database" phase); 150 s overall deadline; per-request
+  AbortController (10 s health / 20 s POST); backoff
+  `min(2000·2^attempt,15000)·(0.5+random())`.
+- Phase 2 POSTs `/consultations/` with `client_request_id` embedded once
+  and reused for every attempt: 201 → success; 400 → `validation` with
+  DRF field names (never retried); 429 → sleeps `Retry-After` (capped
+  90 s); 5xx/network/timeout → bounded retries (default 3 attempts);
+  anything else → `unavailable`. Success is only reported on a real 201.
+- `consultation-form.tsx`: status union now idle/working/success/error +
+  `phase` state; accessible `role="status"` phase line and `role="alert"`
+  errors; secondary "Try again" button on error resubmits the identical
+  request. UUID lives in a ref bound to a payload fingerprint — reused
+  for true retries and manual retry, regenerated when the payload
+  changes or after confirmed success; never touches web storage.
+- New strings in `messages/{en,hi}.json`: `form.status.*` (4 phases),
+  `form.retry`, `errors.checkField/reviewFields/unavailable` (Hinglish
+  hi-Latn). No email, no PII logging, WhatsApp untouched.
+- Tests: `web/tests/submission.test.mjs` — 11 `node:test` cases with
+  mocked fetch/sleep/clock (no new dependency; Node 24 type-strips the
+  `.ts` import): degraded→ready→POST, interstitial HTML retry, health
+  network error, 150 s deadline → unavailable with zero POSTs, lost POST
+  → same-UUID retry, bounded 5xx exhaustion, 400 no-retry + field
+  parsing, 429 Retry-After honoured, manual-retry key reuse, no-storage/
+  no-logging source guard, en+hi message parity. **11/11 pass.**
+- Verification: `npm run lint` clean, `tsc --noEmit` clean,
+  `npm run build` clean (35 routes `◐`). Live check on prod build +
+  real API: form submit → health poll → 201 → success panel; DB row
+  persisted with `client_request_id` (test row deleted after). The
+  CORS-mismatch window during setup exercised the real retry loop
+  (repeated health probes until API reachable) — recovered and
+  submitted successfully.
+- Commit also carries earlier uncommitted consultation-page files
+  (form/messages are shared with steps 7–10 work — inseparable).
+
 ### Step 12E — consultation submission idempotency (backend)
 
 - `ConsultationRequest.client_request_id`: `UUIDField(null=True,

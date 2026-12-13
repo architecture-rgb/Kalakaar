@@ -562,13 +562,23 @@
       },
       "submit": "Enquiry bhejein",
       "submitting": "Bhej rahe hain…",
+      "retry": "Dobara try karein",
+      "status": {
+        "connecting": "Studio se connect ho rahe hain — cold start par isme ek minute tak lag sakte hain…",
+        "database": "Bas thoda aur — studio ke records wake up ho rahe hain…",
+        "submitting": "Aapki enquiry bhej rahe hain…",
+        "retrying": "Connection mein dikkat — dobara try kar rahe hain…"
+      },
       "privacyNote": "Aapki details sirf studio ke saath share hoti hain aur sirf aapki enquiry ka jawab dene ke liye use hoti hain.",
       "errors": {
         "required": "Ye field zaroori hai.",
         "nameShort": "Kripya apna poora naam daalein.",
         "phoneInvalid": "Sahi phone number daalein.",
         "emailInvalid": "Sahi email address daalein ya khali chhodein.",
-        "serverError": "Abhi aapki enquiry nahi bhej paaye. Kripya thodi der mein dobara try karein."
+        "serverError": "Abhi aapki enquiry nahi bhej paaye. Kripya thodi der mein dobara try karein.",
+        "checkField": "Kripya is field ko check karein.",
+        "reviewFields": "Kuch details ko dobara dekhna hoga — kripya highlight kiye fields check karein.",
+        "unavailable": "Abhi aapki enquiry confirm nahi ho paayi. Kripya dobara try karein — retry karne se duplicate enquiry nahi banegi."
       },
       "success": {
         "eyebrow": "Enquiry mil gayi",

@@ -391,9 +391,17 @@ Step 12E; frontend pending
    persisted key bypass `check_throttles` (they cannot create data);
    new keys and keyless requests still consume the 5/hour scope — no
    unlimited-submission surface. Admin shows the key read-only.
-8. ⏳ Frontend: UUID generation, wake-up/retry loop (150 s bound),
-   same-key resubmission, honest error/retry states, new en+hi strings —
-   next task.
+8. ✅ Frontend wake-up/retry implemented in Step 12F:
+   `web/src/lib/submission.ts` (framework-agnostic, injectable
+   fetch/sleep/clock) + `consultation-form.tsx` wiring. Health poll
+   (`GET /health/`, requires `database:"ok"`, non-JSON interstitials
+   treated as down), 150 s deadline, backoff `min(2s·2^n,15s)·(0.5+rand)`,
+   AbortController timeouts, POST retries with stable UUID, 400 → field
+   errors (no retry), 429 → Retry-After (capped 90 s), 5xx/network →
+   bounded retries, honest unavailable state + manual Retry retaining
+   the key. UUID regenerated only when payload fingerprint changes or
+   after confirmed success; held in memory only — no web storage.
+   `web/tests/submission.test.mjs`: 11 node:test cases, all passing.
 9. ✅ Backend tests added (10 new; suite now 40/40 OK): first/replay
    receipts, one row per key, real IntegrityError race (genuine DB unique
    violation via hidden-row simulation), threaded concurrency → 1 row,
