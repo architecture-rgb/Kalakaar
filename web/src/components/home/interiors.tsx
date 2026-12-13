@@ -46,8 +46,13 @@ export async function Interiors() {
         </div>
 
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          {items.map((item) => (
-            <li key={item.media.src} className={`${item.span} ${item.offset}`}>
+          {items.map((item, i) => (
+            <li
+              key={item.media.src}
+              data-reveal
+              data-reveal-delay={String((i % 4) + 1)}
+              className={`${item.span} ${item.offset}`}
+            >
               <MediaFigure
                 media={item.media}
                 alt={tMedia(item.media.altKey)}

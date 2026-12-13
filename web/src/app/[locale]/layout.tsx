@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type Locale } from "@/i18n/routing";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { RevealObserver } from "@/components/reveal-observer";
 import "../globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -67,6 +68,7 @@ export default async function LocaleLayout({
     >
       <body className="flex min-h-full flex-col bg-paper font-sans text-charcoal">
         <NextIntlClientProvider>
+          <RevealObserver />
           <SiteHeader />
           <main className="flex-1">{children}</main>
           <SiteFooter />

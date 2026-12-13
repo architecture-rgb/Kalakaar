@@ -14,11 +14,16 @@ export async function ClosingCta() {
         <div className="max-w-3xl">
           <h2
             id="closing-heading"
+            data-reveal
             className="font-display text-4xl font-medium leading-[1.08] tracking-tight text-charcoal md:text-6xl"
           >
             {t("title")}
           </h2>
-          <div className="mt-10 flex flex-wrap items-center gap-4">
+          <div
+            data-reveal
+            data-reveal-delay="2"
+            className="mt-10 flex flex-wrap items-center gap-4"
+          >
             <WhatsAppButton variant="primary" label={t("ctaWhatsApp")} />
             <Link href="/services" className={buttonClasses("secondary")}>
               {t("ctaServices")}

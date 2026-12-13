@@ -29,7 +29,10 @@ export async function ContactChannels() {
 
         <ul className="border-t border-charcoal/15">
           {/* WhatsApp — demo until the business number is confirmed */}
-          <li className="grid gap-5 border-b border-charcoal/15 py-10 md:grid-cols-12 md:items-center md:gap-10 md:py-12">
+          <li
+            data-reveal
+            className="grid gap-5 border-b border-charcoal/15 py-10 md:grid-cols-12 md:items-center md:gap-10 md:py-12"
+          >
             <div className="md:col-span-7">
               <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-charcoal/50">
                 {t("whatsapp.label")}
@@ -54,7 +57,11 @@ export async function ContactChannels() {
           </li>
 
           {/* Phone — verified number from the client document */}
-          <li className="grid gap-5 border-b border-charcoal/15 py-10 md:grid-cols-12 md:items-center md:gap-10 md:py-12">
+          <li
+            data-reveal
+            data-reveal-delay="1"
+            className="grid gap-5 border-b border-charcoal/15 py-10 md:grid-cols-12 md:items-center md:gap-10 md:py-12"
+          >
             <div className="md:col-span-7">
               <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-charcoal/50">
                 {t("phone.label")}

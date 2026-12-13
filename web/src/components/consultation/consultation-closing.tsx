@@ -14,7 +14,7 @@ export async function ConsultationClosing() {
       className="border-t border-charcoal/10 py-24 md:py-32"
     >
       <Container>
-        <div className="max-w-3xl">
+        <div data-reveal className="max-w-3xl">
           <p className="text-xs font-medium uppercase tracking-[0.25em] text-charcoal/60">
             {t("eyebrow")}
           </p>

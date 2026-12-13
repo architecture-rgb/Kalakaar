@@ -7,6 +7,7 @@ import { Wordmark } from "./wordmark";
 import { LocaleSwitcher } from "./locale-switcher";
 import { WhatsAppButton } from "./whatsapp-button";
 import { MobileNav } from "./mobile-nav";
+import { Container } from "./ui/container";
 
 const navItems = [
   { key: "home", href: "/" },
@@ -35,7 +36,7 @@ export function SiteHeader() {
       data-scrolled={scrolled || undefined}
       className="group sticky top-0 z-40 border-b border-charcoal/10 bg-paper/90 backdrop-blur-md transition-[border-color] duration-300 data-[scrolled]:border-charcoal/25"
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[scrolled]:h-14 md:px-8">
+      <Container className="flex h-16 items-center justify-between transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[scrolled]:h-14">
         <Link
           href="/"
           aria-label="Kalakaar Design Studios — home"
@@ -79,7 +80,7 @@ export function SiteHeader() {
           </div>
           <MobileNav key={pathname} />
         </div>
-      </div>
+      </Container>
     </header>
   );
 }

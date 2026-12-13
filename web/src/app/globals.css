@@ -44,26 +44,36 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
-/* Homepage motion — the single orchestrated moment is the hero        */
-/* entrance. Everything here is disabled under prefers-reduced-motion. */
+/* Motion system                                                        */
+/*                                                                      */
+/* .enter / .enter-media — above-the-fold entrance (CSS keyframes,      */
+/* staggered via .enter-d1…d4).                                         */
+/*                                                                      */
+/* [data-reveal] — scroll-triggered reveals driven by a single shared   */
+/* IntersectionObserver (RevealObserver). Hidden state only applies     */
+/* when scripting is enabled AND motion is allowed, so content stays    */
+/* visible with JS disabled, under prefers-reduced-motion, or in        */
+/* browsers without the `scripting` media feature. Elements reveal      */
+/* exactly once; [data-reveal-delay="1…4"] staggers siblings.           */
 /* ------------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-rise {
-    animation: hero-rise 0.9s var(--ease-editorial) both;
+  .enter {
+    animation: enter-rise 0.7s var(--ease-editorial) both;
+    animation-delay: var(--enter-delay, 0ms);
   }
-  .hero-rise:nth-child(2) { animation-delay: 0.08s; }
-  .hero-rise:nth-child(3) { animation-delay: 0.16s; }
-  .hero-rise:nth-child(4) { animation-delay: 0.24s; }
-
-  .hero-image {
-    animation: hero-image-in 1.4s var(--ease-editorial) both;
+  .enter-media {
+    animation: enter-image 1.1s var(--ease-editorial) both;
   }
+  .enter-d1 { --enter-delay: 80ms; }
+  .enter-d2 { --enter-delay: 160ms; }
+  .enter-d3 { --enter-delay: 240ms; }
+  .enter-d4 { --enter-delay: 320ms; }
 
-  @keyframes hero-rise {
+  @keyframes enter-rise {
     from {
       opacity: 0;
-      transform: translateY(18px);
+      transform: translateY(12px);
     }
     to {
       opacity: 1;
@@ -71,16 +81,34 @@ body {
     }
   }
 
-  @keyframes hero-image-in {
+  @keyframes enter-image {
     from {
       opacity: 0;
-      transform: scale(1.04);
     }
     to {
       opacity: 1;
-      transform: scale(1);
     }
   }
+}
+
+/* NOTE: animated reveals must not use `transform` — a transformed
+   ancestor makes Chrome select an oversized srcset candidate for
+   descendant <img> elements (observed: 1920w fetched for a 335px
+   render + unused-preload warnings). Opacity-only is used for every
+   state that can contain imagery; .enter (text-only hero elements)
+   keeps its small rise. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-reveal] {
+    opacity: 0;
+    transition: opacity 0.65s var(--ease-editorial) var(--reveal-delay, 0ms);
+  }
+  [data-reveal][data-revealed] {
+    opacity: 1;
+  }
+  [data-reveal-delay="1"] { --reveal-delay: 70ms; }
+  [data-reveal-delay="2"] { --reveal-delay: 140ms; }
+  [data-reveal-delay="3"] { --reveal-delay: 210ms; }
+  [data-reveal-delay="4"] { --reveal-delay: 280ms; }
 }
 
 /* ProcessReveal (sketch → render → built): the scroll track only

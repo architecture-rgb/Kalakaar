@@ -18,10 +18,18 @@ export async function Philosophy() {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <SectionHeading eyebrow={t("eyebrow")} title={<span id="philosophy-heading">{t("title")}</span>} />
-            <p className="mt-8 max-w-xl font-display text-2xl font-medium leading-snug text-charcoal md:text-[1.7rem]">
+            <p
+              data-reveal
+              data-reveal-delay="2"
+              className="mt-8 max-w-xl font-display text-2xl font-medium leading-snug text-charcoal md:text-[1.7rem]"
+            >
               {t("body")}
             </p>
-            <dl className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-charcoal/15 pt-6">
+            <dl
+              data-reveal
+              data-reveal-delay="3"
+              className="mt-12 grid max-w-xl grid-cols-3 gap-6 border-t border-charcoal/15 pt-6"
+            >
               {(["idea", "drawing", "space"] as const).map((key) => (
                 <div key={key}>
                   <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-charcoal/55">
@@ -35,7 +43,7 @@ export async function Philosophy() {
             </dl>
           </div>
 
-          <div className="relative lg:col-span-6">
+          <div data-reveal data-reveal-delay="1" className="relative lg:col-span-6">
             <div className="grid gap-8 sm:grid-cols-[1fr_1.2fr]">
               <MediaFigure
                 media={media.aranyaPlan}

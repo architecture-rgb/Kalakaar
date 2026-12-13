@@ -17,7 +17,7 @@ export async function Architect() {
     <section aria-labelledby="architect-heading" className="py-20 md:py-28">
       <Container>
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
-          <div className="lg:col-span-5">
+          <div data-reveal className="lg:col-span-5">
             <MediaFigure
               media={media.architectPortrait}
               alt={tMedia(media.architectPortrait.altKey)}
@@ -27,7 +27,11 @@ export async function Architect() {
             />
           </div>
 
-          <div className="flex flex-col justify-center lg:col-span-6 lg:col-start-7">
+          <div
+            data-reveal
+            data-reveal-delay="1"
+            className="flex flex-col justify-center lg:col-span-6 lg:col-start-7"
+          >
             <p className="text-xs font-medium uppercase tracking-[0.25em] text-charcoal/60">
               {t("eyebrow")}
             </p>

@@ -25,7 +25,10 @@ export async function Services() {
         />
 
         {/* Turnkey — signature emphasis */}
-        <div className="mt-14 overflow-hidden bg-charcoal text-paper md:mt-20">
+        <div
+          data-reveal
+          className="mt-14 overflow-hidden bg-charcoal text-paper md:mt-20"
+        >
           <div className="grid gap-8 p-8 md:grid-cols-[1.2fr_1fr] md:gap-14 md:p-14">
             <div>
               <p className="text-xs font-medium uppercase tracking-[0.25em] text-paper/60">
@@ -76,6 +79,8 @@ export async function Services() {
           {standard.map((id, i) => (
             <li
               key={id}
+              data-reveal
+              data-reveal-delay={String((i % 4) + 1)}
               className="grid gap-3 border-b border-charcoal/12 py-7 md:grid-cols-12 md:items-baseline md:gap-8 md:py-9"
             >
               <span className="font-display text-lg italic text-charcoal/45 md:col-span-1">

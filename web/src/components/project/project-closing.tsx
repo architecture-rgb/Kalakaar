@@ -24,7 +24,7 @@ export async function ProjectClosing({
     <section className="bg-charcoal py-20 text-paper md:py-28">
       <Container>
         <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div data-reveal className="lg:col-span-7">
             <p className="text-xs font-medium uppercase tracking-[0.25em] text-paper/60">
               {t("closingEyebrow")}
             </p>
@@ -47,6 +47,8 @@ export async function ProjectClosing({
             </div>
           </div>
           <nav
+            data-reveal
+            data-reveal-delay="1"
             aria-label={t("projectNav")}
             className="flex flex-col justify-end gap-6 lg:col-span-5 lg:items-end"
           >

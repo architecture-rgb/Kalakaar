@@ -7,17 +7,20 @@ export function SectionHeading({
   description,
   align = "left",
   dark = false,
+  level = 2,
 }: {
   eyebrow?: string;
   title: ReactNode;
   description?: ReactNode;
   align?: "left" | "center";
   dark?: boolean;
+  level?: 1 | 2;
 }) {
   return (
     <div className={align === "center" ? "text-center" : ""}>
       {eyebrow && (
         <p
+          data-reveal
           className={`mb-3 text-xs font-medium uppercase tracking-[0.25em] ${
             dark ? "text-paper/70" : "text-charcoal/60"
           }`}
@@ -25,15 +28,31 @@ export function SectionHeading({
           {eyebrow}
         </p>
       )}
-      <h2
-        className={`font-display text-4xl font-medium leading-tight tracking-tight md:text-5xl ${
-          dark ? "text-paper" : "text-charcoal"
-        }`}
-      >
-        {title}
-      </h2>
+      {level === 1 ? (
+        <h1
+          data-reveal
+          data-reveal-delay="1"
+          className={`font-display text-4xl font-medium leading-tight tracking-tight md:text-5xl ${
+            dark ? "text-paper" : "text-charcoal"
+          }`}
+        >
+          {title}
+        </h1>
+      ) : (
+        <h2
+          data-reveal
+          data-reveal-delay="1"
+          className={`font-display text-4xl font-medium leading-tight tracking-tight md:text-5xl ${
+            dark ? "text-paper" : "text-charcoal"
+          }`}
+        >
+          {title}
+        </h2>
+      )}
       {description && (
         <p
+          data-reveal
+          data-reveal-delay="2"
           className={`mt-4 max-w-xl text-base leading-relaxed ${
             align === "center" ? "mx-auto" : ""
           } ${dark ? "text-paper/75" : "text-charcoal/70"}`}

@@ -30,6 +30,7 @@ export async function MediaFigure({
   caption,
   dark = false,
   objectPosition = "center",
+  revealDelay,
 }: {
   media: MediaItem;
   alt: string;
@@ -43,6 +44,8 @@ export async function MediaFigure({
   dark?: boolean;
   /** CSS object-position for deliberate crops. */
   objectPosition?: string;
+  /** When set (1–4), the figure gets a scroll-reveal with this stagger step. */
+  revealDelay?: number;
 }) {
   const needsLabels =
     media.placeholder ||
@@ -54,7 +57,11 @@ export async function MediaFigure({
       : null;
 
   return (
-    <figure className={className}>
+    <figure
+      className={className}
+      data-reveal={revealDelay ? "" : undefined}
+      data-reveal-delay={revealDelay ? String(revealDelay) : undefined}
+    >
       <div className={`relative overflow-hidden bg-stone/25 ${imgClassName}`}>
         <Image
           src={media.src}

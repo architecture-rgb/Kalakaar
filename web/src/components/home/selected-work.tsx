@@ -43,6 +43,8 @@ export async function SelectedWork() {
           {projects.map((project, i) => (
             <article
               key={project.id}
+              data-reveal
+              data-reveal-delay={String((i % 4) + 1)}
               className="grid gap-8 lg:grid-cols-12 lg:gap-12"
             >
               {/* Meta column */}

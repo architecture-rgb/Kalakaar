@@ -23,7 +23,7 @@ export async function ServicesFlagship() {
     >
       <Container>
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
+          <div data-reveal className="lg:col-span-5">
             <p className="text-xs font-medium uppercase tracking-[0.25em] text-paper/60">
               {t("eyebrow")}
             </p>
@@ -70,7 +70,7 @@ export async function ServicesFlagship() {
           </div>
 
           <div className="grid content-start gap-8 sm:grid-cols-2 lg:col-span-7">
-            {flagshipFigures.map((fig) => {
+            {flagshipFigures.map((fig, i) => {
               const item = media[fig.media];
               return (
                 <MediaFigure
@@ -81,6 +81,7 @@ export async function ServicesFlagship() {
                   imgClassName={`${fig.ratio} w-full ${fig.offset}`}
                   caption={t(`captions.${fig.captionKey}`)}
                   dark
+                  revealDelay={(i % 4) + 1}
                 />
               );
             })}

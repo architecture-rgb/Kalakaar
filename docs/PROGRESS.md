@@ -2,6 +2,57 @@
 
 ## Completed tasks
 
+### Step 13 — wider responsive layout + subtle motion system (commit `ac1ba33`)
+
+- **Layout**: shared `Container` widened from `max-w-6xl` (1152px) to
+  `max-w-[110rem]` with fluid gutters `px-[clamp(1.25rem,4vw,5rem)]`.
+  `SiteHeader` now reuses `Container` so header/content alignment is
+  identical (was a duplicated `max-w-6xl` row). Content column grows
+  ~24% at 1440px and ~65% at 1920px; gutters stay intentional. Reading
+  widths unchanged — text blocks keep their own `max-w-*`. `not-found`
+  intentionally stays narrow.
+- **Motion — entrance**: `globals.css` gained `.enter` /
+  `.enter-media` / `.enter-image` keyframes (opacity + ~12px rise,
+  `--enter-delay` stagger via `.enter-d1..d4`, ~500–650ms refined
+  ease-out), gated by `prefers-reduced-motion: no-preference`.
+  All six page heroes (home, studio, services, consultation, contact,
+  project detail) migrated off the old `hero-rise`/`hero-image` classes.
+- **Motion — scroll reveals**: new client component
+  `reveal-observer.tsx` — one shared `IntersectionObserver` mounted in
+  `[locale]/layout.tsx`; sets `data-revealed` once per element and
+  unobserves. CSS transition for `[data-reveal]` is gated by
+  `(prefers-reduced-motion: no-preference) and (scripting: enabled)` so
+  content is fully visible with JS disabled, reduced-motion, or no
+  observer support; observer rescans on route/locale change.
+  `data-reveal` + `data-reveal-delay` applied to `SectionHeading`
+  (eyebrow/title/description, covers every section), gallery `<li>`
+  items with per-item stagger, and major content blocks across home,
+  project, studio, services, consultation and contact sections.
+  `MediaFigure` gained opt-in `revealDelay` prop.
+- **Critical fix during verification**: CSS `transform` on ancestors
+  made Chrome over-select `next/image` srcset candidates (1920w fetched
+  for a 335px render + "preloaded but not used" warnings). A/B-tested
+  against the old hero. Reveals are therefore **opacity-only** —
+  `[data-reveal]` and `.enter-media`/`.enter-image` carry no transform;
+  only `.enter` text elements keep their small rise. Verified: hero
+  images fetch w=640 matching preload, 0 console warnings across repeat
+  loads.
+- **Verification** (prod build, Playwright MCP): container 1425px at
+  1440px viewport (was 1152px). No horizontal overflow at 1920 / 1440 /
+  768 / 390 / 360px. All 39 `[data-reveal]` elements on `/en` reveal
+  exactly once on scroll; reduced-motion emulation shows everything
+  visible with animations disabled. `/hi` unaffected (attributes are
+  locale-agnostic). `npx tsc --noEmit` clean, `npx eslint src` clean,
+  `next build` clean (Cache Components/PPR preserved, all routes).
+- **Commit scope**: only Step-13 hunks staged. Prior-step uncommitted
+  work (SEO metadata, project pages, image swaps, consultation/contact
+  features) left untouched; reveal attributes inside still-untracked
+  prior-step components remain with that work.
+- **Known limitations**: reveal coverage is per-section opt-in, not
+  every element; one residual intermittent srcset over-fetch on a
+  non-hero image is a pre-existing `sizes` quirk unrelated to this
+  change. Screenshots in `shots/` (before/after, untracked).
+
 ### Consultation form — form-level validation warning
 
 - Extracted client-side field rules into pure

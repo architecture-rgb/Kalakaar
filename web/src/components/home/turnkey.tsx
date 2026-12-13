@@ -21,7 +21,7 @@ export async function Turnkey() {
     >
       <Container>
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-6">
+          <div data-reveal className="lg:col-span-6">
             <p className="text-xs font-medium uppercase tracking-[0.25em] text-paper/60">
               {t("eyebrow")}
             </p>
@@ -58,7 +58,11 @@ export async function Turnkey() {
             </div>
           </div>
 
-          <div className="grid content-start gap-8 sm:grid-cols-2 lg:col-span-6">
+          <div
+            data-reveal
+            data-reveal-delay="1"
+            className="grid content-start gap-8 sm:grid-cols-2 lg:col-span-6"
+          >
             <MediaFigure
               media={media.meeraSite1}
               alt={tMedia(media.meeraSite1.altKey)}

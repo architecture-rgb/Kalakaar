@@ -26,7 +26,7 @@ export async function DesignExecution() {
     >
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
+          <div data-reveal className="lg:col-span-5">
             <p className="text-xs font-medium uppercase tracking-[0.25em] text-paper/60">
               {t("eyebrow")}
             </p>
@@ -45,8 +45,13 @@ export async function DesignExecution() {
           </div>
 
           <ul className="grid content-start gap-6 sm:grid-cols-2 lg:col-span-7">
-            {siteImages.map((item) => (
-              <li key={item.media.src} className={item.offset}>
+            {siteImages.map((item, i) => (
+              <li
+                key={item.media.src}
+                data-reveal
+                data-reveal-delay={String((i % 4) + 1)}
+                className={item.offset}
+              >
                 <MediaFigure
                   media={item.media}
                   alt={tMedia(item.media.altKey)}
