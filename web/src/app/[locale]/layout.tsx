@@ -3,7 +3,7 @@ import { Cormorant_Garamond, Manrope, Noto_Sans_Devanagari } from "next/font/goo
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { routing, type Locale } from "@/i18n/routing";
+import { localeToLanguageTag, routing } from "@/i18n/routing";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { RevealObserver } from "@/components/reveal-observer";
@@ -25,6 +25,7 @@ const devanagari = Noto_Sans_Devanagari({
   variable: "--font-devanagari",
   subsets: ["devanagari"],
   weight: ["400", "500", "600", "700"],
+  preload: false,
 });
 
 export function generateStaticParams() {
@@ -36,12 +37,20 @@ export async function generateMetadata({
 }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "site" });
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   return {
+    metadataBase: new URL(siteUrl),
     title: {
       default: t("name"),
       template: `%s — ${t("name")}`,
     },
     description: t("tagline"),
+    openGraph: {
+      siteName: t("name"),
+      type: "website",
+      locale: locale === "en" ? "en_IN" : "hi_IN",
+      images: ["/images/projects/aranya-courtyard/exterior-02.jpg"],
+    },
   };
 }
 
@@ -57,14 +66,15 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
 
-  // Hinglish is written in Roman script: lang="hi-Latn" per project rules.
-  const htmlLang = locale === "hi" ? "hi-Latn" : (locale as Locale);
+  const htmlLang = localeToLanguageTag(locale);
 
   return (
     <html
       lang={htmlLang}
       data-scroll-behavior="smooth"
-      className={`${cormorant.variable} ${manrope.variable} ${devanagari.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${manrope.variable} ${
+        locale === "hi-Deva" ? devanagari.variable : ""
+      } h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-paper font-sans text-charcoal">
         <NextIntlClientProvider>

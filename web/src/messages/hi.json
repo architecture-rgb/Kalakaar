@@ -22,6 +22,7 @@
   "whatsapp": {
     "cta": "WhatsApp par baat karein",
     "demoNote": "WhatsApp abhi available nahi hai. Aap studio ko call kar sakte hain.",
+    "demoBadge": "Demo",
     "messages": {
       "general": "Namaste Kalakaar Design Studios, mujhe apne project ke baare mein aapse baat karni hai.",
       "project": "Namaste Kalakaar Design Studios, maine aapka {name} project dekha. Mujhe bhi kuch aisa hi project discuss karna hai.",
@@ -698,8 +699,10 @@
     "languageLabel": "Bhasha"
   },
   "language": {
+    "label": "Bhasha",
     "en": "English",
-    "hi": "Hinglish"
+    "hi": "Hindi",
+    "hiDeva": "हिंदी"
   },
   "projects": {
     "index": {

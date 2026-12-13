@@ -4,7 +4,6 @@ import { useLocale, useTranslations } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
 import { siteConfig } from "@/config/site";
 import { trackWhatsAppClick } from "@/lib/api";
-import type { Locale } from "@/types/api";
 import { buttonClasses, type ButtonVariant } from "./ui/button-classes";
 
 /** Allowed CTA contexts — mirrored by ClickCtaType in the Django API. */
@@ -63,7 +62,7 @@ export function WhatsAppButton({
       >
         {text}
         <span className="rounded-full border border-current/40 px-2 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wider">
-          Demo
+          {t("demoBadge")}
         </span>
       </span>
     );
@@ -93,7 +92,7 @@ export function WhatsAppButton({
       onClick={() =>
         trackWhatsAppClick({
           page_path: pathname,
-          locale: locale as Locale,
+          locale: locale === "en" ? "en" : "hi",
           cta_type: cta,
           project_slug: projectSlug,
           service_id: serviceId,

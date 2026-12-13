@@ -21,6 +21,7 @@ const navItems = [
 export function SiteHeader() {
   const t = useTranslations("navigation");
   const tHeader = useTranslations("header");
+  const tSite = useTranslations("site");
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
 
@@ -39,7 +40,7 @@ export function SiteHeader() {
       <Container className="flex h-16 items-center justify-between transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[scrolled]:h-14">
         <Link
           href="/"
-          aria-label="Kalakaar Design Studios — home"
+          aria-label={`${tSite("name")} — ${t("home")}`}
           className="shrink-0"
         >
           <Wordmark />
@@ -74,7 +75,9 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <LocaleSwitcher />
+          <div className="hidden lg:block">
+            <LocaleSwitcher />
+          </div>
           <div className="hidden lg:block">
             <WhatsAppButton variant="secondary" className="px-4 py-2 text-xs" />
           </div>

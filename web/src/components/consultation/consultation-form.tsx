@@ -154,7 +154,7 @@ export function ConsultationForm() {
       project_area: values.project_area.trim(),
       project_stage: values.project_stage,
       message: values.message.trim(),
-      locale,
+      locale: locale === "en" ? "en" : "hi",
       website: honeypot,
     };
     const fingerprint = JSON.stringify(payload);

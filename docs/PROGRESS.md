@@ -2,6 +2,45 @@
 
 ## Completed tasks
 
+### Third website locale — Hindi in Devanagari (`hi-Deva`)
+
+- Added `/hi-Deva/...` alongside the unchanged `/en/...` and `/hi/...`
+  routes; `hi` remains Latin-script Hindi (`lang="hi-Latn"`), and the new
+  locale renders as `lang="hi-Deva"`.
+- Added `web/src/messages/hi-Deva.json` with translations for all 518
+  existing strings. Added three shared message keys for the accessible
+  language-switcher label, the Devanagari locale name and the WhatsApp demo
+  badge; all three files now have 521 leaves with exact key and interpolation
+  parity.
+- The language switcher now uses **English**, **Hindi** and **हिंदी** on
+  desktop and mobile, with the current page, query string and fragment
+  preserved while switching.
+- Reused the existing Noto Sans Devanagari `next/font` setup, scoped to
+  `hi-Deva`; English and Latin-Hindi typography remains unchanged.
+- Canonical URLs use each locale route. `hreflang` alternates and sitemap
+  languages distinguish `en`, `hi-Latn` and `hi-Deva`; `x-default` remains
+  English. Open Graph language metadata uses Hindi for both Hindi scripts.
+- The API continues to accept only its existing `en` / `hi` locale values;
+  website Hindi submissions and click tracking map to `hi`, without backend
+  or enum changes.
+- Verified: next-intl `defineRouting` accepts `hi-Deva`; frontend lint,
+  typecheck and all 20 frontend tests pass; the production build generates
+  routes for all three locales. API `manage.py check` and all 40 API tests
+  pass.
+- Browser verification: all nine published routes return successfully for
+  each locale; project-page switching preserves query strings and fragments,
+  direct reload works, and browser back/forward navigation works. Canonical
+  URLs, three-way `hreflang` alternates and sitemap locale entries were
+  checked.
+- Checked the homepage, mobile menu and all ten Devanagari page states
+  (including not-found) at 1440px and 390px. No horizontal overflow or
+  clipped text was found; the consultation form shows localized validation,
+  and Noto Sans Devanagari loads only for `hi-Deva`.
+- Local build used the existing `http://localhost:3000` fallback because
+  `NEXT_PUBLIC_SITE_URL` was unset; production must set it to the canonical
+  site origin. The `verify-ui` skill was unavailable, so UI checks were
+  performed directly in the browser.
+
 ### Language refinement — approved copy applied to en + hi messages
 
 - Applied the owner-approved writing direction to

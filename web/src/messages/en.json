@@ -22,6 +22,7 @@
   "whatsapp": {
     "cta": "Chat on WhatsApp",
     "demoNote": "WhatsApp contact is currently unavailable. Please call the studio.",
+    "demoBadge": "Demo",
     "messages": {
       "general": "Hi Kalakaar Design Studios, I'd like to discuss a project with you.",
       "project": "Hi Kalakaar Design Studios, I've seen your {name} project and would like to discuss a similar project.",
@@ -698,8 +699,10 @@
     "languageLabel": "Language"
   },
   "language": {
+    "label": "Language",
     "en": "English",
-    "hi": "Hinglish"
+    "hi": "Hindi",
+    "hiDeva": "हिंदी"
   },
   "projects": {
     "index": {

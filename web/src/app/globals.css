@@ -20,6 +20,11 @@
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+html[lang="hi-Deva"] {
+  --font-display: var(--font-devanagari), sans-serif;
+  --font-sans: var(--font-devanagari), sans-serif;
+}
+
 body {
   background: var(--color-paper);
   color: var(--color-charcoal);

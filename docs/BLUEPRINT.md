@@ -6,8 +6,9 @@ not replace client-supplied content, which lives in `docs/CLIENT-DATA.md`.
 
 ## 1. Product summary
 
-A bilingual (English + Hinglish) marketing site for an architecture studio,
-with a Django REST API backend for content managed through Django admin.
+A trilingual (English, Latin-script Hindi and Devanagari Hindi) marketing
+site for an architecture studio, with a Django REST API backend for content
+managed through Django admin.
 Primary conversion action: WhatsApp contact. No email contact anywhere.
 
 ## 2. Applications
@@ -19,11 +20,17 @@ Primary conversion action: WhatsApp contact. No email contact anywhere.
 
 ## 3. Locales and language
 
-- Locales: `en` (English), `hi` (Hinglish).
+- Website locales: `en` (English), `hi` (Hindi in Latin script), and
+  `hi-Deva` (Hindi in Devanagari script).
 - Hinglish is written in **Roman script**; the `hi` locale renders with
   `lang="hi-Latn"`.
-- Every user-facing string lives in `web/src/messages/en.json` and `hi.json`.
-- Locale-aware routing: `/en/...`, `/hi/...`, default locale `en`.
+- Devanagari Hindi uses `lang="hi-Deva"`.
+- Every user-facing string lives in
+  `web/src/messages/{en,hi,hi-Deva}.json`.
+- Locale-aware routing: `/en/...`, `/hi/...`, `/hi-Deva/...`; default locale
+  `en`.
+- The existing API locale values remain `en` and `hi`; both Hindi website
+  scripts map to the API's `hi` value.
 
 ## 4. Design system
 
@@ -49,7 +56,8 @@ Primary conversion action: WhatsApp contact. No email contact anywhere.
 - Other missing data: obviously fake placeholders allowed only in
   seed/config files and must be listed in `docs/CLIENT-DATA.md`.
 - Every image has `media_kind` (`photo | render | sketch | drawing`), alt text
-  in both `en` and `hi`, and a `source`.
+  in all website locales, and a `source`. API `MediaAsset` alt values remain
+  `en` and `hi` per the existing data contract.
 - Renders are never presented as built work. AI concept images must show:
   *"AI-generated conceptual visualization — not a completed Kalakaar project."*
 - No email contact option anywhere on the site.
