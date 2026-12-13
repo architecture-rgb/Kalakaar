@@ -2,6 +2,64 @@
 
 ## Completed tasks
 
+### Step 12D — Django backend foundation for free-tier deployment
+
+- `api/requirements.txt`: added `gunicorn==26.2.0`, `whitenoise==6.11.0`
+  (installed into `api/.venv`).
+- `api/config/settings.py`:
+  - `WhiteNoiseMiddleware` after `SecurityMiddleware`; `STORAGES` uses
+    `CompressedManifestStaticFilesStorage` when `DEBUG=False`, plain
+    `StaticFilesStorage` in dev.
+  - Production guard: `DEBUG=False` + dev `SECRET_KEY` →
+    `ImproperlyConfigured`; `DEBUG=False` + empty/wildcard
+    `ALLOWED_HOSTS` → `ImproperlyConfigured` (both verified).
+  - Env-controlled security: `DJANGO_TRUST_PROXY` gates
+    `SECURE_PROXY_SSL_HEADER`; `DJANGO_SECURE_SSL_REDIRECT` (default on
+    only with trusted proxy + DEBUG off); `DJANGO_SESSION_COOKIE_SECURE` /
+    `DJANGO_CSRF_COOKIE_SECURE` (default on when DEBUG off);
+    `DJANGO_SECURE_HSTS_SECONDS` (default 0, no preload);
+    `DJANGO_SECURE_REFERRER_POLICY` (same-origin);
+    `DJANGO_X_FRAME_OPTIONS` (DENY); `DJANGO_SECURE_CONTENT_TYPE_NOSNIFF`.
+  - DB: `CONN_MAX_AGE` (default 0) + `CONN_HEALTH_CHECKS` (default True)
+    via env; `DATABASE_URL`/`sslmode=require` unchanged.
+  - `LOGGING`: console StreamHandler, `DJANGO_LOG_LEVEL` (default INFO);
+    no request bodies/PII logged.
+- `api/.env.example`: documented all new vars, Neon pooled-endpoint +
+  `sslmode=require` DATABASE_URL format, and the production runbook
+  (gunicorn command, `migrate` as release step, `collectstatic`).
+- `.gitignore`: added `staticfiles/` (collectstatic output).
+- Verification: `manage.py check` clean; `manage.py test` **30/30 OK**;
+  prod-mode guard tests raise correctly; gunicorn 26.2.0 boots with
+  `--workers 2` and serves `/api/v1/health/` 200, `/admin/login/` 200,
+  hashed admin CSS 200 `text/css`, consultations POST validates (400 on
+  empty body); `SECURE_SSL_REDIRECT` correctly 301s plain HTTP when
+  `DJANGO_TRUST_PROXY=true`; dev `runserver` unchanged (admin/health/
+  static all 200).
+- Deferred per scope: consultation idempotency, frontend retry, Render/
+  Neon provisioning, deploy.
+
+### Step 12C — free-tier hosting compatibility assessment (uncommitted — awaiting review)
+
+- Assessment only; no code/config/env/DNS/infra changes, no deploy, no
+  commit. Report: `docs/FREE-TIER-HOSTING-ASSESSMENT.md`.
+- Key finding: Cloudflare Workers + `@opennextjs/cloudflare` is **blocked
+  today** — the app requires Cache Components (`cacheComponents`,
+  `partialPrefetching`, `instant` config; all 35 routes build `◐` PPR) and
+  the adapter flags Cache Components as not fully supported (issue #1318,
+  bugs #1450 on Next 16.3.8+; app is on 16.5.1).
+- Recommended instead: **Netlify Free** frontend (commercial use allowed,
+  Cache Components fully supported, Next 16 zero-config; 300 credits/mo)
+  + **Render Free** Django (needs gunicorn + WhiteNoise added) + **Neon
+  Free** Postgres + client domain + scheduled `pg_dump` → R2/B2.
+  ≈ ₹0–120/month recurring.
+- Render/Neon compound cold starts (~60 s + resume) make the consultation
+  wake-up/retry + UUID idempotency design (§7 of report) mandatory before
+  launch; design + test strategy documented, not implemented.
+- Neon Free exhaustion suspends the DB entirely (no overage billing);
+  6-hour restore window insufficient alone → layered backup plan included.
+- Verified locally: `npm run build` clean, all routes `◐`; git status
+  unchanged except the new doc.
+
 ### Step 12 — confirmed WhatsApp number configuration (commit `a020acf`)
 
 - Client confirmed primary business WhatsApp `+91 82391 46691`

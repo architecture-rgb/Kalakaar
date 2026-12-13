@@ -13,6 +13,10 @@ from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Insecure key shipped for local development only. Production (DEBUG=False)
+# refuses to boot with it — see the guard below.
+DEV_SECRET_KEY = "django-insecure-dev-only-change-me"
+
 env = environ.Env(
     DJANGO_DEBUG=(bool, False),
     DJANGO_ALLOWED_HOSTS=(list, ["localhost", "127.0.0.1"]),
@@ -21,9 +25,23 @@ env = environ.Env(
 
 environ.Env.read_env(BASE_DIR / ".env")
 
-SECRET_KEY = env("DJANGO_SECRET_KEY", default="django-insecure-dev-only-change-me")
+SECRET_KEY = env("DJANGO_SECRET_KEY", default=DEV_SECRET_KEY)
 DEBUG = env("DJANGO_DEBUG")
 ALLOWED_HOSTS = env("DJANGO_ALLOWED_HOSTS")
+
+if not DEBUG:
+    # Production must never run with the dev secret, a wildcard host, or
+    # an empty host allowlist.
+    if SECRET_KEY == DEV_SECRET_KEY:
+        raise ImproperlyConfigured(
+            "DJANGO_SECRET_KEY is still the insecure development default. "
+            "Set a real secret when DJANGO_DEBUG=false."
+        )
+    if not ALLOWED_HOSTS or "*" in ALLOWED_HOSTS:
+        raise ImproperlyConfigured(
+            "DJANGO_ALLOWED_HOSTS must list explicit hostnames "
+            "(no wildcard) when DJANGO_DEBUG=false."
+        )
 
 # Application definition
 
@@ -46,6 +64,9 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    # WhiteNoise serves collected static files (Django admin assets) in
+    # production; it is a no-op passthrough in development.
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -97,9 +118,19 @@ elif env("POSTGRES_DB", default=None):
 else:
     raise ImproperlyConfigured(
         "No database configured. Set DATABASE_URL (e.g. "
-        "postgresql://user:pass@host:5432/kalakaar) or POSTGRES_DB plus "
-        "POSTGRES_USER/POSTGRES_PASSWORD in api/.env. See api/.env.example."
+        "postgresql://user:pass@host:5432/kalakaar?sslmode=require) or "
+        "POSTGRES_DB plus POSTGRES_USER/POSTGRES_PASSWORD in api/.env. "
+        "See api/.env.example."
     )
+
+# Connection behaviour for serverless-style Postgres (e.g. Neon's pooled
+# endpoint, which suspends idle computes). No persistent connections are
+# kept between requests, and Django verifies each reused connection's
+# health before handing it out.
+DATABASES["default"]["CONN_MAX_AGE"] = env.int("DJANGO_CONN_MAX_AGE", default=0)
+DATABASES["default"]["CONN_HEALTH_CHECKS"] = env.bool(
+    "DJANGO_CONN_HEALTH_CHECKS", default=True
+)
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
@@ -135,6 +166,25 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
+
+if DEBUG:
+    STORAGES = {
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {
+            "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"
+        },
+    }
+else:
+    # Compressed + hashed manifest storage for production; WhiteNoise
+    # serves the collected files with far-future cache headers.
+    STORAGES = {
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {
+            "BACKEND": (
+                "whitenoise.storage.CompressedManifestStaticFilesStorage"
+            )
+        },
+    }
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
@@ -172,3 +222,63 @@ WHATSAPP_PROVIDER = env("WHATSAPP_PROVIDER", default="mock")
 
 CORS_ALLOWED_ORIGINS = env("CORS_ALLOWED_ORIGINS")
 CORS_ALLOW_CREDENTIALS = False
+
+# --- Production security -------------------------------------------------
+# All values are environment-controlled so local development keeps working
+# over plain HTTP. Enable the TLS/proxy flags only behind the hosting
+# platform's TLS-terminating proxy (Render). Never enable HSTS preload.
+
+# Honour X-Forwarded-Proto ONLY when deployed behind a trusted proxy that
+# terminates TLS. Leave false everywhere else (default).
+DJANGO_TRUST_PROXY = env.bool("DJANGO_TRUST_PROXY", default=False)
+if DJANGO_TRUST_PROXY:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+# Redirect http -> https. Defaults on only when the trusted proxy header
+# is configured and DEBUG is off, so request.is_secure() is accurate.
+SECURE_SSL_REDIRECT = env.bool(
+    "DJANGO_SECURE_SSL_REDIRECT",
+    default=DJANGO_TRUST_PROXY and not DEBUG,
+)
+
+SESSION_COOKIE_SECURE = env.bool(
+    "DJANGO_SESSION_COOKIE_SECURE", default=not DEBUG
+)
+CSRF_COOKIE_SECURE = env.bool("DJANGO_CSRF_COOKIE_SECURE", default=not DEBUG)
+
+# HSTS stays off unless explicitly configured (seconds). No preload.
+SECURE_HSTS_SECONDS = env.int("DJANGO_SECURE_HSTS_SECONDS", default=0)
+if SECURE_HSTS_SECONDS:
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = env.bool(
+        "DJANGO_SECURE_HSTS_INCLUDE_SUBDOMAINS", default=False
+    )
+
+SECURE_CONTENT_TYPE_NOSNIFF = env.bool(
+    "DJANGO_SECURE_CONTENT_TYPE_NOSNIFF", default=True
+)
+SECURE_REFERRER_POLICY = env(
+    "DJANGO_SECURE_REFERRER_POLICY", default="same-origin"
+)
+X_FRAME_OPTIONS = env("DJANGO_X_FRAME_OPTIONS", default="DENY")
+
+# Minimal logging to stdout/stderr (captured by the platform's log drain).
+# Never log request bodies — consultation PII must not appear in logs.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "simple": {
+            "format": "%(asctime)s %(levelname)s %(name)s %(message)s"
+        },
+    },
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "simple",
+        },
+    },
+    "root": {
+        "handlers": ["console"],
+        "level": env("DJANGO_LOG_LEVEL", default="INFO"),
+    },
+}
