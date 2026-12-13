@@ -19,12 +19,12 @@ export async function ServicesFlagship() {
   return (
     <section
       aria-labelledby="services-flagship-heading"
-      className="bg-charcoal py-20 text-paper md:py-28"
+      className="bg-inverse-surface py-20 text-inverse-foreground md:py-28"
     >
       <Container>
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div data-reveal className="lg:col-span-5">
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-paper/60">
+            <p className="text-xs font-medium uppercase tracking-[0.25em] text-inverse-foreground/60">
               {t("eyebrow")}
             </p>
             <h2
@@ -33,7 +33,7 @@ export async function ServicesFlagship() {
             >
               {t("title")}
             </h2>
-            <p className="mt-6 max-w-xl text-base leading-relaxed text-paper/80">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-inverse-foreground/80">
               {t("body")}
             </p>
             <ul className="mt-9 flex max-w-xl flex-col gap-4">
@@ -41,7 +41,7 @@ export async function ServicesFlagship() {
                 (key) => (
                   <li
                     key={key}
-                    className="flex gap-4 text-sm leading-relaxed text-paper/75"
+                    className="flex gap-4 text-sm leading-relaxed text-inverse-foreground/75"
                   >
                     <span
                       aria-hidden="true"
@@ -62,7 +62,7 @@ export async function ServicesFlagship() {
               />
               <Link
                 href="/projects"
-                className="inline-flex items-center gap-2 border border-paper/40 px-6 py-3 text-sm font-medium text-paper transition-colors duration-200 hover:border-paper hover:bg-paper/10"
+                className="inline-flex items-center gap-2 border border-inverse-foreground/40 px-6 py-3 text-sm font-medium text-inverse-foreground transition-colors duration-200 hover:border-inverse-foreground hover:bg-inverse-foreground/10"
               >
                 {t("projectsLink")}
               </Link>

@@ -32,7 +32,7 @@ export async function Interiors() {
   return (
     <section
       aria-labelledby="interiors-heading"
-      className="border-y border-charcoal/10 bg-[#e6dcc9] py-20 md:py-28"
+      className="border-y border-charcoal/10 bg-background-secondary py-20 md:py-28"
     >
       <Container>
         <div className="mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">

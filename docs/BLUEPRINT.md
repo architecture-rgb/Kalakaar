@@ -34,11 +34,21 @@ Primary conversion action: WhatsApp contact. No email contact anywhere.
 
 ## 4. Design system
 
-- Colour tokens: paper `#EDE5D8`, charcoal `#343630`, terracotta `#A75D43`,
-  stone `#A49A83`, olive `#68705C`.
-- Body text is charcoal on paper, or paper on charcoal. Terracotta, stone and
-  olive **fail WCAG 4.5:1 for small text** on these backgrounds — decorative
-  use only.
+- Light-mode brand palette: paper `#EDE5D8`, charcoal `#343630`,
+  terracotta `#A75D43`, stone `#A49A83`, olive `#68705C`.
+- The website supports light, dark and system themes. System is the first-visit
+  default; explicit light/dark choices persist in `localStorage`. Theme values
+  are semantic CSS custom properties in `web/src/app/globals.css`, with
+  Tailwind CSS 4 `@theme` tokens for backgrounds, surfaces, foregrounds,
+  borders, accents, navigation, cards, inputs, focus and actions.
+- Dark mode is a warm charcoal palette, not an inversion: background
+  `#242522`, secondary background `#2D2E2A`, elevated surface `#353630`,
+  primary text `#E9E2D6`, secondary text `#B9B1A4`, muted text `#AAA296`,
+  terracotta accent `#D39477`, and separators `#494941`.
+- Keep small text at 4.5:1 or better against its actual surface. Terracotta,
+  stone and olive remain decorative accents in light mode; dark-mode semantic
+  text colors are contrast-checked against the page, secondary, elevated and
+  inverse surfaces.
 - Type: Cormorant Garamond (display), Manrope (UI), Noto Sans Devanagari
   (fallback), loaded via `next/font`.
 - Editorial asymmetric layouts, large imagery. No identical card grids, no

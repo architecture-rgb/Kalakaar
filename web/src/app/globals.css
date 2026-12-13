@@ -1,16 +1,36 @@
 @import "tailwindcss";
 
 @theme {
-  /* Brand palette — docs/BLUEPRINT.md §4 */
-  --color-paper: #ede5d8;
-  --color-charcoal: #343630;
-  --color-terracotta: #a75d43;
-  --color-stone: #a49a83;
-  --color-olive: #68705c;
+  --color-background: var(--theme-background);
+  --color-background-secondary: var(--theme-background-secondary);
+  --color-surface: var(--theme-surface);
+  --color-surface-elevated: var(--theme-surface-elevated);
+  --color-foreground: var(--theme-foreground);
+  --color-foreground-secondary: var(--theme-foreground-secondary);
+  --color-foreground-muted: var(--theme-foreground-muted);
+  --color-border: var(--theme-border);
+  --color-control-border: var(--theme-control-border);
+  --color-accent: var(--theme-accent);
+  --color-accent-hover: var(--theme-accent-hover);
+  --color-accent-foreground: var(--theme-accent-foreground);
+  --color-navigation-background: var(--theme-navigation-background);
+  --color-card-background: var(--theme-card-background);
+  --color-input-background: var(--theme-input-background);
+  --color-focus-ring: var(--theme-focus-ring);
+  --color-inverse-surface: var(--theme-inverse-surface);
+  --color-inverse-foreground: var(--theme-inverse-foreground);
+  --color-inverse-foreground-secondary: var(--theme-inverse-foreground-secondary);
+  --color-action: var(--theme-action);
+  --color-action-hover: var(--theme-action-hover);
+  --color-action-foreground: var(--theme-action-foreground);
 
-  /* Accessible accent for small text on paper (terracotta itself is
-     3.9:1 on paper — fails WCAG AA for body-size text). */
-  --color-accent-ink: #8a4630;
+  /* Brand names retained as aliases for existing component classes. */
+  --color-paper: var(--theme-background);
+  --color-charcoal: var(--theme-foreground);
+  --color-terracotta: var(--theme-accent);
+  --color-stone: var(--theme-stone);
+  --color-olive: var(--theme-olive);
+  --color-accent-ink: var(--theme-accent-ink);
 
   /* Type */
   --font-display: var(--font-cormorant), "Noto Sans Devanagari", serif;
@@ -20,31 +40,166 @@
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+:root {
+  color-scheme: light dark;
+  --theme-background: #ede5d8;
+  --theme-background-secondary: #e6dcc9;
+  --theme-surface: #f2ece2;
+  --theme-surface-elevated: #fbf8f2;
+  --theme-foreground: #343630;
+  --theme-foreground-secondary: #55564f;
+  --theme-foreground-muted: #626055;
+  --theme-border: #343630;
+  --theme-control-border: #77756b;
+  --theme-accent: #a75d43;
+  --theme-accent-hover: #8a4630;
+  --theme-accent-foreground: #ede5d8;
+  --theme-navigation-background: #ede5d8;
+  --theme-card-background: #e6dcc9;
+  --theme-input-background: #f7f2e9;
+  --theme-focus-ring: #343630;
+  --theme-inverse-surface: #343630;
+  --theme-inverse-foreground: #ede5d8;
+  --theme-inverse-foreground-secondary: #c7c0b4;
+  --theme-action: #343630;
+  --theme-action-hover: #282a25;
+  --theme-action-foreground: #ede5d8;
+  --theme-stone: #a49a83;
+  --theme-olive: #68705c;
+  --theme-accent-ink: #8a4630;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-background: #242522;
+  --theme-background-secondary: #2d2e2a;
+  --theme-surface: #30312c;
+  --theme-surface-elevated: #353630;
+  --theme-foreground: #e9e2d6;
+  --theme-foreground-secondary: #b9b1a4;
+  --theme-foreground-muted: #aaa296;
+  --theme-border: #494941;
+  --theme-control-border: #858174;
+  --theme-accent: #d39477;
+  --theme-accent-hover: #e0a587;
+  --theme-accent-foreground: #242522;
+  --theme-navigation-background: #242522;
+  --theme-card-background: #353630;
+  --theme-input-background: #353630;
+  --theme-focus-ring: #d39477;
+  --theme-inverse-surface: #2d2e2a;
+  --theme-inverse-foreground: #e9e2d6;
+  --theme-inverse-foreground-secondary: #b9b1a4;
+  --theme-action: #c17b60;
+  --theme-action-hover: #d39477;
+  --theme-action-foreground: #242522;
+  --theme-stone: #b9b1a4;
+  --theme-olive: #858b73;
+  --theme-accent-ink: #d39477;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-theme="dark"]) {
+    color-scheme: dark;
+    --theme-background: #242522;
+    --theme-background-secondary: #2d2e2a;
+    --theme-surface: #30312c;
+    --theme-surface-elevated: #353630;
+    --theme-foreground: #e9e2d6;
+    --theme-foreground-secondary: #b9b1a4;
+    --theme-foreground-muted: #aaa296;
+    --theme-border: #494941;
+    --theme-control-border: #858174;
+    --theme-accent: #d39477;
+    --theme-accent-hover: #e0a587;
+    --theme-accent-foreground: #242522;
+    --theme-navigation-background: #242522;
+    --theme-card-background: #353630;
+    --theme-input-background: #353630;
+    --theme-focus-ring: #d39477;
+    --theme-inverse-surface: #2d2e2a;
+    --theme-inverse-foreground: #e9e2d6;
+    --theme-inverse-foreground-secondary: #b9b1a4;
+    --theme-action: #c17b60;
+    --theme-action-hover: #d39477;
+    --theme-action-foreground: #242522;
+    --theme-stone: #b9b1a4;
+    --theme-olive: #858b73;
+    --theme-accent-ink: #d39477;
+  }
+}
+
 html[lang="hi-Deva"] {
   --font-display: var(--font-devanagari), sans-serif;
   --font-sans: var(--font-devanagari), sans-serif;
 }
 
 body {
-  background: var(--color-paper);
-  color: var(--color-charcoal);
+  background: var(--color-background);
+  color: var(--color-foreground);
 }
 
 ::selection {
-  background: var(--color-charcoal);
-  color: var(--color-paper);
+  background: var(--color-foreground);
+  color: var(--color-background);
 }
 
 /* Visible focus indicator — WCAG 2.2 AA, never removed */
 :focus-visible {
-  outline: 2px solid var(--color-charcoal);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 3px;
   border-radius: 1px;
+}
+
+:is(
+  .text-charcoal\/30,
+  .text-charcoal\/40,
+  .text-charcoal\/45,
+  .text-charcoal\/50,
+  .text-charcoal\/55,
+  .text-charcoal\/60,
+  .text-charcoal\/65,
+  .text-charcoal\/70,
+  .text-charcoal\/75
+) {
+  color: var(--color-foreground-muted);
+}
+
+:is(
+  .text-inverse-foreground\/30,
+  .text-inverse-foreground\/40,
+  .text-inverse-foreground\/45,
+  .text-inverse-foreground\/50,
+  .text-inverse-foreground\/55,
+  .text-inverse-foreground\/60
+) {
+  color: var(--color-inverse-foreground-secondary);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  body,
+  header,
+  footer,
+  main,
+  section,
+  article,
+  [role="dialog"],
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition-property: color, background-color, border-color;
+    transition-duration: 160ms;
+    transition-timing-function: ease;
   }
 }
 

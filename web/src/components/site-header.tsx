@@ -8,6 +8,7 @@ import { LocaleSwitcher } from "./locale-switcher";
 import { WhatsAppButton } from "./whatsapp-button";
 import { MobileNav } from "./mobile-nav";
 import { Container } from "./ui/container";
+import { ThemeSwitcher } from "./theme-switcher";
 
 const navItems = [
   { key: "home", href: "/" },
@@ -35,7 +36,7 @@ export function SiteHeader() {
   return (
     <header
       data-scrolled={scrolled || undefined}
-      className="group sticky top-0 z-40 border-b border-charcoal/10 bg-paper/90 backdrop-blur-md transition-[border-color] duration-300 data-[scrolled]:border-charcoal/25"
+      className="group sticky top-0 z-40 border-b border-charcoal/10 bg-navigation-background/90 backdrop-blur-md transition-colors duration-300 data-[scrolled]:border-charcoal/25"
     >
       <Container className="flex h-16 items-center justify-between transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[scrolled]:h-14">
         <Link
@@ -48,7 +49,7 @@ export function SiteHeader() {
 
         <nav
           aria-label={tHeader("primaryNav")}
-          className="hidden items-center gap-6 lg:flex"
+          className="hidden items-center gap-4 lg:flex xl:gap-6"
         >
           {navItems.map((item) => {
             const active =
@@ -75,6 +76,9 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <div className="hidden lg:block">
+            <ThemeSwitcher />
+          </div>
           <div className="hidden lg:block">
             <LocaleSwitcher />
           </div>

@@ -22,12 +22,12 @@ export async function DesignExecution() {
   return (
     <section
       aria-labelledby="execution-heading"
-      className="bg-charcoal py-20 text-paper md:py-28"
+      className="bg-inverse-surface py-20 text-inverse-foreground md:py-28"
     >
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div data-reveal className="lg:col-span-5">
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-paper/60">
+            <p className="text-xs font-medium uppercase tracking-[0.25em] text-inverse-foreground/60">
               {t("eyebrow")}
             </p>
             <h2
@@ -36,10 +36,10 @@ export async function DesignExecution() {
             >
               {t("title")}
             </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-paper/80">
+            <p className="mt-6 max-w-md text-base leading-relaxed text-inverse-foreground/80">
               {t("body")}
             </p>
-            <p className="mt-6 max-w-md text-sm leading-relaxed text-paper/60">
+            <p className="mt-6 max-w-md text-sm leading-relaxed text-inverse-foreground/60">
               {t("note")}
             </p>
           </div>

@@ -33,7 +33,7 @@ const EMPTY: Values = {
 };
 
 const inputClasses =
-  "w-full border border-charcoal/25 bg-transparent px-4 py-3 text-base text-charcoal placeholder:text-charcoal/40 transition-colors duration-200 focus:border-charcoal focus:outline-none";
+  "w-full border border-control-border bg-input-background px-4 py-3 text-base text-charcoal placeholder:text-charcoal/40 transition-colors duration-200 focus:border-charcoal focus:outline-none";
 
 function Field({
   id,
@@ -210,7 +210,7 @@ export function ConsultationForm() {
     return (
       <div
         role="status"
-        className="border border-charcoal/20 bg-[#e6dcc9] p-8 md:p-12"
+        className="border border-charcoal/20 bg-background-secondary p-8 md:p-12"
       >
         <p className="text-xs font-medium uppercase tracking-[0.25em] text-charcoal/60">
           {t("success.eyebrow")}
@@ -250,7 +250,7 @@ export function ConsultationForm() {
       {unavailable && (
         <div
           role="alert"
-          className="border border-charcoal/20 bg-[#e6dcc9] p-6 md:p-8"
+          className="border border-charcoal/20 bg-background-secondary p-6 md:p-8"
         >
           <h3 className="font-display text-2xl font-medium leading-tight text-charcoal md:text-3xl">
             {t("errors.unavailableTitle")}
@@ -429,7 +429,7 @@ export function ConsultationForm() {
       {(reviewWarning || formError) && (
         <div
           role="alert"
-          className="border border-accent-ink/30 bg-[#e6dcc9]/70 p-4"
+          className="border border-accent-ink/30 bg-background-secondary p-4"
         >
           {reviewWarning && (
             <p className="text-sm font-semibold text-accent-ink">

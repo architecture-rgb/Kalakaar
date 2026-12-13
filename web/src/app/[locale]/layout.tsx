@@ -3,10 +3,12 @@ import { Cormorant_Garamond, Manrope, Noto_Sans_Devanagari } from "next/font/goo
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import Script from "next/script";
 import { localeToLanguageTag, routing } from "@/i18n/routing";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { RevealObserver } from "@/components/reveal-observer";
+import { ThemeProvider } from "@/components/theme-provider";
 import "../globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -72,17 +74,31 @@ export default async function LocaleLayout({
     <html
       lang={htmlLang}
       data-scroll-behavior="smooth"
+      data-theme="system"
+      suppressHydrationWarning
       className={`${cormorant.variable} ${manrope.variable} ${
         locale === "hi-Deva" ? devanagari.variable : ""
       } h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-paper font-sans text-charcoal">
-        <NextIntlClientProvider>
-          <RevealObserver />
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
-        </NextIntlClientProvider>
+      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`try {
+  var savedTheme = window.localStorage.getItem("kalakaar-theme");
+  document.documentElement.dataset.theme =
+    savedTheme === "light" || savedTheme === "dark" ? savedTheme : "system";
+} catch (error) {
+  console.error("Could not read the saved theme preference.", error);
+  document.documentElement.dataset.theme = "system";
+}`}
+        </Script>
+        <ThemeProvider>
+          <NextIntlClientProvider>
+            <RevealObserver />
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
+          </NextIntlClientProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

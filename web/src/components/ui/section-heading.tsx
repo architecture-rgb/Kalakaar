@@ -22,7 +22,7 @@ export function SectionHeading({
         <p
           data-reveal
           className={`mb-3 text-xs font-medium uppercase tracking-[0.25em] ${
-            dark ? "text-paper/70" : "text-charcoal/60"
+            dark ? "text-inverse-foreground/70" : "text-charcoal/60"
           }`}
         >
           {eyebrow}
@@ -33,7 +33,7 @@ export function SectionHeading({
           data-reveal
           data-reveal-delay="1"
           className={`font-display text-4xl font-medium leading-tight tracking-tight md:text-5xl ${
-            dark ? "text-paper" : "text-charcoal"
+            dark ? "text-inverse-foreground" : "text-charcoal"
           }`}
         >
           {title}
@@ -43,7 +43,7 @@ export function SectionHeading({
           data-reveal
           data-reveal-delay="1"
           className={`font-display text-4xl font-medium leading-tight tracking-tight md:text-5xl ${
-            dark ? "text-paper" : "text-charcoal"
+            dark ? "text-inverse-foreground" : "text-charcoal"
           }`}
         >
           {title}
@@ -55,7 +55,7 @@ export function SectionHeading({
           data-reveal-delay="2"
           className={`mt-4 max-w-xl text-base leading-relaxed ${
             align === "center" ? "mx-auto" : ""
-          } ${dark ? "text-paper/75" : "text-charcoal/70"}`}
+          } ${dark ? "text-inverse-foreground/75" : "text-charcoal/70"}`}
         >
           {description}
         </p>

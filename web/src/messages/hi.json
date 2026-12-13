@@ -19,6 +19,13 @@
     "primaryNav": "Primary",
     "mobileNav": "Menu"
   },
+  "theme": {
+    "label": "Theme",
+    "control": "Theme chunein. Abhi: {theme}",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
   "whatsapp": {
     "cta": "WhatsApp par baat karein",
     "demoNote": "WhatsApp abhi available nahi hai. Aap studio ko call kar sakte hain.",

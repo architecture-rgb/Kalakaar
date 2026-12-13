@@ -19,6 +19,13 @@
     "primaryNav": "Primary",
     "mobileNav": "Menu"
   },
+  "theme": {
+    "label": "Theme",
+    "control": "Choose colour theme. Current: {theme}",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
   "whatsapp": {
     "cta": "Chat on WhatsApp",
     "demoNote": "WhatsApp contact is currently unavailable. Please call the studio.",

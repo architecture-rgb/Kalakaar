@@ -21,17 +21,17 @@ export async function ProjectClosing({
   const tProject = await getTranslations(`projects.${project.id}`);
 
   return (
-    <section className="bg-charcoal py-20 text-paper md:py-28">
+    <section className="bg-inverse-surface py-20 text-inverse-foreground md:py-28">
       <Container>
         <div className="grid gap-12 lg:grid-cols-12">
           <div data-reveal className="lg:col-span-7">
-            <p className="text-xs font-medium uppercase tracking-[0.25em] text-paper/60">
+            <p className="text-xs font-medium uppercase tracking-[0.25em] text-inverse-foreground/60">
               {t("closingEyebrow")}
             </p>
             <h2 className="mt-4 font-display text-4xl font-medium leading-tight md:text-5xl">
               {t("closingTitle")}
             </h2>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-paper/75">
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-inverse-foreground/75">
               {t("closingBody")}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -56,10 +56,10 @@ export async function ProjectClosing({
               href={`/projects/${prev.slug}`}
               className="group flex flex-col items-start gap-1 text-left lg:items-end"
             >
-              <span className="text-xs font-medium uppercase tracking-[0.22em] text-paper/50 transition-colors group-hover:text-paper/80">
+              <span className="text-xs font-medium uppercase tracking-[0.22em] text-inverse-foreground/50 transition-colors group-hover:text-inverse-foreground/80">
                 ← {t("previous")}
               </span>
-              <span className="font-display text-2xl font-medium text-paper transition-colors group-hover:text-terracotta">
+              <span className="font-display text-2xl font-medium text-inverse-foreground transition-colors group-hover:text-terracotta">
                 {tPrev("name")}
               </span>
             </Link>
@@ -67,10 +67,10 @@ export async function ProjectClosing({
               href={`/projects/${next.slug}`}
               className="group flex flex-col items-start gap-1 text-left lg:items-end"
             >
-              <span className="text-xs font-medium uppercase tracking-[0.22em] text-paper/50 transition-colors group-hover:text-paper/80">
+              <span className="text-xs font-medium uppercase tracking-[0.22em] text-inverse-foreground/50 transition-colors group-hover:text-inverse-foreground/80">
                 {t("next")} →
               </span>
-              <span className="font-display text-2xl font-medium text-paper transition-colors group-hover:text-terracotta">
+              <span className="font-display text-2xl font-medium text-inverse-foreground transition-colors group-hover:text-terracotta">
                 {tNext("name")}
               </span>
             </Link>

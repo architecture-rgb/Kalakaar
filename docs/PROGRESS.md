@@ -1013,3 +1013,24 @@ Re-verified the shipped shell (no code changes required):
 - Browser pass at 360/768/1440px for `/en` and `/hi` (console errors, nav).
 - Later steps per BLUEPRINT §9: homepage sections, project detail, WhatsApp
   provider + click logging, consultation flow, media pipeline, GSAP pass.
+
+### Premium light/dark theme (2026-12-13)
+
+- Added light, dark and system theme options with System as the first-visit
+  default. Explicit choices persist in `localStorage` and synchronize across
+  tabs; a parser-time initializer applies the saved preference before paint.
+- Centralized semantic theme colors in `web/src/app/globals.css`. Light mode
+  retains the warm paper palette; dark mode uses warm charcoal, aged-paper
+  text and subdued terracotta. No dependency was added.
+- Added accessible, translated theme controls to desktop navigation and the
+  mobile menu. Shared sections, cards, forms, buttons, drawings and navigation
+  now use theme-aware tokens; natural image colors are preserved.
+- Visual QA covered homepage, navigation, consultation form and a dark
+  project-detail page, across light/dark/system preferences, direct and client
+  navigation, all three locales, and 375/430/768/1024/1440/1920px viewports.
+  No horizontal overflow was found in the route/viewport sweep. The dark
+  project screenshot retained the render's natural colors and detail.
+- Verification: `npm run lint`, `npm run typecheck`, `node --test
+  tests/*.test.mjs` (20 passing), and `NEXT_BUILD_DIST_DIR=.next-theme-build
+  npm run build` all pass from `web/`. Lint was rerun successfully after
+  removing the temporary build output that ESLint initially picked up.

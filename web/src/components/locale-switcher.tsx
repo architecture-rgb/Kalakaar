@@ -34,7 +34,7 @@ export function LocaleSwitcher() {
           aria-current={l === locale ? "true" : undefined}
           className={`rounded px-2 py-1 transition-colors ${
             l === locale
-              ? "bg-charcoal text-paper"
+              ? "bg-action text-action-foreground"
               : "text-charcoal hover:bg-charcoal/10"
           }`}
         >

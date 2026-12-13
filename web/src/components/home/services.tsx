@@ -27,22 +27,22 @@ export async function Services() {
         {/* Turnkey — signature emphasis */}
         <div
           data-reveal
-          className="mt-14 overflow-hidden bg-charcoal text-paper md:mt-20"
+          className="mt-14 overflow-hidden bg-inverse-surface text-inverse-foreground md:mt-20"
         >
           <div className="grid gap-8 p-8 md:grid-cols-[1.2fr_1fr] md:gap-14 md:p-14">
             <div>
-              <p className="text-xs font-medium uppercase tracking-[0.25em] text-paper/60">
+              <p className="text-xs font-medium uppercase tracking-[0.25em] text-inverse-foreground/60">
                 {t("featuredLabel")}
               </p>
               <h3 className="mt-4 font-display text-4xl font-medium leading-tight md:text-5xl">
                 {t(`items.${featuredServiceId}.name`)}
               </h3>
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-paper/80">
+              <p className="mt-5 max-w-lg text-base leading-relaxed text-inverse-foreground/80">
                 {t(`items.${featuredServiceId}.description`)}
               </p>
             </div>
             <div className="flex flex-col justify-end gap-6">
-              <ul className="flex flex-col gap-3 text-sm text-paper/75">
+              <ul className="flex flex-col gap-3 text-sm text-inverse-foreground/75">
                 {(["oneTeam", "accountability", "coordination"] as const).map(
                   (key) => (
                     <li key={key} className="flex gap-3">
@@ -65,7 +65,7 @@ export async function Services() {
                 />
                 <Link
                   href="/services"
-                  className="inline-flex items-center gap-2 border border-paper/40 px-6 py-3 text-sm font-medium text-paper transition-colors duration-200 hover:border-paper hover:bg-paper/10"
+                  className="inline-flex items-center gap-2 border border-inverse-foreground/40 px-6 py-3 text-sm font-medium text-inverse-foreground transition-colors duration-200 hover:border-inverse-foreground hover:bg-inverse-foreground/10"
                 >
                   {t("servicesLink")}
                 </Link>

@@ -27,12 +27,12 @@ export async function SiteFooter() {
   const tSite = await getTranslations("site");
 
   return (
-    <footer className="bg-charcoal text-paper">
+    <footer className="bg-inverse-surface text-inverse-foreground">
       <Container className="py-16 md:py-20">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div className="flex flex-col gap-5">
             <Wordmark dark />
-            <p className="max-w-sm font-display text-2xl font-medium leading-snug text-paper/90">
+            <p className="max-w-sm font-display text-2xl font-medium leading-snug text-inverse-foreground/90">
               {tFooter("tagline")}
             </p>
             <div className="pt-2">
@@ -41,7 +41,7 @@ export async function SiteFooter() {
           </div>
 
           <nav aria-label={tFooter("explore")}>
-            <h2 className="mb-4 text-xs font-medium uppercase tracking-[0.25em] text-paper/60">
+            <h2 className="mb-4 text-xs font-medium uppercase tracking-[0.25em] text-inverse-foreground/60">
               {tFooter("explore")}
             </h2>
             <ul className="flex flex-col gap-2.5">
@@ -49,7 +49,7 @@ export async function SiteFooter() {
                 <li key={item.key}>
                   <Link
                     href={item.href}
-                    className="text-sm text-paper/80 transition-colors hover:text-paper"
+                    className="text-sm text-inverse-foreground/80 transition-colors hover:text-inverse-foreground"
                   >
                     {t(item.key)}
                   </Link>
@@ -59,18 +59,18 @@ export async function SiteFooter() {
           </nav>
 
           <div>
-            <h2 className="mb-4 text-xs font-medium uppercase tracking-[0.25em] text-paper/60">
+            <h2 className="mb-4 text-xs font-medium uppercase tracking-[0.25em] text-inverse-foreground/60">
               {tFooter("visit")}
             </h2>
-            <address className="flex flex-col gap-1 text-sm not-italic text-paper/80">
+            <address className="flex flex-col gap-1 text-sm not-italic text-inverse-foreground/80">
               <span>{siteConfig.architect.name}</span>
               <span>{tFooter("location")}</span>
-              <span className="text-paper/60">{tFooter("serving")}</span>
+              <span className="text-inverse-foreground/60">{tFooter("serving")}</span>
             </address>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-2 border-t border-paper/15 pt-6 text-xs text-paper/60 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-14 flex flex-col gap-2 border-t border-inverse-foreground/15 pt-6 text-xs text-inverse-foreground/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © <Suspense fallback={null}>
               <CopyrightYear />

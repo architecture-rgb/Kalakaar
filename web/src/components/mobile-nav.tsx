@@ -6,6 +6,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { Wordmark } from "./wordmark";
 import { LocaleSwitcher } from "./locale-switcher";
 import { WhatsAppButton } from "./whatsapp-button";
+import { ThemeSwitcher } from "./theme-switcher";
 
 const navItems = [
   { key: "home", href: "/" },
@@ -139,6 +140,7 @@ export function MobileNav() {
           </nav>
 
           <div className="flex flex-col gap-4 border-t border-charcoal/10 px-6 py-6">
+            <ThemeSwitcher showLabel />
             <LocaleSwitcher />
             <WhatsAppButton variant="primary" className="w-full" />
           </div>

@@ -19,6 +19,13 @@
     "primaryNav": "मुख्य नेविगेशन",
     "mobileNav": "मेन्यू"
   },
+  "theme": {
+    "label": "रंग रूप",
+    "control": "रंग रूप चुनें। वर्तमान: {theme}",
+    "light": "हल्का",
+    "dark": "गहरा",
+    "system": "सिस्टम"
+  },
   "whatsapp": {
     "cta": "WhatsApp पर बात करें",
     "demoNote": "WhatsApp अभी उपलब्ध नहीं है। आप स्टूडियो को फ़ोन कर सकते हैं।",

@@ -14,12 +14,12 @@ export function Wordmark({
       className={`inline-flex items-baseline gap-2 font-display ${className}`}
       aria-hidden="false"
     >
-      <span className={`text-2xl font-semibold tracking-tight ${dark ? "text-paper" : "text-charcoal"}`}>
+      <span className={`text-2xl font-semibold tracking-tight ${dark ? "text-inverse-foreground" : "text-charcoal"}`}>
         Kalakaar
       </span>
       <span
         className={`text-[0.65rem] font-sans font-medium uppercase tracking-[0.22em] ${
-          dark ? "text-paper/70" : "text-charcoal/60"
+          dark ? "text-inverse-foreground/70" : "text-charcoal/60"
         }`}
       >
         Design Studios
