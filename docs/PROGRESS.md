@@ -941,6 +941,20 @@ Re-verified the shipped shell (no code changes required):
 - Docs: `docs/BLUEPRINT.md`, `docs/CLIENT-DATA.md`, this file, `README.md`,
   `web/.env.example`, `api/.env.example`.
 
+### Hydration warning diagnosis (2026-12-13)
+
+- Reported `data-ube-extension="true"` on `<html>` in `LocaleLayout` is a
+  browser-extension DOM injection, not app code: the attribute appears
+  nowhere in `web/src`, and the SSR HTML (`curl /en`) does not contain it.
+- Clean-browser check (Playwright, no extensions): `/en`, `/hi`,
+  `/hi-Deva` and client-side nav `/en` → `/en/projects` produce zero
+  console warnings; `<html>` matches SSR exactly.
+- All client components keep browser-only access inside `useEffect`/
+  handlers — no `window`/`Date.now()`/`Math.random()` render branches.
+- No code changes; no `suppressHydrationWarning` added. Users with the
+  extension will still see the warning in dev builds only (React dev
+  warning; production hydration tolerates extra attributes).
+
 ## Technical decisions
 
 - Next 16 `cacheComponents: true` kept; dynamic year in footer uses
