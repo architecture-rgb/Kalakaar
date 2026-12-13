@@ -2,6 +2,30 @@
 
 ## Completed tasks
 
+### Step 2 — Final interaction verification
+
+Re-verified the shipped shell (no code changes required):
+
+- `/en` and `/hi` render; `lang="en"` / `lang="hi-Latn"`.
+- Language switching preserves route both directions via header switcher
+  (`/en/services` → `/hi/services` → `/en/services`) and inside the mobile
+  menu (`/en` → `/hi`, menu auto-closes on navigation).
+- Mobile menu at 375px: opens as `aria-modal` dialog, `aria-expanded`
+  toggles, focus moves into dialog, Escape closes and returns focus to the
+  trigger, body scroll locked while open.
+- All six nav links exercised from the mobile menu (Home, Projects,
+  Studio, Services, Consultation, Contact) — every one navigates correctly.
+- WhatsApp CTA is an `aria-disabled` demo badge ("Chat on WhatsApp ·
+  Demo"); no `wa.me` link exists, so it cannot falsely imply a started
+  conversation.
+- Footer at 768px: 3-column grid (~250/179/179px), legible, no overflow —
+  no layout change needed.
+- No horizontal overflow at 360/768/1440; `:focus-visible` shows the
+  2px charcoal outline; header compacts on scroll.
+- Console: 0 errors, 0 warnings attributable to the app.
+- `npm run lint`, `npx tsc --noEmit`, `npm run build` all pass.
+- Screenshots: `/tmp/kalaka-verify/{mobile-menu-375,footer-768,footer-768-view}.png`.
+
 ### Step 2 — Design system and global shell (commit `b055042`)
 
 - Tokens: brand palette + `accent-ink` (#8A4630, 5.6:1 on paper) added to
