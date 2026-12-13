@@ -2,7 +2,7 @@
 
 ## Completed tasks
 
-### Step 12 — confirmed WhatsApp number configuration (commit pending — see git log)
+### Step 12 — confirmed WhatsApp number configuration (commit `a020acf`)
 
 - Client confirmed primary business WhatsApp `+91 82391 46691`
   (international `918239146691`); secondary `8949400575` not used.
