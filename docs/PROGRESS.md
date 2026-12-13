@@ -2,7 +2,7 @@
 
 ## Completed tasks
 
-### PostgreSQL local configuration fix
+### PostgreSQL local configuration fix (commit `d94564d`)
 
 - Diagnosed: system cluster (PG 18, :5432) online but inaccessible — peer
   auth for `sumit` fails (no such role), no `.pgpass`, sudo needs password.
