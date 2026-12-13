@@ -1047,17 +1047,17 @@ Re-verified the shipped shell (no code changes required):
 
 ### Premium light/dark theme (2026-12-13)
 
-- Added light, dark and system theme options with System as the first-visit
-  default. Explicit choices persist in `localStorage` and synchronize across
-  tabs; a parser-time initializer applies the saved preference before paint.
+- Added light and dark theme options. The device colour-scheme is the initial
+  default; explicit choices persist in `localStorage` and synchronize across
+  tabs. A parser-time initializer applies saved choices before paint.
 - Centralized semantic theme colors in `web/src/app/globals.css`. Light mode
   retains the warm paper palette; dark mode uses warm charcoal, aged-paper
   text and subdued terracotta. No dependency was added.
-- Added accessible, translated theme controls to desktop navigation and the
-  mobile menu. Shared sections, cards, forms, buttons, drawings and navigation
-  now use theme-aware tokens; natural image colors are preserved.
+- Added accessible, translated theme controls to desktop navigation, mobile
+  tabs and the mobile menu. Shared sections, cards, forms, buttons, drawings
+  and navigation now use theme-aware tokens; natural image colors are preserved.
 - Visual QA covered homepage, navigation, consultation form and a dark
-  project-detail page, across light/dark/system preferences, direct and client
+  project-detail page, across light/dark/device preferences, direct and client
   navigation, all three locales, and 375/430/768/1024/1440/1920px viewports.
   No horizontal overflow was found in the route/viewport sweep. The dark
   project screenshot retained the render's natural colors and detail.
@@ -1065,3 +1065,30 @@ Re-verified the shipped shell (no code changes required):
   tests/*.test.mjs` (20 passing), and `NEXT_BUILD_DIST_DIR=.next-theme-build
   npm run build` all pass from `web/`. Lint was rerun successfully after
   removing the temporary build output that ESLint initially picked up.
+
+### Mobile utility and theme-switch refinement (2026-12-13)
+
+- Added two compact lower-left mobile tabs for locale and theme selection.
+  They open independent option panels, close on outside press or Escape, and
+  keep keyboard focus usable. Panels use the existing locale routing and
+  preserve the current path, query and hash.
+- Desktop now uses a direct icon-only sun/moon toggle. Mobile theme choices
+  are Light and Dark only; the `system` theme option has been removed.
+- Explicit choices are stored in localStorage. The parser-time bootstrap
+  applies the saved palette through CSSOM without
+  mutating hydrated HTML; without a saved choice, CSS follows the device
+  preference. No hydration suppression or continuously-following device
+  listener is used, and static prerendering is preserved.
+- Verification: `npm run lint`, `npm run typecheck`, all 23 web tests and
+  `npm run build` pass.
+- Production-browser checks covered device-based first visits in both modes,
+  explicit preference persistence across a changed device preference and
+  reload, desktop icon switching, and no System option. Mobile checks covered
+  375/390/430px portrait, 844×390px landscape, and 768×1024px tablet; controls
+  stayed fixed while scrolling, had no horizontal overflow, and remained
+  available in the tablet navigation menu. At 1024×768px, desktop navigation
+  and its theme toggle were visible while floating tabs were hidden.
+- Verified exclusive panels, outside-click and Escape closure, restored focus,
+  reduced-motion behavior, all three locale choices, and locale switches
+  preserving query/hash. Inspected 390px consultation screenshots with the
+  controls collapsed and the Light/Dark panel open.

@@ -36,11 +36,16 @@ Primary conversion action: WhatsApp contact. No email contact anywhere.
 
 - Light-mode brand palette: paper `#EDE5D8`, charcoal `#343630`,
   terracotta `#A75D43`, stone `#A49A83`, olive `#68705C`.
-- The website supports light, dark and system themes. System is the first-visit
-  default; explicit light/dark choices persist in `localStorage`. Theme values
-  are semantic CSS custom properties in `web/src/app/globals.css`, with
+- The website supports only light and dark themes. On a first visit, the
+  device colour-scheme preference selects the initial theme; explicit choices
+  persist as `light` or `dark` in `localStorage`. A parser-time CSSOM bootstrap
+  applies saved choices without mutating hydrated HTML; absent a choice, CSS
+  follows the device preference. Theme values are semantic CSS custom
+  properties in `web/src/app/globals.css`, with
   Tailwind CSS 4 `@theme` tokens for backgrounds, surfaces, foregrounds,
-  borders, accents, navigation, cards, inputs, focus and actions.
+  borders, accents, navigation, cards, inputs, focus and actions. Desktop uses
+  a direct icon-only sun/moon toggle; mobile uses compact lower-left tabs for
+  locale and Light/Dark selection.
 - Dark mode is a warm charcoal palette, not an inversion: background
   `#242522`, secondary background `#2D2E2A`, elevated surface `#353630`,
   primary text `#E9E2D6`, secondary text `#B9B1A4`, muted text `#AAA296`,

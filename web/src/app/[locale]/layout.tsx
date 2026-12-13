@@ -9,6 +9,8 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { RevealObserver } from "@/components/reveal-observer";
 import { ThemeProvider } from "@/components/theme-provider";
+import { MobileUtilityControls } from "@/components/mobile-utility-controls";
+import { THEME_OVERRIDE_STYLE_ID, THEME_STORAGE_KEY } from "@/lib/theme";
 import "../globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -74,27 +76,58 @@ export default async function LocaleLayout({
     <html
       lang={htmlLang}
       data-scroll-behavior="smooth"
-      data-theme="system"
-      suppressHydrationWarning
       className={`${cormorant.variable} ${manrope.variable} ${
         locale === "hi-Deva" ? devanagari.variable : ""
       } h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
+      <head>
+        <style id="theme-override">
+          {":root:not([data-theme]):not([data-theme]) {}"}
+        </style>
         <Script id="theme-init" strategy="beforeInteractive">
           {`try {
-  var savedTheme = window.localStorage.getItem("kalakaar-theme");
-  document.documentElement.dataset.theme =
-    savedTheme === "light" || savedTheme === "dark" ? savedTheme : "system";
+  var savedTheme = window.localStorage.getItem("${THEME_STORAGE_KEY}");
+  if (savedTheme === "light" || savedTheme === "dark") {
+    var targetSheet = document.getElementById("${THEME_OVERRIDE_STYLE_ID}").sheet;
+    var targetRule = targetSheet.cssRules[0];
+    function findThemeRule(rules) {
+      for (var i = 0; i < rules.length; i++) {
+        var rule = rules[i];
+        var palette = savedTheme === "light" ? "default" : "dark";
+        if (rule.style && rule.style.getPropertyValue("--theme-palette").trim() === palette) {
+          return rule;
+        }
+        if (rule.cssRules) {
+          var nested = findThemeRule(rule.cssRules);
+          if (nested) return nested;
+        }
+      }
+      return null;
+    }
+    var sourceRule = null;
+    for (var i = 0; i < document.styleSheets.length && !sourceRule; i++) {
+      var sheet = document.styleSheets[i];
+      if (sheet.href && new URL(sheet.href, location.href).origin !== location.origin) continue;
+      sourceRule = findThemeRule(sheet.cssRules);
+    }
+    if (sourceRule && targetRule.style) {
+      targetRule.style.cssText = sourceRule.style.cssText;
+      targetRule.style.setProperty("color-scheme", savedTheme);
+    } else {
+      console.error("Could not apply the saved theme before paint.");
+    }
+  }
 } catch (error) {
-  console.error("Could not read the saved theme preference.", error);
-  document.documentElement.dataset.theme = "system";
+  console.error("Could not apply the saved theme before paint.", error);
 }`}
         </Script>
+      </head>
+      <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <ThemeProvider>
           <NextIntlClientProvider>
             <RevealObserver />
             <SiteHeader />
+            <MobileUtilityControls />
             <main className="flex-1">{children}</main>
             <SiteFooter />
           </NextIntlClientProvider>

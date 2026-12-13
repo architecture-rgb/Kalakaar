@@ -21,10 +21,10 @@
   },
   "theme": {
     "label": "रंग रूप",
-    "control": "रंग रूप चुनें। वर्तमान: {theme}",
+    "toggle": "{theme} मोड पर जाएँ",
+    "toggleGeneric": "रंग रूप बदलें",
     "light": "हल्का",
-    "dark": "गहरा",
-    "system": "सिस्टम"
+    "dark": "गहरा"
   },
   "whatsapp": {
     "cta": "WhatsApp पर बात करें",

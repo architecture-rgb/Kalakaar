@@ -21,10 +21,10 @@
   },
   "theme": {
     "label": "Theme",
-    "control": "Choose colour theme. Current: {theme}",
+    "toggle": "Switch to {theme} mode",
+    "toggleGeneric": "Toggle colour theme",
     "light": "Light",
-    "dark": "Dark",
-    "system": "System"
+    "dark": "Dark"
   },
   "whatsapp": {
     "cta": "Chat on WhatsApp",

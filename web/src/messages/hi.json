@@ -21,10 +21,10 @@
   },
   "theme": {
     "label": "Theme",
-    "control": "Theme chunein. Abhi: {theme}",
+    "toggle": "Theme {theme} karein",
+    "toggleGeneric": "Light/dark theme badlein",
     "light": "Light",
-    "dark": "Dark",
-    "system": "System"
+    "dark": "Dark"
   },
   "whatsapp": {
     "cta": "WhatsApp par baat karein",

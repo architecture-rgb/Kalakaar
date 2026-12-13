@@ -140,7 +140,7 @@ export function MobileNav() {
           </nav>
 
           <div className="flex flex-col gap-4 border-t border-charcoal/10 px-6 py-6">
-            <ThemeSwitcher showLabel />
+            <ThemeSwitcher />
             <LocaleSwitcher />
             <WhatsAppButton variant="primary" className="w-full" />
           </div>
