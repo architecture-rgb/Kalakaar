@@ -1,8 +1,8 @@
-from django.test import TestCase
+from django.test import Client, TestCase, TransactionTestCase
 from django.urls import reverse
 from rest_framework.test import APIClient
 
-from .models import MediaAsset, Project
+from .models import ConsultationRequest, MediaAsset, Project
 
 
 def localized(en="Title", hi="Title"):
@@ -93,3 +93,390 @@ class ProjectAPITests(TestCase):
                 is_ai_generated=True,
                 url="https://example.com/ai.jpg",
             ).full_clean()
+
+
+class ConsultationRequestTests(TestCase):
+    def setUp(self):
+        self.client = APIClient()
+        self.url = "/api/v1/consultations/"
+        # The consultation scope is throttled (5/hour); each test gets
+        # a fresh throttle window.
+        from django.core.cache import cache
+
+        cache.clear()
+        self.valid = {
+            "name": "Test Client",
+            "phone": "+91 82391 46691",
+            "project_type": "new_residential",
+        }
+
+    def test_valid_submission_persists_and_returns_minimal_receipt(self):
+        response = self.client.post(self.url, self.valid, format="json")
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.json(), {"status": "received"})
+        obj = ConsultationRequest.objects.get()
+        self.assertEqual(obj.name, "Test Client")
+        self.assertEqual(obj.status, "new")
+
+    def test_missing_required_fields_rejected(self):
+        for field in ("name", "phone", "project_type"):
+            payload = {k: v for k, v in self.valid.items() if k != field}
+            response = self.client.post(self.url, payload, format="json")
+            self.assertEqual(response.status_code, 400, field)
+
+    def test_invalid_email_rejected(self):
+        response = self.client.post(
+            self.url, {**self.valid, "email": "not-an-email"}, format="json"
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_invalid_phone_and_type_rejected(self):
+        response = self.client.post(
+            self.url, {**self.valid, "phone": "abc"}, format="json"
+        )
+        self.assertEqual(response.status_code, 400)
+        response = self.client.post(
+            self.url, {**self.valid, "project_type": "landscaping"}, format="json"
+        )
+        self.assertEqual(response.status_code, 400)
+
+    def test_honeypot_returns_201_without_saving(self):
+        response = self.client.post(
+            self.url, {**self.valid, "website": "http://spam.example"}, format="json"
+        )
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(ConsultationRequest.objects.count(), 0)
+
+    def test_get_not_allowed(self):
+        response = self.client.get(self.url)
+        self.assertEqual(response.status_code, 405)
+
+    def test_internal_fields_not_settable_via_public_api(self):
+        response = self.client.post(
+            self.url,
+            {
+                **self.valid,
+                "internal_notes": "staff only",
+                "follow_up_at": "2030-01-01T00:00:00Z",
+                "assigned_to": "1",
+                "source": "evil",
+            },
+            format="json",
+        )
+        self.assertEqual(response.status_code, 201)
+        obj = ConsultationRequest.objects.get()
+        self.assertEqual(obj.internal_notes, "")
+        self.assertIsNone(obj.follow_up_at)
+        self.assertIsNone(obj.assigned_to)
+        self.assertEqual(obj.source, "consultation_page")
+        # Public receipt stays minimal — no internal fields echoed.
+        self.assertEqual(response.json(), {"status": "received"})
+
+
+class ConsultationIdempotencyTests(TestCase):
+    """client_request_id UUID makes retries safe (Step 12E)."""
+
+    def setUp(self):
+        self.client = APIClient()
+        self.url = "/api/v1/consultations/"
+        from django.core.cache import cache
+
+        cache.clear()
+        self.valid = {
+            "name": "Retry Client",
+            "phone": "+91 82391 46691",
+            "project_type": "interior",
+        }
+        self.key = "3f6b1a2e-9c4d-4e8f-a1b2-c3d4e5f60718"
+
+    def test_first_submission_with_key_creates_one_row(self):
+        response = self.client.post(
+            self.url, {**self.valid, "client_request_id": self.key}, format="json"
+        )
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.json(), {"status": "received"})
+        obj = ConsultationRequest.objects.get()
+        self.assertEqual(str(obj.client_request_id), self.key)
+
+    def test_same_key_twice_creates_one_row_both_receipts(self):
+        payload = {**self.valid, "client_request_id": self.key}
+        r1 = self.client.post(self.url, payload, format="json")
+        r2 = self.client.post(self.url, payload, format="json")
+        self.assertEqual(r1.status_code, 201)
+        self.assertEqual(r2.status_code, 201)
+        self.assertEqual(r1.json(), {"status": "received"})
+        self.assertEqual(r2.json(), {"status": "received"})
+        self.assertEqual(ConsultationRequest.objects.count(), 1)
+
+    def test_replay_receipt_contains_no_pii(self):
+        payload = {
+            **self.valid,
+            "email": "person@example.com",
+            "message": "secret message body",
+            "client_request_id": self.key,
+        }
+        self.client.post(self.url, payload, format="json")
+        replay = self.client.post(self.url, payload, format="json")
+        self.assertEqual(set(replay.json().keys()), {"status"})
+
+    def test_invalid_uuid_rejected_400(self):
+        for bad in ("not-a-uuid", "12345", {"x": 1}):
+            response = self.client.post(
+                self.url,
+                {**self.valid, "client_request_id": bad},
+                format="json",
+            )
+            self.assertEqual(response.status_code, 400, bad)
+        self.assertEqual(ConsultationRequest.objects.count(), 0)
+
+    def test_missing_key_preserves_existing_behaviour(self):
+        # Two keyless submissions are two distinct enquiries (NULLs do
+        # not conflict under the unique constraint).
+        r1 = self.client.post(self.url, self.valid, format="json")
+        r2 = self.client.post(self.url, self.valid, format="json")
+        self.assertEqual(r1.status_code, 201)
+        self.assertEqual(r2.status_code, 201)
+        self.assertEqual(ConsultationRequest.objects.count(), 2)
+        self.assertIsNone(ConsultationRequest.objects.first().client_request_id)
+
+    def test_null_key_records_remain_valid(self):
+        # Pre-existing rows without a key must not break anything.
+        legacy = ConsultationRequest.objects.create(
+            name="Legacy", phone="+91 90000 00000", project_type="general"
+        )
+        self.assertIsNone(legacy.client_request_id)
+        response = self.client.post(
+            self.url, {**self.valid, "client_request_id": self.key}, format="json"
+        )
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(ConsultationRequest.objects.count(), 2)
+
+    def test_honeypot_with_key_still_saves_nothing(self):
+        response = self.client.post(
+            self.url,
+            {
+                **self.valid,
+                "website": "http://spam.example",
+                "client_request_id": self.key,
+            },
+            format="json",
+        )
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(ConsultationRequest.objects.count(), 0)
+        # The key was never persisted, so a clean retry with the same
+        # key is treated as a first submission.
+        retry = self.client.post(
+            self.url, {**self.valid, "client_request_id": self.key}, format="json"
+        )
+        self.assertEqual(retry.status_code, 201)
+        self.assertEqual(ConsultationRequest.objects.count(), 1)
+
+    def test_integrity_error_race_returns_receipt(self):
+        # The "concurrent winner" row is already committed. We then hide
+        # it from the view's first() lookup only (the race window), so
+        # the real INSERT hits the DB unique constraint — a genuine
+        # IntegrityError, not a mock.
+        from unittest import mock
+
+        ConsultationRequest.objects.create(
+            name="Winner",
+            phone="+91 8239146691",
+            project_type="general",
+            client_request_id=self.key,
+        )
+        real_filter = ConsultationRequest.objects.filter
+
+        class RaceWindow:
+            """first() pretends the winner isn't visible yet;
+            exists() delegates to the real queryset."""
+
+            def __init__(self, qs):
+                self._qs = qs
+
+            def first(self):
+                return None
+
+            def exists(self):
+                return self._qs.exists()
+
+        def fake_filter(*args, **kwargs):
+            return RaceWindow(real_filter(*args, **kwargs))
+
+        with mock.patch.object(
+            ConsultationRequest.objects, "filter", side_effect=fake_filter
+        ):
+            response = self.client.post(
+                self.url,
+                {**self.valid, "client_request_id": self.key},
+                format="json",
+            )
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.json(), {"status": "received"})
+        self.assertEqual(
+            ConsultationRequest.objects.filter(
+                client_request_id=self.key
+            ).count(),
+            1,
+        )
+
+    def test_replay_exempt_from_throttle_new_keys_still_limited(self):
+        from unittest import mock
+
+        from rest_framework.throttling import ScopedRateThrottle
+
+        # ScopedRateThrottle.THROTTLE_RATES is a class attribute bound at
+        # import time, so REST_FRAMEWORK override_settings cannot change
+        # it — patch the dict it reads instead.
+        with mock.patch.dict(
+            ScopedRateThrottle.THROTTLE_RATES, {"consultation": "1/min"}
+        ):
+            # First submission consumes the single allowed request.
+            r1 = self.client.post(
+                self.url,
+                {**self.valid, "client_request_id": self.key},
+                format="json",
+            )
+            self.assertEqual(r1.status_code, 201)
+            # Replay of the persisted key is exempt — must not 429.
+            r2 = self.client.post(
+                self.url,
+                {**self.valid, "client_request_id": self.key},
+                format="json",
+            )
+            self.assertEqual(r2.status_code, 201)
+            # A brand-new key still hits the throttle.
+            r3 = self.client.post(
+                self.url,
+                {
+                    **self.valid,
+                    "client_request_id": "aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+                },
+                format="json",
+            )
+            self.assertEqual(r3.status_code, 429)
+            self.assertEqual(ConsultationRequest.objects.count(), 1)
+
+
+class ConsultationIdempotencyConcurrencyTests(TransactionTestCase):
+    """Genuine concurrent duplicates must collapse to one row.
+
+    TransactionTestCase (not TestCase) so each worker thread's separate
+    DB connection commits for real and the unique constraint is
+    exercised; the test DB is flushed afterwards.
+    """
+
+    def test_concurrent_same_key_creates_one_row(self):
+        import threading
+        import uuid
+
+        from rest_framework.test import APIClient
+
+        key = str(uuid.uuid4())
+        payload = {
+            "name": "Concurrent Client",
+            "phone": "+91 82391 46691",
+            "project_type": "turnkey",
+            "client_request_id": key,
+        }
+        results = []
+        errors = []
+
+        def worker():
+            from django.db import connection
+
+            try:
+                client = APIClient()
+                r = client.post("/api/v1/consultations/", payload, format="json")
+                results.append(r.status_code)
+            except Exception as exc:  # noqa: BLE001 - surface in assertion
+                errors.append(exc)
+            finally:
+                connection.close()
+
+        threads = [threading.Thread(target=worker) for _ in range(4)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join(timeout=30)
+
+        self.assertFalse(errors, errors)
+        self.assertEqual(len(results), 4)
+        self.assertTrue(all(code == 201 for code in results), results)
+        self.assertEqual(
+            ConsultationRequest.objects.filter(client_request_id=key).count(), 1
+        )
+
+
+class ConsultationLeadManagementTests(TestCase):
+    """Internal lead fields on ConsultationRequest (staff/admin side)."""
+
+    def test_new_fields_persist_with_defaults(self):
+        from django.utils import timezone
+
+        req = ConsultationRequest.objects.create(
+            name="Lead",
+            phone="+91 8239146691",
+            project_type="interior",
+        )
+        self.assertEqual(req.internal_notes, "")
+        self.assertIsNone(req.follow_up_at)
+        self.assertIsNone(req.assigned_to)
+        self.assertEqual(req.source, "consultation_page")
+        self.assertEqual(req.status, "new")
+
+        req.internal_notes = "Called client, wants site visit."
+        req.follow_up_at = timezone.now()
+        req.save()
+        req.refresh_from_db()
+        self.assertEqual(req.internal_notes, "Called client, wants site visit.")
+        self.assertIsNotNone(req.follow_up_at)
+
+    def test_updated_at_changes_on_save(self):
+        import time
+
+        req = ConsultationRequest.objects.create(
+            name="Lead", phone="+91 8239146691", project_type="general"
+        )
+        first = req.updated_at
+        self.assertIsNotNone(first)
+        time.sleep(0.01)
+        req.internal_notes = "note"
+        req.save()
+        req.refresh_from_db()
+        self.assertGreater(req.updated_at, first)
+
+
+class ConsultationAdminTests(TestCase):
+    def setUp(self):
+        from django.contrib.auth import get_user_model
+
+        User = get_user_model()
+        self.staff = User.objects.create_superuser(
+            username="staff", email="staff@example.com", password="pw"
+        )
+        self.client = Client()
+        self.client.force_login(self.staff)
+        self.req = ConsultationRequest.objects.create(
+            name="Admin Lead",
+            phone="+91 8239146691",
+            project_type="turnkey",
+            internal_notes="VIP",
+        )
+
+    def test_admin_changelist_renders(self):
+        response = self.client.get("/admin/content/consultationrequest/")
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Admin Lead")
+
+    def test_admin_change_form_shows_management_fields(self):
+        response = self.client.get(
+            f"/admin/content/consultationrequest/{self.req.pk}/change/"
+        )
+        self.assertEqual(response.status_code, 200)
+        for label in (
+            "Internal notes",
+            "Follow up at",
+            "Assigned to",
+            "Source",
+        ):
+            self.assertContains(response, label)

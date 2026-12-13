@@ -9,6 +9,7 @@ never presented as built work — media_kind exists for exactly this reason.
 
 import uuid
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
 
@@ -155,3 +156,101 @@ class Project(models.Model):
     @property
     def is_published(self):
         return self.publication_status == PublicationStatus.PUBLISHED
+
+
+class ConsultationProjectType(models.TextChoices):
+    NEW_RESIDENTIAL = "new_residential", "New residential architecture"
+    INTERIOR = "interior", "Interior design"
+    TURNKEY = "turnkey", "Turnkey project"
+    RENOVATION = "renovation", "Renovation"
+    VISUALIZATION = "visualization", "3D visualization"
+    GENERAL = "general", "General consultation"
+    OTHER = "other", "Other"
+
+
+class ConsultationStage(models.TextChoices):
+    EXPLORING = "exploring", "Exploring an idea"
+    PLANNING = "planning", "Planning stage"
+    DESIGN_AVAILABLE = "design_available", "Design already available"
+    CONSTRUCTION = "construction", "Construction underway"
+    RENOVATION = "renovation", "Renovation required"
+    UNSURE = "unsure", "Not sure yet"
+
+
+class ConsultationStatus(models.TextChoices):
+    NEW = "new", "New"
+    CONTACTED = "contacted", "Contacted"
+    CLOSED = "closed", "Closed"
+
+
+class ConsultationRequest(models.Model):
+    """A prospective-client enquiry submitted from /consultation.
+
+    Stores only what the visitor chose to share. Phone numbers are
+    never logged; staff see them in Django admin only.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    name = models.CharField(max_length=120)
+    phone = models.CharField(max_length=32)
+    email = models.EmailField(max_length=254, blank=True)
+    project_type = models.CharField(
+        max_length=30, choices=ConsultationProjectType.choices
+    )
+    project_location = models.CharField(max_length=120, blank=True)
+    project_area = models.CharField(max_length=60, blank=True)
+    project_stage = models.CharField(
+        max_length=30, choices=ConsultationStage.choices, blank=True
+    )
+    message = models.TextField(max_length=2000, blank=True)
+    locale = models.CharField(max_length=5, blank=True)
+    # Client-generated idempotency key (UUID) for safe retries when the
+    # backend is cold-starting or the network drops mid-submit. NULL for
+    # older clients/records — uniqueness is only enforced when present.
+    client_request_id = models.UUIDField(
+        null=True,
+        blank=True,
+        unique=True,
+        help_text="Client-supplied idempotency key; retries reuse it.",
+    )
+    status = models.CharField(
+        max_length=15,
+        choices=ConsultationStatus.choices,
+        default=ConsultationStatus.NEW,
+        db_index=True,
+    )
+    # Internal lead-management fields — staff-only (admin), never exposed
+    # by the public serializer.
+    internal_notes = models.TextField(
+        blank=True,
+        help_text="Private staff notes. Never shown to the enquirer.",
+    )
+    follow_up_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        db_index=True,
+        help_text="When the studio should follow up with this enquirer.",
+    )
+    assigned_to = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="assigned_consultations",
+    )
+    source = models.CharField(
+        max_length=60,
+        blank=True,
+        default="consultation_page",
+        help_text="Which surface produced the enquiry (e.g. consultation_page).",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "consultation request"
+        verbose_name_plural = "consultation requests"
+
+    def __str__(self):
+        return f"{self.name} — {self.project_type} ({self.created_at:%Y-%m-%d})"

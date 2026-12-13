@@ -379,13 +379,26 @@ accounts/credentials — client or operator action.
 5. ✅ Minimal stdout logging (`LOGGING` → StreamHandler, level via
    `DJANGO_LOG_LEVEL`); no request bodies/PII logged.
 
-**B. Consultation idempotency (api/ + web/)** — design in §7
-6. `ConsultationRequest.client_request_id` UUID unique-nullable + migration.
-7. Serializer field + view `get_or_create`/IntegrityError replay + throttle
-   ordering decision.
-8. Frontend: UUID generation, wake-up/retry loop (150 s bound), same-key
-   resubmission, honest error/retry states, new en+hi strings.
-9. Tests per §7.5.
+**B. Consultation idempotency (api/ + web/)** — backend ✅ implemented in
+Step 12E; frontend pending
+6. ✅ `ConsultationRequest.client_request_id` UUID unique-nullable +
+   migration `content.0004` (applied; nullable so old rows/clients
+   unaffected).
+7. ✅ Serializer accepts optional UUID (malformed → standard 400);
+   `get_or_create`-style lookup + `transaction.atomic()` + `IntegrityError`
+   recovery returning the original `201 {"status":"received"}` receipt;
+   receipt sent only after commit. Throttle: replays of an already-
+   persisted key bypass `check_throttles` (they cannot create data);
+   new keys and keyless requests still consume the 5/hour scope — no
+   unlimited-submission surface. Admin shows the key read-only.
+8. ⏳ Frontend: UUID generation, wake-up/retry loop (150 s bound),
+   same-key resubmission, honest error/retry states, new en+hi strings —
+   next task.
+9. ✅ Backend tests added (10 new; suite now 40/40 OK): first/replay
+   receipts, one row per key, real IntegrityError race (genuine DB unique
+   violation via hidden-row simulation), threaded concurrency → 1 row,
+   invalid UUID 400, NULL-key coexistence, honeypot precedence,
+   throttle-exempt replay + new-key 429, no-PII receipt.
 
 **C. Deployment *(accounts needed)***
 10. Netlify: connect repo, set `NEXT_PUBLIC_SITE_URL`,

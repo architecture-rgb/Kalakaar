@@ -1,6 +1,7 @@
 from django.contrib import admin
+from django.utils import timezone
 
-from .models import MediaAsset, Project
+from .models import ConsultationRequest, MediaAsset, Project
 
 
 class GalleryInline(admin.TabularInline):
@@ -30,3 +31,89 @@ class ProjectAdmin(admin.ModelAdmin):
     search_fields = ("slug", "content_type", "category")
     inlines = [GalleryInline]
     readonly_fields = ("id", "created_at", "updated_at")
+
+
+@admin.register(ConsultationRequest)
+class ConsultationRequestAdmin(admin.ModelAdmin):
+    list_display = (
+        "name",
+        "phone",
+        "project_type",
+        "status",
+        "assigned_to",
+        "follow_up_at",
+        "created_at",
+    )
+    list_editable = ("status",)
+    list_filter = (
+        "status",
+        "project_type",
+        "project_stage",
+        ("created_at", admin.DateFieldListFilter),
+    )
+    search_fields = ("name", "phone", "email", "project_location")
+    date_hierarchy = "created_at"
+    raw_id_fields = ("assigned_to",)
+    readonly_fields = (
+        "id",
+        "client_request_id",
+        "created_at",
+        "updated_at",
+    )
+    actions = ["mark_contacted", "mark_closed"]
+    fieldsets = (
+        (
+            "Enquiry",
+            {
+                "fields": (
+                    "name",
+                    "phone",
+                    "email",
+                    "project_type",
+                    "project_location",
+                    "project_area",
+                    "project_stage",
+                    "message",
+                    "locale",
+                    "source",
+                )
+            },
+        ),
+        (
+            "Lead management",
+            {
+                "fields": (
+                    "status",
+                    "assigned_to",
+                    "follow_up_at",
+                    "internal_notes",
+                )
+            },
+        ),
+        (
+            "System",
+            {
+                "fields": (
+                    "id",
+                    "client_request_id",
+                    "created_at",
+                    "updated_at",
+                ),
+                "classes": ("collapse",),
+            },
+        ),
+    )
+
+    @admin.action(description="Mark selected as contacted")
+    def mark_contacted(self, request, queryset):
+        updated = queryset.exclude(status="contacted").update(
+            status="contacted", updated_at=timezone.now()
+        )
+        self.message_user(request, f"{updated} request(s) marked as contacted.")
+
+    @admin.action(description="Mark selected as closed")
+    def mark_closed(self, request, queryset):
+        updated = queryset.exclude(status="closed").update(
+            status="closed", updated_at=timezone.now()
+        )
+        self.message_user(request, f"{updated} request(s) marked as closed.")

@@ -2,6 +2,37 @@
 
 ## Completed tasks
 
+### Step 12E — consultation submission idempotency (backend)
+
+- `ConsultationRequest.client_request_id`: `UUIDField(null=True,
+  blank=True, unique=True)` + migration `content.0004` (applied to dev
+  Postgres; additive only, no rows touched).
+- Serializer accepts optional `client_request_id` (DRF UUIDField —
+  malformed → standard 400). Field excluded from response (receipt stays
+  `{"status":"received"}`); admin shows it read-only in System fieldset.
+- View (`ConsultationRequestView`): with a key, looks up existing row →
+  returns original receipt; else `transaction.atomic()` + `save()`;
+  `IntegrityError` → verifies winner row exists → same receipt (re-raises
+  otherwise). Success is only returned after the atomic block commits.
+  Keyless requests unchanged. Honeypot still short-circuits before any
+  persistence (a honeypot+key request saves nothing and does not burn
+  the key).
+- Throttling: `check_throttles` override exempts **only** replays of an
+  already-persisted key (verified UUID + row exists) — they cannot create
+  data, so a lost response can never strand an enquiry behind a 429.
+  New keys and keyless posts still consume the 5/hour scope. Documented
+  in the view docstring.
+- Tests: +10 (suite **40/40 OK** on local Postgres): first/replay 201s,
+  single row per key, no-PII receipt, invalid UUID 400, NULL-key
+  coexistence, legacy NULL rows valid, honeypot precedence, real
+  IntegrityError race (unique violation via race-window queryset shim),
+  4-thread concurrency → 1 row (TransactionTestCase), throttle-exempt
+  replay + new-key 429 under a patched 1/min rate.
+- Docs: FREE-TIER-HOSTING-ASSESSMENT §11.B updated. Commit also carries
+  the previously-uncommitted Step 7/10 consultation files + migrations
+  0002/0003 — inseparable at file granularity (same as `84e51b5`).
+- Deferred: frontend UUID + wake-up/retry (next task).
+
 ### Step 12D — Django backend foundation for free-tier deployment
 
 - `api/requirements.txt`: added `gunicorn==26.2.0`, `whitenoise==6.11.0`
