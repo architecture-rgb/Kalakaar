@@ -945,15 +945,21 @@ Re-verified the shipped shell (no code changes required):
 
 - Reported `data-ube-extension="true"` on `<html>` in `LocaleLayout` is a
   browser-extension DOM injection, not app code: the attribute appears
-  nowhere in `web/src`, and the SSR HTML (`curl /en`) does not contain it.
-- Clean-browser check (Playwright, no extensions): `/en`, `/hi`,
-  `/hi-Deva` and client-side nav `/en` → `/en/projects` produce zero
-  console warnings; `<html>` matches SSR exactly.
-- All client components keep browser-only access inside `useEffect`/
-  handlers — no `window`/`Date.now()`/`Math.random()` render branches.
-- No code changes; no `suppressHydrationWarning` added. Users with the
-  extension will still see the warning in dev builds only (React dev
-  warning; production hydration tolerates extra attributes).
+  nowhere in `web/src`; SSR responses for `/en`, `/hi`, and `/hi-Deva`
+  contain only the app's expected root attributes.
+- Rechecked in a fresh integrated browser page: initial loads for all
+  three locales and client navigation `/en` → `/en/projects` plus locale
+  switches `/en` → `/hi` → `/hi-Deva` had matching `lang` and root
+  attributes, with no hydration warnings or page errors. A Next dev
+  warning about the homepage image preload appeared after navigating away
+  quickly; it is unrelated to hydration.
+- No `typeof window`, `Date.now()`, `Math.random()`, or locale-dependent
+  date/number formatting occurs during render. Browser APIs are in effects
+  or event handlers; reveal and scroll animation code runs after hydration.
+- `npm run lint`, `npm run typecheck`, and `npm run build` all pass. No
+  application code changes or `suppressHydrationWarning` were needed.
+  Users with the extension may still see a development warning from its
+  injected attribute.
 
 ## Technical decisions
 
