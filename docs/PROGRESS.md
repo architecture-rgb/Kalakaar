@@ -2,7 +2,7 @@
 
 ## Completed tasks
 
-### Step 2 — Design system and global shell
+### Step 2 — Design system and global shell (commit `b055042`)
 
 - Tokens: brand palette + `accent-ink` (#8A4630, 5.6:1 on paper) added to
   `globals.css` `@theme`; terracotta/stone/olive documented as
