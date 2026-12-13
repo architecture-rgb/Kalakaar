@@ -21,29 +21,29 @@
   },
   "whatsapp": {
     "cta": "Chat on WhatsApp",
-    "demoNote": "Demo — WhatsApp number coming soon",
+    "demoNote": "WhatsApp contact is currently unavailable. Please call the studio.",
     "messages": {
-      "general": "Hi Kalakaar Design Studios, I would like to discuss a project with you.",
-      "project": "Hi Kalakaar Design Studios, I saw your {name} project and would like to discuss something similar.",
-      "service": "Hi Kalakaar Design Studios, I am interested in your {name} service.",
-      "consultation": "Hi Kalakaar Design Studios, I would like to book a consultation.",
-      "contact": "Hi Kalakaar Design Studios, I would like to get in touch."
+      "general": "Hi Kalakaar Design Studios, I'd like to discuss a project with you.",
+      "project": "Hi Kalakaar Design Studios, I've seen your {name} project and would like to discuss a similar project.",
+      "service": "Hi Kalakaar Design Studios, I'd like to know more about your {name} service.",
+      "consultation": "Hi Kalakaar Design Studios, I'd like to discuss my project and arrange a consultation.",
+      "contact": "Hi Kalakaar Design Studios, I'd like to get in touch with the studio."
     }
   },
   "home": {
     "hero": {
-      "eyebrow": "Architecture · Interior Design · Turnkey Solutions",
+      "eyebrow": "Architecture · Interior Design · Turnkey Projects",
       "heading": "Spaces shaped by imagination.",
-      "subheading": "Architecture and interiors thoughtfully designed around the way people live, work and experience space.",
-      "ctaProjects": "Explore Projects",
-      "ctaConsultation": "Start a consultation",
+      "subheading": "We design homes and interiors around the way people live, work and use their spaces.",
+      "ctaProjects": "Explore projects",
+      "ctaConsultation": "Discuss your project",
       "imageCaption": "Aranya Courtyard House — Jhanjharpur, Madhubani, Bihar"
     },
     "work": {
-      "eyebrow": "Selected Work",
-      "title": "Three projects, three landscapes.",
-      "description": "A selection of current work — residential architecture rooted in place, material and memory.",
-      "categoryLabel": "Category",
+      "eyebrow": "Our projects",
+      "title": "Three projects, each with its own character.",
+      "description": "Explore our current residential projects. Each home is designed around its location, materials and the needs of the people who will live there.",
+      "categoryLabel": "Type",
       "locationLabel": "Location",
       "statusLabel": "Status",
       "viewProject": "View project",
@@ -69,32 +69,32 @@
       }
     },
     "interiors": {
-      "eyebrow": "Interiors",
-      "title": "Spaces shaped for the way people live.",
-      "note": "Interior photography and visualisations from three current projects — every image is labelled by its medium."
+      "eyebrow": "Interior design",
+      "title": "Interiors designed for everyday life.",
+      "note": "Explore interior photographs and 3D visuals from our current projects. Each image is clearly labelled."
     },
     "execution": {
-      "eyebrow": "Design + Execution",
-      "title": "From drawing board to site.",
-      "body": "Renders communicate intent; the site is where material, light and craft come together. These photographs are from Meera Mansion and Mithila Torana — both currently on site.",
-      "note": "Every image on this page is labelled by medium — visualisations are never presented as completed buildings."
+      "eyebrow": "Design and execution",
+      "title": "From the drawing board to the site.",
+      "body": "3D visuals show how a space is planned. Site photographs show the actual work in progress. These photographs are from Meera Mansion and Mithila Torana, where work is currently underway.",
+      "note": "Every image is labelled as a photograph, drawing or 3D visual. A design visual is never presented as a photograph of a completed building."
     },
     "philosophy": {
-      "eyebrow": "Design Philosophy",
+      "eyebrow": "How we think about design",
       "title": "Every space begins with an idea.",
-      "body": "We believe every space begins with an idea. Our approach puts aesthetics first, while shaping the experience around the way people live, work and interact with their surroundings.",
+      "body": "We believe good design starts with understanding the people who will use a space. We focus on how they live, work and spend time together, while also considering the surroundings, materials and appearance of the space.",
       "steps": {
         "idea": {
           "label": "Idea",
-          "text": "Every project starts as a conversation and a sketch."
+          "text": "Every project starts with a conversation and an initial sketch."
         },
         "drawing": {
-          "label": "Drawing",
-          "text": "Ideas take form through plans, sections and models."
+          "label": "Drawings",
+          "text": "We develop the idea through floor plans, sections and 3D models."
         },
         "space": {
-          "label": "Space",
-          "text": "Drawings become places people actually inhabit."
+          "label": "The space",
+          "text": "The drawings guide the creation of spaces that people can use and enjoy every day."
         }
       },
       "figAranya": "Fig. 01 — Aranya Courtyard House, floor plan",
@@ -102,62 +102,62 @@
       "figNote": "Project drawings — client-supplied"
     },
     "services": {
-      "eyebrow": "What We Do",
-      "title": "One studio, from first line to final space.",
-      "description": "Six disciplines under one roof, so your project is guided by a single team from the first conversation to the final finish.",
-      "featuredLabel": "Signature Service",
-      "turnkeyCta": "Plan a turnkey project",
+      "eyebrow": "Our services",
+      "title": "One studio, from the first idea to the finished space.",
+      "description": "We offer six services under one roof. One team can guide your project from the first discussion to the final work.",
+      "featuredLabel": "Featured service",
+      "turnkeyCta": "Discuss a turnkey project",
       "turnkeyPoints": {
-        "oneTeam": "A single team carries your project from concept to completion.",
-        "accountability": "One point of contact — no handoffs, no lost details.",
-        "coordination": "Design intent and site execution stay aligned throughout."
+        "oneTeam": "One team manages your project from design to completion.",
+        "accountability": "You have one point of contact throughout the project.",
+        "coordination": "The design team stays involved during construction."
       },
-      "servicesLink": "Explore all services",
+      "servicesLink": "View all services",
       "items": {
         "architecture": {
           "name": "Architecture",
-          "description": "Site-responsive design for homes, workplaces and public spaces — from concept to technical drawings."
+          "description": "Design for homes and other buildings, from the initial idea to detailed drawings."
         },
         "interior": {
           "name": "Interior Design",
-          "description": "Interiors shaped around how people live and work, with attention to light, material and proportion."
+          "description": "Interior spaces planned around your daily needs, with attention to lighting, materials and layout."
         },
         "turnkey": {
-          "name": "Turnkey Solutions",
-          "description": "Design and execution together under one roof — a single team takes your space from first sketch to final finish."
+          "name": "Turnkey Projects",
+          "description": "Design and construction managed by one team, from the first sketch to the finished space."
         },
         "visualization": {
-          "name": "3D Visualization",
-          "description": "Photorealistic renders and walkthroughs that let you see and refine a space before it is built."
+          "name": "3D Visualisation",
+          "description": "3D images and walkthroughs that help you see how your space may look before construction."
         },
         "renovation": {
           "name": "Renovation",
-          "description": "Reimagining existing spaces while respecting their structure, character and memory."
+          "description": "Improve an existing home or interior while keeping its useful features and character."
         },
         "consultancy": {
           "name": "Consultancy",
-          "description": "Guidance on design decisions, materials and approvals for your project."
+          "description": "Advice on design, materials and approvals for your project."
         }
       }
     },
     "architect": {
-      "eyebrow": "The Architect",
-      "role": "Founder & Principal Architect",
-      "bio": "Ar. Anurag Aman founded Kalakaar Design Studios with an aesthetics-first approach — where every space begins with an idea and ends with a place worth inhabiting.",
+      "eyebrow": "Meet the architect",
+      "role": "Founder and Principal Architect",
+      "bio": "Ar. Anurag Aman founded Kalakaar Design Studios with a focus on thoughtful design. Every project starts with an idea and takes shape around the people who will use the space.",
       "education": "He studied at NIT Jaipur.",
-      "cta": "More about the studio",
+      "cta": "Know more about the studio",
       "imageCaption": "Ar. Anurag Aman — Founder & Principal Architect"
     },
     "turnkey": {
       "eyebrow": "Design + Execution",
-      "title": "From concept to completion, under one roof.",
-      "body": "Because Kalakaar handles both design and execution, your project stays with one team from the first sketch to the final finish — fewer handoffs, clearer accountability, and a built result that matches the vision.",
+      "title": "From design to construction, one team throughout.",
+      "body": "Kalakaar manages both design and construction. This means the same team stays involved from the first sketch to the final work, helping avoid communication gaps and keeping the project on track.",
       "points": {
-        "oneTeam": "Design and site execution coordinated by the same studio.",
-        "accountability": "A single point of contact from concept to handover.",
-        "coordination": "What you approve on paper is what gets built on site."
+        "oneTeam": "The same studio coordinates design and construction.",
+        "accountability": "You have one point of contact from the first discussion to handover.",
+        "coordination": "The approved design guides the work carried out on site."
       },
-      "cta": "Plan a turnkey project"
+      "cta": "Discuss a turnkey project"
     },
     "process": {
       "eyebrow": "From Sketch to Structure",
@@ -166,9 +166,9 @@
       "built": "Built"
     },
     "closing": {
-      "title": "Have a space in mind? Let's bring it to life.",
-      "ctaWhatsApp": "Discuss a project on WhatsApp",
-      "ctaServices": "Explore services"
+      "title": "Planning a new space? Let's discuss your idea.",
+      "ctaWhatsApp": "Discuss your project on WhatsApp",
+      "ctaServices": "View services"
     },
     "labels": {
       "archViz": "Architectural Visualisation",
@@ -179,103 +179,103 @@
     },
     "media": {
       "disclosure": "Temporary reference — not Kalakaar work",
-      "siteCaption": "Site photograph — project ongoing",
-      "hero": "Exterior view of Aranya Courtyard House — client project photograph",
-      "aranyaExt1": "Exterior view 1 of Aranya Courtyard House — client project photograph",
-      "aranyaExt2": "Exterior view 2 of Aranya Courtyard House — client project photograph",
-      "aranyaExt3": "Exterior view 3 of Aranya Courtyard House — client project photograph",
-      "aranyaExt4": "Exterior view 4 of Aranya Courtyard House — client project photograph",
-      "aranyaExt5": "Exterior view 5 of Aranya Courtyard House — client project photograph",
-      "aranyaInt1": "Interior view 1 of Aranya Courtyard House — client project photograph",
-      "aranyaInt2": "Interior view 2 of Aranya Courtyard House — client project photograph",
-      "aranyaInt3": "Interior view 3 of Aranya Courtyard House — client project photograph",
-      "aranyaInt4": "Interior view 4 of Aranya Courtyard House — client project photograph",
-      "aranyaInt5": "Interior view 5 of Aranya Courtyard House — client project photograph",
-      "aranyaInt6": "Interior view 6 of Aranya Courtyard House — client project photograph",
-      "aranyaInt7": "Interior view 7 of Aranya Courtyard House — client project photograph",
-      "aranyaPlan": "Floor plan drawing of Aranya Courtyard House — client project drawing",
-      "meeraExt1": "Exterior view 1 of Meera Mansion — client project photograph",
-      "meeraExt2": "Exterior view 2 of Meera Mansion — client project photograph",
-      "meeraExt3": "Exterior view 3 of Meera Mansion — client project photograph",
-      "meeraExt4": "Exterior view 4 of Meera Mansion — client project photograph",
-      "meeraExt5": "Exterior view 5 of Meera Mansion — client project photograph",
-      "meeraExt6": "Exterior view 6 of Meera Mansion — client project photograph",
-      "meeraExt7": "Exterior view 7 of Meera Mansion — client project photograph",
-      "meeraInt1": "Interior view 1 of Meera Mansion — client project photograph",
-      "meeraInt2": "Interior view 2 of Meera Mansion — client project photograph",
-      "meeraInt3": "Interior view 3 of Meera Mansion — client project photograph",
-      "meeraInt4": "Interior view 4 of Meera Mansion — client project photograph",
-      "meeraInt5": "Interior view 5 of Meera Mansion — client project photograph",
-      "meeraSite1": "Site photograph 1 — Meera Mansion, project ongoing",
-      "meeraSite2": "Site photograph 2 — Meera Mansion, project ongoing",
-      "meeraSite3": "Site photograph 3 — Meera Mansion, project ongoing",
-      "meeraSite4": "Site photograph 4 — Meera Mansion, project ongoing",
-      "meeraSite5": "Site photograph 5 — Meera Mansion, project ongoing",
-      "meeraSite6": "Site photograph 6 — Meera Mansion, project ongoing",
-      "meeraSite7": "Site photograph 7 — Meera Mansion, project ongoing",
-      "meeraSite8": "Site photograph 8 — Meera Mansion, project ongoing",
-      "meeraSite9": "Site photograph 9 — Meera Mansion, project ongoing",
-      "meeraPlan": "Floor plan drawing of Meera Mansion — client project drawing",
-      "meeraElevation": "Elevation drawing of Meera Mansion — client project drawing",
-      "meeraSection": "Sectional drawing of Meera Mansion — client project drawing",
-      "meeraSitePlan": "Site plan drawing of Meera Mansion — client project drawing",
-      "mithilaExt1": "Exterior architectural visualisation 1 of Mithila Torana — client render",
-      "mithilaExt2": "Exterior architectural visualisation 2 of Mithila Torana — client render",
-      "mithilaExt3": "Exterior architectural visualisation 3 of Mithila Torana — client render",
-      "mithilaExt4": "Exterior architectural visualisation 4 of Mithila Torana — client render",
-      "mithilaExt5": "Exterior architectural visualisation 5 of Mithila Torana — client render",
-      "mithilaExt6": "Exterior architectural visualisation 6 of Mithila Torana — client render",
-      "mithilaInt1": "Interior architectural visualisation 1 of Mithila Torana — client render",
-      "mithilaInt2": "Interior architectural visualisation 2 of Mithila Torana — client render",
-      "mithilaInt3": "Interior architectural visualisation 3 of Mithila Torana — client render",
-      "mithilaInt4": "Interior architectural visualisation 4 of Mithila Torana — client render",
-      "mithilaInt5": "Interior architectural visualisation 5 of Mithila Torana — client render",
-      "mithilaSiteExt1": "Exterior site photograph 1 — Mithila Torana, project ongoing",
-      "mithilaSiteExt2": "Exterior site photograph 2 — Mithila Torana, project ongoing",
-      "mithilaSiteExt3": "Exterior site photograph 3 — Mithila Torana, project ongoing",
-      "mithilaSiteExt4": "Exterior site photograph 4 — Mithila Torana, project ongoing",
-      "mithilaSiteExt5": "Exterior site photograph 5 — Mithila Torana, project ongoing",
-      "mithilaSiteExt6": "Exterior site photograph 6 — Mithila Torana, project ongoing",
-      "mithilaSiteInt1": "Interior site photograph 1 — Mithila Torana, project ongoing",
-      "mithilaSiteInt2": "Interior site photograph 2 — Mithila Torana, project ongoing",
-      "mithilaSiteInt3": "Interior site photograph 3 — Mithila Torana, project ongoing",
-      "mithilaSiteInt4": "Interior site photograph 4 — Mithila Torana, project ongoing",
-      "mithilaPlan": "Floor plan drawing of Mithila Torana — client project drawing",
-      "mithilaElevation": "Elevation drawing of Mithila Torana — client project drawing",
-      "architectPortrait": "Portrait of Ar. Anurag Aman, Founder & Principal Architect"
+      "siteCaption": "Site photograph — construction in progress.",
+      "hero": "Exterior photograph of Aranya Courtyard House.",
+      "aranyaExt1": "Exterior photograph of Aranya Courtyard House.",
+      "aranyaExt2": "Exterior photograph of Aranya Courtyard House.",
+      "aranyaExt3": "Exterior photograph of Aranya Courtyard House.",
+      "aranyaExt4": "Exterior photograph of Aranya Courtyard House.",
+      "aranyaExt5": "Exterior photograph of Aranya Courtyard House.",
+      "aranyaInt1": "Interior photograph of Aranya Courtyard House.",
+      "aranyaInt2": "Interior photograph of Aranya Courtyard House.",
+      "aranyaInt3": "Interior photograph of Aranya Courtyard House.",
+      "aranyaInt4": "Interior photograph of Aranya Courtyard House.",
+      "aranyaInt5": "Interior photograph of Aranya Courtyard House.",
+      "aranyaInt6": "Interior photograph of Aranya Courtyard House.",
+      "aranyaInt7": "Interior photograph of Aranya Courtyard House.",
+      "aranyaPlan": "Floor plan of Aranya Courtyard House.",
+      "meeraExt1": "Exterior photograph of Meera Mansion.",
+      "meeraExt2": "Exterior photograph of Meera Mansion.",
+      "meeraExt3": "Exterior photograph of Meera Mansion.",
+      "meeraExt4": "Exterior photograph of Meera Mansion.",
+      "meeraExt5": "Exterior photograph of Meera Mansion.",
+      "meeraExt6": "Exterior photograph of Meera Mansion.",
+      "meeraExt7": "Exterior photograph of Meera Mansion.",
+      "meeraInt1": "Interior photograph of Meera Mansion.",
+      "meeraInt2": "Interior photograph of Meera Mansion.",
+      "meeraInt3": "Interior photograph of Meera Mansion.",
+      "meeraInt4": "Interior photograph of Meera Mansion.",
+      "meeraInt5": "Interior photograph of Meera Mansion.",
+      "meeraSite1": "Site photograph of Meera Mansion — construction in progress.",
+      "meeraSite2": "Site photograph of Meera Mansion — construction in progress.",
+      "meeraSite3": "Site photograph of Meera Mansion — construction in progress.",
+      "meeraSite4": "Site photograph of Meera Mansion — construction in progress.",
+      "meeraSite5": "Site photograph of Meera Mansion — construction in progress.",
+      "meeraSite6": "Site photograph of Meera Mansion — construction in progress.",
+      "meeraSite7": "Site photograph of Meera Mansion — construction in progress.",
+      "meeraSite8": "Site photograph of Meera Mansion — construction in progress.",
+      "meeraSite9": "Site photograph of Meera Mansion — construction in progress.",
+      "meeraPlan": "Floor plan of Meera Mansion.",
+      "meeraElevation": "Elevation drawing of Meera Mansion.",
+      "meeraSection": "Section drawing of Meera Mansion.",
+      "meeraSitePlan": "Site plan of Meera Mansion.",
+      "mithilaExt1": "Exterior 3D visualisation of Mithila Torana.",
+      "mithilaExt2": "Exterior 3D visualisation of Mithila Torana.",
+      "mithilaExt3": "Exterior 3D visualisation of Mithila Torana.",
+      "mithilaExt4": "Exterior 3D visualisation of Mithila Torana.",
+      "mithilaExt5": "Exterior 3D visualisation of Mithila Torana.",
+      "mithilaExt6": "Exterior 3D visualisation of Mithila Torana.",
+      "mithilaInt1": "Interior 3D visualisation of Mithila Torana.",
+      "mithilaInt2": "Interior 3D visualisation of Mithila Torana.",
+      "mithilaInt3": "Interior 3D visualisation of Mithila Torana.",
+      "mithilaInt4": "Interior 3D visualisation of Mithila Torana.",
+      "mithilaInt5": "Interior 3D visualisation of Mithila Torana.",
+      "mithilaSiteExt1": "Site photograph of Mithila Torana — construction in progress.",
+      "mithilaSiteExt2": "Site photograph of Mithila Torana — construction in progress.",
+      "mithilaSiteExt3": "Site photograph of Mithila Torana — construction in progress.",
+      "mithilaSiteExt4": "Site photograph of Mithila Torana — construction in progress.",
+      "mithilaSiteExt5": "Site photograph of Mithila Torana — construction in progress.",
+      "mithilaSiteExt6": "Site photograph of Mithila Torana — construction in progress.",
+      "mithilaSiteInt1": "Site photograph of Mithila Torana — construction in progress.",
+      "mithilaSiteInt2": "Site photograph of Mithila Torana — construction in progress.",
+      "mithilaSiteInt3": "Site photograph of Mithila Torana — construction in progress.",
+      "mithilaSiteInt4": "Site photograph of Mithila Torana — construction in progress.",
+      "mithilaPlan": "Floor plan of Mithila Torana.",
+      "mithilaElevation": "Elevation drawing of Mithila Torana.",
+      "architectPortrait": "Portrait of Ar. Anurag Aman, Founder and Principal Architect."
     }
   },
   "studio": {
     "meta": {
       "title": "Studio",
-      "description": "Kalakaar Design Studios — residential architecture, interiors and design-to-execution practice led by Ar. Anurag Aman, based in Darbhanga, Bihar."
+      "description": "Kalakaar Design Studios is a residential architecture and interior design studio led by Ar. Anurag Aman in Darbhanga, Bihar."
     },
     "intro": {
       "eyebrow": "Kalakaar Design Studios",
-      "title": "Architecture shaped around the way people live.",
-      "body": "Kalakaar Design Studios is a residential architecture and interiors practice based in Darbhanga, Bihar. We take spaces from the first conversation to the final finish — planning homes that fit the way a household actually lives, grounded in site, material and context.",
-      "bodySecondary": "Our work spans new residences, interior design and turnkey execution — three disciplines held together by a single team, so what is drawn is what gets built.",
+      "title": "Architecture designed around the way people live.",
+      "body": "Kalakaar Design Studios is an architecture and interior design studio based in Darbhanga, Bihar. We work on homes from the first discussion and planning stage to the final finish. Every design considers the needs of the family, the site and the materials used.",
+      "bodySecondary": "Our work includes new homes, interior design and turnkey projects. One team works across all three, helping ensure that the design is carried through during construction.",
       "facts": {
         "practice": {
-          "label": "Based in",
+          "label": "Location",
           "value": "Ayachi Nagar, Darbhanga, Bihar"
         },
         "focus": {
-          "label": "Focus",
-          "value": "Residences · Interiors · Turnkey"
+          "label": "Our focus",
+          "value": "Homes · Interiors · Turnkey projects"
         },
         "delivery": {
-          "label": "Delivery",
-          "value": "Design + execution"
+          "label": "Project delivery",
+          "value": "Design and construction"
         }
       },
       "imageCaption": "Aranya Courtyard House — Jhanjharpur, Madhubani"
     },
     "architect": {
-      "eyebrow": "The Architect",
+      "eyebrow": "The architect",
       "name": "Ar. Anurag Aman",
-      "role": "Founder & Principal Architect",
-      "bio": "Ar. Anurag Aman founded Kalakaar Design Studios on an aesthetics-first approach — every space begins with an idea and ends with a place shaped by the people who inhabit it.",
+      "role": "Founder and Principal Architect",
+      "bio": "Ar. Anurag Aman founded Kalakaar Design Studios with a focus on good design and practical planning. Each space is planned around the people who will use it and the way they live.",
       "facts": {
         "education": {
           "label": "Education",
@@ -286,43 +286,43 @@
           "value": "Ayachi Nagar, Darbhanga, Bihar"
         },
         "practice": {
-          "label": "Practice",
+          "label": "Role",
           "value": "Principal Architect, Kalakaar Design Studios"
         }
       },
-      "perspectiveLabel": "Design perspective",
-      "perspective": "Good architecture is quiet. It begins with how people live — their routines, gatherings and need for light — and resolves that into plans, materials and forms that belong to the site and stand up to years of use.",
+      "perspectiveLabel": "Design approach",
+      "perspective": "Good architecture starts with understanding everyday life. We look at how people use their homes, spend time together and need natural light. These needs guide the layout, materials and overall design, while keeping the location and long-term use in mind.",
       "imageCaption": "Ar. Anurag Aman — Founder & Principal Architect"
     },
     "philosophy": {
       "eyebrow": "Design Philosophy",
-      "title": "Spaces are shaped by people, place and material.",
-      "body": "Our work is grounded in the daily life of the people who will inhabit a space. Every decision — from the position of a door to the choice of brick — is weighed against how a home is used, how it meets its site, and how it will age.",
-      "bodySecondary": "The themes below run through the studio's current residential work.",
+      "title": "Good spaces consider people, location and materials.",
+      "body": "We design around the daily needs of the people who will use the space. From the position of a door to the choice of bricks, each decision considers how the home will be used, how it fits its surroundings and how it will work over time.",
+      "bodySecondary": "These ideas guide the studio's residential projects.",
       "themes": {
         "people": {
-          "title": "People and space",
-          "text": "Rooms are planned around routines, gatherings and moments of quiet."
+          "title": "People and spaces",
+          "text": "We plan rooms around daily routines, family time and moments of rest."
         },
         "planning": {
-          "title": "Functional planning",
-          "text": "Every plan resolves how a home is actually used, floor by floor and room by room."
+          "title": "Practical planning",
+          "text": "Every room and floor is planned around how the family will use it."
         },
         "material": {
-          "title": "Material expression",
-          "text": "Brick, earth, stone and timber are chosen for honesty underfoot and in the hand."
+          "title": "Materials",
+          "text": "We choose materials such as brick, stone, wood and earth for their look, feel and suitability."
         },
         "context": {
-          "title": "Context",
-          "text": "Each design responds to its site, climate and surroundings rather than a template."
+          "title": "Location and surroundings",
+          "text": "Each design considers the plot, local climate and surrounding buildings."
         },
         "aesthetics": {
-          "title": "Aesthetics",
-          "text": "Beauty comes from proportion, light and restraint — not ornament for its own sake."
+          "title": "Appearance and design",
+          "text": "We focus on good proportions, natural light and a balanced design instead of unnecessary decoration."
         },
         "longevity": {
           "title": "Long-term use",
-          "text": "Spaces are meant to age well, adapt and serve the families who live in them."
+          "text": "We want spaces to remain useful, comfortable and adaptable for years to come."
         }
       },
       "figures": {
@@ -332,33 +332,33 @@
       "figNote": "Project drawings — client-supplied"
     },
     "process": {
-      "eyebrow": "How we work",
-      "title": "From idea to space.",
-      "description": "A typical Kalakaar project moves through six stages — each one shared with you before the next begins.",
+      "eyebrow": "Our process",
+      "title": "From the first idea to the finished space.",
+      "description": "A typical Kalakaar project follows six stages. We discuss each stage with you before moving to the next.",
       "stages": {
         "understanding": {
-          "title": "Understanding requirements",
-          "text": "Every project begins with a conversation about how you live, work and gather — and what the site and its context allow."
+          "title": "Understanding your needs",
+          "text": "We begin by discussing your lifestyle, requirements, site and budget expectations."
         },
         "concept": {
-          "title": "Concept development",
-          "text": "First ideas take shape through sketches and discussion, tested against the brief and the site."
+          "title": "Developing the idea",
+          "text": "We prepare initial ideas and sketches based on your requirements and the site."
         },
         "planning": {
           "title": "Architectural planning",
-          "text": "Plans, sections and elevations resolve the design into a buildable proposal."
+          "text": "We prepare floor plans, sections and elevations to explain how the design will work."
         },
         "visualisation": {
-          "title": "Visualisation and design development",
-          "text": "Renders and detailed drawings let you see and refine the space before execution begins."
+          "title": "3D views and design development",
+          "text": "3D views and detailed drawings help you understand and review the design before construction starts."
         },
         "execution": {
-          "title": "Execution coordination",
-          "text": "Design and site execution are coordinated by the same studio, so design intent stays with the project."
+          "title": "Construction coordination",
+          "text": "The studio coordinates design and site work so that the approved design is followed during construction."
         },
         "handover": {
-          "title": "Project handover",
-          "text": "The finished space is handed over, ready to be lived in."
+          "title": "Handover",
+          "text": "Once the work is complete, the finished space is handed over to you."
         }
       },
       "stageCaptions": {
@@ -370,25 +370,25 @@
     },
     "execution": {
       "eyebrow": "Design + Execution",
-      "title": "Drawings that stay accountable on site.",
-      "body": "Kalakaar handles both design and execution, so the team that draws your space is the team that builds it. Design decisions are carried through planning, visualisation and site coordination — one point of contact from concept to handover.",
-      "note": "Every image is labelled by medium. Visualisations communicate design intent; they are not photographs of completed buildings.",
+      "title": "The same team that designs your space also guides its construction.",
+      "body": "Kalakaar handles both design and execution. The team that prepares your drawings also coordinates the work on site. This keeps design decisions connected throughout the project, with one point of contact from the first discussion to handover.",
+      "note": "Images are labelled clearly. 3D visuals show the proposed design; they are not photographs of completed buildings.",
       "legend": {
         "archViz": {
           "label": "Architectural visualisation",
-          "text": "A 3D render of the proposed exterior — design intent, not a built photograph."
+          "text": "A 3D view of the proposed exterior design."
         },
         "intViz": {
           "label": "Interior visualisation",
-          "text": "A 3D render of proposed interiors."
+          "text": "A 3D view of the proposed interior design."
         },
         "sitePhoto": {
           "label": "Site photograph",
-          "text": "Documentary photography from an active project site."
+          "text": "An actual photograph from a project where work is in progress."
         },
         "drawing": {
           "label": "Drawing",
-          "text": "Project documentation — plans, sections and elevations."
+          "text": "Project drawings such as floor plans, sections and elevations."
         }
       },
       "captions": {
@@ -400,11 +400,11 @@
     },
     "closing": {
       "eyebrow": "Kalakaar Design Studios",
-      "title": "Have a space in mind? Let's bring it to life.",
-      "body": "Tell us about your project — a new home, an interior, a renovation — and we will take it from the first conversation to the final finish.",
-      "ctaConsultation": "Start a consultation",
+      "title": "Planning a new space? Let's discuss your idea.",
+      "body": "Tell us about your project, whether it is a new home, an interior design project or a renovation. We can discuss the next steps together.",
+      "ctaConsultation": "Discuss your project",
       "ctaContact": "Contact the studio",
-      "ctaWhatsApp": "Discuss a project on WhatsApp"
+      "ctaWhatsApp": "Chat on WhatsApp"
     }
   },
   "services": {
@@ -413,23 +413,23 @@
       "description": "Architecture, interior design, 3D visualisation, renovation, consultancy and turnkey execution — one connected approach from Kalakaar Design Studios, Darbhanga."
     },
     "hero": {
-      "eyebrow": "What we do",
-      "title": "Thoughtful design. Complete execution.",
-      "body": "Kalakaar Design Studios brings architecture, interiors and execution under one roof — so your space is planned, visualised and built by a single connected team, from the first conversation to the final finish.",
-      "bodySecondary": "Six disciplines, one practice — every project shown here is real client work from our current portfolio.",
+      "eyebrow": "Our services",
+      "title": "Design and construction, managed together.",
+      "body": "Kalakaar offers architecture, interior design and construction services through one connected team. We work with you from the first discussion and planning stage to the final work on site.",
+      "bodySecondary": "Our six services are shown here through projects from our current portfolio.",
       "imageCaption": "Meera Mansion — Darbhanga"
     },
     "flagship": {
-      "eyebrow": "Signature service",
-      "title": "One connected journey. From design to execution.",
-      "body": "Turnkey is how Kalakaar works best: the same studio that draws your space also builds it. Design decisions stay with the project through planning, visualisation and site execution — fewer handoffs, clearer accountability, and a built result that matches the vision.",
+      "eyebrow": "Our main service",
+      "title": "One team from design to construction.",
+      "body": "With a turnkey project, the same studio manages both design and construction. This helps keep decisions clear, reduces coordination gaps and ensures that the approved design guides the work on site.",
       "points": {
-        "oneTeam": "A single team carries your project from concept to completion.",
-        "accountability": "One point of contact — no handoffs, no lost details.",
-        "coordination": "Design intent and site execution stay aligned throughout."
+        "oneTeam": "One team manages the project from design to completion.",
+        "accountability": "One point of contact throughout the project.",
+        "coordination": "Design and construction stay connected."
       },
-      "ctaWhatsApp": "Plan a turnkey project",
-      "projectsLink": "See selected work",
+      "ctaWhatsApp": "Discuss a turnkey project",
+      "projectsLink": "View our projects",
       "captions": {
         "site1": "Site photograph — Meera Mansion, project ongoing",
         "site2": "Site photograph — Mithila Torana, project ongoing"
@@ -437,10 +437,10 @@
     },
     "architecture": {
       "index": "01",
-      "eyebrow": "Primary discipline",
-      "title": "Architecture — the discipline everything else grows from.",
-      "body": "We design buildings that belong to their site: plans resolved around the way a household lives, façades shaped by light and climate, and documentation clear enough to build from. Current work ranges from courtyard residences to contemporary city homes.",
-      "bodySecondary": "Every project begins with drawings — floor plans, elevations and sections — before a single wall rises.",
+      "eyebrow": "Architecture service",
+      "title": "Architecture designed for its location and the people who use it.",
+      "body": "We design homes around the plot, local climate and the needs of the family. Our work includes floor plans, elevations and detailed drawings that guide construction.",
+      "bodySecondary": "We develop the design through floor plans, elevations and sections before construction begins.",
       "captions": {
         "archViz": "Architectural visualisation — Mithila Torana",
         "aranyaExt": "Exterior view — Aranya Courtyard House",
@@ -452,9 +452,9 @@
     "interiors": {
       "index": "02",
       "eyebrow": "Primary discipline",
-      "title": "Interiors shaped for everyday life.",
-      "body": "Interior design is where architecture meets daily routine. We plan rooms around how people actually live — light, material, proportion and usability — so every surface earns its place.",
-      "bodySecondary": "Shown here: interiors from three current projects, labelled by medium — photographs and visualisations side by side.",
+      "title": "Interiors planned for everyday comfort and use.",
+      "body": "We plan interior spaces around your daily routine. Lighting, materials, room layout and ease of use all play a part in creating a comfortable home.",
+      "bodySecondary": "This section shows interior photographs and 3D visuals from our current projects. Each image is labelled clearly.",
       "captions": {
         "intViz": "Interior visualisation — Mithila Torana",
         "aranyaInt": "Interior view — Aranya Courtyard House",
@@ -464,21 +464,21 @@
     },
     "supporting": {
       "index": "03",
-      "eyebrow": "Supporting services",
-      "title": "Specialist support for every stage.",
-      "body": "Beyond full architectural commissions, the studio offers focused services for specific moments in a project's life.",
+      "eyebrow": "Additional services",
+      "title": "Design support for different project needs.",
+      "body": "You can also approach the studio for specific services, even if you do not need a complete architecture or turnkey project.",
       "items": {
         "visualization": {
-          "name": "3D Visualization",
-          "description": "Photorealistic renders and walkthroughs that let you see and refine a space before it is built — exterior and interior views drawn from the project design."
+          "name": "3D Visualisation",
+          "description": "3D views and walkthroughs help you understand the proposed interior or exterior before construction."
         },
         "renovation": {
           "name": "Renovation",
-          "description": "Reimagining existing spaces while respecting their structure, character and memory — from a single room to a whole home."
+          "description": "Improve an existing room or home while keeping its useful features and original character."
         },
         "consultancy": {
           "name": "Consultancy",
-          "description": "Focused guidance on design decisions, materials and approvals — for clients who need an architect's eye without a full commission."
+          "description": "Get guidance on design choices, materials and approvals for your project."
         }
       },
       "captions": {
@@ -489,11 +489,11 @@
     },
     "closing": {
       "eyebrow": "Kalakaar Design Studios",
-      "title": "Have a space in mind? Let's bring it to life.",
-      "body": "Tell us about your project — a new home, an interior refresh, a renovation — and we will take it from the first conversation to the final finish.",
-      "ctaConsultation": "Start a consultation",
+      "title": "Planning a new space? Let's discuss your idea.",
+      "body": "Tell us about your new home, interior design or renovation project. We can discuss what you need and how to move forward.",
+      "ctaConsultation": "Discuss your project",
       "ctaContact": "Contact the studio",
-      "ctaWhatsApp": "Discuss a project on WhatsApp"
+      "ctaWhatsApp": "Chat on WhatsApp"
     }
   },
   "consultation": {
@@ -502,27 +502,27 @@
       "description": "Start a conversation about your architectural or interior design project with Kalakaar Design Studios, Darbhanga."
     },
     "hero": {
-      "eyebrow": "Let's begin with a conversation",
-      "title": "Every meaningful space begins with an idea.",
-      "body": "Tell us a little about the space you have in mind. Whether you're planning a new home, rethinking an interior or exploring a complete design-and-execution project, we'd like to understand what you're imagining.",
+      "eyebrow": "Let's talk about your project",
+      "title": "Every good space starts with an idea.",
+      "body": "Tell us a little about the space you have in mind. You may be planning a new home, updating an interior or looking for a team to manage both design and construction. We'd like to understand your needs.",
       "imageCaption": "Aranya Courtyard House — Jhanjharpur, Madhubani"
     },
     "formSection": {
-      "eyebrow": "Start a conversation",
+      "eyebrow": "Your project",
       "title": "Tell us about your project.",
-      "body": "You don't need a finished plan — a few honest details about what you have in mind is enough to begin."
+      "body": "You don't need a complete plan to contact us. Just share a few details about what you have in mind."
     },
     "form": {
       "fields": {
         "name": {
-          "label": "Full name"
+          "label": "Your name"
         },
         "phone": {
           "label": "Phone number",
-          "hint": "We'll only use this to contact you about your enquiry."
+          "hint": "We'll use this number only to contact you about your enquiry."
         },
         "projectType": {
-          "label": "Project type",
+          "label": "What do you need help with?",
           "placeholder": "Select a project type"
         },
         "email": {
@@ -535,78 +535,78 @@
           "label": "Approximate area (optional)"
         },
         "stage": {
-          "label": "Current project stage (optional)",
-          "placeholder": "Select a stage"
+          "label": "What stage is your project at? (optional)",
+          "placeholder": "Select the current stage"
         },
         "message": {
-          "label": "About your project (optional)",
-          "hint": "Site, style, must-haves — whatever helps us understand."
+          "label": "Tell us more about your project (optional)",
+          "hint": "Share your location, preferred style or any important requirements."
         }
       },
       "projectTypes": {
-        "new_residential": "New residential architecture",
+        "new_residential": "New home design",
         "interior": "Interior design",
-        "turnkey": "Turnkey project",
+        "turnkey": "Complete design and construction",
         "renovation": "Renovation",
-        "visualization": "3D visualization",
-        "general": "General consultation",
-        "other": "Other"
+        "visualization": "3D design and visualisation",
+        "general": "General discussion",
+        "other": "Something else"
       },
       "stages": {
-        "exploring": "Exploring an idea",
-        "planning": "Planning stage",
-        "design_available": "Design already available",
-        "construction": "Construction underway",
-        "renovation": "Renovation required",
+        "exploring": "Just exploring an idea",
+        "planning": "Planning the project",
+        "design_available": "Design is already prepared",
+        "construction": "Construction has started",
+        "renovation": "Planning a renovation",
         "unsure": "Not sure yet"
       },
       "submit": "Send enquiry",
       "submitting": "Sending…",
       "retry": "Try again",
       "status": {
-        "connecting": "Connecting to the studio — this can take up to a minute on a cold start…",
-        "database": "Almost there — the studio's records are waking up…",
+        "connecting": "Connecting to the studio. This may take a little longer while the server starts…",
+        "database": "Almost ready — we're preparing the studio's records…",
         "submitting": "Sending your enquiry…",
-        "retrying": "Connection hiccup — trying again…"
+        "retrying": "The connection was interrupted. We're trying again…"
       },
-      "privacyNote": "Your details are shared only with the studio and used solely to respond to your enquiry.",
+      "privacyNote": "Your details are shared only with the studio so they can respond to your enquiry.",
       "errors": {
         "required": "This field is required.",
         "nameShort": "Please enter your full name.",
-        "phoneInvalid": "Enter a valid phone number.",
-        "emailInvalid": "Enter a valid email address or leave it blank.",
-        "serverError": "We couldn't send your enquiry right now. Please try again in a moment.",
+        "phoneInvalid": "Please enter a valid phone number.",
+        "emailInvalid": "Please enter a valid email address or leave this field blank.",
+        "serverError": "We couldn't send your enquiry. Please try again in a moment.",
         "checkField": "Please check this field.",
-        "reviewFields": "Some details need a second look — please check the highlighted fields.",
-        "reviewTitle": "Please review your details before submitting.",
-        "reviewBody": "Some required fields are missing or contain invalid information. Please correct the highlighted fields.",
-        "unavailable": "Our system wasn't able to confirm that your request reached the studio. Please try again, or contact us directly — we'll be happy to help.",
+        "reviewFields": "Some details need your attention. Please check the highlighted fields.",
+        "reviewTitle": "Please check your details.",
+        "reviewBody": "Some required details are missing or incorrect. Please correct the highlighted fields.",
+        "unavailable": "We couldn't confirm that your request reached the studio. Please try again or contact us directly.",
         "unavailableTitle": "We're sorry — we couldn't confirm your enquiry.",
         "unavailableWhatsApp": "Message us on WhatsApp",
         "unavailablePhone": "Call {phone}"
       },
       "success": {
         "eyebrow": "Enquiry received",
-        "title": "Thank you — your enquiry is with the studio.",
-        "body": "We've received your details. The studio will review your requirements and be in touch on the phone number you shared.",
+        "title": "Thank you — we've received your enquiry.",
+        "body": "The studio will review your details and contact you on the phone number you provided.",
         "cta": "Explore projects"
       }
     },
     "next": {
       "eyebrow": "What happens next",
-      "title": "First, we understand. Then, we shape the possibilities.",
+      "title": "First, we understand your needs. Then, we discuss the next steps.",
       "points": {
         "requirements": {
-          "title": "Your requirements",
-          "text": "We understand the space, location and broad requirements you share."
+          "title": "Understanding your needs",
+          "text": "We review the details you share about your space, location and requirements."
         },
         "discussion": {
           "title": "Initial discussion",
-          "text": "The project is discussed with the studio to understand its direction."
+          "text": "We discuss your project to understand what you need and how you would like to proceed."
         },
         "nextSteps": {
           "title": "Next steps",
-          "text": "The appropriate way forward is discussed based on your project's requirements."
+          "text": "We discuss the next steps based on your project and requirements."
         }
       }
     },
@@ -614,19 +614,19 @@
       "eyebrow": "The studio",
       "name": "Ar. Anurag Aman",
       "role": "Principal Architect",
-      "body": "Kalakaar Design Studios is a residential architecture and interiors practice based in Darbhanga. Enquiries are handled directly by the studio — tell us about your space and we will take it from there.",
+      "body": "Kalakaar Design Studios is an architecture and interior design studio based in Darbhanga. Your enquiry goes directly to the studio. Tell us about your project and we'll guide you on the next steps.",
       "basedInLabel": "Based in",
       "basedIn": "Ayachi Nagar, Darbhanga, Bihar – 846003",
       "imageCaption": "Ar. Anurag Aman — Founder & Principal Architect",
-      "ctaStudio": "More about the studio"
+      "ctaStudio": "Know more about the studio"
     },
     "closing": {
       "eyebrow": "Kalakaar Design Studios",
-      "title": "Have a space in mind? Let's bring it to life.",
-      "body": "Prefer to look around first? Browse the services or selected work — or reach out on WhatsApp whenever you're ready.",
-      "ctaServices": "Back to services",
+      "title": "Planning a new space? Let's discuss your idea.",
+      "body": "Would you like to explore first? Take a look at our services and projects, or message us on WhatsApp whenever you're ready.",
+      "ctaServices": "View services",
       "ctaProjects": "Explore projects",
-      "ctaWhatsApp": "Discuss a project on WhatsApp"
+      "ctaWhatsApp": "Chat on WhatsApp"
     }
   },
   "contact": {
@@ -636,64 +636,64 @@
     },
     "hero": {
       "eyebrow": "Contact",
-      "title": "Start a conversation with Kalakaar.",
-      "body": "Whether you're planning a new home, rethinking an interior or exploring a complete design-and-execution project — we'd like to hear what you have in mind.",
+      "title": "Get in touch with Kalakaar Design Studios.",
+      "body": "Planning a new home, updating an interior or considering a complete design and construction project? Tell us what you have in mind.",
       "imageCaption": "Ar. Anurag Aman — Founder & Principal Architect"
     },
     "channels": {
-      "eyebrow": "Reach the studio",
-      "title": "Two ways to begin.",
-      "body": "The studio is small by design — your message reaches the people who will actually work on your project.",
+      "eyebrow": "Get in touch",
+      "title": "Choose how you'd like to contact us.",
+      "body": "Your message goes directly to the studio team, who will discuss your project with you.",
       "whatsapp": {
         "label": "WhatsApp",
-        "title": "Chat on WhatsApp",
-        "body": "The quickest way to share a first thought, a site photo or a rough idea.",
-        "note": "WhatsApp contact is being activated — this button is a demo until the studio's business number is confirmed.",
+        "title": "Chat with us on WhatsApp",
+        "body": "Share your first thoughts, a site photograph or a rough idea with us.",
+        "note": "You can contact the studio on WhatsApp using the button below.",
         "cta": "Chat on WhatsApp"
       },
       "phone": {
         "label": "Phone",
-        "body": "Call the studio directly to talk through your project.",
+        "body": "Call the studio to discuss your project directly.",
         "cta": "Call the studio"
       }
     },
     "location": {
       "eyebrow": "Location",
-      "title": "Based in Darbhanga. Working with clients across India.",
+      "title": "Based in Darbhanga. Working across India.",
       "place": "Darbhanga, Bihar, India",
-      "body": "Kalakaar Design Studios is rooted in Darbhanga and takes on residential projects across India — site visits and consultations are arranged around each project.",
+      "body": "Kalakaar Design Studios is based in Darbhanga and works on residential projects across India. Site visits and consultations are planned according to each project.",
       "studioLabel": "Studio",
       "studioAddress": "Ayachi Nagar, Darbhanga, Bihar – 846003"
     },
     "enquiry": {
       "eyebrow": "Project enquiry",
-      "title": "Planning a new home or rethinking an existing space?",
-      "body": "Tell us a little about your project — our consultation page walks you through the details we need to understand your requirements.",
-      "cta": "Discuss your project"
+      "title": "Planning a new home or improving an existing space?",
+      "body": "Share a few details about your project through our consultation form. This will help us understand what you need.",
+      "cta": "Tell us about your project"
     },
     "closing": {
       "eyebrow": "Kalakaar Design Studios",
-      "title": "Good spaces begin with good conversations.",
-      "body": "Start with a consultation, or browse the work first — either way, the conversation is the beginning.",
-      "ctaConsultation": "Start a consultation",
+      "title": "Every good project starts with a conversation.",
+      "body": "You can start with a consultation or explore our projects first. Whenever you're ready, we'd be happy to hear from you.",
+      "ctaConsultation": "Discuss your project",
       "ctaProjects": "Explore projects"
     }
   },
   "notFound": {
     "title": "Page not found",
-    "body": "The page you are looking for does not exist or may have moved.",
-    "home": "Home"
+    "body": "The page you're looking for may have moved or may no longer be available.",
+    "home": "Go to home page"
   },
   "placeholder": {
     "title": "Coming soon",
-    "body": "This section is under construction. Content will be added once approved by the studio."
+    "body": "This section is being prepared. We'll add the content once it is approved by the studio."
   },
   "footer": {
     "tagline": "Spaces shaped by imagination.",
     "explore": "Explore",
-    "visit": "Visit",
+    "visit": "Visit us",
     "location": "Darbhanga, Bihar",
-    "serving": "Serving clients across India.",
+    "serving": "Working with clients across India.",
     "rights": "All rights reserved.",
     "languageLabel": "Language"
   },
@@ -703,37 +703,37 @@
   },
   "projects": {
     "index": {
-      "eyebrow": "Selected Work",
-      "title": "Residences shaped by place and memory.",
-      "description": "A closer look at three current residential projects — each rooted in its site, material and context.",
-      "categoryLabel": "Category",
+      "eyebrow": "Our projects",
+      "title": "Homes designed for their location and the people who live in them.",
+      "description": "Explore three of our current residential projects. Each one has its own design, materials and connection to its surroundings.",
+      "categoryLabel": "Project type",
       "locationLabel": "Location",
-      "viewProject": "View case study"
+      "viewProject": "View project"
     },
     "detail": {
       "sections": {
-        "concept": "Design narrative",
-        "exterior": "Exterior architecture",
-        "exteriorEyebrow": "Façade & massing",
-        "interior": "Interior spaces",
-        "interiorEyebrow": "Within",
-        "site": "Site documentation",
-        "siteEyebrow": "On site",
-        "siteNote": "Photographs from the project site — construction is ongoing; other visuals on this page are design-stage material.",
-        "drawings": "Architectural drawings",
-        "drawingsEyebrow": "Documentation"
+        "concept": "About the design",
+        "exterior": "Exterior design",
+        "exteriorEyebrow": "Building form and façade",
+        "interior": "Interior design",
+        "interiorEyebrow": "Inside the home",
+        "site": "Work on site",
+        "siteEyebrow": "Construction site",
+        "siteNote": "These are photographs from the project site, where work is still in progress. Other images on this page show the proposed design.",
+        "drawings": "Project drawings",
+        "drawingsEyebrow": "Plans and details"
       },
       "featuresTitle": "Key features",
-      "materialsTitle": "Material palette",
-      "drawingsNote": "Selected project drawings — click any sheet to view it larger.",
-      "viewDrawing": "View drawing full size",
+      "materialsTitle": "Materials used",
+      "drawingsNote": "Select a drawing to view it in a larger size.",
+      "viewDrawing": "View full-size drawing",
       "closeDrawing": "Close",
       "projectNav": "More projects",
       "previous": "Previous project",
       "next": "Next project",
       "closingEyebrow": "Kalakaar Design Studios",
-      "closingTitle": "Have a space in mind? Let's bring it to life.",
-      "closingBody": "From first sketch to final finish — tell us about your project and we will take it forward.",
+      "closingTitle": "Planning a similar space? Let's discuss your project.",
+      "closingBody": "From the first sketch to the finished space, tell us what you have in mind.",
       "closingCta": "Discuss your project",
       "locationLabel": "Location",
       "statusLabel": "Status",
@@ -745,19 +745,19 @@
       "location": "Jhanjharpur, Madhubani, Bihar",
       "status": "Design phase",
       "area": "4,437 sq ft built-up · 26,366 sq ft site",
-      "description": "A nature-centric farmhouse conceived within an existing mango grove — courtyard-led planning, curved walls and porous forms that dissolve the boundary between built space and landscape.",
-      "concept": "Aranya Courtyard House is a low-impact retreat planned within the only clearing of a mango grove, preserving every tree. A courtyard-led layout, curved walls and porous architectural elements create a seamless relationship between indoor and outdoor spaces, opening into landscaped gardens, shaded walkways and a central pool. Regional building traditions — exposed brick, terracotta filler slab, a Rohtak dome, rammed earth and lime plaster — are expressed through contemporary, climate-responsive forms shaped by natural light and cross-ventilation.",
+      "description": "A farmhouse set within an existing mango grove, designed around a central courtyard, curved walls and open connections to the landscape.",
+      "concept": "Aranya Courtyard House is planned within a clearing in an existing mango grove, with the aim of preserving the trees. The layout is organised around a courtyard, with curved walls and open spaces connecting the indoors with the gardens. Shaded walkways and a central pool add to this connection. The design uses local building materials and techniques such as exposed brick, terracotta filler slabs, a Rohtak dome, rammed earth and lime plaster. Natural light and cross-ventilation are important parts of the design.",
       "features": [
-        "Preservation of the existing mango grove",
-        "Courtyard-led spatial planning",
-        "Exposed brickwork and terracotta filler slab",
-        "Traditional Rohtak dome construction",
+        "Existing mango trees preserved",
+        "Central courtyard-based layout",
+        "Exposed brick and terracotta filler slab",
+        "Traditional Rohtak dome",
         "Rammed earth walls with natural finishes",
-        "Central swimming pool with connecting walkway bridge",
-        "Landscaped gardens and meandering pathways",
-        "Seamless indoor–outdoor living"
+        "Central swimming pool with a connecting walkway",
+        "Landscaped gardens and curved pathways",
+        "Open connection between indoor and outdoor spaces"
       ],
-      "materials": "Exposed brickwork, terracotta filler slab, Rohtak brick dome, rammed earth walls, lime and mud plaster, natural stone flooring, timber and glass."
+      "materials": "Exposed brick, terracotta filler slabs, Rohtak brick dome, rammed earth walls, lime and mud plaster, natural stone flooring, timber and glass."
     },
     "meera": {
       "name": "Meera Mansion",
@@ -765,16 +765,16 @@
       "location": "Darbhanga, Bihar",
       "status": "Ongoing",
       "area": "4,500 sq ft built-up",
-      "description": "A contemporary Darbhanga residence balancing modern architectural expression with natural material character — a study in solid and void, geometry and filtered light.",
-      "concept": "Meera Mansion explores the interplay of solid and void, geometric forms, texture and natural light. A prominent brick façade articulated by sculptural circular windows, double-height spaces and a vertically connected staircase create openness and spatial continuity across floors. Cross-ventilation, landscaped balconies and a seamless indoor–outdoor relationship shape everyday living, while a restrained palette of exposed materials gives the residence a timeless, distinctive identity.",
+      "description": "A contemporary home in Darbhanga that combines modern design with natural materials, carefully planned spaces and filtered natural light.",
+      "concept": "Meera Mansion uses geometric shapes, brick textures and natural light to create its character. The brick façade features three circular windows, while double-height spaces and a connected staircase create a sense of openness between floors. Cross-ventilation and landscaped balconies improve the connection between indoor and outdoor spaces. Exposed materials give the home a simple and distinctive look.",
       "features": [
-        "Three vertically aligned circular windows",
-        "Prominent brick masonry façade",
-        "Sculptural staircase with double-height connections",
-        "Landscaped balconies and contemporary entrance",
-        "Cross-ventilation and indoor–outdoor continuity"
+        "Three circular windows arranged vertically",
+        "Brick façade",
+        "Sculptural staircase connecting double-height spaces",
+        "Landscaped balconies and a modern entrance",
+        "Cross-ventilation and indoor-outdoor connection"
       ],
-      "materials": "Terracotta tiles, clay jaali, exposed brick masonry, board-formed concrete finish, glass and natural wood."
+      "materials": "Terracotta tiles, clay jaali, exposed brick, board-formed concrete finish, glass and natural wood."
     },
     "mithila": {
       "name": "Mithila Torana",
@@ -782,17 +782,17 @@
       "location": "Darbhanga, Bihar",
       "status": "Ongoing",
       "area": "5,000 sq ft built-up",
-      "description": "A contemporary residence rooted in the arched gateways — the torana — of Mithila tradition, expressed through clean geometry, textured brick and a play of solid and void.",
-      "concept": "Mithila Torana reinterprets the traditional arched vocabulary of the Mithila region through clean geometric volumes, textured brick surfaces and a play of solid and void. Arched openings, curved edges and layered terraces give the residence a distinctive identity while enhancing natural light, ventilation and indoor–outdoor connectivity. Exposed brickwork meets minimalist white surfaces; integrated planters, landscaped balconies and a rooftop pergola bring nature into everyday living.",
+      "description": "A contemporary home inspired by the traditional arched gateways of Mithila, with clean shapes, textured brick and a balance of open and solid spaces.",
+      "concept": "Mithila Torana takes inspiration from the traditional arches of the Mithila region. The design uses simple geometric forms, textured brick and a mix of open and solid spaces. Arched openings, curved edges and layered terraces give the home its identity while allowing natural light and ventilation. Exposed brick is paired with white surfaces, while planters, landscaped balconies and a rooftop pergola bring greenery into everyday living.",
       "features": [
         "Arched openings inspired by traditional Mithila architecture",
-        "Curved, exposed-brick façade elements",
-        "Brickwork contrasted with minimalist white volumes",
-        "Layered façade of projecting and recessed forms",
-        "Integrated planters and landscaped terraces",
-        "Rooftop pergola as an elevated outdoor space"
+        "Curved exposed-brick façade",
+        "Contrast between brickwork and white surfaces",
+        "Layered façade with projecting and recessed sections",
+        "Built-in planters and landscaped terraces",
+        "Rooftop pergola for outdoor use"
       ],
-      "materials": "Classind terracotta tiles, textured off-white plaster, natural stone, glass, MS and aluminium sections, wood-finish accents and integrated landscaping."
+      "materials": "Terracotta tiles, textured off-white plaster, natural stone, glass, mild steel and aluminium sections, wood-finish details and landscaping."
     }
   }
 }

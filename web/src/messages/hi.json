@@ -3,14 +3,14 @@
     "name": "Kalakaar Design Studios",
     "nameHi": "कलाकार डिज़ाइन स्टूडियोज़",
     "architect": "Ar. Anurag Aman",
-    "tagline": "Kalpana se gauri jaane wali spaces."
+    "tagline": "Aapke ideas se bani khoobsurat spaces."
   },
   "navigation": {
     "home": "Home",
     "projects": "Projects",
     "studio": "Studio",
     "services": "Services",
-    "consultation": "Consultation",
+    "consultation": "Baatcheet",
     "contact": "Contact"
   },
   "header": {
@@ -21,31 +21,31 @@
   },
   "whatsapp": {
     "cta": "WhatsApp par baat karein",
-    "demoNote": "Demo — WhatsApp number jald aa raha hai",
+    "demoNote": "WhatsApp abhi available nahi hai. Aap studio ko call kar sakte hain.",
     "messages": {
-      "general": "Hi Kalakaar Design Studios, main aapse ek project ke baare mein baat karna chahta hoon.",
-      "project": "Hi Kalakaar Design Studios, maine aapka {name} project dekha aur mujhe aisa hi project discuss karna hai.",
-      "service": "Hi Kalakaar Design Studios, mujhe aapki {name} service ke baare mein jaanna hai.",
-      "consultation": "Hi Kalakaar Design Studios, main consultation book karna chahta hoon.",
-      "contact": "Hi Kalakaar Design Studios, main aapse contact karna chahta hoon."
+      "general": "Namaste Kalakaar Design Studios, mujhe apne project ke baare mein aapse baat karni hai.",
+      "project": "Namaste Kalakaar Design Studios, maine aapka {name} project dekha. Mujhe bhi kuch aisa hi project discuss karna hai.",
+      "service": "Namaste Kalakaar Design Studios, mujhe aapki {name} service ke baare mein aur jaanna hai.",
+      "consultation": "Namaste Kalakaar Design Studios, mujhe apne project ke baare mein baat karni hai aur consultation ke liye samay lena hai.",
+      "contact": "Namaste Kalakaar Design Studios, mujhe studio se baat karni hai."
     }
   },
   "home": {
     "hero": {
-      "eyebrow": "Architecture · Interior Design · Turnkey Solutions",
-      "heading": "Imagination se bani hui spaces.",
-      "subheading": "Architecture aur interiors — logon ke rehne, kaam karne aur space ko experience karne ke tareeke ke around thoughtfully design kiye gaye.",
+      "eyebrow": "Architecture · Interior Design · Turnkey Projects",
+      "heading": "Aapke ideas se bani khoobsurat spaces.",
+      "subheading": "Hum ghar aur interiors ko aapke rehne, kaam karne aur roz ke istemaal ke tareeke ko dhyan mein rakhkar design karte hain.",
       "ctaProjects": "Projects dekhein",
-      "ctaConsultation": "Consultation shuru karein",
+      "ctaConsultation": "Apne project par baat karein",
       "imageCaption": "Aranya Courtyard House — Jhanjharpur, Madhubani, Bihar"
     },
     "work": {
-      "eyebrow": "Selected Work",
-      "title": "Teen projects, teen landscapes.",
-      "description": "Current kaam ka ek selection — jagah, material aur yaadon mein rooted residential architecture.",
-      "categoryLabel": "Category",
+      "eyebrow": "Hamare projects",
+      "title": "Hamare teen projects, aur har project ki apni alag pehchaan.",
+      "description": "Hamare residential projects dekhein. Har ghar ko uski location, materials aur wahan rehne wale logon ki zarooraton ko dhyan mein rakhkar design kiya gaya hai.",
+      "categoryLabel": "Project type",
       "locationLabel": "Location",
-      "statusLabel": "Status",
+      "statusLabel": "Project status",
       "viewProject": "Project dekhein",
       "items": {
         "aranya": {
@@ -69,32 +69,32 @@
       }
     },
     "interiors": {
-      "eyebrow": "Interiors",
-      "title": "Logon ke rehne ke tareeke ke hisaab se bani spaces.",
-      "note": "Teen current projects ki interior photography aur visualisations — har image apne medium ke hisaab se labelled hai."
+      "eyebrow": "Interior design",
+      "title": "Aise interiors jo roz ki zindagi ko dhyan mein rakhkar design kiye gaye hain.",
+      "note": "Hamare current projects ke interior photos aur 3D visuals dekhein. Har image par saaf bataya gaya hai ki woh photo hai ya 3D visual."
     },
     "execution": {
-      "eyebrow": "Design + Execution",
-      "title": "Drawing board se site tak.",
-      "body": "Renders intent batate hain; site woh jagah hai jahan material, roshni aur craft ek saath aate hain. Ye photos Meera Mansion aur Mithila Torana ki hain — dono abhi site par hain.",
-      "note": "Is page ki har image apne medium ke hisaab se labelled hai — visualisations ko kabhi completed buildings ki tarah nahi dikhaya jaata."
+      "eyebrow": "Design aur construction",
+      "title": "Pehli drawing se construction site tak.",
+      "body": "3D visuals se pata chalta hai ki space kaisa banega. Site photos mein actual construction ka kaam dikhaya gaya hai. Ye photos Meera Mansion aur Mithila Torana ki hain, jahan abhi kaam chal raha hai.",
+      "note": "Har image par bataya gaya hai ki woh actual photo, drawing ya 3D visual hai. 3D design ko kabhi bane hue ghar ki photo ki tarah nahi dikhaya gaya hai."
     },
     "philosophy": {
-      "eyebrow": "Design Philosophy",
-      "title": "Har space ek idea se shuru hota hai.",
-      "body": "Hum maanate hain ki har space ek idea se shuru hota hai. Hamara approach aesthetics ko pehle rakhta hai, aur experience ko us hisaab se shape karta hai jisme log rehte hain, kaam karte hain aur apne surroundings ke saath interact karte hain.",
+      "eyebrow": "Hamara design approach",
+      "title": "Har space ek idea se shuru hoti hai.",
+      "body": "Hamara jaana hai ki achha design tab shuru hota hai jab hum samajhte hain ki space ka istemaal kaun karega. Log kaise rehte hain, kaam karte hain aur saath waqt bitate hain — in sab baaton ke saath hum location, materials aur design ka bhi dhyan rakhte hain.",
       "steps": {
         "idea": {
           "label": "Idea",
-          "text": "Har project ek baatcheet aur ek sketch se shuru hota hai."
+          "text": "Har project ki shuruaat baatcheet aur ek basic sketch se hoti hai."
         },
         "drawing": {
-          "label": "Drawing",
-          "text": "Ideas plans, sections aur models ke through roop lete hain."
+          "label": "Drawings",
+          "text": "Hum floor plans, sections aur 3D models ke through idea ko detail mein taiyar karte hain."
         },
         "space": {
-          "label": "Space",
-          "text": "Drawings aisi jagah ban jaati hain jahan log sach mein rehte hain."
+          "label": "Final space",
+          "text": "In drawings ke hisaab se aisi spaces banayi jaati hain jinka istemaal log roz kar sakein aur jinmein achha mehsoos karein."
         }
       },
       "figAranya": "Fig. 01 — Aranya Courtyard House, floor plan",
@@ -102,62 +102,62 @@
       "figNote": "Project drawings — client-supplied"
     },
     "services": {
-      "eyebrow": "Hum Kya Karte Hain",
-      "title": "Ek studio — pehli line se aakhri space tak.",
-      "description": "Ek hi chhat ke neeche chhe disciplines — aapka project pehli baatcheet se lekar final finish tak ek hi team ke saath chalta hai.",
-      "featuredLabel": "Signature Service",
-      "turnkeyCta": "Turnkey project plan karein",
+      "eyebrow": "Hamari services",
+      "title": "Ek hi studio — pehle idea se lekar taiyar space tak.",
+      "description": "Hum ek hi studio mein chhe tarah ki services dete hain. Ek team aapke project ko pehli baatcheet se lekar final kaam tak sambhal sakti hai.",
+      "featuredLabel": "Khaas service",
+      "turnkeyCta": "Turnkey project par baat karein",
       "turnkeyPoints": {
-        "oneTeam": "Ek hi team aapka project concept se completion tak le jaati hai.",
-        "accountability": "Ek hi point of contact — na handoffs, na khoyi details.",
-        "coordination": "Design intent aur site execution poore time aligned rehte hain."
+        "oneTeam": "Ek hi team aapke project ko design se lekar completion tak sambhalti hai.",
+        "accountability": "Poore project ke dauran aapka ek hi contact person rahega.",
+        "coordination": "Construction ke dauran bhi design team project ke saath judi rehti hai."
       },
-      "servicesLink": "Saare services dekhein",
+      "servicesLink": "Saari services dekhein",
       "items": {
         "architecture": {
           "name": "Architecture",
-          "description": "Homes, workplaces aur public spaces ke liye site-responsive design — concept se technical drawings tak."
+          "description": "Ghar aur buildings ka design — shuruaati idea se lekar detailed drawings tak."
         },
         "interior": {
           "name": "Interior Design",
-          "description": "Logon ke rehne aur kaam karne ke tareeke ke around bane interiors — light, material aur proportion par dhyan."
+          "description": "Aapki roz ki zarooraton ke hisaab se interiors, jahan lighting, materials aur layout ka khaas dhyan rakha jaata hai."
         },
         "turnkey": {
-          "name": "Turnkey Solutions",
-          "description": "Design aur execution ek hi chhat ke neeche — ek hi team aapki space ko pehli sketch se final finish tak le jaati hai."
+          "name": "Turnkey Projects",
+          "description": "Design aur construction ka kaam ek hi team sambhalti hai — pehli sketch se lekar taiyar space tak."
         },
         "visualization": {
-          "name": "3D Visualization",
-          "description": "Photorealistic renders aur walkthroughs — banne se pehle space ko dekhein aur refine karein."
+          "name": "3D Visualisation",
+          "description": "3D images aur walkthroughs ki madad se aap construction se pehle dekh sakte hain ki aapki space kaisi dikhegi."
         },
         "renovation": {
           "name": "Renovation",
-          "description": "Maujooda spaces ko unke structure, character aur yaadon ka respect karte hue dobara imagine karna."
+          "description": "Purane ghar ya interior ko behtar banana, bina uski achhi pehchaan aur zaroori features ko khoye."
         },
         "consultancy": {
           "name": "Consultancy",
-          "description": "Aapke project ke design decisions, materials aur approvals par guidance."
+          "description": "Aapke project ke design, materials aur approvals ke baare mein salah."
         }
       }
     },
     "architect": {
-      "eyebrow": "The Architect",
-      "role": "Founder & Principal Architect",
-      "bio": "Ar. Anurag Aman ne Kalakaar Design Studios ki foundation aesthetics-first approach ke saath rakhi — jahan har space ek idea se shuru hota hai aur ek aisi jagah par khatam hota hai jahan rehna mazaak ho.",
-      "education": "Unhone NIT Jaipur se padhai ki.",
-      "cta": "Studio ke baare mein aur",
+      "eyebrow": "Architect se miliye",
+      "role": "Founder aur Principal Architect",
+      "bio": "Ar. Anurag Aman ne thoughtful design ke approach ke saath Kalakaar Design Studios shuru kiya. Har project ek idea se shuru hota hai aur un logon ki zarooraton ke hisaab se design hota hai jo us space ka istemaal karenge.",
+      "education": "Unhone NIT Jaipur se padhai ki hai.",
+      "cta": "Studio ke baare mein aur jaanein",
       "imageCaption": "Ar. Anurag Aman — Founder & Principal Architect"
     },
     "turnkey": {
       "eyebrow": "Design + Execution",
-      "title": "Concept se completion tak — ek hi chhat ke neeche.",
-      "body": "Chunki Kalakaar design aur execution dono sambhalta hai, aapka project pehli sketch se lekar final finish tak ek hi team ke paas rehta hai — kam handoffs, saaf accountability, aur ek aisa built result jo vision se milta hai.",
+      "title": "Design se construction tak, ek hi team aapke saath.",
+      "body": "Kalakaar design aur construction dono ka kaam sambhalta hai. Isse pehli sketch se lekar final kaam tak ek hi team project ke saath judi rehti hai. Isse coordination behtar rehta hai aur baaton ya details ke miss hone ki sambhavna kam hoti hai.",
       "points": {
-        "oneTeam": "Design aur site execution ek hi studio dwara coordinate.",
-        "accountability": "Concept se handover tak ek hi point of contact.",
-        "coordination": "Paper par jo aap approve karte hain, wahi site par banta hai."
+        "oneTeam": "Design aur construction dono ka coordination ek hi studio karta hai.",
+        "accountability": "Pehli baatcheet se handover tak aapka ek hi contact person rahega.",
+        "coordination": "Site par kaam aapke approved design ke hisaab se kiya jaata hai."
       },
-      "cta": "Turnkey project plan karein"
+      "cta": "Turnkey project par baat karein"
     },
     "process": {
       "eyebrow": "Sketch se Structure tak",
@@ -166,8 +166,8 @@
       "built": "Built"
     },
     "closing": {
-      "title": "Koi space dimag mein hai? Chaliye use zinda karein.",
-      "ctaWhatsApp": "WhatsApp par project discuss karein",
+      "title": "Koi nayi space plan kar rahe hain? Aaiye, apne idea par baat karte hain.",
+      "ctaWhatsApp": "WhatsApp par apne project ke baare mein baat karein",
       "ctaServices": "Services dekhein"
     },
     "labels": {
@@ -179,103 +179,103 @@
     },
     "media": {
       "disclosure": "Temporary reference — Kalakaar ka kaam nahi",
-      "siteCaption": "Site photo — project ongoing",
-      "hero": "Aranya Courtyard House ka exterior view — client project photo",
-      "aranyaExt1": "Aranya Courtyard House ka exterior view 1 — client project photo",
-      "aranyaExt2": "Aranya Courtyard House ka exterior view 2 — client project photo",
-      "aranyaExt3": "Aranya Courtyard House ka exterior view 3 — client project photo",
-      "aranyaExt4": "Aranya Courtyard House ka exterior view 4 — client project photo",
-      "aranyaExt5": "Aranya Courtyard House ka exterior view 5 — client project photo",
-      "aranyaInt1": "Aranya Courtyard House ka interior view 1 — client project photo",
-      "aranyaInt2": "Aranya Courtyard House ka interior view 2 — client project photo",
-      "aranyaInt3": "Aranya Courtyard House ka interior view 3 — client project photo",
-      "aranyaInt4": "Aranya Courtyard House ka interior view 4 — client project photo",
-      "aranyaInt5": "Aranya Courtyard House ka interior view 5 — client project photo",
-      "aranyaInt6": "Aranya Courtyard House ka interior view 6 — client project photo",
-      "aranyaInt7": "Aranya Courtyard House ka interior view 7 — client project photo",
-      "aranyaPlan": "Aranya Courtyard House ka floor plan drawing — client project drawing",
-      "meeraExt1": "Meera Mansion ka exterior view 1 — client project photo",
-      "meeraExt2": "Meera Mansion ka exterior view 2 — client project photo",
-      "meeraExt3": "Meera Mansion ka exterior view 3 — client project photo",
-      "meeraExt4": "Meera Mansion ka exterior view 4 — client project photo",
-      "meeraExt5": "Meera Mansion ka exterior view 5 — client project photo",
-      "meeraExt6": "Meera Mansion ka exterior view 6 — client project photo",
-      "meeraExt7": "Meera Mansion ka exterior view 7 — client project photo",
-      "meeraInt1": "Meera Mansion ka interior view 1 — client project photo",
-      "meeraInt2": "Meera Mansion ka interior view 2 — client project photo",
-      "meeraInt3": "Meera Mansion ka interior view 3 — client project photo",
-      "meeraInt4": "Meera Mansion ka interior view 4 — client project photo",
-      "meeraInt5": "Meera Mansion ka interior view 5 — client project photo",
-      "meeraSite1": "Site photo 1 — Meera Mansion, project ongoing",
-      "meeraSite2": "Site photo 2 — Meera Mansion, project ongoing",
-      "meeraSite3": "Site photo 3 — Meera Mansion, project ongoing",
-      "meeraSite4": "Site photo 4 — Meera Mansion, project ongoing",
-      "meeraSite5": "Site photo 5 — Meera Mansion, project ongoing",
-      "meeraSite6": "Site photo 6 — Meera Mansion, project ongoing",
-      "meeraSite7": "Site photo 7 — Meera Mansion, project ongoing",
-      "meeraSite8": "Site photo 8 — Meera Mansion, project ongoing",
-      "meeraSite9": "Site photo 9 — Meera Mansion, project ongoing",
-      "meeraPlan": "Meera Mansion ka floor plan drawing — client project drawing",
-      "meeraElevation": "Meera Mansion ka elevation drawing — client project drawing",
-      "meeraSection": "Meera Mansion ka sectional drawing — client project drawing",
-      "meeraSitePlan": "Meera Mansion ka site plan drawing — client project drawing",
-      "mithilaExt1": "Mithila Torana ki exterior architectural visualisation 1 — client render",
-      "mithilaExt2": "Mithila Torana ki exterior architectural visualisation 2 — client render",
-      "mithilaExt3": "Mithila Torana ki exterior architectural visualisation 3 — client render",
-      "mithilaExt4": "Mithila Torana ki exterior architectural visualisation 4 — client render",
-      "mithilaExt5": "Mithila Torana ki exterior architectural visualisation 5 — client render",
-      "mithilaExt6": "Mithila Torana ki exterior architectural visualisation 6 — client render",
-      "mithilaInt1": "Mithila Torana ki interior architectural visualisation 1 — client render",
-      "mithilaInt2": "Mithila Torana ki interior architectural visualisation 2 — client render",
-      "mithilaInt3": "Mithila Torana ki interior architectural visualisation 3 — client render",
-      "mithilaInt4": "Mithila Torana ki interior architectural visualisation 4 — client render",
-      "mithilaInt5": "Mithila Torana ki interior architectural visualisation 5 — client render",
-      "mithilaSiteExt1": "Mithila Torana ki exterior site photo 1 — project ongoing",
-      "mithilaSiteExt2": "Mithila Torana ki exterior site photo 2 — project ongoing",
-      "mithilaSiteExt3": "Mithila Torana ki exterior site photo 3 — project ongoing",
-      "mithilaSiteExt4": "Mithila Torana ki exterior site photo 4 — project ongoing",
-      "mithilaSiteExt5": "Mithila Torana ki exterior site photo 5 — project ongoing",
-      "mithilaSiteExt6": "Mithila Torana ki exterior site photo 6 — project ongoing",
-      "mithilaSiteInt1": "Mithila Torana ki interior site photo 1 — project ongoing",
-      "mithilaSiteInt2": "Mithila Torana ki interior site photo 2 — project ongoing",
-      "mithilaSiteInt3": "Mithila Torana ki interior site photo 3 — project ongoing",
-      "mithilaSiteInt4": "Mithila Torana ki interior site photo 4 — project ongoing",
-      "mithilaPlan": "Mithila Torana ka floor plan drawing — client project drawing",
-      "mithilaElevation": "Mithila Torana ka elevation drawing — client project drawing",
-      "architectPortrait": "Ar. Anurag Aman ka portrait — Founder & Principal Architect"
+      "siteCaption": "Site photo — construction ka kaam jaari hai.",
+      "hero": "Aranya Courtyard House ki exterior photo.",
+      "aranyaExt1": "Aranya Courtyard House ki exterior photo.",
+      "aranyaExt2": "Aranya Courtyard House ki exterior photo.",
+      "aranyaExt3": "Aranya Courtyard House ki exterior photo.",
+      "aranyaExt4": "Aranya Courtyard House ki exterior photo.",
+      "aranyaExt5": "Aranya Courtyard House ki exterior photo.",
+      "aranyaInt1": "Aranya Courtyard House ki interior photo.",
+      "aranyaInt2": "Aranya Courtyard House ki interior photo.",
+      "aranyaInt3": "Aranya Courtyard House ki interior photo.",
+      "aranyaInt4": "Aranya Courtyard House ki interior photo.",
+      "aranyaInt5": "Aranya Courtyard House ki interior photo.",
+      "aranyaInt6": "Aranya Courtyard House ki interior photo.",
+      "aranyaInt7": "Aranya Courtyard House ki interior photo.",
+      "aranyaPlan": "Aranya Courtyard House ka floor plan.",
+      "meeraExt1": "Meera Mansion ki exterior photo.",
+      "meeraExt2": "Meera Mansion ki exterior photo.",
+      "meeraExt3": "Meera Mansion ki exterior photo.",
+      "meeraExt4": "Meera Mansion ki exterior photo.",
+      "meeraExt5": "Meera Mansion ki exterior photo.",
+      "meeraExt6": "Meera Mansion ki exterior photo.",
+      "meeraExt7": "Meera Mansion ki exterior photo.",
+      "meeraInt1": "Meera Mansion ki interior photo.",
+      "meeraInt2": "Meera Mansion ki interior photo.",
+      "meeraInt3": "Meera Mansion ki interior photo.",
+      "meeraInt4": "Meera Mansion ki interior photo.",
+      "meeraInt5": "Meera Mansion ki interior photo.",
+      "meeraSite1": "Meera Mansion ki site photo — construction ka kaam jaari hai.",
+      "meeraSite2": "Meera Mansion ki site photo — construction ka kaam jaari hai.",
+      "meeraSite3": "Meera Mansion ki site photo — construction ka kaam jaari hai.",
+      "meeraSite4": "Meera Mansion ki site photo — construction ka kaam jaari hai.",
+      "meeraSite5": "Meera Mansion ki site photo — construction ka kaam jaari hai.",
+      "meeraSite6": "Meera Mansion ki site photo — construction ka kaam jaari hai.",
+      "meeraSite7": "Meera Mansion ki site photo — construction ka kaam jaari hai.",
+      "meeraSite8": "Meera Mansion ki site photo — construction ka kaam jaari hai.",
+      "meeraSite9": "Meera Mansion ki site photo — construction ka kaam jaari hai.",
+      "meeraPlan": "Meera Mansion ka floor plan.",
+      "meeraElevation": "Meera Mansion ki elevation drawing.",
+      "meeraSection": "Meera Mansion ki section drawing.",
+      "meeraSitePlan": "Meera Mansion ka site plan.",
+      "mithilaExt1": "Mithila Torana ka exterior 3D visual.",
+      "mithilaExt2": "Mithila Torana ka exterior 3D visual.",
+      "mithilaExt3": "Mithila Torana ka exterior 3D visual.",
+      "mithilaExt4": "Mithila Torana ka exterior 3D visual.",
+      "mithilaExt5": "Mithila Torana ka exterior 3D visual.",
+      "mithilaExt6": "Mithila Torana ka exterior 3D visual.",
+      "mithilaInt1": "Mithila Torana ka interior 3D visual.",
+      "mithilaInt2": "Mithila Torana ka interior 3D visual.",
+      "mithilaInt3": "Mithila Torana ka interior 3D visual.",
+      "mithilaInt4": "Mithila Torana ka interior 3D visual.",
+      "mithilaInt5": "Mithila Torana ka interior 3D visual.",
+      "mithilaSiteExt1": "Mithila Torana ki site photo — construction ka kaam jaari hai.",
+      "mithilaSiteExt2": "Mithila Torana ki site photo — construction ka kaam jaari hai.",
+      "mithilaSiteExt3": "Mithila Torana ki site photo — construction ka kaam jaari hai.",
+      "mithilaSiteExt4": "Mithila Torana ki site photo — construction ka kaam jaari hai.",
+      "mithilaSiteExt5": "Mithila Torana ki site photo — construction ka kaam jaari hai.",
+      "mithilaSiteExt6": "Mithila Torana ki site photo — construction ka kaam jaari hai.",
+      "mithilaSiteInt1": "Mithila Torana ki site photo — construction ka kaam jaari hai.",
+      "mithilaSiteInt2": "Mithila Torana ki site photo — construction ka kaam jaari hai.",
+      "mithilaSiteInt3": "Mithila Torana ki site photo — construction ka kaam jaari hai.",
+      "mithilaSiteInt4": "Mithila Torana ki site photo — construction ka kaam jaari hai.",
+      "mithilaPlan": "Mithila Torana ka floor plan.",
+      "mithilaElevation": "Mithila Torana ki elevation drawing.",
+      "architectPortrait": "Ar. Anurag Aman ka portrait — Founder aur Principal Architect."
     }
   },
   "studio": {
     "meta": {
       "title": "Studio",
-      "description": "Kalakaar Design Studios — Ar. Anurag Aman ke led residential architecture, interiors aur design-to-execution practice, Darbhanga, Bihar."
+      "description": "Kalakaar Design Studios, Ar. Anurag Aman ka Darbhanga, Bihar based residential architecture aur interior design studio hai."
     },
     "intro": {
       "eyebrow": "Kalakaar Design Studios",
-      "title": "Logon ke rehne ke tareeke ke around bani architecture.",
-      "body": "Kalakaar Design Studios Darbhanga, Bihar based residential architecture aur interiors ki practice hai. Hum spaces ko pehli baatcheet se lekar final finish tak le jaate hain — aise homes jo household ke asli rehne ke tareeke ke hisaab se plan kiye jaate hain, site, material aur context mein grounded.",
-      "bodySecondary": "Hamara kaam new residences, interior design aur turnkey execution tak spread hai — teeno disciplines ek hi team ke saath, taaki jo draw hota hai wahi site par bane.",
+      "title": "Logon ke rehne ke tareeke ko dhyan mein rakhkar design ki gayi architecture.",
+      "body": "Kalakaar Design Studios, Darbhanga, Bihar mein based architecture aur interior design studio hai. Hum ghar ke project par pehli baatcheet aur planning se lekar final finish tak kaam karte hain. Har design mein family ki zarooraton, plot ki location aur materials ka dhyan rakha jaata hai.",
+      "bodySecondary": "Hum naye ghar, interior design aur turnkey projects par kaam karte hain. In teeno kaam mein ek hi team judi rehti hai, taaki construction ke dauran bhi design ka dhyan rakha ja sake.",
       "facts": {
         "practice": {
-          "label": "Based in",
+          "label": "Location",
           "value": "Ayachi Nagar, Darbhanga, Bihar"
         },
         "focus": {
-          "label": "Focus",
-          "value": "Residences · Interiors · Turnkey"
+          "label": "Hamara kaam",
+          "value": "Homes · Interiors · Turnkey projects"
         },
         "delivery": {
-          "label": "Delivery",
-          "value": "Design + execution"
+          "label": "Kaam ka tareeka",
+          "value": "Design aur construction"
         }
       },
       "imageCaption": "Aranya Courtyard House — Jhanjharpur, Madhubani"
     },
     "architect": {
-      "eyebrow": "The Architect",
+      "eyebrow": "Architect",
       "name": "Ar. Anurag Aman",
-      "role": "Founder & Principal Architect",
-      "bio": "Ar. Anurag Aman ne Kalakaar Design Studios ki foundation aesthetics-first approach ke saath rakhi — har space ek idea se shuru hota hai aur logon ke rehne ke hisaab se bani ek jagah par khatam hota hai.",
+      "role": "Founder aur Principal Architect",
+      "bio": "Ar. Anurag Aman ne achhe design aur practical planning ke approach ke saath Kalakaar Design Studios shuru kiya. Har space ko un logon ki zarooraton aur rehne ke tareeke ke hisaab se plan kiya jaata hai jo uska istemaal karenge.",
       "facts": {
         "education": {
           "label": "Education",
@@ -286,43 +286,43 @@
           "value": "Ayachi Nagar, Darbhanga, Bihar"
         },
         "practice": {
-          "label": "Practice",
+          "label": "Role",
           "value": "Kalakaar Design Studios ke Principal Architect"
         }
       },
-      "perspectiveLabel": "Design perspective",
-      "perspective": "Achhi architecture shaant hoti hai. Ye logon ke rehne se shuru hoti hai — unki routines, gatherings aur roshni ki zaroorat — aur plans, materials aur forms mein resolve hoti hai jo site se judi ho aur saalon tak kaam kare.",
+      "perspectiveLabel": "Design ka nazariya",
+      "perspective": "Achhi architecture ki shuruaat roz ki zindagi ko samajhne se hoti hai. Hum dekhte hain ki log ghar kaise use karte hain, saath waqt kaise bitate hain aur unhe natural light ki kitni zaroorat hai. Inhi baaton ko dhyan mein rakhkar layout, materials aur poora design taiyar kiya jaata hai.",
       "imageCaption": "Ar. Anurag Aman — Founder & Principal Architect"
     },
     "philosophy": {
       "eyebrow": "Design Philosophy",
-      "title": "Spaces logon, jagah aur material se banti hain.",
-      "body": "Hamara kaam un logon ki daily life par grounded hai jo us space mein rahenge. Har decision — darwaze ki position se lekar brick ki choice tak — is baat ke against weigh kiya jaata hai ki ghar kaise use hota hai, site se kaise judta hai, aur saalon mein kaise evolve karega.",
-      "bodySecondary": "Neeche diye themes studio ke current residential kaam mein dikhai dete hain.",
+      "title": "Achhi space banane mein logon, location aur materials — teeno ka dhyan rakha jaata hai.",
+      "body": "Hum space ka design un logon ki roz ki zarooraton ko dhyan mein rakhkar karte hain jo wahan rahenge. Darwaze ki jagah se lekar eenton ke selection tak, har decision mein ghar ka istemaal, uski location aur aage ke use ka dhyan rakha jaata hai.",
+      "bodySecondary": "Ye baatein hamare residential projects ke design ko guide karti hain.",
       "themes": {
         "people": {
-          "title": "Log aur space",
-          "text": "Rooms routines, gatherings aur shaant palon ke around plan kiye jaate hain."
+          "title": "Log aur unki spaces",
+          "text": "Hum rooms ko roz ke kaam, family ke saath waqt aur aaram ki zaroorat ke hisaab se plan karte hain."
         },
         "planning": {
-          "title": "Functional planning",
-          "text": "Har plan resolve karta hai ki ghar asal mein kaise use hota hai — floor by floor, room by room."
+          "title": "Practical planning",
+          "text": "Har room aur floor ko family ke istemaal ke hisaab se plan kiya jaata hai."
         },
         "material": {
-          "title": "Material expression",
-          "text": "Brick, earth, stone aur timber honesty ke liye choose kiye jaate hain — pairon ke neeche aur haath mein."
+          "title": "Materials",
+          "text": "Hum brick, stone, wood aur earth jaise materials ko unke look, feel aur use ke hisaab se chunte hain."
         },
         "context": {
-          "title": "Context",
-          "text": "Har design apni site, climate aur surroundings ke hisaab se hota hai — kisi template ke hisaab se nahi."
+          "title": "Location aur aas-paas ka mahaul",
+          "text": "Har design mein plot, local climate aur aas-paas ki buildings ka dhyan rakha jaata hai."
         },
         "aesthetics": {
-          "title": "Aesthetics",
-          "text": "Beauty proportion, roshni aur restraint se aati hai — sirf ornament ke liye nahi."
+          "title": "Look aur design",
+          "text": "Hum unnecessary decoration ke bajay achhe proportions, natural light aur balanced design par dhyan dete hain."
         },
         "longevity": {
-          "title": "Long-term use",
-          "text": "Spaces ko achhe tarike se age karna, adapt hona aur un families ki seva karni hai jo unmein rehte hain."
+          "title": "Lambe samay tak istemaal",
+          "text": "Hum chahte hain ki spaces aane wale saalon tak useful, comfortable aur zaroorat ke hisaab se badalne layak rahein."
         }
       },
       "figures": {
@@ -332,33 +332,33 @@
       "figNote": "Project drawings — client-supplied"
     },
     "process": {
-      "eyebrow": "Hum kaise kaam karte hain",
-      "title": "Idea se space tak.",
-      "description": "Ek typical Kalakaar project chhe stages se guzarta hai — har stage aapke saath share ki jaati hai, agli shuru hone se pehle.",
+      "eyebrow": "Hamara process",
+      "title": "Pehle idea se lekar taiyar space tak.",
+      "description": "Kalakaar ka project aam taur par chhe stages mein aage badhta hai. Har stage ke baare mein aapse baat karne ke baad hi hum agle kadam par jaate hain.",
       "stages": {
         "understanding": {
-          "title": "Requirements samajhna",
-          "text": "Har project ek baatcheet se shuru hota hai — aap kaise rehte hain, kaam karte hain aur jama hote hain — aur site aur uske context kya allow karte hain."
+          "title": "Aapki zarooraton ko samajhna",
+          "text": "Hum aapke lifestyle, zarooraton, plot aur budget expectations ke baare mein baat karke shuruaat karte hain."
         },
         "concept": {
-          "title": "Concept development",
-          "text": "Pehle ideas sketches aur discussion ke through shape leti hain, brief aur site ke against test ki jaati hain."
+          "title": "Idea ko develop karna",
+          "text": "Aapki zarooraton aur plot ko dhyan mein rakhkar hum initial ideas aur sketches taiyar karte hain."
         },
         "planning": {
           "title": "Architectural planning",
-          "text": "Plans, sections aur elevations design ko buildable proposal mein resolve karte hain."
+          "text": "Hum floor plans, sections aur elevations banate hain, jisse samajh aaye ki design kaise kaam karega."
         },
         "visualisation": {
-          "title": "Visualisation aur design development",
-          "text": "Renders aur detailed drawings aapko execution shuru hone se pehle space ko dekhne aur refine karne deti hain."
+          "title": "3D views aur design development",
+          "text": "3D views aur detailed drawings se aap construction shuru hone se pehle design ko samajh aur review kar sakte hain."
         },
         "execution": {
-          "title": "Execution coordination",
-          "text": "Design aur site execution ek hi studio dwara coordinate hoti hai — design intent project ke saath rehta hai."
+          "title": "Construction ka coordination",
+          "text": "Studio design aur site ke kaam ka coordination karta hai, taaki construction approved design ke hisaab se ho."
         },
         "handover": {
-          "title": "Project handover",
-          "text": "Finished space handover hoti hai — bas rehne ke liye taiyaar."
+          "title": "Handover",
+          "text": "Kaam poora hone ke baad taiyar space aapko handover kar di jaati hai."
         }
       },
       "stageCaptions": {
@@ -370,25 +370,25 @@
     },
     "execution": {
       "eyebrow": "Design + Execution",
-      "title": "Drawings jo site par bhi accountable rehti hain.",
-      "body": "Kalakaar design aur execution dono sambhalta hai, isliye jo team aapka space draw karti hai wahi use banati hai. Design decisions planning, visualisation aur site coordination tak carry hote hain — concept se handover tak ek hi point of contact.",
-      "note": "Har image apne medium ke hisaab se labelled hai. Visualisations design intent batati hain; wo completed buildings ki photographs nahi hain.",
+      "title": "Jo team aapka design banati hai, wahi construction ke dauran bhi judi rehti hai.",
+      "body": "Kalakaar design aur execution dono sambhalta hai. Jo team drawings taiyar karti hai, wahi site ke kaam ka coordination bhi karti hai. Isse poore project mein design se judi baatein clear rehti hain aur pehli baatcheet se handover tak aapka ek hi contact person hota hai.",
+      "note": "Har image par saaf label diya gaya hai. 3D visuals proposed design dikhate hain, taiyar building ki actual photos nahi hain.",
       "legend": {
         "archViz": {
           "label": "Architectural visualisation",
-          "text": "Proposed exterior ka 3D render — design intent, built photo nahi."
+          "text": "Proposed exterior design ka 3D view."
         },
         "intViz": {
           "label": "Interior visualisation",
-          "text": "Proposed interiors ka 3D render."
+          "text": "Proposed interior design ka 3D view."
         },
         "sitePhoto": {
           "label": "Site photograph",
-          "text": "Active project site ki documentary photography."
+          "text": "Ek aise project ki actual photo jahan abhi kaam chal raha hai."
         },
         "drawing": {
           "label": "Drawing",
-          "text": "Project documentation — plans, sections aur elevations."
+          "text": "Project ki drawings, jaise floor plans, sections aur elevations."
         }
       },
       "captions": {
@@ -400,11 +400,11 @@
     },
     "closing": {
       "eyebrow": "Kalakaar Design Studios",
-      "title": "Koi space dimag mein hai? Chaliye use zinda karein.",
-      "body": "Apne project ke baare mein batayein — naya ghar, interior, renovation — hum ise pehli baatcheet se lekar final finish tak le jaayenge.",
-      "ctaConsultation": "Consultation shuru karein",
-      "ctaContact": "Studio se contact karein",
-      "ctaWhatsApp": "WhatsApp par project discuss karein"
+      "title": "Koi nayi space plan kar rahe hain? Aaiye, apne idea par baat karte hain.",
+      "body": "Apne project ke baare mein batayein — naya ghar, interior design ya renovation. Hum milkar aage ke steps par baat karenge.",
+      "ctaConsultation": "Apne project par baat karein",
+      "ctaContact": "Studio se sampark karein",
+      "ctaWhatsApp": "WhatsApp par baat karein"
     }
   },
   "services": {
@@ -413,23 +413,23 @@
       "description": "Architecture, interior design, 3D visualisation, renovation, consultancy aur turnkey execution — Kalakaar Design Studios, Darbhanga ka ek connected approach."
     },
     "hero": {
-      "eyebrow": "Hum kya karte hain",
-      "title": "Soch samajhkar design. Poora execution.",
-      "body": "Kalakaar Design Studios architecture, interiors aur execution ko ek hi chhat ke neeche laata hai — aapki space ek hi connected team dwara plan, visualise aur build hoti hai, pehli baatcheet se lekar final finish tak.",
-      "bodySecondary": "Chhe disciplines, ek practice — yahan dikhaya gaya har project hamare current portfolio ka real client kaam hai.",
+      "eyebrow": "Hamari services",
+      "title": "Design aur construction — dono ka kaam ek saath.",
+      "body": "Kalakaar ek hi team ke through architecture, interior design aur construction services deta hai. Hum pehli baatcheet aur planning se lekar site par final kaam tak aapke saath rehte hain.",
+      "bodySecondary": "Yahan hamari chhe services ko current projects ke examples ke saath dikhaya gaya hai.",
       "imageCaption": "Meera Mansion — Darbhanga"
     },
     "flagship": {
-      "eyebrow": "Signature service",
-      "title": "Ek connected journey. Design se execution tak.",
-      "body": "Turnkey woh tareeka hai jisse Kalakaar sabse accha kaam karta hai: jo studio aapka space draw karta hai wahi use banata bhi hai. Design decisions planning, visualisation aur site execution ke through project ke saath rehte hain — kam handoffs, saaf accountability, aur ek aisa built result jo vision se milta hai.",
+      "eyebrow": "Hamari khaas service",
+      "title": "Design se construction tak ek hi team.",
+      "body": "Turnkey project mein ek hi studio design aur construction dono ka kaam sambhalta hai. Isse decisions clear rehte hain, coordination ki dikkat kam hoti hai aur site par kaam approved design ke hisaab se hota hai.",
       "points": {
-        "oneTeam": "Ek hi team aapka project concept se completion tak le jaati hai.",
-        "accountability": "Ek hi point of contact — na handoffs, na khoyi details.",
-        "coordination": "Design intent aur site execution poore time aligned rehte hain."
+        "oneTeam": "Ek hi team project ko design se completion tak sambhalti hai.",
+        "accountability": "Poore project ke dauran ek hi contact person.",
+        "coordination": "Design aur construction ka kaam aapas mein juda rehta hai."
       },
-      "ctaWhatsApp": "Turnkey project plan karein",
-      "projectsLink": "Selected work dekhein",
+      "ctaWhatsApp": "Turnkey project par baat karein",
+      "projectsLink": "Hamare projects dekhein",
       "captions": {
         "site1": "Site photo — Meera Mansion, project ongoing",
         "site2": "Site photo — Mithila Torana, project ongoing"
@@ -437,10 +437,10 @@
     },
     "architecture": {
       "index": "01",
-      "eyebrow": "Primary discipline",
-      "title": "Architecture — woh discipline jisse baaki sab kuch ugarta hai.",
-      "body": "Hum aise buildings design karte hain jo apni site se judi hon: household ke rehne ke tareeke ke around resolve kiye plans, roshni aur climate se shaped facades, aur itni clear documentation ki se build ho sake. Current kaam courtyard residences se lekar contemporary city homes tak hai.",
-      "bodySecondary": "Har project drawings se shuru hota hai — floor plans, elevations aur sections — ek deewar uthne se pehle.",
+      "eyebrow": "Architecture service",
+      "title": "Location aur wahan rehne wale logon ko dhyan mein rakhkar architecture design.",
+      "body": "Hum ghar ka design plot, local climate aur family ki zarooraton ko dhyan mein rakhkar karte hain. Ismein floor plans, elevations aur construction ke liye detailed drawings shamil hoti hain.",
+      "bodySecondary": "Construction shuru hone se pehle hum floor plans, elevations aur sections ke through design taiyar karte hain.",
       "captions": {
         "archViz": "Architectural visualisation — Mithila Torana",
         "aranyaExt": "Exterior view — Aranya Courtyard House",
@@ -452,9 +452,9 @@
     "interiors": {
       "index": "02",
       "eyebrow": "Primary discipline",
-      "title": "Rozmarra ki zindagi ke liye bane interiors.",
-      "body": "Interior design woh jagah hai jahan architecture roz ki routine se milti hai. Hum rooms ko us hisaab se plan karte hain jisme log asal mein rehte hain — roshni, material, proportion aur usability — taaki har surface apni jagah justify kare.",
-      "bodySecondary": "Yahan dikhaya gaya: teen current projects ke interiors — medium ke hisaab se labelled, photographs aur visualisations ek saath.",
+      "title": "Roz ke aaram aur istemaal ko dhyan mein rakhkar interiors.",
+      "body": "Hum interiors ko aapki roz ki routine ke hisaab se plan karte hain. Lighting, materials, rooms ka layout aur aasani se istemaal — in sabka dhyan rakha jaata hai.",
+      "bodySecondary": "Is section mein hamare current projects ke interior photos aur 3D visuals hain. Har image par saaf label diya gaya hai.",
       "captions": {
         "intViz": "Interior visualisation — Mithila Torana",
         "aranyaInt": "Interior view — Aranya Courtyard House",
@@ -464,21 +464,21 @@
     },
     "supporting": {
       "index": "03",
-      "eyebrow": "Supporting services",
-      "title": "Har stage ke liye specialist support.",
-      "body": "Poore architectural commissions ke alawa, studio project ki life ke specific moments ke liye focused services bhi deta hai.",
+      "eyebrow": "Doosri services",
+      "title": "Aapke project ki alag-alag zarooraton ke liye design support.",
+      "body": "Agar aapko complete architecture ya turnkey project ki zaroorat nahi hai, tab bhi aap kisi specific service ke liye studio se baat kar sakte hain.",
       "items": {
         "visualization": {
-          "name": "3D Visualization",
-          "description": "Photorealistic renders aur walkthroughs — banne se pehle space ko dekhein aur refine karein, exterior aur interior dono views project design se bane."
+          "name": "3D Visualisation",
+          "description": "3D views aur walkthroughs se aap construction se pehle proposed interior ya exterior ko samajh sakte hain."
         },
         "renovation": {
           "name": "Renovation",
-          "description": "Maujooda spaces ko unke structure, character aur yaadon ka respect karte hue dobara imagine karna — ek room se lekar poore ghar tak."
+          "description": "Kisi existing room ya ghar ko behtar banana, uski useful features aur original character ko banaye rakhte hue."
         },
         "consultancy": {
           "name": "Consultancy",
-          "description": "Design decisions, materials aur approvals par focused guidance — un clients ke liye jinhe poore commission ke bina architect ki nazar chahiye."
+          "description": "Apne project ke design, materials aur approvals ke baare mein guidance lein."
         }
       },
       "captions": {
@@ -489,11 +489,11 @@
     },
     "closing": {
       "eyebrow": "Kalakaar Design Studios",
-      "title": "Koi space dimag mein hai? Chaliye use zinda karein.",
-      "body": "Apne project ke baare mein batayein — naya ghar, interior refresh, renovation — hum ise pehli baatcheet se lekar final finish tak le jaayenge.",
-      "ctaConsultation": "Consultation shuru karein",
-      "ctaContact": "Studio se contact karein",
-      "ctaWhatsApp": "WhatsApp par project discuss karein"
+      "title": "Koi nayi space plan kar rahe hain? Aaiye, apne idea par baat karte hain.",
+      "body": "Apne naye ghar, interior design ya renovation project ke baare mein batayein. Hum aapki zarooraton aur aage ke steps par baat karenge.",
+      "ctaConsultation": "Apne project par baat karein",
+      "ctaContact": "Studio se sampark karein",
+      "ctaWhatsApp": "WhatsApp par baat karein"
     }
   },
   "consultation": {
@@ -502,111 +502,111 @@
       "description": "Kalakaar Design Studios, Darbhanga se apne architectural ya interior design project ke baare mein baatcheet shuru karein."
     },
     "hero": {
-      "eyebrow": "Chaliye baatcheet se shuru karein",
-      "title": "Har meaningful space ek idea se shuru hoti hai.",
-      "body": "Apne dimag mein jo space hai uske baare mein thoda batayein. Chahe aap naya ghar plan kar rahe hon, kisi interior ko rethink kar rahe hon, ya poore design-and-execution project ke baare mein soch rahe hon — hum samajhna chahte hain aap kya imagine kar rahe hain.",
+      "eyebrow": "Aapke project par baat karte hain",
+      "title": "Har achhi space ek idea se shuru hoti hai.",
+      "body": "Aapke dimag mein jo space hai, uske baare mein thoda batayein. Ho sakta hai aap naya ghar plan kar rahe hon, interior badalna chahte hon ya design aur construction dono ke liye ek team dhoondh rahe hon. Hum aapki zarooraton ko samajhna chahenge.",
       "imageCaption": "Aranya Courtyard House — Jhanjharpur, Madhubani"
     },
     "formSection": {
-      "eyebrow": "Baatcheet shuru karein",
+      "eyebrow": "Aapka project",
       "title": "Apne project ke baare mein batayein.",
-      "body": "Poora plan ready karne ki zaroorat nahi — aapke dimag mein jo hai uske kuch honest details shuru karne ke liye kaafi hain."
+      "body": "Humse baat karne ke liye poora plan ready hona zaroori nahi hai. Bas apne idea ke baare mein kuch details share karein."
     },
     "form": {
       "fields": {
         "name": {
-          "label": "Poora naam"
+          "label": "Aapka naam"
         },
         "phone": {
           "label": "Phone number",
-          "hint": "Hum ise sirf aapki enquiry ke baare mein contact karne ke liye use karenge."
+          "hint": "Hum is number ka use sirf aapki enquiry ke baare mein baat karne ke liye karenge."
         },
         "projectType": {
-          "label": "Project type",
+          "label": "Aapko kis tarah ke project mein help chahiye?",
           "placeholder": "Project type chunein"
         },
         "email": {
           "label": "Email address (optional)"
         },
         "location": {
-          "label": "Project location (optional)"
+          "label": "Project ki location (optional)"
         },
         "area": {
           "label": "Lagbhag area (optional)"
         },
         "stage": {
-          "label": "Project ka current stage (optional)",
-          "placeholder": "Stage chunein"
+          "label": "Aapka project abhi kis stage par hai? (optional)",
+          "placeholder": "Current stage chunein"
         },
         "message": {
-          "label": "Apne project ke baare mein (optional)",
-          "hint": "Site, style, must-haves — jo bhi humein samajhne mein madad kare."
+          "label": "Apne project ke baare mein aur batayein (optional)",
+          "hint": "Location, pasand ka style ya apni zaroori requirements share karein."
         }
       },
       "projectTypes": {
-        "new_residential": "Naya residential architecture",
+        "new_residential": "Naye ghar ka design",
         "interior": "Interior design",
-        "turnkey": "Turnkey project",
+        "turnkey": "Design aur construction dono",
         "renovation": "Renovation",
-        "visualization": "3D visualization",
-        "general": "General consultation",
+        "visualization": "3D design aur visuals",
+        "general": "General baatcheet",
         "other": "Kuch aur"
       },
       "stages": {
-        "exploring": "Idea explore kar rahe hain",
-        "planning": "Planning stage par hain",
-        "design_available": "Design pehle se available hai",
-        "construction": "Construction chal rahi hai",
-        "renovation": "Renovation chahiye",
-        "unsure": "Abhi sure nahi"
+        "exploring": "Abhi idea soch rahe hain",
+        "planning": "Project ki planning kar rahe hain",
+        "design_available": "Design pehle se taiyar hai",
+        "construction": "Construction shuru ho chuka hai",
+        "renovation": "Renovation plan kar rahe hain",
+        "unsure": "Abhi tay nahi kiya"
       },
       "submit": "Enquiry bhejein",
       "submitting": "Bhej rahe hain…",
       "retry": "Dobara try karein",
       "status": {
-        "connecting": "Studio se connect ho rahe hain — cold start par isme ek minute tak lag sakte hain…",
-        "database": "Bas thoda aur — studio ke records wake up ho rahe hain…",
-        "submitting": "Aapki enquiry bhej rahe hain…",
-        "retrying": "Connection mein dikkat — dobara try kar rahe hain…"
+        "connecting": "Studio se connect ho rahe hain. Server shuru hone mein thoda waqt lag sakta hai…",
+        "database": "Bas thoda aur waqt — studio ka system ready ho raha hai…",
+        "submitting": "Aapki enquiry bheji ja rahi hai…",
+        "retrying": "Connection mein dikkat aayi hai. Hum dobara try kar rahe hain…"
       },
-      "privacyNote": "Aapki details sirf studio ke saath share hoti hain aur sirf aapki enquiry ka jawab dene ke liye use hoti hain.",
+      "privacyNote": "Aapki details sirf studio ke saath share ki jaati hain, taaki woh aapki enquiry ka jawab de sakein.",
       "errors": {
-        "required": "Ye field zaroori hai.",
-        "nameShort": "Kripya apna poora naam daalein.",
-        "phoneInvalid": "Sahi phone number daalein.",
-        "emailInvalid": "Sahi email address daalein ya khali chhodein.",
-        "serverError": "Abhi aapki enquiry nahi bhej paaye. Kripya thodi der mein dobara try karein.",
+        "required": "Ye field bharna zaroori hai.",
+        "nameShort": "Kripya apna poora naam likhein.",
+        "phoneInvalid": "Kripya sahi phone number daalein.",
+        "emailInvalid": "Kripya sahi email address daalein ya is field ko khaali chhod dein.",
+        "serverError": "Aapki enquiry abhi nahi bhej paaye. Kripya thodi der baad dobara try karein.",
         "checkField": "Kripya is field ko check karein.",
-        "reviewFields": "Kuch details ko dobara dekhna hoga — kripya highlight kiye fields check karein.",
-        "reviewTitle": "Submit karne se pehle apni details check karein.",
-        "reviewBody": "Kuch zaroori fields khaali hain ya unme ghalat information hai. Kripya highlighted fields theek karein.",
-        "unavailable": "Hamara system confirm nahi kar paaya ki aapki request studio tak pahunchi. Kripya dobara try karein, ya humse directly contact karein — hum khushi se aapki madad karenge.",
-        "unavailableTitle": "Maaf kijiye — aapki enquiry confirm nahi ho paayi.",
+        "reviewFields": "Kuch details theek karni hain. Kripya highlighted fields check karein.",
+        "reviewTitle": "Kripya apni details check karein.",
+        "reviewBody": "Kuch zaroori details khaali hain ya sahi nahi hain. Kripya highlighted fields theek karein.",
+        "unavailable": "Hum confirm nahi kar paaye ki aapki request studio tak pahunchi hai ya nahi. Aap dobara try kar sakte hain ya seedhe studio se baat kar sakte hain.",
+        "unavailableTitle": "Maaf kijiye — hum aapki enquiry receive hone ki pushti nahi kar paaye.",
         "unavailableWhatsApp": "WhatsApp par message karein",
         "unavailablePhone": "{phone} par call karein"
       },
       "success": {
         "eyebrow": "Enquiry mil gayi",
-        "title": "Dhanyavaad — aapki enquiry studio ke paas hai.",
-        "body": "Humein aapki details mil gayi hain. Studio aapke requirements review karega aur aapke diye phone number par contact karega.",
+        "title": "Dhanyavaad — humein aapki enquiry mil gayi hai.",
+        "body": "Studio aapki details dekhega aur aapke diye gaye phone number par aapse baat karega.",
         "cta": "Projects dekhein"
       }
     },
     "next": {
-      "eyebrow": "Aage kya hoga",
-      "title": "Pehle hum samajhte hain. Phir possibilities ko shape dete hain.",
+      "eyebrow": "Iske baad kya hoga",
+      "title": "Pehle hum aapki zarooraton ko samjhenge. Phir aage ke steps par baat karenge.",
       "points": {
         "requirements": {
-          "title": "Aapke requirements",
-          "text": "Hum aapki share ki gayi space, location aur broad requirements ko samajhte hain."
+          "title": "Aapki zarooraton ko samajhna",
+          "text": "Aap apni space, location aur zarooraton ke baare mein jo details share karenge, hum unhe samjhenge."
         },
         "discussion": {
-          "title": "Initial discussion",
-          "text": "Project ke direction ko samajhne ke liye studio ke saath discussion hoti hai."
+          "title": "Pehli baatcheet",
+          "text": "Hum aapse project ke baare mein baat karenge, taaki aapki zarooraton aur aage ke plan ko samajh sakein."
         },
         "nextSteps": {
-          "title": "Agle kadam",
-          "text": "Aapke project ke requirements ke hisaab se aage ka sahi raasta discuss kiya jaata hai."
+          "title": "Aage ka plan",
+          "text": "Aapke project aur zarooraton ke hisaab se hum aage ka plan discuss karenge."
         }
       }
     },
@@ -614,19 +614,19 @@
       "eyebrow": "Studio",
       "name": "Ar. Anurag Aman",
       "role": "Principal Architect",
-      "body": "Kalakaar Design Studios Darbhanga based residential architecture aur interiors ki practice hai. Enquiries seedhe studio dwara handle hoti hain — apne space ke baare mein batayein, hum aage badhenge.",
+      "body": "Kalakaar Design Studios, Darbhanga ka architecture aur interior design studio hai. Aapki enquiry seedhe studio tak pahunchti hai. Apne project ke baare mein batayein, hum aapko aage ka raasta samjhayenge.",
       "basedInLabel": "Based in",
       "basedIn": "Ayachi Nagar, Darbhanga, Bihar – 846003",
       "imageCaption": "Ar. Anurag Aman — Founder & Principal Architect",
-      "ctaStudio": "Studio ke baare mein aur"
+      "ctaStudio": "Studio ke baare mein aur jaanein"
     },
     "closing": {
       "eyebrow": "Kalakaar Design Studios",
-      "title": "Koi space dimag mein hai? Chaliye use zinda karein.",
-      "body": "Pehle dekhna pasand karenge? Services ya selected work browse karein — ya jab ready hon WhatsApp par baat karein.",
-      "ctaServices": "Services par wapas",
+      "title": "Koi nayi space plan kar rahe hain? Aaiye, apne idea par baat karte hain.",
+      "body": "Pehle hamara kaam dekhna chahte hain? Hamari services aur projects dekhein. Jab chahein WhatsApp par baat kar sakte hain.",
+      "ctaServices": "Services dekhein",
       "ctaProjects": "Projects dekhein",
-      "ctaWhatsApp": "WhatsApp par project discuss karein"
+      "ctaWhatsApp": "WhatsApp par baat karein"
     }
   },
   "contact": {
@@ -636,64 +636,64 @@
     },
     "hero": {
       "eyebrow": "Contact",
-      "title": "Ar. Anurag (Kalakaar) se baatcheet shuru karein.",
-      "body": "Chahe aap naya ghar plan kar rahe hon, kisi interior ko rethink kar rahe hon, ya poore design-and-execution project ke baare mein soch rahe hon — hum aapki baat sunna chahte hain.",
+      "title": "Kalakaar Design Studios se baat karein.",
+      "body": "Naya ghar plan kar rahe hain, interior badalna chahte hain ya design aur construction dono karwana chahte hain? Humein apne idea ke baare mein batayein.",
       "imageCaption": "Ar. Anurag Aman — Founder & Principal Architect"
     },
     "channels": {
-      "eyebrow": "Studio se judein",
-      "title": "Shuru karne ke do tareeke.",
-      "body": "Studio design se chhota hai — aapka message unhi logon tak pahunchta hai jo aapke project par asal mein kaam karenge.",
+      "eyebrow": "Humse baat karein",
+      "title": "Aap humse kis tarah baat karna chahenge?",
+      "body": "Aapka message seedhe studio ki team tak pahunchta hai. Team aapse aapke project ke baare mein baat karegi.",
       "whatsapp": {
         "label": "WhatsApp",
         "title": "WhatsApp par baat karein",
-        "body": "Pehla khayal, site ki photo ya koi rough idea share karne ka sabse jaldi tareeka.",
-        "note": "WhatsApp contact activate ho raha hai — studio ka business number confirm hone tak ye button demo hai.",
+        "body": "Apna pehla idea, site ki photo ya project ki basic details humare saath share karein.",
+        "note": "Neeche diye gaye button se aap studio ko WhatsApp kar sakte hain.",
         "cta": "WhatsApp par baat karein"
       },
       "phone": {
         "label": "Phone",
-        "body": "Apne project ke baare mein baat karne ke liye seedha studio ko call karein.",
+        "body": "Apne project par seedhe baat karne ke liye studio ko call karein.",
         "cta": "Studio ko call karein"
       }
     },
     "location": {
       "eyebrow": "Location",
-      "title": "Darbhanga based. Poore India mein clients ke saath kaam.",
+      "title": "Darbhanga mein based, poore India mein projects.",
       "place": "Darbhanga, Bihar, India",
-      "body": "Kalakaar Design Studios Darbhanga mein rooted hai aur poore India mein residential projects leta hai — site visits aur consultations har project ke hisaab se arrange kiye jaate hain.",
+      "body": "Kalakaar Design Studios Darbhanga mein based hai aur poore India mein residential projects par kaam karta hai. Site visits aur consultations project ki zaroorat ke hisaab se plan ki jaati hain.",
       "studioLabel": "Studio",
       "studioAddress": "Ayachi Nagar, Darbhanga, Bihar – 846003"
     },
     "enquiry": {
       "eyebrow": "Project enquiry",
-      "title": "Naya ghar plan kar rahe hain ya existing space ko rethink?",
-      "body": "Apne project ke baare mein thoda batayein — hamari consultation page aapke requirements samajhne ke liye zaroori details le jaata hai.",
-      "cta": "Apna project discuss karein"
+      "title": "Naya ghar plan kar rahe hain ya apni existing space ko behtar banana chahte hain?",
+      "body": "Hamare consultation form mein apne project ki kuch details share karein. Isse humein aapki zarooraton ko samajhne mein madad milegi.",
+      "cta": "Apne project ke baare mein batayein"
     },
     "closing": {
       "eyebrow": "Kalakaar Design Studios",
-      "title": "Acche spaces acche conversations se shuru hote hain.",
-      "body": "Consultation se shuru karein, ya pehle kaam dekhein — dono tarah se, baatcheet hi shuruaat hai.",
-      "ctaConsultation": "Consultation shuru karein",
+      "title": "Har achhe project ki shuruaat ek baatcheet se hoti hai.",
+      "body": "Aap consultation se shuruaat kar sakte hain ya pehle hamare projects dekh sakte hain. Jab aap ready hon, humse baat karein.",
+      "ctaConsultation": "Apne project par baat karein",
       "ctaProjects": "Projects dekhein"
     }
   },
   "notFound": {
     "title": "Page nahi mila",
-    "body": "Aapka dhundha hua page exist nahi karta ya kahin move ho gaya hai.",
-    "home": "Home par wapas jayein"
+    "body": "Aap jo page dekhna chahte hain, ho sakta hai woh move ho gaya ho ya ab available na ho.",
+    "home": "Home page par jaayein"
   },
   "placeholder": {
-    "title": "Jaldi aa raha hai",
-    "body": "Ye section abhi ban raha hai. Studio ke approval ke baad content add hoga."
+    "title": "Jald aa raha hai",
+    "body": "Is section par abhi kaam chal raha hai. Studio ki approval ke baad yahan content add kiya jayega."
   },
   "footer": {
-    "tagline": "Kalpana se gauri jaane wali spaces.",
-    "explore": "Explore",
-    "visit": "Visit",
+    "tagline": "Aapke ideas se bani khoobsurat spaces.",
+    "explore": "Dekhein",
+    "visit": "Humse milne aayein",
     "location": "Darbhanga, Bihar",
-    "serving": "Poore India mein clients ki seva.",
+    "serving": "Poore India mein clients ke saath kaam.",
     "rights": "All rights reserved.",
     "languageLabel": "Bhasha"
   },
@@ -703,38 +703,38 @@
   },
   "projects": {
     "index": {
-      "eyebrow": "Selected Work",
-      "title": "Zameen, material aur yaadon se bani residences.",
-      "description": "Teen current residential projects ko paas se dekhein — har ek apni site, material aur context mein rooted.",
-      "categoryLabel": "Category",
+      "eyebrow": "Hamare projects",
+      "title": "Aise ghar jo apni location aur wahan rehne wale logon ke hisaab se design kiye gaye hain.",
+      "description": "Hamare teen current residential projects dekhein. Har project ka apna design, materials aur aas-paas ke mahaul se connection hai.",
+      "categoryLabel": "Project type",
       "locationLabel": "Location",
-      "viewProject": "Case study dekhein"
+      "viewProject": "Project dekhein"
     },
     "detail": {
       "sections": {
-        "concept": "Design narrative",
-        "exterior": "Exterior architecture",
-        "exteriorEyebrow": "Facade aur massing",
-        "interior": "Interior spaces",
-        "interiorEyebrow": "Interior",
-        "site": "Site documentation",
-        "siteEyebrow": "Site par",
-        "siteNote": "Project site ki photographs — construction ongoing hai; is page ke baaki visuals design-stage material hain.",
-        "drawings": "Architectural drawings",
-        "drawingsEyebrow": "Documentation"
+        "concept": "Design ke baare mein",
+        "exterior": "Exterior design",
+        "exteriorEyebrow": "Building ka design aur façade",
+        "interior": "Interior design",
+        "interiorEyebrow": "Ghar ke andar",
+        "site": "Site par kaam",
+        "siteEyebrow": "Construction site",
+        "siteNote": "Ye project site ki actual photos hain, jahan abhi construction ka kaam chal raha hai. Is page ki baaki images proposed design dikhati hain.",
+        "drawings": "Project drawings",
+        "drawingsEyebrow": "Plans aur details"
       },
-      "featuresTitle": "Main khaasiyatain",
-      "materialsTitle": "Material palette",
-      "drawingsNote": "Selected project drawings — kisi bhi sheet par click karke badi view mein dekhein.",
+      "featuresTitle": "Khaas features",
+      "materialsTitle": "Istemaal kiye gaye materials",
+      "drawingsNote": "Kisi drawing ko bade size mein dekhne ke liye us par click karein.",
       "viewDrawing": "Drawing ko full size mein dekhein",
       "closeDrawing": "Band karein",
       "projectNav": "Aur projects",
       "previous": "Pichhla project",
       "next": "Agla project",
       "closingEyebrow": "Kalakaar Design Studios",
-      "closingTitle": "Koi space dimag mein hai? Chaliye use zinda karein.",
-      "closingBody": "Pehli sketch se final finish tak — apne project ke baare mein batayein, hum aage badhenge.",
-      "closingCta": "Apna project discuss karein",
+      "closingTitle": "Aisi hi space plan kar rahe hain? Aaiye, apne project par baat karte hain.",
+      "closingBody": "Pehli sketch se lekar taiyar space tak — apne idea ke baare mein humein batayein.",
+      "closingCta": "Apne project par baat karein",
       "locationLabel": "Location",
       "statusLabel": "Status",
       "areaLabel": "Area"
@@ -745,19 +745,19 @@
       "location": "Jhanjharpur, Madhubani, Bihar",
       "status": "Design phase",
       "area": "4,437 sq ft built-up · 26,366 sq ft site",
-      "description": "Mango grove ke beech conceive kiya gaya nature-centric farmhouse — courtyard-led planning, curved walls aur porous forms jo built space aur landscape ke beech ki seema ko dissolve karte hain.",
-      "concept": "Aranya Courtyard House ek low-impact retreat hai jo mango grove ki ekmatra clearing mein plan kiya gaya hai — har ped ko preserve karte hue. Courtyard-led layout, curved walls aur porous architectural elements indoor aur outdoor spaces ke beech seamless relationship banate hain, jo landscaped gardens, shaded walkways aur central pool mein khulte hain. Regional building traditions — exposed brick, terracotta filler slab, Rohtak dome, rammed earth aur lime plaster — ko contemporary, climate-responsive forms mein express kiya gaya hai, jo natural light aur cross-ventilation se shaped hain.",
+      "description": "Ek farmhouse jo pehle se maujood mango grove ke beech design kiya gaya hai. Ismein central courtyard, curved walls aur garden ke saath khula connection rakha gaya hai.",
+      "concept": "Aranya Courtyard House ko pehle se maujood mango grove ki ek khaali jagah mein plan kiya gaya hai, taaki pedon ko bachaya ja sake. Ghar ka layout central courtyard ke around rakha gaya hai. Curved walls aur khuli spaces ghar ke andar ko gardens se jodti hain. Shaded walkways aur central pool is connection ko aur behtar banate hain. Design mein local materials aur techniques ka use hua hai, jaise exposed brick, terracotta filler slab, Rohtak dome, rammed earth aur lime plaster. Natural light aur cross-ventilation ka bhi khaas dhyan rakha gaya hai.",
       "features": [
-        "Existing mango grove ka preservation",
-        "Courtyard-led spatial planning",
-        "Exposed brickwork aur terracotta filler slab",
-        "Traditional Rohtak dome construction",
-        "Natural finishes ke saath rammed earth walls",
-        "Connecting walkway bridge ke saath central swimming pool",
-        "Landscaped gardens aur meandering pathways",
-        "Seamless indoor–outdoor living"
+        "Pehle se maujood mango trees ko bachaya gaya",
+        "Central courtyard ke around layout",
+        "Exposed brick aur terracotta filler slab",
+        "Traditional Rohtak dome",
+        "Natural finish wali rammed earth walls",
+        "Central swimming pool aur us tak jaane wala walkway",
+        "Gardens aur ghoomte hue pathways",
+        "Ghar ke andar aur bahar ki spaces ke beech khula connection"
       ],
-      "materials": "Exposed brickwork, terracotta filler slab, Rohtak brick dome, rammed earth walls, lime aur mud plaster, natural stone flooring, timber aur glass."
+      "materials": "Exposed brick, terracotta filler slab, Rohtak brick dome, rammed earth walls, lime aur mud plaster, natural stone flooring, timber aur glass."
     },
     "meera": {
       "name": "Meera Mansion",
@@ -765,16 +765,16 @@
       "location": "Darbhanga, Bihar",
       "status": "Ongoing",
       "area": "4,500 sq ft built-up",
-      "description": "Modern architectural expression aur natural material character ka balance banane wali contemporary Darbhanga residence — solid aur void, geometry aur filtered light ka study.",
-      "concept": "Meera Mansion solid aur void, geometric forms, texture aur natural light ke interplay ko explore karti hai. Sculptural circular windows se suni prominent brick façade, double-height spaces aur vertically connected staircase floors ke across openness aur spatial continuity banate hain. Cross-ventilation, landscaped balconies aur seamless indoor–outdoor relationship daily living ko shape karti hai, jabki exposed materials ka restrained palette residence ko timeless, distinctive identity deta hai.",
+      "description": "Darbhanga ka ek modern ghar, jahan contemporary design ke saath natural materials, sochi-samjhi planning aur natural light ka dhyan rakha gaya hai.",
+      "concept": "Meera Mansion ka design geometric shapes, brick textures aur natural light par based hai. Brick façade par teen circular windows hain. Double-height spaces aur connected staircase ghar ke alag-alag floors ko khula aur connected feel dete hain. Cross-ventilation aur landscaped balconies ghar ke andar aur bahar ke connection ko behtar banate hain. Exposed materials ghar ko simple aur alag pehchaan dete hain.",
       "features": [
-        "Teen vertically aligned circular windows",
-        "Prominent brick masonry façade",
-        "Double-height connections ke saath sculptural staircase",
-        "Landscaped balconies aur contemporary entrance",
-        "Cross-ventilation aur indoor–outdoor continuity"
+        "Ek ke neeche ek lage teen circular windows",
+        "Brick façade",
+        "Double-height spaces ko jodti hui staircase",
+        "Landscaped balconies aur modern entrance",
+        "Cross-ventilation aur indoor-outdoor connection"
       ],
-      "materials": "Terracotta tiles, clay jaali, exposed brick masonry, board-formed concrete finish, glass aur natural wood."
+      "materials": "Terracotta tiles, clay jaali, exposed brick, board-formed concrete finish, glass aur natural wood."
     },
     "mithila": {
       "name": "Mithila Torana",
@@ -782,17 +782,17 @@
       "location": "Darbhanga, Bihar",
       "status": "Ongoing",
       "area": "5,000 sq ft built-up",
-      "description": "Mithila tradition ke arched gateways — torana — mein rooted contemporary residence, clean geometry, textured brick aur solid-void play ke saath.",
-      "concept": "Mithila Torana Mithila region ke traditional arched vocabulary ko clean geometric volumes, textured brick surfaces aur solid-void play ke through reinterpret karta hai. Arched openings, curved edges aur layered terraces residence ko distinctive identity dete hain aur natural light, ventilation aur indoor–outdoor connectivity ko enhance karte hain. Exposed brickwork minimalist white surfaces se milti hai; integrated planters, landscaped balconies aur rooftop pergola nature ko daily living mein laate hain.",
+      "description": "Mithila ke traditional arch-shaped gateways se inspired ek modern ghar, jismein clean shapes, textured brick aur khuli aur band spaces ka balance hai.",
+      "concept": "Mithila Torana ka design Mithila region ke traditional arches se inspired hai. Ismein simple geometric forms, textured brick aur khuli aur band spaces ka balance rakha gaya hai. Arched openings, curved edges aur layered terraces ghar ko alag pehchaan dete hain aur natural light aur ventilation mein madad karte hain. Exposed brick ke saath white surfaces ka use kiya gaya hai. Planters, landscaped balconies aur rooftop pergola se greenery ko daily living ka hissa banaya gaya hai.",
       "features": [
         "Traditional Mithila architecture se inspired arched openings",
-        "Curved, exposed-brick façade elements",
-        "Minimalist white volumes ke saath brickwork ka contrast",
-        "Projecting aur recessed forms ka layered façade",
-        "Integrated planters aur landscaped terraces",
-        "Elevated outdoor space ke roop mein rooftop pergola"
+        "Curved exposed-brick façade",
+        "Brickwork aur white surfaces ka contrast",
+        "Aage aur peeche bane sections wala layered façade",
+        "Built-in planters aur landscaped terraces",
+        "Outdoor use ke liye rooftop pergola"
       ],
-      "materials": "Classind terracotta tiles, textured off-white plaster, natural stone, glass, MS aur aluminium sections, wood-finish accents aur integrated landscaping."
+      "materials": "Terracotta tiles, textured off-white plaster, natural stone, glass, mild steel aur aluminium sections, wood-finish details aur landscaping."
     }
   }
 }

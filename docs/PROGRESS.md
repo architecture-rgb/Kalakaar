@@ -2,6 +2,46 @@
 
 ## Completed tasks
 
+### Language refinement — approved copy applied to en + hi messages
+
+- Applied the owner-approved writing direction to
+  `web/src/messages/en.json` and `hi.json`: ~300 explicit key updates
+  per locale plus all `home.media.*` alt texts/captions rewritten to the
+  approved short patterns (photograph / site photograph / 3D visual /
+  drawing distinctions preserved) and `projects.*.features` arrays
+  rewritten per approved wording.
+- Service names normalised to the approved set: Architecture, Interior
+  Design, Turnkey Projects, 3D Visualisation, Renovation, Consultancy
+  (was "Turnkey Solutions" / "3D Visualization").
+- WhatsApp demo copy replaced with live-contact wording per §11
+  (`whatsapp.demoNote`, `contact.channels.whatsapp.note`); Hinglish
+  WhatsApp templates rewritten gender-neutrally from the studio's
+  perspective.
+- Keys, JSON structure, arrays/order, `{name}`/`{phone}` interpolation
+  and en/hi parity (518 = 518) preserved — verified programmatically.
+  Factual fields (names, locations, statuses, areas, captions,
+  qualifications) unchanged. No code, layout or config touched.
+- Verified: both JSON files parse, `npm run lint` clean, `npm run build`
+  clean (all routes prerender).
+
+### Content extraction for language review (uncommitted — awaiting review)
+
+- Created `docs/CONTENT-EXTRACTION.md`: every user-facing string in
+  `web/src/messages/en.json` and `hi.json` extracted verbatim — 518 leaf
+  strings per locale, perfect key parity (verified programmatically).
+  Organized by page/section with unique IDs (`EN-…`/`HI-…`), exact text,
+  source file and translation key for each.
+- Section C documents 14 hardcoded/non-i18n strings: honeypot "Website"
+  label, "Demo" WhatsApp badge, locale-switcher "Language"/"EN"/"हिं",
+  header home aria-label, wordmark text, phone number, footer copyright
+  composition, disabled process-reveal `mediaKind` output, arrow glyphs.
+- Section D records coverage, dynamically composed strings, unused keys
+  (`site.architect`, `footer.languageLabel`, `language.*`,
+  `home.process.*`, `home.media.disclosure`, `placeholder.*`, dormant
+  `whatsapp.demoNote`), and duplicated copy across closing sections.
+- Extraction only — no copy, code, layout or translation files were
+  modified. Uncommitted page/image work left untouched. Not committed.
+
 ### Step 13 — wider responsive layout + subtle motion system (commit `93e982e`)
 
 - **Layout**: shared `Container` widened from `max-w-6xl` (1152px) to
