@@ -2,7 +2,7 @@
 
 ## Completed tasks
 
-### Step 13 — wider responsive layout + subtle motion system (commit `ac1ba33`)
+### Step 13 — wider responsive layout + subtle motion system (commit `93e982e`)
 
 - **Layout**: shared `Container` widened from `max-w-6xl` (1152px) to
   `max-w-[110rem]` with fluid gutters `px-[clamp(1.25rem,4vw,5rem)]`.
