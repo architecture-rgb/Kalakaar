@@ -62,6 +62,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={htmlLang}
+      data-scroll-behavior="smooth"
       className={`${cormorant.variable} ${manrope.variable} ${devanagari.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-paper font-sans text-charcoal">

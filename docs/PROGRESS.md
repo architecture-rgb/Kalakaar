@@ -2,6 +2,43 @@
 
 ## Completed tasks
 
+### Step 2 — Design system and global shell
+
+- Tokens: brand palette + `accent-ink` (#8A4630, 5.6:1 on paper) added to
+  `globals.css` `@theme`; terracotta/stone/olive documented as
+  decorative-only for small text (WCAG). Focus-visible ring, selection
+  colour, reduced-motion-safe smooth scroll (`data-scroll-behavior`).
+- Typography: Cormorant Garamond (display) + Manrope (UI) + Noto Sans
+  Devanagari via `next/font`; `font-display`/`font-sans` theme fonts.
+- i18n: all nav/header/footer/button/WhatsApp/a11y strings moved to
+  `messages/en.json` + `hi.json`; new keys for Services and Consultation;
+  Hinglish stays Roman script, `lang="hi-Latn"` preserved.
+- Header: client component, sticky, compacts 64→56px after 24px scroll
+  (height transition, no layout shift); 6 nav items; active-link accent
+  rule; locale switcher now visible at all widths; WhatsApp CTA hidden on
+  mobile (present in overlay instead).
+- MobileNav: full-screen dialog overlay at <1024px — Escape closes,
+  focus moves to close button on open and back to trigger on close,
+  body scroll locked, `aria-expanded`/`aria-controls`/`aria-modal`,
+  numbered display links, locale switcher + WhatsApp CTA inside.
+  Remounted per route (`key={pathname}`) so links close it.
+- Footer: charcoal editorial band — wordmark, tagline, Explore nav,
+  Visit block (Darbhanga, Bihar · serving across India), WhatsApp CTA,
+  copyright with dynamic year via `io()`+Suspense, Devanagari name.
+  No email, no Instagram (unverified), no invented address/services.
+- New routes `/services`, `/consultation` (placeholder pages) for nav
+  consistency.
+- Components: `ui/container`, `ui/button` (+`button-classes`),
+  `ui/section-heading`, `wordmark` (single replaceable wordmark),
+  `whatsapp-button` (config-driven; demo badge state when
+  `NEXT_PUBLIC_WHATSAPP_NUMBER` unset — no fake wa.me link).
+- No new dependencies (GSAP deferred — CSS covers shell interactions).
+- Verification: `tsc --noEmit` clean, `eslint` clean, `next build` OK
+  (21 routes). Browser-verified at 360/768/1440 on `/en`+`/hi`: no
+  horizontal overflow, locale switch preserves route, menu opens/closes
+  with correct aria + focus return, scroll-compact header works,
+  `:focus-visible` 2px charcoal outline confirmed, 0 console errors.
+
 ### PostgreSQL local configuration fix (commit `d94564d`)
 
 - Diagnosed: system cluster (PG 18, :5432) online but inaccessible — peer

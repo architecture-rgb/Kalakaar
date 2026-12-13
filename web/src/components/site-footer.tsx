@@ -1,27 +1,85 @@
 import { Suspense } from "react";
 import { io } from "next/cache";
 import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/config/site";
+import { Container } from "./ui/container";
+import { Wordmark } from "./wordmark";
+import { WhatsAppButton } from "./whatsapp-button";
 
 async function CopyrightYear() {
   await io();
   return <>{new Date().getFullYear()}</>;
 }
 
+const exploreLinks = [
+  { key: "home", href: "/" },
+  { key: "projects", href: "/projects" },
+  { key: "studio", href: "/studio" },
+  { key: "services", href: "/services" },
+  { key: "consultation", href: "/consultation" },
+  { key: "contact", href: "/contact" },
+] as const;
+
 export async function SiteFooter() {
-  const t = await getTranslations("footer");
+  const t = await getTranslations("navigation");
+  const tFooter = await getTranslations("footer");
+  const tSite = await getTranslations("site");
 
   return (
-    <footer className="border-t border-charcoal/15 bg-paper">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-5 py-8 text-sm text-charcoal/70 md:flex-row md:items-center md:justify-between md:px-8">
-        <p>
-          © <Suspense fallback={null}>
-            <CopyrightYear />
-          </Suspense>{" "}
-          {siteConfig.name} · {siteConfig.architect.name}
-        </p>
-        <p>{t("rights")}</p>
-      </div>
+    <footer className="bg-charcoal text-paper">
+      <Container className="py-16 md:py-20">
+        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div className="flex flex-col gap-5">
+            <Wordmark dark />
+            <p className="max-w-sm font-display text-2xl font-medium leading-snug text-paper/90">
+              {tFooter("tagline")}
+            </p>
+            <div className="pt-2">
+              <WhatsAppButton variant="inverse" />
+            </div>
+          </div>
+
+          <nav aria-label={tFooter("explore")}>
+            <h2 className="mb-4 text-xs font-medium uppercase tracking-[0.25em] text-paper/60">
+              {tFooter("explore")}
+            </h2>
+            <ul className="flex flex-col gap-2.5">
+              {exploreLinks.map((item) => (
+                <li key={item.key}>
+                  <Link
+                    href={item.href}
+                    className="text-sm text-paper/80 transition-colors hover:text-paper"
+                  >
+                    {t(item.key)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <h2 className="mb-4 text-xs font-medium uppercase tracking-[0.25em] text-paper/60">
+              {tFooter("visit")}
+            </h2>
+            <address className="flex flex-col gap-1 text-sm not-italic text-paper/80">
+              <span>{siteConfig.architect.name}</span>
+              <span>{tFooter("location")}</span>
+              <span className="text-paper/60">{tFooter("serving")}</span>
+            </address>
+          </div>
+        </div>
+
+        <div className="mt-14 flex flex-col gap-2 border-t border-paper/15 pt-6 text-xs text-paper/60 sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © <Suspense fallback={null}>
+              <CopyrightYear />
+            </Suspense>{" "}
+            {siteConfig.name} · {siteConfig.architect.name} — {tFooter("rights")}
+          </p>
+          <p>{tSite("nameHi")}</p>
+        </div>
+      </Container>
     </footer>
   );
 }

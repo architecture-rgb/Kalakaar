@@ -1,14 +1,23 @@
 @import "tailwindcss";
 
 @theme {
+  /* Brand palette — docs/BLUEPRINT.md §4 */
   --color-paper: #ede5d8;
   --color-charcoal: #343630;
   --color-terracotta: #a75d43;
   --color-stone: #a49a83;
   --color-olive: #68705c;
 
+  /* Accessible accent for small text on paper (terracotta itself is
+     3.9:1 on paper — fails WCAG AA for body-size text). */
+  --color-accent-ink: #8a4630;
+
+  /* Type */
   --font-display: var(--font-cormorant), "Noto Sans Devanagari", serif;
   --font-sans: var(--font-manrope), "Noto Sans Devanagari", sans-serif;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body {
@@ -16,7 +25,20 @@ body {
   color: var(--color-charcoal);
 }
 
+::selection {
+  background: var(--color-charcoal);
+  color: var(--color-paper);
+}
+
+/* Visible focus indicator — WCAG 2.2 AA, never removed */
 :focus-visible {
   outline: 2px solid var(--color-charcoal);
-  outline-offset: 2px;
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }

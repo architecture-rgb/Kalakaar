@@ -1,0 +1,46 @@
+import type { ReactNode } from "react";
+
+/** Editorial section heading: small caps eyebrow + display title. */
+export function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  align = "left",
+  dark = false,
+}: {
+  eyebrow?: string;
+  title: ReactNode;
+  description?: ReactNode;
+  align?: "left" | "center";
+  dark?: boolean;
+}) {
+  return (
+    <div className={align === "center" ? "text-center" : ""}>
+      {eyebrow && (
+        <p
+          className={`mb-3 text-xs font-medium uppercase tracking-[0.25em] ${
+            dark ? "text-paper/70" : "text-charcoal/60"
+          }`}
+        >
+          {eyebrow}
+        </p>
+      )}
+      <h2
+        className={`font-display text-4xl font-medium leading-tight tracking-tight md:text-5xl ${
+          dark ? "text-paper" : "text-charcoal"
+        }`}
+      >
+        {title}
+      </h2>
+      {description && (
+        <p
+          className={`mt-4 max-w-xl text-base leading-relaxed ${
+            align === "center" ? "mx-auto" : ""
+          } ${dark ? "text-paper/75" : "text-charcoal/70"}`}
+        >
+          {description}
+        </p>
+      )}
+    </div>
+  );
+}

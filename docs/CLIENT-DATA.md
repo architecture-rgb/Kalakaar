@@ -8,6 +8,9 @@ Nothing here may be presented as real on the public site.
 | Item | Status | Where |
 |---|---|---|
 | Studio legal name / tagline approval | pending | `web/src/messages/*.json` (`site.name`, `site.tagline`) |
+| Official logo files | **missing** — temporary typographic wordmark in `web/src/components/wordmark.tsx`, replace there only | `web/src/components/wordmark.tsx` |
+| Confirmed services list | missing — footer links to `/services` only, no invented service names | `web/src/messages/*.json`, footer |
+| Instagram handle | not provided — intentionally absent until verified | footer |
 | Architect name "Ar. Anurag Aman" | given in brief, confirm | `web/src/config/site.ts`, messages |
 | COA registration number | **missing — do not invent** | `web/src/config/site.ts` → `coaRegistration: null` |
 | Studio address / city | missing | not yet in config |

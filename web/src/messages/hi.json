@@ -3,13 +3,25 @@
     "name": "Kalakaar Design Studios",
     "nameHi": "कलाकार डिज़ाइन स्टूडियोज़",
     "architect": "Ar. Anurag Aman",
-    "tagline": "Jaggah, yaadon aur craft se bani architecture."
+    "tagline": "Kalpana se gauri jaane wali spaces."
   },
   "navigation": {
     "home": "Home",
     "projects": "Projects",
     "studio": "Studio",
+    "services": "Services",
+    "consultation": "Consultation",
     "contact": "Contact"
+  },
+  "header": {
+    "openMenu": "Menu kholein",
+    "closeMenu": "Menu band karein",
+    "primaryNav": "Primary",
+    "mobileNav": "Menu"
+  },
+  "whatsapp": {
+    "cta": "WhatsApp par baat karein",
+    "demoNote": "Demo — WhatsApp number jald aa raha hai"
   },
   "home": {
     "heading": "Kalakaar Design Studios",
@@ -22,6 +34,11 @@
     "body": "Ye section abhi ban raha hai. Studio ke approval ke baad content add hoga."
   },
   "footer": {
+    "tagline": "Kalpana se gauri jaane wali spaces.",
+    "explore": "Explore",
+    "visit": "Visit",
+    "location": "Darbhanga, Bihar",
+    "serving": "Poore India mein clients ki seva.",
     "rights": "All rights reserved.",
     "languageLabel": "Bhasha"
   },

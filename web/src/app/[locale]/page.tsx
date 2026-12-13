@@ -1,9 +1,10 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
 import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { siteConfig } from "@/config/site";
+import { Container } from "@/components/ui/container";
+import { ButtonLink } from "@/components/ui/button";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 
 export default async function HomePage({
   params,
@@ -19,8 +20,8 @@ export default async function HomePage({
   const tSite = await getTranslations("site");
 
   return (
-    <section className="mx-auto flex max-w-6xl flex-col gap-10 px-5 py-16 md:px-8 md:py-24">
-      <p className="text-sm font-medium uppercase tracking-[0.2em] text-charcoal/60">
+    <Container className="flex flex-col gap-10 py-16 md:py-28">
+      <p className="text-xs font-medium uppercase tracking-[0.25em] text-charcoal/60">
         {tSite("architect")}
       </p>
       <h1 className="max-w-3xl font-display text-5xl font-medium leading-[1.05] tracking-tight md:text-7xl">
@@ -29,25 +30,13 @@ export default async function HomePage({
       <p className="max-w-xl text-lg leading-relaxed text-charcoal/75">
         {t("subheading")}
       </p>
-      <div className="flex flex-wrap gap-4">
-        <Link
-          href="/projects"
-          className="rounded-full bg-charcoal px-6 py-3 text-sm font-medium text-paper transition-colors hover:bg-charcoal/85"
-        >
-          {t("ctaProjects")}
-        </Link>
-        <Link
-          href="/contact"
-          className="rounded-full border border-charcoal/30 px-6 py-3 text-sm font-medium text-charcoal transition-colors hover:border-charcoal"
-        >
+      <div className="flex flex-wrap items-center gap-4">
+        <ButtonLink href="/projects">{t("ctaProjects")}</ButtonLink>
+        <ButtonLink href="/contact" variant="secondary">
           {t("ctaContact")}
-        </Link>
+        </ButtonLink>
+        <WhatsAppButton variant="secondary" />
       </div>
-      {siteConfig.contact.whatsappNumber && (
-        <p className="text-sm text-charcoal/60">
-          WhatsApp: {siteConfig.contact.whatsappNumber}
-        </p>
-      )}
-    </section>
+    </Container>
   );
 }

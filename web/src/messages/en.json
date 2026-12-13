@@ -3,13 +3,25 @@
     "name": "Kalakaar Design Studios",
     "nameHi": "कलाकार डिज़ाइन स्टूडियोज़",
     "architect": "Ar. Anurag Aman",
-    "tagline": "Architecture shaped by place, memory and craft."
+    "tagline": "Spaces shaped by imagination."
   },
   "navigation": {
     "home": "Home",
     "projects": "Projects",
     "studio": "Studio",
+    "services": "Services",
+    "consultation": "Consultation",
     "contact": "Contact"
+  },
+  "header": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "primaryNav": "Primary",
+    "mobileNav": "Menu"
+  },
+  "whatsapp": {
+    "cta": "Chat on WhatsApp",
+    "demoNote": "Demo — WhatsApp number coming soon"
   },
   "home": {
     "heading": "Kalakaar Design Studios",
@@ -22,6 +34,11 @@
     "body": "This section is under construction. Content will be added once approved by the studio."
   },
   "footer": {
+    "tagline": "Spaces shaped by imagination.",
+    "explore": "Explore",
+    "visit": "Visit",
+    "location": "Darbhanga, Bihar",
+    "serving": "Serving clients across India.",
     "rights": "All rights reserved.",
     "languageLabel": "Language"
   },
