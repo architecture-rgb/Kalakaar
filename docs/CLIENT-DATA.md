@@ -14,7 +14,7 @@ Nothing here may be presented as real on the public site.
 | Architect name "Ar. Anurag Aman" | given in brief, confirm | `web/src/config/site.ts`, messages |
 | COA registration number | **missing — do not invent** | `web/src/config/site.ts` → `coaRegistration: null` |
 | Studio address / city | **partial** — "Ayachi Nagar, Darbhanga, Bihar 846003" per `ANURAG AMAN_PERSONAL INFO.pdf`; published on `/studio` intro + architect facts; footer still shows only "Darbhanga, Bihar" | `web/src/messages/*.json` (`studio.intro.facts`, `studio.architect.facts`), footer |
-| WhatsApp business number | **candidate** — PDF lists phone +91 82391 46691; confirm it is WhatsApp-enabled AND a dedicated business line before setting `NEXT_PUBLIC_WHATSAPP_NUMBER` (site still shows demo state; the personal number must not be assumed). Going live also needs Meta Business verification for the provider layer — click-to-chat needs none of that | `NEXT_PUBLIC_WHATSAPP_NUMBER` env; header CTA + `/contact` channel hidden until set |
+| WhatsApp business number | **confirmed** — client approved +91 82391 46691 as the primary business WhatsApp; configured as `NEXT_PUBLIC_WHATSAPP_NUMBER=918239146691` in local `web/.env` (gitignored). Secondary number 8949400575 is NOT used. Meta Business verification still required only for outbound messaging (click-to-chat needs none) | `NEXT_PUBLIC_WHATSAPP_NUMBER` env; CTAs now render real `wa.me` links when set, demo badge when empty |
 | Studio phone +91 82391 46691 | **published** on `/contact` as `tel:` link (from `ANURAG AMAN_PERSONAL INFO.pdf`) | `web/src/config/site.ts` `contact.phone` |
 | WhatsApp prefilled message | missing | `NEXT_PUBLIC_WHATSAPP_MESSAGE` env |
 | Email | intentionally absent (no email contact anywhere) | — |
@@ -118,10 +118,11 @@ Everything else supplied is now published as optimised derivatives.
   materials text adapted from the project PDFs — please review wording).
 - Whether `IMG-20241225-WA0037.jpg` should be used anywhere (currently
   excluded as unverified).
-- WhatsApp number still unset → CTAs show demo badge. When confirmed:
-  set `NEXT_PUBLIC_WHATSAPP_NUMBER` (digits only, country code). The
-  click-tracking endpoint and provider mock are already live; outbound
-  messaging additionally requires Meta Business verification — see
+- WhatsApp number confirmed and set locally → CTAs render real `wa.me`
+  links with localized contextual messages; click events persist via
+  `POST /api/v1/whatsapp/clicks/`. Demo badge still renders whenever the
+  env var is empty/unset (verified). Outbound messaging additionally
+  requires Meta Business verification — see
   `docs/BACKEND-ARCHITECTURE-REPORT.md` §12.
 - `assets/` (144 MB) is untracked; decide whether originals belong in
   git or a separate asset store.

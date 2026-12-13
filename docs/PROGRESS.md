@@ -2,6 +2,33 @@
 
 ## Completed tasks
 
+### Step 12 — confirmed WhatsApp number configuration (commit pending — see git log)
+
+- Client confirmed primary business WhatsApp `+91 82391 46691`
+  (international `918239146691`); secondary `8949400575` not used.
+- `web/.env` created (gitignored) with
+  `NEXT_PUBLIC_WHATSAPP_NUMBER=918239146691` +
+  `NEXT_PUBLIC_API_URL=http://localhost:8000/api/v1`.
+  `web/.env.example` updated: placeholder `9198XXXXXXXX` kept, comment
+  notes the real value lives only in local `.env`.
+- No code changes needed — `WhatsAppButton` was already env-driven;
+  all contextual/localized messages, tracking and demo fallback
+  preserved as built in Step 11.
+- Verification: `npm run lint` clean, `npx tsc --noEmit` clean,
+  `npm run build` OK. Playwright on production builds:
+  - Real number: 5 `wa.me/918239146691` links on `/en`, 0 demo badges;
+    `/hi` project page shows Hinglish project message under
+    `lang="hi-Latn"`; click opened real WhatsApp share URL.
+  - Tracking: click on `/services` turnkey CTA persisted
+    (`/services | en | service | turnkey`) via
+    `POST /api/v1/whatsapp/clicks/`; verification row deleted after.
+  - API-unavailable: click still opened wa.me (tracking non-blocking).
+  - Demo fallback: build with `NEXT_PUBLIC_WHATSAPP_NUMBER=` empty →
+    0 wa.me links, 5 demo badges.
+  - 0 console errors; no horizontal overflow at 360/375/768/1440.
+- Docs: `docs/CLIENT-DATA.md` updated (number confirmed; production
+  deploy must set the env var); this entry.
+
 ### Step 11 — WhatsApp provider + click tracking (commit `84e51b5`)
 
 - Backend `apps/whatsapp/`: `WhatsAppClick` model (UUID, created_at,
