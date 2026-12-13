@@ -2,6 +2,20 @@
 
 ## Completed tasks
 
+### PostgreSQL local configuration fix
+
+- Diagnosed: system cluster (PG 18, :5432) online but inaccessible — peer
+  auth for `sumit` fails (no such role), no `.pgpass`, sudo needs password.
+- Created user-local PG 18.7 cluster at `~/pgdata-kalaka` (port 5433,
+  socket in /tmp), role `kalakaar` + db `kalakaar`, `CREATEDB` granted for
+  the test database. No existing database touched or dropped.
+- `api/.env` created (gitignored, chmod 600) with real `DATABASE_URL`;
+  `api/.env.example` updated with correct format/port notes.
+- README gained reproducible setup for both system-cluster and user-local
+  paths; PROGRESS updated with real verification output.
+- Verified: `check`, `test` (6 OK), `migrate --check`, `showmigrations`,
+  live `/api/v1/health/` → `"database": "ok"`, `/api/v1/projects/` 200.
+
 ### Step 1 — Foundation (commit `875a613`)
 
 - Inspected repo: Next.js 16.5.1 + Tailwind 4 scaffold in `web/`, Django 5.2.20
@@ -51,10 +65,16 @@
   `npm run build` — success; `/en` and `/hi` prerendered (Partial Prerender).
 - `api`: `manage.py check` — 0 issues. `manage.py test` — 6 tests OK
   (run with `DATABASE_URL=sqlite:///db.sqlite3`; test DB is in-memory sqlite).
-- PostgreSQL: server is running (cluster 18, port 5432) but no credentials
-  available to this session — peer auth fails for user `sumit`, no `.pgpass`,
-  no sudo. **PostgreSQL connectivity NOT yet verified.** Needs a role/db
-  created by someone with postgres access; see README.
+- PostgreSQL: the system cluster (v18, port 5432) is running but has no
+  accessible credentials (peer auth, no `.pgpass`, no passwordless sudo).
+  A **user-local PostgreSQL 18.7 cluster** was therefore created at
+  `~/pgdata-kalaka` on port **5433** (data outside the repo), with role
+  `kalakaar` (CREATEDB for tests) and database `kalakaar`. `api/.env`
+  (gitignored) holds the real `DATABASE_URL`; `api/.env.example` documents
+  the format. Verified against real Postgres: `manage.py check` clean,
+  `migrate` applied 19 migrations, `migrate --check` OK,
+  `showmigrations` all `[X]`, `manage.py test` 6/6 OK, health endpoint
+  reports `"database": "ok"`.
 - Browser verification (Playwright MCP, dev servers on :3000/:8000):
   - `/` → 307 → `/en`; `/en` and `/hi` return 200, `<html lang>` is `en` /
     `hi-Latn` respectively.
@@ -67,14 +87,17 @@
 
 ## Known issues
 
-- PostgreSQL role/database not yet created (auth blocker above).
+- System PostgreSQL cluster (port 5432) remains inaccessible without the
+  postgres password; dev uses the user-local cluster on 5433 instead.
+  If the system cluster is preferred later, create the role/db per README.
 - `assets/` and `assets-raw/` are empty — awaiting client files.
 - No seed data; `/projects` etc. are placeholders by design.
 
 ## Pending work
 
-- Create Postgres role + `kalakaar` database, set real `DATABASE_URL`, run
-  `migrate`, verify `/api/v1/health/` against Postgres.
+- ~~Create Postgres role + `kalakaar` database~~ done via user-local
+  cluster on port 5433; optionally migrate to system cluster if credentials
+  become available.
 - Browser pass at 360/768/1440px for `/en` and `/hi` (console errors, nav).
 - Later steps per BLUEPRINT §9: homepage sections, project detail, WhatsApp
   provider + click logging, consultation flow, media pipeline, GSAP pass.

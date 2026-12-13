@@ -47,23 +47,54 @@ cp .env.example .env        # then edit .env
 
 ### PostgreSQL
 
-Create a role and database (run as a postgres superuser):
+Two supported local setups. **The system cluster is preferred** if you have
+sudo/postgres access; otherwise a user-local cluster works without sudo
+(currently set up on this machine — see "User-local cluster" below).
+
+#### Option 1 — system cluster (needs sudo)
 
 ```bash
 sudo -u postgres psql
 ```
 
 ```sql
-CREATE USER kalakaar WITH PASSWORD 'choose-a-strong-password';
+CREATE USER kalakaar WITH PASSWORD 'choose-a-strong-password' CREATEDB;
 CREATE DATABASE kalakaar OWNER kalakaar;
 ```
 
-Then in `api/.env` set:
+Then in `api/.env` set `DATABASE_URL` (port `5432` for the system cluster):
 
 ```
 DATABASE_URL=postgresql://kalakaar:choose-a-strong-password@localhost:5432/kalakaar
 DJANGO_SECRET_KEY=<long-random-string>
 ```
+
+#### Option 2 — user-local cluster (no sudo, already running here)
+
+A throwaway PostgreSQL 18 cluster lives at `~/pgdata-kalaka`, listening on
+port **5433** with data outside the repo. It was created with:
+
+```bash
+export PATH=/usr/lib/postgresql/18/bin:$PATH
+initdb -D ~/pgdata-kalaka -U postgres \
+  --auth-local=trust --auth-host=scram-sha-256 --pwfile=<pwfile>
+pg_ctl -D ~/pgdata-kalaka -l ~/pgdata-kalaka.log \
+  -o "-p 5433 -c unix_socket_directories=/tmp" start
+createuser -h /tmp -p 5433 -U postgres kalakaar
+createdb  -h /tmp -p 5433 -U postgres -O kalakaar kalakaar
+psql -h /tmp -p 5433 -U postgres -c "ALTER USER kalakaar PASSWORD '<pw>'; ALTER USER kalakaar CREATEDB;"
+```
+
+(`CREATEDB` lets `manage.py test` create its test database.)
+
+Start/stop it again with:
+
+```bash
+pg_ctl -D ~/pgdata-kalaka -l ~/pgdata-kalaka.log -o "-p 5433 -c unix_socket_directories=/tmp" start
+pg_ctl -D ~/pgdata-kalaka stop
+```
+
+`api/.env` already contains the matching `DATABASE_URL` (gitignored).
 
 (Alternatively set `POSTGRES_DB`/`POSTGRES_USER`/`POSTGRES_PASSWORD`/
 `POSTGRES_HOST`/`POSTGRES_PORT` and leave `DATABASE_URL` empty.)
