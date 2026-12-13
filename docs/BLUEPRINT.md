@@ -1,0 +1,129 @@
+# Kalakaar Design Studios — Product Blueprint
+
+Source of truth for the Kalakaar website. Real commercial website for architect
+**Ar. Anurag Aman**. This document captures the product requirements; it does
+not replace client-supplied content, which lives in `docs/CLIENT-DATA.md`.
+
+## 1. Product summary
+
+A bilingual (English + Hinglish) marketing site for an architecture studio,
+with a Django REST API backend for content managed through Django admin.
+Primary conversion action: WhatsApp contact. No email contact anywhere.
+
+## 2. Applications
+
+- `web/` — Next.js (App Router, TypeScript strict, Tailwind CSS 4, next-intl).
+- `api/` — Django 5.2 LTS + Django REST Framework, PostgreSQL.
+- `assets/` — optimised/replacement-ready website assets.
+- `assets-raw/` — immutable client originals. Never edit.
+
+## 3. Locales and language
+
+- Locales: `en` (English), `hi` (Hinglish).
+- Hinglish is written in **Roman script**; the `hi` locale renders with
+  `lang="hi-Latn"`.
+- Every user-facing string lives in `web/src/messages/en.json` and `hi.json`.
+- Locale-aware routing: `/en/...`, `/hi/...`, default locale `en`.
+
+## 4. Design system
+
+- Colour tokens: paper `#EDE5D8`, charcoal `#343630`, terracotta `#A75D43`,
+  stone `#A49A83`, olive `#68705C`.
+- Body text is charcoal on paper, or paper on charcoal. Terracotta, stone and
+  olive **fail WCAG 4.5:1 for small text** on these backgrounds — decorative
+  use only.
+- Type: Cormorant Garamond (display), Manrope (UI), Noto Sans Devanagari
+  (fallback), loaded via `next/font`.
+- Editorial asymmetric layouts, large imagery. No identical card grids, no
+  decorative gradients.
+- One orchestrated motion moment per page. No scroll hijacking, no intro
+  loader. Honour `prefers-reduced-motion`.
+- GSAP for scroll sequences; CSS for simple transitions.
+- WCAG 2.2 AA: keyboard access and visible focus.
+
+## 5. Content integrity (non-negotiable)
+
+- Never invent COA registration, awards, testimonials, client names,
+  locations, budgets, timelines, statistics or execution claims. Omit the
+  field instead.
+- Other missing data: obviously fake placeholders allowed only in
+  seed/config files and must be listed in `docs/CLIENT-DATA.md`.
+- Every image has `media_kind` (`photo | render | sketch | drawing`), alt text
+  in both `en` and `hi`, and a `source`.
+- Renders are never presented as built work. AI concept images must show:
+  *"AI-generated conceptual visualization — not a completed Kalakaar project."*
+- No email contact option anywhere on the site.
+
+## 6. Contact
+
+- WhatsApp number comes from configuration (`NEXT_PUBLIC_WHATSAPP_NUMBER`).
+- Messaging goes through a provider interface with a mock implementation.
+  No unofficial WhatsApp automation.
+- A WhatsApp click is logged as a click — never as an enquiry.
+- A consultation stays "Requested" until the studio confirms it.
+
+## 7. Backend
+
+- Django 5.2 LTS, Django REST Framework, PostgreSQL.
+- Versioned API namespace: `/api/v1/`.
+- `GET /api/v1/health/` health endpoint.
+- Django admin for content management.
+- Public APIs return published content only.
+- Validate on the server; rate-limit public POSTs; authenticate admin
+  endpoints.
+- Secrets in `.env` (gitignored); `.env.example` kept current.
+
+## 8. API data contract (v1)
+
+TypeScript mirror: `web/src/types/api.ts`.
+DRF serializers: `api/apps/content/serializers.py`.
+
+### LocalizedText
+
+```json
+{ "en": "string", "hi": "string (Hinglish, Roman script)" }
+```
+
+Both keys required and non-empty. `location` on Project is optional/nullable.
+
+### MediaAsset
+
+| Field | Type | Notes |
+|---|---|---|
+| id | uuid string | |
+| url | string | absolute URL |
+| media_kind | `photo \| render \| sketch \| drawing` | renders never shown as built work |
+| alt | LocalizedText | required en+hi |
+| source | string | provenance |
+| is_ai_generated | boolean | AI assets get the disclaimer label |
+| usage_rights | string | e.g. pending approval |
+
+### Project
+
+| Field | Type | Notes |
+|---|---|---|
+| id | uuid string | |
+| slug | string | URL lookup key |
+| title | LocalizedText | |
+| summary | LocalizedText | |
+| content_type | string | e.g. residential — taxonomy pending client |
+| category | string | free-form until client confirms |
+| project_status | `concept \| in_progress \| completed \| on_hold` | |
+| kalakaar_role | `concept_design \| design_development \| execution \| consultation` | |
+| location | LocalizedText \| null | optional |
+| featured | boolean | |
+| cover_image | MediaAsset \| null | nested, read-only |
+| gallery | MediaAsset[] | nested, read-only |
+| publication_status | `draft \| published \| archived` | public API returns `published` only |
+
+List endpoints use DRF page-number pagination:
+`{ count, next, previous, results }`.
+
+## 9. Roadmap (foundation → full site)
+
+Foundation (this task): app shells, i18n routing, design tokens, API contract,
+health endpoint, docs.
+
+Later steps (not in scope now): homepage sections per blueprint, project
+detail pages, consultation request flow, WhatsApp provider + click logging,
+media pipeline into `assets/`, GSAP motion pass, SEO metadata.

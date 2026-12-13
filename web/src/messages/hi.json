@@ -1,0 +1,32 @@
+{
+  "site": {
+    "name": "Kalakaar Design Studios",
+    "nameHi": "कलाकार डिज़ाइन स्टूडियोज़",
+    "architect": "Ar. Anurag Aman",
+    "tagline": "Jaggah, yaadon aur craft se bani architecture."
+  },
+  "navigation": {
+    "home": "Home",
+    "projects": "Projects",
+    "studio": "Studio",
+    "contact": "Contact"
+  },
+  "home": {
+    "heading": "Kalakaar Design Studios",
+    "subheading": "Ar. Anurag Aman ke studio ke liye ek placeholder homepage. Poora content client approval ke baad add hoga.",
+    "ctaProjects": "Projects dekhein",
+    "ctaContact": "Baat shuru karein"
+  },
+  "placeholder": {
+    "title": "Jaldi aa raha hai",
+    "body": "Ye section abhi ban raha hai. Studio ke approval ke baad content add hoga."
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "languageLabel": "Bhasha"
+  },
+  "language": {
+    "en": "English",
+    "hi": "Hinglish"
+  }
+}

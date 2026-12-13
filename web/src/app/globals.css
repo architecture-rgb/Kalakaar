@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #ede5d8;
+  --color-charcoal: #343630;
+  --color-terracotta: #a75d43;
+  --color-stone: #a49a83;
+  --color-olive: #68705c;
+
+  --font-display: var(--font-cormorant), "Noto Sans Devanagari", serif;
+  --font-sans: var(--font-manrope), "Noto Sans Devanagari", sans-serif;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-charcoal);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-charcoal);
+  outline-offset: 2px;
+}

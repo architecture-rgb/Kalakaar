@@ -1,0 +1,32 @@
+{
+  "site": {
+    "name": "Kalakaar Design Studios",
+    "nameHi": "कलाकार डिज़ाइन स्टूडियोज़",
+    "architect": "Ar. Anurag Aman",
+    "tagline": "Architecture shaped by place, memory and craft."
+  },
+  "navigation": {
+    "home": "Home",
+    "projects": "Projects",
+    "studio": "Studio",
+    "contact": "Contact"
+  },
+  "home": {
+    "heading": "Kalakaar Design Studios",
+    "subheading": "A placeholder homepage for the studio of Ar. Anurag Aman. Full content is pending client approval.",
+    "ctaProjects": "View projects",
+    "ctaContact": "Start a conversation"
+  },
+  "placeholder": {
+    "title": "Coming soon",
+    "body": "This section is under construction. Content will be added once approved by the studio."
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "languageLabel": "Language"
+  },
+  "language": {
+    "en": "English",
+    "hi": "Hinglish"
+  }
+}
