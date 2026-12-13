@@ -61,10 +61,10 @@ Jhanjharpur, Madhubani — courtyard residence per project PDF; built-up
 
 | Web file | Source file | media_kind | Used in |
 |---|---|---|---|
-| `projects/aranya-courtyard/aranya-exterior-01.jpg` | `ARANYA COURTYARD_EXTERIOR 2.jpeg` | photo | Hero + Selected Work |
-| `projects/aranya-courtyard/aranya-exterior-02.jpg` | `ARANYA COURTYARD_EXTERIOR 3.jpeg` | photo | Selected Work |
-| `projects/aranya-courtyard/aranya-interior-01.jpg` | `ARANYA COURTYARD_INTERIOR 2.jpeg` | photo | Interiors |
-| `projects/aranya-courtyard/aranya-interior-02.jpg` | `ARANYA COURTYARD_INTERIOR 4.jpeg` | photo | Interiors |
+| `projects/aranya-courtyard/exterior-01.jpg` | `ARANYA COURTYARD_EXTERIOR 2.jpeg` | photo | Hero + Selected Work |
+| `projects/aranya-courtyard/exterior-02.jpg` | `ARANYA COURTYARD_EXTERIOR 3.jpeg` | photo | Selected Work |
+| `projects/aranya-courtyard/interior-01.jpg` | `ARANYA COURTYARD_INTERIOR 2.jpeg` | photo | Interiors |
+| `projects/aranya-courtyard/interior-02.jpg` | `ARANYA COURTYARD_INTERIOR 4.jpeg` | photo | Interiors |
 | `projects/aranya-courtyard/floor-plan.png` | `FLOOR PLAN.pdf` (rasterised) | drawing | Philosophy |
 
 **Meera Mansion** (`assets/MEERA MANSION/`; ~4,500 sqft per PDF;
@@ -72,22 +72,22 @@ status ongoing/design phase):
 
 | Web file | Source file | media_kind | Used in |
 |---|---|---|---|
-| `projects/meera-mansion/meera-exterior-01.jpg` | `MEERA MANSION_EXTERIOR1.jpg` | photo | Selected Work |
-| `projects/meera-mansion/meera-exterior-02.jpg` | `MEERA MANSION_EXTERIOR2.jpg` | photo | Selected Work |
-| `projects/meera-mansion/meera-interior-01.jpg` | `MEERA MANSION_INTERIOR1.jpg` | photo | Interiors |
-| `projects/meera-mansion/meera-interior-02.jpg` | `MEERA MANSION_INTERIOR4.jpg` | photo | Interiors |
-| `projects/meera-mansion/meera-site-01..04.jpg` | `MEERA MANSION_SITE PIC1/3/5/7/8.jpg` (4 of 5 selected) | photo | Design-to-Execution, Philosophy |
+| `projects/meera-mansion/exterior-01.jpg` | `MEERA MANSION_EXTERIOR1.jpg` | photo | Selected Work |
+| `projects/meera-mansion/exterior-02.jpg` | `MEERA MANSION_EXTERIOR2.jpg` | photo | Selected Work |
+| `projects/meera-mansion/interior-01.jpg` | `MEERA MANSION_INTERIOR1.jpg` | photo | Interiors |
+| `projects/meera-mansion/interior-02.jpg` | `MEERA MANSION_INTERIOR4.jpg` | photo | Interiors |
+| `projects/meera-mansion/site-01..04.jpg` | `MEERA MANSION_SITE PIC1/3/5/7/8.jpg` (4 of 5 selected) | photo | Design-to-Execution, Philosophy |
 
 **Mithila Torana** (`assets/MITHILA TORANA/`; ~5,000 sqft per PDF;
 status ongoing/design phase):
 
 | Web file | Source file | media_kind | Used in |
 |---|---|---|---|
-| `projects/mithila-torana/mithila-exterior-01.jpg` | `MITHILA TORANA_EXT RENDER1.jpg` | render → "Architectural Visualisation" | Selected Work |
-| `projects/mithila-torana/mithila-exterior-02.jpg` | `MITHILA TORANA_EXT RENDER5.jpg` | render | Selected Work |
-| `projects/mithila-torana/mithila-interior-01.jpg` | `MITHILA TORANA_INT RENDER4.jpg` | render → "Interior Visualisation" | Interiors |
-| `projects/mithila-torana/mithila-interior-02.jpg` | `MITHILA TORANA_INT RENDER5.jpg` | render | Interiors |
-| `projects/mithila-torana/mithila-site-01..04.jpg` | `MITHILA TORANA_SITE EXT 1/2/4`, `SITE INT 1/3` | photo | Design-to-Execution |
+| `projects/mithila-torana/exterior-01.jpg` | `MITHILA TORANA_EXT RENDER1.jpg` | render → "Architectural Visualisation" | Selected Work |
+| `projects/mithila-torana/exterior-02.jpg` | `MITHILA TORANA_EXT RENDER5.jpg` | render | Selected Work |
+| `projects/mithila-torana/interior-01.jpg` | `MITHILA TORANA_INT RENDER4.jpg` | render → "Interior Visualisation" | Interiors |
+| `projects/mithila-torana/interior-02.jpg` | `MITHILA TORANA_INT RENDER5.jpg` | render | Interiors |
+| `projects/mithila-torana/site-01..04.jpg` | `MITHILA TORANA_SITE EXT 1/2/4`, `SITE INT 1/3` | photo | Design-to-Execution |
 | `projects/mithila-torana/floor-plan.png` | project PDF (rasterised) | drawing | available |
 
 **Studio**: `studio/anurag-aman.jpg` ← `ANURAG AMAN_PROFILE.jpeg`
