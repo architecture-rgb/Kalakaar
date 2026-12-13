@@ -11,19 +11,15 @@ import {
 import { buttonClasses } from "@/components/ui/button-classes";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { submitEnquiry, type SubmitPhase } from "@/lib/submission";
+import {
+  ENQUIRY_FIELD_ORDER,
+  validateEnquiry,
+  type EnquiryValues,
+} from "@/lib/enquiry-validation";
 
 type Status = "idle" | "working" | "success" | "error";
 
-type Values = {
-  name: string;
-  phone: string;
-  email: string;
-  project_type: string;
-  project_location: string;
-  project_area: string;
-  project_stage: string;
-  message: string;
-};
+type Values = EnquiryValues;
 
 const EMPTY: Values = {
   name: "",
@@ -35,9 +31,6 @@ const EMPTY: Values = {
   project_stage: "",
   message: "",
 };
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_RE = /^[+()\-.\s\d]{7,20}$/;
 
 const inputClasses =
   "w-full border border-charcoal/25 bg-transparent px-4 py-3 text-base text-charcoal placeholder:text-charcoal/40 transition-colors duration-200 focus:border-charcoal focus:outline-none";
@@ -97,6 +90,10 @@ export function ConsultationForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [phase, setPhase] = useState<SubmitPhase>("connecting");
   const [formError, setFormError] = useState("");
+  // Form-level review warning shown only after an invalid submit
+  // attempt; cleared once every problem is corrected or a valid
+  // submission starts. Server-side (400) messages use formError.
+  const [reviewWarning, setReviewWarning] = useState(false);
   // True only when the outcome is genuinely uncertain (deadline hit,
   // retries exhausted, lost response) — drives the apology panel with
   // direct contact options. Validation errors keep the inline path.
@@ -109,26 +106,38 @@ export function ConsultationForm() {
     null,
   );
 
-  const set = (key: keyof Values) => (value: string) =>
-    setValues((v) => ({ ...v, [key]: value }));
+  const set = (key: keyof Values) => (value: string) => {
+    const nextValues = { ...values, [key]: value };
+    setValues(nextValues);
+    // Clear the review warning (and stale field errors) as soon as the
+    // whole form validates again — no submit attempt needed.
+    if (
+      reviewWarning &&
+      Object.keys(validateEnquiry(nextValues)).length === 0
+    ) {
+      setReviewWarning(false);
+      setErrors({});
+    }
+  };
 
   function validate(): boolean {
+    const result = validateEnquiry(values);
     const next: Partial<Record<keyof Values, string>> = {};
-    if (values.name.trim().length < 2) next.name = t("errors.nameShort");
-    const phone = values.phone.trim();
-    if (!phone) next.phone = t("errors.required");
-    else if (!PHONE_RE.test(phone) || phone.replace(/\D/g, "").length < 7)
-      next.phone = t("errors.phoneInvalid");
-    if (!values.project_type) next.project_type = t("errors.required");
-    if (values.email.trim() && !EMAIL_RE.test(values.email.trim()))
-      next.email = t("errors.emailInvalid");
+    for (const [field, kind] of Object.entries(result)) {
+      next[field as keyof Values] = t(`errors.${kind}`);
+    }
     setErrors(next);
-    return Object.keys(next).length === 0;
+    if (Object.keys(result).length === 0) return true;
+    setReviewWarning(true);
+    const firstInvalid = ENQUIRY_FIELD_ORDER.find((f) => result[f]);
+    if (firstInvalid) document.getElementById(firstInvalid)?.focus();
+    return false;
   }
 
   async function submit() {
     if (status === "working") return;
     setFormError("");
+    setReviewWarning(false);
     setUnavailable(false);
     if (!validate()) return;
 
@@ -417,10 +426,35 @@ export function ConsultationForm() {
         />
       </Field>
 
-      {formError && (
-        <p role="alert" className="text-sm font-medium text-accent-ink">
-          {formError}
-        </p>
+      {(reviewWarning || formError) && (
+        <div
+          role="alert"
+          className="border border-accent-ink/30 bg-[#e6dcc9]/70 p-4"
+        >
+          {reviewWarning && (
+            <p className="text-sm font-semibold text-accent-ink">
+              {t("errors.reviewTitle")}
+            </p>
+          )}
+          {reviewWarning && (
+            <p
+              className={`text-sm leading-relaxed text-accent-ink ${
+                formError ? "mt-2" : "mt-1"
+              }`}
+            >
+              {t("errors.reviewBody")}
+            </p>
+          )}
+          {formError && (
+            <p
+              className={`text-sm leading-relaxed text-accent-ink ${
+                reviewWarning ? "mt-2" : ""
+              }`}
+            >
+              {formError}
+            </p>
+          )}
+        </div>
       )}
 
       {status === "working" && (

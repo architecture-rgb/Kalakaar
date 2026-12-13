@@ -578,6 +578,8 @@
         "serverError": "We couldn't send your enquiry right now. Please try again in a moment.",
         "checkField": "Please check this field.",
         "reviewFields": "Some details need a second look — please check the highlighted fields.",
+        "reviewTitle": "Please review your details before submitting.",
+        "reviewBody": "Some required fields are missing or contain invalid information. Please correct the highlighted fields.",
         "unavailable": "Our system wasn't able to confirm that your request reached the studio. Please try again, or contact us directly — we'll be happy to help.",
         "unavailableTitle": "We're sorry — we couldn't confirm your enquiry.",
         "unavailableWhatsApp": "Message us on WhatsApp",

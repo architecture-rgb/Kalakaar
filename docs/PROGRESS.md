@@ -2,6 +2,34 @@
 
 ## Completed tasks
 
+### Consultation form — form-level validation warning
+
+- Extracted client-side field rules into pure
+  `web/src/lib/enquiry-validation.ts` (`validateEnquiry` returns error
+  keys + `ENQUIRY_FIELD_ORDER` for focus management) — unit-testable
+  without a React runner (project has none).
+- `consultation-form.tsx`: new `reviewWarning` state set only after an
+  invalid submit attempt. Renders a `role="alert"` panel immediately
+  above the Send button with `errors.reviewTitle` +
+  `errors.reviewBody` (en + Hinglish hi-Latn added). Failed validation
+  still returns before `submitEnquiry` — zero health/POST calls — and
+  now focuses the first invalid field in visual order. The warning and
+  stale field errors clear as soon as the form validates again on
+  edit, or when a new submit starts. Backend 400 keeps the existing
+  `errors.reviewFields` message inside the same alert container;
+  network/5xx/uncertain outcomes still map only to the unavailable
+  panel — never to validation.
+- Tests: `web/tests/enquiry-validation.test.mjs` — 7 node:test cases
+  (empty/missing mandatory, invalid email, invalid phone formats,
+  valid case, field order, en+hi string parity). **18/18 pass** with
+  the submission suite. Warning visibility/clearing and the no-API-call
+  guard verified live on the prod build (Playwright): empty submit →
+  warning + 3 field errors + focus on `name` + zero requests to the
+  API; bad email → warning; fixing email → warning clears with no
+  resubmit; stub 400 → field error + form warning; hi locale + 390 px
+  mobile confirmed (warning 65 px above Send button, no overflow).
+- Lint, `tsc --noEmit`, `next build` all clean.
+
 ### Step 12F review — unavailable-state contact options
 
 - The Step 12F error path previously showed only a one-line

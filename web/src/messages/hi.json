@@ -578,6 +578,8 @@
         "serverError": "Abhi aapki enquiry nahi bhej paaye. Kripya thodi der mein dobara try karein.",
         "checkField": "Kripya is field ko check karein.",
         "reviewFields": "Kuch details ko dobara dekhna hoga — kripya highlight kiye fields check karein.",
+        "reviewTitle": "Submit karne se pehle apni details check karein.",
+        "reviewBody": "Kuch zaroori fields khaali hain ya unme ghalat information hai. Kripya highlighted fields theek karein.",
         "unavailable": "Hamara system confirm nahi kar paaya ki aapki request studio tak pahunchi. Kripya dobara try karein, ya humse directly contact karein — hum khushi se aapki madad karenge.",
         "unavailableTitle": "Maaf kijiye — aapki enquiry confirm nahi ho paayi.",
         "unavailableWhatsApp": "WhatsApp par message karein",
@@ -634,7 +636,7 @@
     },
     "hero": {
       "eyebrow": "Contact",
-      "title": "Kalakaar se baatcheet shuru karein.",
+      "title": "Ar. Anurag (Kalakaar) se baatcheet shuru karein.",
       "body": "Chahe aap naya ghar plan kar rahe hon, kisi interior ko rethink kar rahe hon, ya poore design-and-execution project ke baare mein soch rahe hon — hum aapki baat sunna chahte hain.",
       "imageCaption": "Ar. Anurag Aman — Founder & Principal Architect"
     },
