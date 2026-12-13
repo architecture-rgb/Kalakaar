@@ -3,12 +3,12 @@ import { Link } from "@/i18n/navigation";
 import { media } from "@/content/media";
 import { Container } from "@/components/ui/container";
 import { buttonClasses } from "@/components/ui/button-classes";
-import { WhatsAppButton } from "@/components/whatsapp-button";
 import { MediaFigure } from "@/components/media-figure";
 
 /**
- * Cinematic opening — one dominant image, editorial headline, restrained
- * entrance reveal (CSS only, disabled under prefers-reduced-motion).
+ * Cinematic opening — Aranya Courtyard House exterior, editorial
+ * headline, restrained entrance reveal (CSS only, disabled under
+ * prefers-reduced-motion).
  */
 export async function Hero() {
   const t = await getTranslations("home.hero");
@@ -34,7 +34,9 @@ export async function Hero() {
             <Link href="/projects" className={buttonClasses("primary")}>
               {t("ctaProjects")}
             </Link>
-            <WhatsAppButton variant="secondary" label={t("ctaWhatsApp")} />
+            <Link href="/consultation" className={buttonClasses("secondary")}>
+              {t("ctaConsultation")}
+            </Link>
           </div>
         </div>
 

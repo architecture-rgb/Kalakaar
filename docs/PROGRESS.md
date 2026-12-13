@@ -2,6 +2,48 @@
 
 ## Completed tasks
 
+### Homepage redesign with original client projects (commit pending — see git log)
+
+- Client supplied original project media under `assets/` for three
+  projects: ARANYA COURTYARD HOUSE (Jhanjharpur, Madhubani — courtyard
+  residence), MEERA MANSION, MITHILA TORANA. Per-project PDFs (project
+  details, floor plans, elevations) extracted for facts but not
+  published as web assets.
+- All Wikimedia `web/public/images/tmp/` imagery removed. Optimised
+  derivatives now live in `web/public/images/projects/{aranya-courtyard,
+  meera-mansion,mithila-torana}/` (~1600–2048px JPG/PNG) plus
+  `web/public/images/studio/anurag-aman.jpg` (client profile photo).
+- `web/src/content/media.ts` rewritten as the central manifest: every
+  entry carries `mediaKind` (photo/render/drawing), `altKey`, `source`,
+  `credit`, `license` ("Client supplied — usage rights to confirm"),
+  `aiGenerated`, and provenance. Temporary placeholders eliminated;
+  classification chips ("Project Photograph", "Architectural
+  Visualisation", "Interior Visualisation", "Site Photograph",
+  "Drawing") render from `mediaKind`, not placeholder flags.
+- Section redesign in `web/src/components/home/`:
+  `hero` (Aranya exterior, full-bleed editorial), `selected-work`
+  (three real projects, asymmetric varied grid, links to `/projects`),
+  `interiors` (new — image-led interior vocabulary across the three
+  projects), `design-execution` (new — charcoal section using genuine
+  site photographs; explicitly does not claim renders were built as
+  visualised), `philosophy` (now uses Aranya floor-plan drawing +
+  Meera site photo), `architect` (real client portrait + NIT Jaipur
+  only), `turnkey` (retained copy; site-photo treatment),
+  `closing-cta` (unchanged behaviour).
+- Verified render/photo/drawing classification: Mithila EXT/INT
+  RENDERs labelled "Architectural/Interior Visualisation"; SITE PIC /
+  SITE EXT / SITE INT labelled "Site Photograph"; PDF floor plans
+  rasterised to PNG and labelled "Drawing". No render is presented as
+  a built photograph.
+- WhatsApp behaviour unchanged — still demo badge (no number configured).
+- Verification: `npm run lint` clean, `npx tsc --noEmit` clean,
+  `npm run build` OK (21 routes). Playwright at 360/375/768/1024/1440
+  on `/en` + `/hi`: all client images load, 0 broken, 0 console errors,
+  no horizontal overflow at any width, `lang="hi-Latn"` on `/hi`.
+  Screenshots: `/tmp/kalaka-verify/v2-*.png`.
+- `assets/` client originals (144 MB) left untracked — committing that
+  volume of binaries is a client/repo-owner decision.
+
 ### Step 3 visual review fixes (commit `dc10438`)
 
 - Visible disclosure: every `placeholder` media item now renders an

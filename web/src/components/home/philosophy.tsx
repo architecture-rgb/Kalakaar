@@ -5,18 +5,15 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { MediaFigure } from "@/components/media-figure";
 
 /**
- * Design philosophy — elegant light background, editorial text with
- * restrained drawing annotations.
+ * Design philosophy — editorial text with genuine project floor plans
+ * as figure studies (client-supplied drawings, media_kind: drawing).
  */
 export async function Philosophy() {
   const t = await getTranslations("home.philosophy");
   const tMedia = await getTranslations("home.media");
 
   return (
-    <section
-      aria-labelledby="philosophy-heading"
-      className="border-y border-charcoal/10 bg-[#e6dcc9] py-20 md:py-28"
-    >
+    <section aria-labelledby="philosophy-heading" className="py-20 md:py-28">
       <Container>
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
@@ -41,18 +38,20 @@ export async function Philosophy() {
           <div className="relative lg:col-span-6">
             <div className="grid gap-8 sm:grid-cols-[1fr_1.2fr]">
               <MediaFigure
-                media={media.philosophySeagram}
-                alt={tMedia(media.philosophySeagram.altKey)}
+                media={media.aranyaPlan}
+                alt={tMedia(media.aranyaPlan.altKey)}
                 sizes="(max-width: 640px) 80vw, 25vw"
-                imgClassName="aspect-[3/4] w-full border border-charcoal/15"
-                caption={t("figPlan")}
+                imgClassName="aspect-[4/3] w-full border border-charcoal/15 bg-white"
+                caption={t("figAranya")}
+                objectPosition="center"
               />
               <MediaFigure
-                media={media.philosophyToowoomba}
-                alt={tMedia(media.philosophyToowoomba.altKey)}
+                media={media.mithilaPlan}
+                alt={tMedia(media.mithilaPlan.altKey)}
                 sizes="(max-width: 640px) 90vw, 30vw"
-                imgClassName="aspect-[4/3] w-full translate-y-10 border border-charcoal/15 sm:translate-y-16"
-                caption={t("figDrawing")}
+                imgClassName="aspect-[4/3] w-full translate-y-10 border border-charcoal/15 bg-white sm:translate-y-16"
+                caption={t("figMithila")}
+                objectPosition="center"
               />
             </div>
             <p className="mt-4 text-[0.7rem] uppercase tracking-[0.18em] text-charcoal/50 sm:mt-24">

@@ -6,8 +6,8 @@ import { Container } from "@/components/ui/container";
 import { MediaFigure } from "@/components/media-figure";
 
 /**
- * Architect introduction — sketch/drawing imagery stands in for a
- * portrait until the client supplies one (no generated fake portraits).
+ * Architect introduction — client-supplied profile photograph with the
+ * studio bio. No invented credentials or experience claims.
  */
 export async function Architect() {
   const t = await getTranslations("home.architect");
@@ -19,10 +19,10 @@ export async function Architect() {
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
           <div className="lg:col-span-5">
             <MediaFigure
-              media={media.architectSketch}
-              alt={tMedia(media.architectSketch.altKey)}
+              media={media.architectPortrait}
+              alt={tMedia(media.architectPortrait.altKey)}
               sizes="(max-width: 1024px) 100vw, 40vw"
-              imgClassName="aspect-[4/3] w-full border border-charcoal/15"
+              imgClassName="aspect-[4/5] w-full border border-charcoal/15"
               caption={t("imageCaption")}
             />
           </div>

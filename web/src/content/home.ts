@@ -4,6 +4,8 @@
  * defines ordering and which entries exist.
  */
 
+export const projectIds = ["aranya", "meera", "mithila"] as const;
+
 export const serviceIds = [
   "architecture",
   "interior",
@@ -16,19 +18,11 @@ export const serviceIds = [
 /** The service that receives the strongest visual emphasis. */
 export const featuredServiceId = "turnkey";
 
-export const workIds = [
-  "modern",
-  "project",
-  "village",
-  "hillside",
-] as const;
-
 /**
  * Signature "sketch → render → built" sequence.
  *
- * DISABLED: no verified set of three images exists showing the same
- * Kalakaar project at sketch, render and built stages. `ProcessReveal`
- * is kept as a reusable, opt-in component; re-enable only when the
- * client supplies verified triplets (see docs/CLIENT-DATA.md).
+ * Still disabled: no verified SKETCH of a project exists (only renders
+ * and site photographs). `ProcessReveal` remains a reusable, opt-in
+ * component — enable only with a verified same-project triplet.
  */
 export const processRevealEnabled = false;

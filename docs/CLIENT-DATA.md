@@ -41,39 +41,81 @@ Nothing here may be presented as real on the public site.
 
 ## Assets
 
-- `assets-raw/` is empty — awaiting client originals.
-- `assets/` is empty — optimised derivatives go here, never edit `assets-raw/`.
+- `assets/` now holds client-supplied originals (144 MB, untracked in
+  git — committing that volume of binaries is a repo-owner decision).
+  Optimised web derivatives live under `web/public/images/`; originals
+  are never modified.
+- `assets-raw/` remains empty; `assets/` is being used by the client as
+  the originals drop zone for this project.
 
-### Temporary homepage imagery (Step 3)
+### Client-supplied homepage media (homepage redesign)
 
-All files in `web/public/images/tmp/` are **temporary placeholders — not
-Kalakaar work**. Sourced from Wikimedia Commons under the licences below;
-each is listed in `web/src/content/media.ts` with full provenance. They
-are visibly labelled ("Sample" badges, "Temporary imagery" captions, alt
-text) and must be replaced by client-supplied photography, sketches and
-renders. Replacing = overwrite the folder + update the manifest.
+All temporary Wikimedia imagery (`web/public/images/tmp/`) has been
+removed. The homepage now uses only client-supplied media, classified
+visibly via `mediaKind` chips in `MediaFigure`. Full manifest with
+provenance: `web/src/content/media.ts`.
 
-| File | Used in | Source (Wikimedia Commons file) | Licence | Credit |
-|---|---|---|---|---|
-| `hero-mysore-brick.jpg` | Hero | File:Modern residential architecture with curved design and exposed brick in Mysore, India.jpg | CC BY 2.0 | Evan Lovely |
-| `work-kerala-house.jpg` | Selected Work | File:Modern house in kerala.jpg | CC BY-SA 4.0 | Kottakkalnet |
-| `work-baithurahma.jpg` | Selected Work | File:Baithurahma - House Project.jpg | CC BY-SA 4.0 | Msp7com |
-| `work-kerala-village.jpg` | Selected Work | File:A Typical House in Kerala.JPG | CC BY-SA 3.0 | Rameshng |
-| `work-hillside.jpg` | Selected Work | File:Beautiful Houses Mountainside.jpg | CC BY-SA 3.0 | Pdpics |
-| `philosophy-seagram-plan.png` | Philosophy | File:Seagram Building Floor Plan.png | CC BY-SA 4.0 | Ludwig Mies van der Rohe |
-| `philosophy-toowoomba-drawing.jpg` | Philosophy | File:Architectural drawing of the Public Offices, Toowoomba, 1887.jpg | CC BY 4.0 | Unknown author |
-| `architect-sketch.jpg` | Architect intro | File:EFTA00002676 pencil sketch (South Elevation) | Public domain | FBI released file |
-| `turnkey-iit-mandi.jpg` | Turnkey | File:IIT Mandi South Campus under construction Dec 2012 | CC BY-SA 4.0 | Tagooty |
-| `turnkey-kolkata.jpg` | Turnkey | File:A Building construction in Kolkata 2.jpg | CC BY-SA 4.0 | Sumasa |
+**Aranya Courtyard House** (`assets/ARANYA COURTYARD HOUSE/`;
+Jhanjharpur, Madhubani — courtyard residence per project PDF; built-up
+~4,437 sqft on ~26,366 sqft site; status "Ongoing"/design phase per PDF):
 
-Retired in the Step 3 visual review (recognisable landmarks / heritage
-monuments removed from portfolio slots): `hero-iucaa.jpg`,
-`work-courtyard.jpg` (museum courtyard), `work-stepwell.jpg` (Adalaj
-stepwell monument), `work-kandalama.jpg` (Geoffrey Bawa hotel).
+| Web file | Source file | media_kind | Used in |
+|---|---|---|---|
+| `projects/aranya-courtyard/aranya-exterior-01.jpg` | `ARANYA COURTYARD_EXTERIOR 2.jpeg` | photo | Hero + Selected Work |
+| `projects/aranya-courtyard/aranya-exterior-02.jpg` | `ARANYA COURTYARD_EXTERIOR 3.jpeg` | photo | Selected Work |
+| `projects/aranya-courtyard/aranya-interior-01.jpg` | `ARANYA COURTYARD_INTERIOR 2.jpeg` | photo | Interiors |
+| `projects/aranya-courtyard/aranya-interior-02.jpg` | `ARANYA COURTYARD_INTERIOR 4.jpeg` | photo | Interiors |
+| `projects/aranya-courtyard/floor-plan.png` | `FLOOR PLAN.pdf` (rasterised) | drawing | Philosophy |
 
-Every temporary image now also renders a visible overlay disclosure —
-"TEMPORARY REFERENCE — NOT KALAKAAR WORK" (Hinglish equivalent on `/hi`)
-— driven by `media.placeholder` in `MediaFigure`/`ProcessReveal`.
+**Meera Mansion** (`assets/MEERA MANSION/`; ~4,500 sqft per PDF;
+status ongoing/design phase):
+
+| Web file | Source file | media_kind | Used in |
+|---|---|---|---|
+| `projects/meera-mansion/meera-exterior-01.jpg` | `MEERA MANSION_EXTERIOR1.jpg` | photo | Selected Work |
+| `projects/meera-mansion/meera-exterior-02.jpg` | `MEERA MANSION_EXTERIOR2.jpg` | photo | Selected Work |
+| `projects/meera-mansion/meera-interior-01.jpg` | `MEERA MANSION_INTERIOR1.jpg` | photo | Interiors |
+| `projects/meera-mansion/meera-interior-02.jpg` | `MEERA MANSION_INTERIOR4.jpg` | photo | Interiors |
+| `projects/meera-mansion/meera-site-01..04.jpg` | `MEERA MANSION_SITE PIC1/3/5/7/8.jpg` (4 of 5 selected) | photo | Design-to-Execution, Philosophy |
+
+**Mithila Torana** (`assets/MITHILA TORANA/`; ~5,000 sqft per PDF;
+status ongoing/design phase):
+
+| Web file | Source file | media_kind | Used in |
+|---|---|---|---|
+| `projects/mithila-torana/mithila-exterior-01.jpg` | `MITHILA TORANA_EXT RENDER1.jpg` | render → "Architectural Visualisation" | Selected Work |
+| `projects/mithila-torana/mithila-exterior-02.jpg` | `MITHILA TORANA_EXT RENDER5.jpg` | render | Selected Work |
+| `projects/mithila-torana/mithila-interior-01.jpg` | `MITHILA TORANA_INT RENDER4.jpg` | render → "Interior Visualisation" | Interiors |
+| `projects/mithila-torana/mithila-interior-02.jpg` | `MITHILA TORANA_INT RENDER5.jpg` | render | Interiors |
+| `projects/mithila-torana/mithila-site-01..04.jpg` | `MITHILA TORANA_SITE EXT 1/2/4`, `SITE INT 1/3` | photo | Design-to-Execution |
+| `projects/mithila-torana/floor-plan.png` | project PDF (rasterised) | drawing | available |
+
+**Studio**: `studio/anurag-aman.jpg` ← `ANURAG AMAN_PROFILE.jpeg`
+(client-supplied portrait, approved for the Architect section).
+`ANURAG AMAN_PERSONAL INFO.pdf` was used only to confirm facts — it is
+NOT a web asset and must not be published.
+
+**Deliberately excluded source files** (kept in `assets/`, not copied
+to `web/public/`): all duplicate/alternate exterior & interior frames,
+remaining site pics (Meera SITE PIC2/4/6/9, Mithila SITE EXT 3/5/6,
+SITE INT 2/4), elevation/section/site-plan PDFs beyond the two floor
+plans used, `IMG-20241225-WA0037.jpg`, and the personal-info PDF.
+Rationale: avoid redundant near-identical frames; reserve alternates
+for project detail pages.
+
+### Remaining client approvals
+
+- Written confirmation of usage rights/credits for the supplied media
+  (manifest currently records "Client supplied — rights to confirm").
+- Project detail pages for the three projects (routes do not exist yet;
+  Selected Work currently links to `/projects`).
+- Confirmation of exact project facts to publish (locations, areas,
+  statuses — PDFs say "Ongoing"/design phase; nothing is presented as
+  completed).
+- Which Meera/Mithila site photographs should be prioritised.
+- WhatsApp number still unset → CTAs show demo badge.
+- `assets/` (144 MB) is untracked; decide whether originals belong in
+  git or a separate asset store.
 
 ### Claims pending client confirmation
 
@@ -92,18 +134,11 @@ are stated):
 - Architect bio wording around the aesthetics-first approach
   (`home.architect.bio`) — NIT Jaipur is the only supplied fact.
 
-### Sample homepage entries (Step 3)
+### ProcessReveal signature interaction
 
-The four Selected Work cards ("Modern Residence", "House Study",
-"Village Home", "Hillside Homes") are **sample entries for layout
-preview only** — names, categories and order are placeholders pending
-the real project list. They carry a visible "Sample" badge and link to
-`/projects` (no detail routes exist yet).
-
-### Disabled signature interaction
-
-`ProcessReveal` (sketch → render → built scroll sequence) is implemented
-in `web/src/components/home/process-reveal.tsx` but **disabled** via
-`processRevealEnabled = false` in `web/src/content/home.ts`. Enabling
-requires three verified images of the SAME Kalakaar project (sketch,
-render, built photo) with provenance — none exist yet.
+`ProcessReveal` (sketch → render → built scroll sequence) remains
+implemented in `web/src/components/home/process-reveal.tsx` but
+**disabled** via `processRevealEnabled = false` in
+`web/src/content/home.ts`. The supplied media now includes real renders
+and site photos, but no verified sketch→render→built triplet of the
+SAME project exists yet — enabling still requires that provenance.

@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { Hero } from "@/components/home/hero";
 import { SelectedWork } from "@/components/home/selected-work";
+import { Interiors } from "@/components/home/interiors";
+import { DesignExecution } from "@/components/home/design-execution";
 import { Philosophy } from "@/components/home/philosophy";
 import { Services } from "@/components/home/services";
 import { Architect } from "@/components/home/architect";
@@ -26,12 +28,14 @@ export default async function HomePage({
     <>
       <Hero />
       <SelectedWork />
+      <Interiors />
+      <DesignExecution />
       <Philosophy />
       <Services />
       <Architect />
       <Turnkey />
-      {/* Disabled until verified sketch/render/built triplets exist —
-          see docs/CLIENT-DATA.md. Renders nothing while disabled. */}
+      {/* Disabled until a verified sketch/render/built triplet of one
+          project exists — see docs/CLIENT-DATA.md. */}
       <ProcessReveal />
       <ClosingCta />
     </>

@@ -27,35 +27,50 @@
     "hero": {
       "eyebrow": "Architecture · Interior Design · Turnkey Solutions",
       "heading": "Spaces shaped by imagination.",
-      "subheading": "Kalakaar Design Studios is an architecture and interior design practice based in Darbhanga, Bihar — shaping homes, workplaces and shared spaces with aesthetics at the centre.",
+      "subheading": "Architecture and interiors thoughtfully designed around the way people live, work and experience space.",
       "ctaProjects": "Explore Projects",
-      "ctaWhatsApp": "Discuss Your Project on WhatsApp",
-      "imageCaption": "Placeholder photograph — pending client project imagery"
+      "ctaConsultation": "Start a consultation",
+      "imageCaption": "Aranya Courtyard House — Jhanjharpur, Madhubani, Bihar"
     },
     "work": {
       "eyebrow": "Selected Work",
-      "title": "A glimpse of the kind of spaces we shape.",
-      "note": "Sample entries shown for layout preview — the final portfolio will feature verified Kalakaar projects only.",
-      "sampleBadge": "Sample",
-      "viewAll": "View all projects",
+      "title": "Three projects, three landscapes.",
+      "description": "A selection of current work — residential architecture rooted in place, material and memory.",
+      "categoryLabel": "Category",
+      "locationLabel": "Location",
+      "statusLabel": "Status",
+      "viewProject": "View project",
       "items": {
-        "modern": {
-          "title": "Modern Residence",
-          "category": "Residential"
+        "aranya": {
+          "name": "Aranya Courtyard House",
+          "category": "Residence · Farmhouse",
+          "location": "Jhanjharpur, Madhubani",
+          "status": "Design phase"
         },
-        "project": {
-          "title": "House Study",
-          "category": "Residential"
+        "meera": {
+          "name": "Meera Mansion",
+          "category": "Residence",
+          "location": "Darbhanga",
+          "status": "Ongoing"
         },
-        "village": {
-          "title": "Village Home",
-          "category": "Vernacular"
-        },
-        "hillside": {
-          "title": "Hillside Homes",
-          "category": "Residential"
+        "mithila": {
+          "name": "Mithila Torana",
+          "category": "Residence",
+          "location": "Darbhanga",
+          "status": "Ongoing"
         }
       }
+    },
+    "interiors": {
+      "eyebrow": "Interiors",
+      "title": "Spaces shaped for the way people live.",
+      "note": "Interior photography and visualisations from three current projects — every image is labelled by its medium."
+    },
+    "execution": {
+      "eyebrow": "Design + Execution",
+      "title": "From drawing board to site.",
+      "body": "Renders communicate intent; the site is where material, light and craft come together. These photographs are from Meera Mansion and Mithila Torana — both currently on site.",
+      "note": "Every image on this page is labelled by medium — visualisations are never presented as completed buildings."
     },
     "philosophy": {
       "eyebrow": "Design Philosophy",
@@ -75,9 +90,9 @@
           "text": "Drawings become places people actually inhabit."
         }
       },
-      "figPlan": "Fig. 01 — Floor plan study",
-      "figDrawing": "Fig. 02 — Perspective drawing",
-      "figNote": "Drawings and sketches — temporary imagery pending client work"
+      "figAranya": "Fig. 01 — Aranya Courtyard House, floor plan",
+      "figMithila": "Fig. 02 — Mithila Torana, floor plan",
+      "figNote": "Project drawings — client-supplied"
     },
     "services": {
       "eyebrow": "What We Do",
@@ -124,7 +139,7 @@
       "bio": "Ar. Anurag Aman founded Kalakaar Design Studios with an aesthetics-first approach — where every space begins with an idea and ends with a place worth inhabiting.",
       "education": "He studied at NIT Jaipur.",
       "cta": "More about the studio",
-      "imageCaption": "Concept sketch — temporary imagery pending client photography"
+      "imageCaption": "Ar. Anurag Aman — Founder & Principal Architect"
     },
     "turnkey": {
       "eyebrow": "Design + Execution",
@@ -148,19 +163,40 @@
       "ctaWhatsApp": "Discuss a project on WhatsApp",
       "ctaServices": "Explore services"
     },
+    "labels": {
+      "archViz": "Architectural Visualisation",
+      "intViz": "Interior Visualisation",
+      "projectPhoto": "Project Photograph",
+      "sitePhoto": "Site Photograph",
+      "drawing": "Drawing"
+    },
     "media": {
-      "placeholderCaption": "Temporary imagery — not Kalakaar work",
-      "hero": "Modern house with a curved exposed-brick facade in Mysore, India — temporary placeholder photograph",
-      "workKerala": "Modern house exterior in Kerala — temporary placeholder photograph",
-      "philosophySeagram": "Seagram Building floor plan — a classic modernist architectural drawing",
-      "philosophyToowoomba": "Historical architectural drawing of a public offices building, 1887",
-      "architectSketch": "Pencil sketch of a building elevation with columns — temporary placeholder sketch",
-      "turnkeyIitMandi": "University campus under construction — temporary placeholder photograph",
-      "turnkeyKolkata": "Building under construction with exposed concrete frame — temporary placeholder photograph",
       "disclosure": "Temporary reference — not Kalakaar work",
-      "workBaithurahma": "House project photograph in Kerala — temporary placeholder photograph",
-      "workKeralaVillage": "Traditional house in a Kerala village — temporary placeholder photograph",
-      "workHillside": "Homes on a green mountainside — temporary placeholder photograph"
+      "siteCaption": "Site photograph — project ongoing",
+      "hero": "Exterior view of Aranya Courtyard House — client project photograph",
+      "aranyaExt1": "Exterior view of Aranya Courtyard House — client project photograph",
+      "aranyaExt2": "Another exterior angle of Aranya Courtyard House — client project photograph",
+      "aranyaInt1": "Interior of Aranya Courtyard House — client project photograph",
+      "aranyaInt2": "Another interior view of Aranya Courtyard House — client project photograph",
+      "aranyaPlan": "Floor plan drawing of Aranya Courtyard House — client project drawing",
+      "meeraExt1": "Exterior view of Meera Mansion — client project photograph",
+      "meeraExt2": "Another exterior angle of Meera Mansion — client project photograph",
+      "meeraInt1": "Interior of Meera Mansion — client project photograph",
+      "meeraInt2": "Another interior view of Meera Mansion — client project photograph",
+      "meeraSite1": "Construction site photograph — Meera Mansion",
+      "meeraSite2": "Another construction site photograph — Meera Mansion",
+      "meeraSite3": "Vertical site photograph — Meera Mansion",
+      "meeraSite4": "Another vertical site photograph — Meera Mansion",
+      "mithilaExt1": "Architectural visualisation of Mithila Torana exterior — client render",
+      "mithilaExt2": "Another exterior architectural visualisation of Mithila Torana — client render",
+      "mithilaInt1": "Interior architectural visualisation of Mithila Torana — client render",
+      "mithilaInt2": "Another interior architectural visualisation of Mithila Torana — client render",
+      "mithilaSite1": "Construction site photograph — Mithila Torana",
+      "mithilaSite2": "Interior construction site photograph — Mithila Torana",
+      "mithilaSite3": "Another construction site photograph — Mithila Torana",
+      "mithilaSite4": "Vertical construction site photograph — Mithila Torana",
+      "mithilaPlan": "Floor plan drawing of Mithila Torana — client project drawing",
+      "architectPortrait": "Portrait of Ar. Anurag Aman, Founder & Principal Architect"
     }
   },
   "placeholder": {

@@ -1,17 +1,26 @@
 /**
  * Central media manifest — the single place image references live.
  *
- * Every file in `web/public/images/tmp/` is TEMPORARY placeholder imagery
- * sourced from Wikimedia Commons under the licences recorded below. None of
- * it is Kalakaar work; it exists only until the client supplies real
- * project photography, sketches and renders. Replacing imagery is a
- * one-folder operation: drop approved files into `web/public/images/`
- * (or overwrite these paths) and update this manifest.
+ * All homepage imagery now comes from client-supplied originals in
+ * `assets/` (see docs/CLIENT-DATA.md for the source-file mapping).
+ * Optimised derivatives live under `web/public/images/` — replacing an
+ * image means updating the file and this entry only.
  *
- * Provenance for every asset is also recorded in docs/CLIENT-DATA.md.
+ * `visualClass` drives the small classification label shown on the
+ * image ("Architectural Visualisation", "Site Photograph", …) so 3D
+ * renders are never mistaken for photographs of completed work.
  */
 
 export type MediaKind = "photo" | "render" | "sketch" | "drawing";
+
+/** Classification label key under `home.labels` in messages/*.json. */
+export type VisualClass =
+  | "archViz"
+  | "intViz"
+  | "projectPhoto"
+  | "sitePhoto"
+  | "drawing"
+  | "portrait";
 
 export interface MediaItem {
   /** Path under /public — served by Next.js image optimization. */
@@ -19,121 +28,320 @@ export interface MediaItem {
   mediaKind: MediaKind;
   /** Key under `home.media` in messages/*.json holding alt text (en + hi). */
   altKey: string;
-  /** Provenance: where the file came from. */
+  /** Classification badge shown on the image; omit for none. */
+  visualClass?: VisualClass;
+  /** Project slug this asset belongs to, for provenance. */
+  project?: "aranya" | "meera" | "mithila" | "studio";
+  /** Provenance: original client file this derivative came from. */
   source: string;
-  /** Licence under which the temporary file is used. */
+  /** Client-supplied project asset — rights remain with the client/studio. */
   license: string;
-  /** Original creator/photographer where known. */
+  /** Creator/photographer where known. */
   credit: string;
-  /** True while the file is placeholder imagery, not Kalakaar work. */
-  placeholder: true;
+  /** True only for non-client placeholder imagery (currently none). */
+  placeholder: boolean;
   /** AI-generated assets must carry the blueprint §5 disclosure. */
   aiGenerated: boolean;
 }
 
+const CLIENT = "Client-supplied project asset";
+
 export const media = {
+  // ——— Hero ———
   hero: {
-    src: "/images/tmp/hero-mysore-brick.jpg",
+    src: "/images/projects/aranya-courtyard/exterior-01.jpg",
     mediaKind: "photo",
     altKey: "hero",
-    source:
-      "Wikimedia Commons — File:Modern residential architecture with curved design and exposed brick in Mysore, India.jpg",
-    license: "CC BY 2.0",
-    credit: "Evan Lovely",
-    placeholder: true,
+    visualClass: "projectPhoto",
+    project: "aranya",
+    source: "assets/ARANYA COURTYARD HOUSE/ARANYA COURTYARD_EXTERIOR 2.jpeg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
     aiGenerated: false,
   },
-  workKerala: {
-    src: "/images/tmp/work-kerala-house.jpg",
+
+  // ——— Aranya Courtyard House ———
+  aranyaExt1: {
+    src: "/images/projects/aranya-courtyard/exterior-01.jpg",
     mediaKind: "photo",
-    altKey: "workKerala",
-    source: "Wikimedia Commons — File:Modern house in kerala.jpg",
-    license: "CC BY-SA 4.0",
-    credit: "Kottakkalnet",
-    placeholder: true,
+    altKey: "aranyaExt1",
+    visualClass: "projectPhoto",
+    project: "aranya",
+    source: "assets/ARANYA COURTYARD HOUSE/ARANYA COURTYARD_EXTERIOR 2.jpeg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
     aiGenerated: false,
   },
-  workBaithurahma: {
-    src: "/images/tmp/work-baithurahma.jpg",
+  aranyaExt2: {
+    src: "/images/projects/aranya-courtyard/exterior-02.jpg",
     mediaKind: "photo",
-    altKey: "workBaithurahma",
-    source: "Wikimedia Commons — File:Baithurahma - House Project.jpg",
-    license: "CC BY-SA 4.0",
-    credit: "Msp7com",
-    placeholder: true,
+    altKey: "aranyaExt2",
+    visualClass: "projectPhoto",
+    project: "aranya",
+    source: "assets/ARANYA COURTYARD HOUSE/ARANYA COURTYARD_EXTERIOR 3.jpeg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
     aiGenerated: false,
   },
-  workKeralaVillage: {
-    src: "/images/tmp/work-kerala-village.jpg",
+  aranyaInt1: {
+    src: "/images/projects/aranya-courtyard/interior-01.jpg",
     mediaKind: "photo",
-    altKey: "workKeralaVillage",
-    source: "Wikimedia Commons — File:A Typical House in Kerala.JPG",
-    license: "CC BY-SA 3.0",
-    credit: "Rameshng",
-    placeholder: true,
+    altKey: "aranyaInt1",
+    visualClass: "projectPhoto",
+    project: "aranya",
+    source: "assets/ARANYA COURTYARD HOUSE/ARANYA COURTYARD_INTERIOR 2.jpeg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
     aiGenerated: false,
   },
-  workHillside: {
-    src: "/images/tmp/work-hillside.jpg",
+  aranyaInt2: {
+    src: "/images/projects/aranya-courtyard/interior-02.jpg",
     mediaKind: "photo",
-    altKey: "workHillside",
-    source: "Wikimedia Commons — File:Beautiful Houses Mountainside.jpg",
-    license: "CC BY-SA 3.0",
-    credit: "Pdpics",
-    placeholder: true,
+    altKey: "aranyaInt2",
+    visualClass: "projectPhoto",
+    project: "aranya",
+    source: "assets/ARANYA COURTYARD HOUSE/ARANYA COURTYARD_INTERIOR 4.jpeg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
     aiGenerated: false,
   },
-  philosophySeagram: {
-    src: "/images/tmp/philosophy-seagram-plan.png",
+  aranyaPlan: {
+    src: "/images/projects/aranya-courtyard/floor-plan.png",
     mediaKind: "drawing",
-    altKey: "philosophySeagram",
-    source: "Wikimedia Commons — File:Seagram Building Floor Plan.png",
-    license: "CC BY-SA 4.0",
-    credit: "Ludwig Mies van der Rohe",
-    placeholder: true,
+    altKey: "aranyaPlan",
+    visualClass: "drawing",
+    project: "aranya",
+    source: "assets/ARANYA COURTYARD HOUSE/ARANYA COURYARD_FLOOR PLAN.pdf",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
     aiGenerated: false,
   },
-  philosophyToowoomba: {
-    src: "/images/tmp/philosophy-toowoomba-drawing.jpg",
+
+  // ——— Meera Mansion ———
+  meeraExt1: {
+    src: "/images/projects/meera-mansion/exterior-01.jpg",
+    mediaKind: "photo",
+    altKey: "meeraExt1",
+    visualClass: "projectPhoto",
+    project: "meera",
+    source: "assets/MEERA MANSION/MEERA MANSION_EXTERIOR1.jpg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
+    aiGenerated: false,
+  },
+  meeraExt2: {
+    src: "/images/projects/meera-mansion/exterior-02.jpg",
+    mediaKind: "photo",
+    altKey: "meeraExt2",
+    visualClass: "projectPhoto",
+    project: "meera",
+    source: "assets/MEERA MANSION/MEERA MANSION_EXTERIOR2.jpg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
+    aiGenerated: false,
+  },
+  meeraInt1: {
+    src: "/images/projects/meera-mansion/interior-01.jpg",
+    mediaKind: "photo",
+    altKey: "meeraInt1",
+    visualClass: "projectPhoto",
+    project: "meera",
+    source: "assets/MEERA MANSION/MEERA MANSION_INTERIOR1.jpg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
+    aiGenerated: false,
+  },
+  meeraInt2: {
+    src: "/images/projects/meera-mansion/interior-02.jpg",
+    mediaKind: "photo",
+    altKey: "meeraInt2",
+    visualClass: "projectPhoto",
+    project: "meera",
+    source: "assets/MEERA MANSION/MEERA MANSION_INTERIOR4.jpg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
+    aiGenerated: false,
+  },
+  meeraSite1: {
+    src: "/images/projects/meera-mansion/site-01.jpg",
+    mediaKind: "photo",
+    altKey: "meeraSite1",
+    visualClass: "sitePhoto",
+    project: "meera",
+    source: "assets/MEERA MANSION/MEERA MANSION_SITE PIC5.jpeg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
+    aiGenerated: false,
+  },
+  meeraSite2: {
+    src: "/images/projects/meera-mansion/site-02.jpg",
+    mediaKind: "photo",
+    altKey: "meeraSite2",
+    visualClass: "sitePhoto",
+    project: "meera",
+    source: "assets/MEERA MANSION/MEERA MANSION_SITE PIC7.jpeg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
+    aiGenerated: false,
+  },
+  meeraSite3: {
+    src: "/images/projects/meera-mansion/site-03.jpg",
+    mediaKind: "photo",
+    altKey: "meeraSite3",
+    visualClass: "sitePhoto",
+    project: "meera",
+    source: "assets/MEERA MANSION/MEERA MANSION_SITE PIC1.jpg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
+    aiGenerated: false,
+  },
+  meeraSite4: {
+    src: "/images/projects/meera-mansion/site-04.jpg",
+    mediaKind: "photo",
+    altKey: "meeraSite4",
+    visualClass: "sitePhoto",
+    project: "meera",
+    source: "assets/MEERA MANSION/MEERA MANSION_SITE PIC8.jpeg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
+    aiGenerated: false,
+  },
+
+  // ——— Mithila Torana ———
+  mithilaExt1: {
+    src: "/images/projects/mithila-torana/exterior-01.jpg",
+    mediaKind: "render",
+    altKey: "mithilaExt1",
+    visualClass: "archViz",
+    project: "mithila",
+    source: "assets/MITHILA TORANA/MITHILA TORANA_EXT RENDER1.jpg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
+    aiGenerated: false,
+  },
+  mithilaExt2: {
+    src: "/images/projects/mithila-torana/exterior-02.jpg",
+    mediaKind: "render",
+    altKey: "mithilaExt2",
+    visualClass: "archViz",
+    project: "mithila",
+    source: "assets/MITHILA TORANA/MITHILA TORANA_EXT RENDER5.jpg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
+    aiGenerated: false,
+  },
+  mithilaInt1: {
+    src: "/images/projects/mithila-torana/interior-01.jpg",
+    mediaKind: "render",
+    altKey: "mithilaInt1",
+    visualClass: "intViz",
+    project: "mithila",
+    source: "assets/MITHILA TORANA/MITHILA TORANA_INT RENDER4.jpg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
+    aiGenerated: false,
+  },
+  mithilaInt2: {
+    src: "/images/projects/mithila-torana/interior-02.jpg",
+    mediaKind: "render",
+    altKey: "mithilaInt2",
+    visualClass: "intViz",
+    project: "mithila",
+    source: "assets/MITHILA TORANA/MITHILA TORANA_INT RENDER5.jpg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
+    aiGenerated: false,
+  },
+  mithilaSite1: {
+    src: "/images/projects/mithila-torana/site-01.jpg",
+    mediaKind: "photo",
+    altKey: "mithilaSite1",
+    visualClass: "sitePhoto",
+    project: "mithila",
+    source: "assets/MITHILA TORANA/MITHILA TORANA_SITE EXT 2.jpeg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
+    aiGenerated: false,
+  },
+  mithilaSite2: {
+    src: "/images/projects/mithila-torana/site-02.jpg",
+    mediaKind: "photo",
+    altKey: "mithilaSite2",
+    visualClass: "sitePhoto",
+    project: "mithila",
+    source: "assets/MITHILA TORANA/MITHILA TORANA_SITE INT 3.jpeg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
+    aiGenerated: false,
+  },
+  mithilaSite3: {
+    src: "/images/projects/mithila-torana/site-03.jpg",
+    mediaKind: "photo",
+    altKey: "mithilaSite3",
+    visualClass: "sitePhoto",
+    project: "mithila",
+    source: "assets/MITHILA TORANA/MITHILA TORANA_SITE EXT 1.jpeg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
+    aiGenerated: false,
+  },
+  mithilaSite4: {
+    src: "/images/projects/mithila-torana/site-04.jpg",
+    mediaKind: "photo",
+    altKey: "mithilaSite4",
+    visualClass: "sitePhoto",
+    project: "mithila",
+    source: "assets/MITHILA TORANA/MITHILA TORANA_SITE EXT 5.jpeg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
+    aiGenerated: false,
+  },
+  mithilaPlan: {
+    src: "/images/projects/mithila-torana/floor-plan.png",
     mediaKind: "drawing",
-    altKey: "philosophyToowoomba",
-    source:
-      "Wikimedia Commons — File:Architectural drawing of the Public Offices, Toowoomba, 1887.jpg",
-    license: "CC BY 4.0",
-    credit: "Unknown author",
-    placeholder: true,
+    altKey: "mithilaPlan",
+    visualClass: "drawing",
+    project: "mithila",
+    source: "assets/MITHILA TORANA/MITHILA TORANA_FLOOR PLAN.pdf",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
     aiGenerated: false,
   },
-  architectSketch: {
-    src: "/images/tmp/architect-sketch.jpg",
-    mediaKind: "sketch",
-    altKey: "architectSketch",
-    source:
-      "Wikimedia Commons — File:EFTA00002676 - Simple pencil sketch of a two-story building with columns and palm trees (South Elevation)",
-    license: "Public domain",
-    credit: "Federal Bureau of Investigation (released file)",
-    placeholder: true,
-    aiGenerated: false,
-  },
-  turnkeyIitMandi: {
-    src: "/images/tmp/turnkey-iit-mandi.jpg",
+
+  // ——— Studio ———
+  architectPortrait: {
+    src: "/images/studio/anurag-aman.jpg",
     mediaKind: "photo",
-    altKey: "turnkeyIitMandi",
-    source:
-      "Wikimedia Commons — File:IIT Mandi South Campus under construction Dec 2012 DSC 0923e.jpg",
-    license: "CC BY-SA 4.0",
-    credit: "Tagooty",
-    placeholder: true,
-    aiGenerated: false,
-  },
-  turnkeyKolkata: {
-    src: "/images/tmp/turnkey-kolkata.jpg",
-    mediaKind: "photo",
-    altKey: "turnkeyKolkata",
-    source: "Wikimedia Commons — File:A Building construction in Kolkata 2.jpg",
-    license: "CC BY-SA 4.0",
-    credit: "Sumasa",
-    placeholder: true,
+    altKey: "architectPortrait",
+    visualClass: "portrait",
+    project: "studio",
+    source: "assets/ANURAG AMAN_PROFILE.jpeg",
+    license: CLIENT,
+    credit: "Kalakaar Design Studios",
+    placeholder: false,
     aiGenerated: false,
   },
 } as const satisfies Record<string, MediaItem>;

@@ -1,15 +1,24 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import type { MediaItem } from "@/content/media";
+import type { MediaItem, VisualClass } from "@/content/media";
+
+/** visualClass values that get a visible classification chip. */
+const BADGE_CLASSES = new Set<VisualClass>([
+  "archViz",
+  "intViz",
+  "projectPhoto",
+  "sitePhoto",
+  "drawing",
+]);
 
 /**
  * Renders a manifest media item with next/image.
  *
- * When `media.placeholder` is true a restrained disclosure chip
- * ("TEMPORARY REFERENCE — NOT KALAKAAR WORK") is overlaid on the image
- * so temporary/reference imagery is never mistaken for studio work.
- * Remove `placeholder` from the manifest entry when real client media
- * replaces the file.
+ * - `visualClass` shows a small classification chip so renders are never
+ *   mistaken for photographs of completed work.
+ * - `placeholder` items additionally show the "TEMPORARY REFERENCE —
+ *   NOT KALAKAAR WORK" disclosure (none currently — all imagery is
+ *   client-supplied).
  */
 export async function MediaFigure({
   media,
@@ -20,6 +29,7 @@ export async function MediaFigure({
   priority = false,
   caption,
   dark = false,
+  objectPosition = "center",
 }: {
   media: MediaItem;
   alt: string;
@@ -31,10 +41,17 @@ export async function MediaFigure({
   caption?: string;
   /** Caption legibility on charcoal backgrounds. */
   dark?: boolean;
+  /** CSS object-position for deliberate crops. */
+  objectPosition?: string;
 }) {
-  const tMedia = media.placeholder
-    ? await getTranslations("home.media")
-    : null;
+  const needsLabels =
+    media.placeholder ||
+    (media.visualClass !== undefined && BADGE_CLASSES.has(media.visualClass));
+  const tMedia = needsLabels ? await getTranslations("home.media") : null;
+  const tLabels =
+    media.visualClass && BADGE_CLASSES.has(media.visualClass)
+      ? await getTranslations("home.labels")
+      : null;
 
   return (
     <figure className={className}>
@@ -46,7 +63,13 @@ export async function MediaFigure({
           sizes={sizes}
           preload={priority}
           className="object-cover"
+          style={{ objectPosition }}
         />
+        {media.visualClass && tLabels && (
+          <span className="absolute right-2.5 top-2.5 bg-paper/85 px-2 py-1 text-[0.6rem] font-semibold uppercase leading-tight tracking-[0.14em] text-charcoal">
+            {tLabels(media.visualClass)}
+          </span>
+        )}
         {media.placeholder && tMedia && (
           <span
             className="absolute bottom-2.5 left-2.5 max-w-[calc(100%-1.25rem)] bg-charcoal/85 px-2 py-1 text-[0.65rem] font-semibold uppercase leading-tight tracking-[0.12em] text-paper"

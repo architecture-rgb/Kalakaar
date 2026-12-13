@@ -5,8 +5,9 @@ import { WhatsAppButton } from "@/components/whatsapp-button";
 import { MediaFigure } from "@/components/media-figure";
 
 /**
- * Turnkey execution — charcoal band with construction/site imagery.
- * No statistics, timelines or execution guarantees are claimed.
+ * Turnkey execution — charcoal band with authentic site photography.
+ * No statistics, timelines or execution guarantees are claimed; both
+ * featured projects are ongoing, which the copy reflects.
  */
 export async function Turnkey() {
   const t = await getTranslations("home.turnkey");
@@ -46,28 +47,25 @@ export async function Turnkey() {
               )}
             </ul>
             <div className="mt-10">
-              <WhatsAppButton
-                variant="inverse"
-                label={t("cta")}
-              />
+              <WhatsAppButton variant="inverse" label={t("cta")} />
             </div>
           </div>
 
           <div className="grid content-start gap-8 sm:grid-cols-2 lg:col-span-6">
             <MediaFigure
-              media={media.turnkeyIitMandi}
-              alt={tMedia(media.turnkeyIitMandi.altKey)}
+              media={media.meeraSite3}
+              alt={tMedia(media.meeraSite3.altKey)}
               sizes="(max-width: 640px) 100vw, 30vw"
-              imgClassName="aspect-[4/3] w-full"
-              caption={tMedia("placeholderCaption")}
+              imgClassName="aspect-[4/5] w-full"
+              caption={tMedia("siteCaption")}
               dark
             />
             <MediaFigure
-              media={media.turnkeyKolkata}
-              alt={tMedia(media.turnkeyKolkata.altKey)}
+              media={media.mithilaSite4}
+              alt={tMedia(media.mithilaSite4.altKey)}
               sizes="(max-width: 640px) 100vw, 30vw"
-              imgClassName="aspect-[3/4] w-full translate-y-8 sm:translate-y-14"
-              caption={tMedia("placeholderCaption")}
+              imgClassName="aspect-[4/5] w-full translate-y-8 sm:translate-y-14"
+              caption={tMedia("siteCaption")}
               dark
             />
           </div>
