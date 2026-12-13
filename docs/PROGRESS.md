@@ -2,6 +2,59 @@
 
 ## Completed tasks
 
+### Phase 1 — visual audit and creative direction
+
+- Audited the rendered site on the current worktree at 375, 430, 768,
+  1024, 1440 and 1920px. All nine published routes returned successfully
+  for `en`, `hi` and `hi-Deva` at each width (162 route/viewport
+  combinations), with no horizontal overflow or clipped text. Invalid
+  routes returned 404 with the correct document language for all three
+  locales. The mobile menu and page footer were also inspected.
+- **Preserve:** the paper/charcoal palette, Cormorant/Manrope pairing,
+  Noto Sans Devanagari locale font, asymmetric project imagery, image
+  type/status labels, compact mobile menu and existing content/functionality.
+  Devanagari renders correctly; English and Latin-Hindi typography should
+  remain unchanged.
+- **Audit findings:** the homepage uses 39 opacity-only scroll reveals and
+  repeats the design-plus-construction/one-team proposition in multiple
+  sections. Project-index entries share a similar row pattern, while detail
+  pages repeat the same hero-to-gallery sequence despite distinct project
+  stories; the Meera Mansion and Mithila Torana galleries are especially
+  long. Studio, services, consultation and contact share near-identical
+  split heroes; on a 375px screen, the studio's long copy and metadata push
+  its first image well below the opening view. At 1024px the desktop
+  navigation is visually compressed, though it does not overflow.
+- **Accessibility opportunity:** small metadata using charcoal at 50% or
+  60% opacity on paper has estimated contrast ratios of 2.62:1 and 3.35:1
+  respectively, below WCAG AA for normal text. The 75% sample is 4.92:1.
+  Devanagari eyebrow labels also inherit wide Latin-style tracking, which
+  looks unnatural in that script.
+- **Proposed direction — an architectural field journal:** make the home
+  page a clear journey from a strong image-led introduction through selected
+  work, drawings/materials and a single evidence-led design-to-site chapter;
+  remove duplicated turnkey claims without removing useful information.
+  Give the three project pages different editorial rhythms: courtyard and
+  plan-led storytelling for Aranya, a construction-progress narrative for
+  ongoing Meera Mansion, and a design-visualisation/material-led story for
+  ongoing Mithila Torana. Keep render, drawing and site-photo distinctions
+  explicit.
+- Recompose the projects index so its three entries do not read as repeated
+  cards. Make studio storytelling lead with the architect and design
+  approach; present services as a clear, example-led index; bring contact
+  paths and the consultation form into a more direct, mobile-friendly
+  hierarchy. Keep form behaviour, contact options and existing copy intact.
+- **Motion and responsive approach:** replace page-wide reveal repetition
+  with one purposeful image/story transition per page and restrained
+  interaction feedback. Keep secondary content immediately readable,
+  respect reduced motion and avoid scroll hijacking or a new animation
+  dependency. Treat 375/430px as intentional image-led compositions, give
+  768/1024px an intermediate layout and navigation treatment, and use
+  1440/1920px for expansive imagery while retaining readable text widths.
+- This phase is audit and direction only; no redesign code was changed.
+  The local preview server was stopped. Existing uncommitted project/page/
+  asset work was left untouched. Implementation should begin only after
+  review of this direction.
+
 ### Third website locale — Hindi in Devanagari (`hi-Deva`)
 
 - Added `/hi-Deva/...` alongside the unchanged `/en/...` and `/hi/...`
