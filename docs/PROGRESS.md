@@ -2,7 +2,7 @@
 
 ## Completed tasks
 
-### Step 3 visual review fixes
+### Step 3 visual review fixes (commit `dc10438`)
 
 - Visible disclosure: every `placeholder` media item now renders an
   overlay chip "TEMPORARY REFERENCE — NOT KALAKAAR WORK" (Hinglish on
