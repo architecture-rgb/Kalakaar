@@ -2,6 +2,313 @@
 
 ## Completed tasks
 
+### Step 11 — WhatsApp provider + click tracking (commit `84e51b5`)
+
+- Backend `apps/whatsapp/`: `WhatsAppClick` model (UUID, created_at,
+  page_path ≤200 site-relative, locale en/hi, cta_type
+  general/project/service/consultation/contact, optional project_slug +
+  service_id; indexes on cta_type/locale/project_slug × created_at; **no**
+  PII/message content/IPs/referrers). Migration `whatsapp.0001` applied.
+- Provider layer: `providers/base.py` (`WhatsAppProvider` ABC +
+  `MessageResult{status,delivered,detail}`), `providers/mock.py`
+  (deterministic, no network, always `simulated`/`delivered=False`),
+  `services.py` selects via `WHATSAPP_PROVIDER` env (default `mock`).
+- `POST /api/v1/whatsapp/clicks/` — AllowAny + ScopedRateThrottle
+  `whatsapp_click` 30/hour; serializer rejects non-relative page_path,
+  bad locale/cta_type, malformed slugs; 201 `{"status":"recorded"}`;
+  admin is read-only with filters + date hierarchy.
+- Frontend: `WhatsAppButton` props `cta`/`detail`/`projectSlug`/
+  `serviceId`; localized `whatsapp.messages.*` (en + Hinglish hi-Latn);
+  `NEXT_PUBLIC_WHATSAPP_MESSAGE` kept as global override; click fires
+  `trackWhatsAppClick()` — non-blocking `fetch keepalive`, errors
+  swallowed. Demo badge path untouched (no link, no tracking).
+  `ProjectClosing` gained the project's first WhatsApp CTA
+  (project context). Turnkey CTAs on home/services pages tagged
+  `service`/`turnkey`; consultation closing `consultation`; contact
+  channels `contact`; header/nav/footer/closings default `general`.
+- Verified: api `check`/`makemigrations --check`/`migrate` clean,
+  `manage.py test` **30/30 OK** (13 new: provider contract, mock
+  honesty, persistence, invalid locale/cta/path/slug rejection,
+  missing fields, 429 throttle, no-PII, click≠enquiry). Web `lint`,
+  `tsc --noEmit`, `build` clean. Playwright (prod build + real API):
+  demo state = 0 wa.me links + 5 demo badges; configured state = 5
+  contextual wa.me links (general/service/project/consultation/
+  contact verified), real clicks persisted rows
+  (`/` service turnkey, `/projects/aranya-courtyard-house` project,
+  Hinglish messages on `/hi` with `lang="hi-Latn"`), API-down click
+  still opened wa.me (tracking never blocks), 0 console errors,
+  no horizontal overflow at 360/375/768/1440. Test rows deleted.
+- Note: `web/.env.example` and `web/src/lib/api.ts` were previously
+  untracked due to overly broad gitignore rules (`.env*`, `lib/`);
+  force-added now so the feature commits completely — ignore rules
+  themselves left unchanged (repo-owner decision).
+- Commit `84e51b5` also carries earlier uncommitted step-7/10 hunks in
+  shared files (`api/config/settings.py`, `urls.py`, messages,
+  `.env.example`s) — inseparable at file granularity.
+
+### Step 10 — consultation lead management (uncommitted — awaiting review)
+
+- `ConsultationRequest` extended in place (no new app): `updated_at`
+  (`auto_now`), `internal_notes`, `follow_up_at` (nullable, `db_index`),
+  `assigned_to` (nullable FK→User, `SET_NULL`), `source` (default
+  `"consultation_page"`). Migration `content.0003` — five AddField ops,
+  non-destructive, applied to dev Postgres; table had 0 rows.
+- `ConsultationRequestAdmin` upgraded: list shows name/phone/type/status
+  (inline-editable)/assignee/follow-up/created; filters status, type,
+  stage, created_at (`DateFieldListFilter`); `date_hierarchy`; search
+  name/phone/email/location; grouped fieldsets (Enquiry / Lead management /
+  System); `raw_id_fields` assignee; bulk actions mark-contacted/closed.
+- Public API untouched: `POST /api/v1/consultations/` schema, validation,
+  honeypot, 5/hour throttle and minimal 201 receipt all preserved; internal
+  fields are not in the serializer and cannot be set or read publicly.
+- Tests: 5 new (internal fields unsettable via API + receipt stays
+  minimal, field defaults/persistence, `updated_at` advances on save,
+  admin changelist + change form render management fields). Suite now
+  **17/17 OK**.
+- Verified: `manage.py check` clean, `makemigrations --check` clean,
+  `migrate` applied, `manage.py test` 17 OK on real Postgres.
+- Docs updated: `docs/BACKEND-ARCHITECTURE-REPORT.md` (model, migrations,
+  admin workflow, gaps table, sequence).
+
+### Step 9 — existing backend discovery & architecture audit (uncommitted — awaiting review)
+
+- Read-only investigation of `api/` (no code, schema, migration, dependency
+  or config changes; no commit). Full report:
+  `docs/BACKEND-ARCHITECTURE-REPORT.md`.
+- Confirmed the backend is real and working: Django 5.2.20 + DRF 3.18.3 on
+  PostgreSQL (user-local cluster :5433), all migrations applied,
+  `manage.py check` clean, 12 tests passing, consultation endpoint live.
+- Documented the traced submission flow (Next.js form →
+  `POST /api/v1/consultations/` → serializer validation → honeypot →
+  ScopedRateThrottle 5/hour → `ConsultationRequest` row → minimal 201
+  receipt), full API inventory, model/migration/index review, security and
+  production-readiness assessment.
+- Key findings: no rewrite justified; gaps are evolutionary — lead fields
+  (notes/follow-up/assignee), WhatsApp click logging (blueprint §6, absent),
+  deploy hardening (secure cookies/HSTS/prod env), media-upload decision
+  deferred. Redis/Celery/email/analytics explicitly not yet justified.
+- Minor observations recorded in report §13 (stray `api/db.sqlite3`,
+  missing `updated_at` on enquiries, gallery ordering undefined,
+  `HealthResponse` type superset).
+
+### Step 8 — website-wide QA & integration audit (uncommitted — awaiting review)
+
+- Full audit of all 18 locale routes on the production build; see
+  `docs/QA-REPORT.md` for the complete report. No P0/P1 issues.
+- Fixes applied: `/projects` index h1 + metadata, canonical/hreflang/
+  Open Graph/robots/sitemap (new `src/lib/seo.ts`, `app/robots.ts`,
+  `app/sitemap.ts`, `metadataBase` in layout), localized 404 for
+  unmatched locale paths (`app/[locale]/[...rest]/page.tsx` catch-all +
+  new `notFound` message namespace replacing the wrong "Coming soon"
+  copy and hardcoded "← Home").
+- Verified: 0 broken images site-wide, 0 horizontal overflow at
+  360–1440 across 9 pages, 0 console errors, all journeys pass,
+  consultation form success (201)/failure/validation states re-verified,
+  reduced-motion honoured, `aria-current` nav state correct.
+- Deploy dependencies recorded in QA-REPORT §13: `NEXT_PUBLIC_SITE_URL`,
+  production `CORS_ALLOWED_ORIGINS`, `DJANGO_DEBUG=false`.
+
+### Contact page (uncommitted — awaiting review)
+
+- `/[locale]/contact` is now a real page (was `PlaceholderPage`): five
+  sections — `contact-hero` (portrait + intro), `contact-channels`
+  (WhatsApp demo + phone `tel:` rows), `contact-location` (Darbhanga /
+  across-India editorial block), `contact-enquiry` (charcoal band →
+  /consultation), `contact-closing` (Consultation + Projects CTAs).
+- No form, no new endpoint — per the agreed boundary the page is
+  frontend-only. `siteConfig.contact` gained `phone`/`phoneDisplay`
+  (+91 82391 46691 from the client personal-info PDF) rendered as a
+  `tel:+918239146691` link. WhatsApp stays demo (aria-disabled badge,
+  honest "being activated" note); no wa.me link; no email anywhere.
+- `content/contact.ts` holds the hero image pick
+  (`architectPortrait`); all copy under `contact.*` in
+  `messages/{en,hi}.json` (Hinglish); `generateMetadata` added.
+- Verification: lint/tsc/build clean (/en|hi/contact prerendered).
+  Playwright on production build (:3100): both locales 200,
+  `lang` en/hi-Latn, 1 image 0 broken, no horizontal overflow at
+  360/375/393/768/1280/1440, 0 console errors/warnings, tel: link +
+  consultation/projects CTAs resolve, locale switch preserves route,
+  focus outline visible, 0 wa.me links, mobile menu untouched.
+  Screenshots: `/tmp/kalaka-verify/contact-{en,hi}-{1280,375}.png`.
+
+### Consultation page + enquiry endpoint (uncommitted — awaiting review)
+
+- `/[locale]/consultation` is now a real page (was `PlaceholderPage`):
+  five sections — `consultation-hero` (Aranya exterior),
+  `consultation-enquiry` (server chrome + client form),
+  `consultation-next` (three "what happens next" steps),
+  `consultation-studio` (verified architect facts + portrait),
+  `consultation-closing` (Services / Projects / WhatsApp-demo CTAs).
+- `consultation-form.tsx` is the only client component: 8 fields
+  (name*, phone*, project_type* required; email, location, area,
+  stage, message optional), inline validation with `aria-invalid` +
+  `aria-describedby`, submitting/success/error states, duplicate
+  submit prevented (disabled + guard), honeypot `website` field.
+- Backend: new `ConsultationRequest` model + migration
+  (`content.0002_consultationrequest`) in `apps/content`; serializer
+  validates name/phone regex/email/project_type/stage/locale;
+  `POST /api/v1/consultations/` — AllowAny + `ScopedRateThrottle`
+  scope `consultation` = 5/hour (`DEFAULT_THROTTLE_RATES`); returns
+  minimal `{"status":"received"}` 201, never echoes PII; honeypot
+  returns 201 without saving; admin registered (status workflow:
+  new/contacted/closed). No phone numbers logged anywhere.
+- Option values in `web/src/content/consultation.ts` mirror the
+  Django TextChoices — keep in sync.
+- Copy under `consultation.*` in `messages/{en,hi}.json` (Hinglish);
+  `generateMetadata` added. No email/phone published; WhatsApp stays
+  demo state; consultation stays "received" until studio confirms.
+- Verification: api `check` clean, `test` 12/12 OK (6 new
+  consultation tests), `migrate` applied to dev Postgres.
+  Endpoint live-tested: 400 bad email, 201 valid persisted, 429 after
+  5/hour. Web: lint/tsc/build clean (/en|hi/consultation prerendered).
+  Playwright on production build (:3100) + real API (:8000): both
+  locales 200, `lang` en/hi-Latn, 2 images 0 broken, no overflow at
+  360/375/393/768/1280/1440, 0 console errors/warnings, required +
+  email validation shown inline, real submission → success panel +
+  row persisted in DB, forced-network-failure → error message, locale
+  switch preserves route, focus outline visible, 0 wa.me links.
+  Screenshots: `/tmp/kalaka-verify/consultation-{en,hi}-{1280,375}.png`.
+- Test rows created during verification were deleted from the dev DB.
+
+### Services page (uncommitted — awaiting review)
+
+- `/[locale]/services` is now a real page (was `PlaceholderPage`): six
+  editorial sections as server components under
+  `web/src/components/services/` — `services-hero` (intro + Meera
+  Mansion exterior), `services-flagship` (Turnkey Solutions as the
+  strongest treatment — charcoal band, staggered site photography,
+  WhatsApp-demo + Projects CTAs), `services-architecture` (exteriors +
+  renders alongside real drawings), `services-interiors` (photos and
+  interior visualisations, labelled by medium), `services-supporting`
+  (3D Visualisation / Renovation / Consultancy as an editorial index
+  with one labelled figure each), `services-closing` (Consultation /
+  Contact / WhatsApp-demo CTAs).
+- Content/layout picks centralised in `web/src/content/services.ts`;
+  all copy under `services.*` in `messages/{en,hi}.json` (Hinglish).
+  `generateMetadata` added (title "Services" — template appends site
+  name). Nav's existing `/services` link now resolves to the real page.
+- Hierarchy implemented per brief: Turnkey = flagship ("From concept
+  to completion, under one roof" positioning), Architecture + Interior
+  Design = primary disciplines (numbered 01/02), 3D Visualization +
+  Renovation + Consultancy = supporting (03). No extra services added.
+- Media: only existing `media.ts` manifest entries reused — no new
+  assets. Site photographs carry "Site Photograph" chips; Mithila
+  renders keep "Architectural/Interior Visualisation" chips; drawings
+  render on white with "Drawing" chips. No render presented as built
+  work; renovation figure is a labelled site photograph, not claimed
+  renovation work.
+- Copy stays within documented claims: no timelines, statistics,
+  guarantees or invented capabilities. Turnkey points reuse the
+  already-flagged capability wording (see CLIENT-DATA.md).
+- Homepage, projects, studio, nav, footer, mobile menu untouched.
+- Verification: `npm run lint` clean, `npx tsc --noEmit` clean,
+  `npm run build` OK (/en/services + /hi/services prerendered).
+  Playwright on production build (next start :3100): both locales 200;
+  `lang` = en / hi-Latn; 15 images, 0 broken; no horizontal overflow
+  at 360/375/393/768/1280/1440; 0 console errors/warnings; all five
+  classification chips render; locale switcher preserves route
+  (/en/services → /hi/services); Tab focus shows 2px charcoal
+  outline; CTAs link to /consultation, /contact, /projects; 0 wa.me
+  links (demo badges only). Screenshots:
+  `/tmp/kalaka-verify/services-{en,hi}-{1280,375}.png`.
+
+### Mobile nav overlay regression fix (uncommitted — awaiting review)
+
+- Root cause: `backdrop-blur-md` on the sticky `<header>` makes it the
+  containing block for `position:fixed` descendants, so the mobile menu's
+  `fixed inset-0` dialog was trapped inside the ~64px header box
+  (measured: dialog height 64px vs 812px viewport) — nav items and the
+  WhatsApp CTA spilled over page content. Latent since the header blur
+  was introduced; surfaced visually once /studio added tall serif type.
+- Fix in `web/src/components/mobile-nav.tsx` only: the dialog is now
+  rendered via `createPortal` to `document.body` (still `fixed inset-0
+  z-50 bg-paper`, opaque). Added `min-h-0 overflow-y-auto` to the nav
+  list for short viewports. No markup, styling, copy or behaviour
+  changes otherwise — aria-modal/dialog semantics, aria-expanded,
+  focus-in/focus-restore, Escape, scroll lock and auto-close on
+  navigation all preserved (verified below).
+- Verification on production build: dialog rect = full viewport at
+  360/375/393/768 on /en/studio; same check passed on /en,
+  /en/projects and all three project pages at 375; /hi/studio at 375
+  (`lang="hi-Latn"`). No horizontal overflow, opaque paper background,
+  0 console errors/warnings. Escape closes + restores focus to trigger
+  + unlocks scroll; menu link navigates and auto-closes; locale
+  switcher inside menu navigates /hi/studio → /en/studio and closes.
+  `npm run lint`, `npx tsc --noEmit`, `npm run build` all clean.
+  Screenshots: `/tmp/kalaka-verify/navfix-studio-375-{before,open}.png`,
+  `navfix-home-375-open.png`.
+
+### Studio page (uncommitted — awaiting review)
+
+- `/[locale]/studio` is now a real page (was `PlaceholderPage`): six
+  editorial sections as server components under
+  `web/src/components/studio/` — `studio-hero` (intro), `studio-architect`
+  (portrait + verified facts only), `studio-philosophy` (six themes +
+  project drawings), `studio-process` (six-stage "From idea to space"
+  sequence, alternating figures), `studio-execution` (charcoal band with
+  one example per media classification + legend), `studio-closing`
+  (Consultation / Contact / WhatsApp-demo CTAs).
+- Content/layout picks centralised in `web/src/content/studio.ts`;
+  all copy under `studio.*` in `messages/{en,hi}.json` (Hinglish).
+  `generateMetadata` added (title "Studio" — template appends site name).
+- Architect facts limited to client-supplied data: the personal-info
+  PDF yields name, designation "Principal Architect", firm, phone and
+  Ayachi Nagar, Darbhanga address. Email and phone are NOT published
+  (no-email rule; WhatsApp demo state preserved). "Founder" retained
+  from approved homepage copy; NIT Jaipur unchanged (still the only
+  supplied education fact). Portrait `studio/anurag-aman.jpg` reused.
+- Media: only existing `media.ts` manifest entries reused — no new
+  assets; renders/drawings/site photos keep their classification chips.
+- Homepage, projects index, project pages, nav, footer, mobile menu
+  untouched (architect section's existing `/studio` link now resolves
+  to the real page).
+- Verification: `npm run lint` clean, `npx tsc --noEmit` clean,
+  `npm run build` OK (/en/studio + /hi/studio prerendered). Playwright
+  on production build: `/en/studio` + `/hi/studio` 200; `lang` = en /
+  hi-Latn; 12 images, 0 broken; no horizontal overflow at
+  360/375/393/768/1280/1440; 0 console errors/warnings on both locales;
+  locale switcher preserves route (/hi/studio → /en/studio); Tab focus
+  shows 2px charcoal outline; 0 wa.me links (demo badges only).
+  Screenshots: `/tmp/kalaka-verify/studio-{en,hi}-{1280,393,375}.png`.
+
+### Project detail pages (uncommitted — awaiting review)
+
+- Three bilingual case-study routes live under
+  `/[locale]/projects/[slug]`: `aranya-courtyard-house`,
+  `meera-mansion`, `mithila-torana` (6 prerendered paths).
+  `/projects` is now a real index; homepage Selected Work cards link
+  to the detail pages (only that link changed on the homepage).
+- `web/src/content/projects.ts` centralises per-project structure
+  (hero, exterior/interior/site galleries, drawings); all copy lives in
+  `messages/{en,hi}.json` under `projects.*`, sourced from the client
+  PDFs (concept, features, materials, verified facts only).
+- Components in `web/src/components/project/`: `project-hero`,
+  `project-narrative`, `project-gallery` (asymmetric grids, reused for
+  exterior/interior/site sections), `project-drawings` (PDF sheets
+  rasterised to PNG + `DrawingLightbox` client component — native
+  `<dialog>`, Esc/backdrop close, keyboard accessible),
+  `project-closing` (prev/next project nav + consultation CTA),
+  `project-index`.
+- Media pipeline expanded: every supplied exterior/interior/site image
+  is now optimised into `web/public/images/projects/<slug>/` with
+  source-numbered filenames; PDF drawings rasterised under
+  `drawings/`. `media.ts` rewritten as a compact manifest covering all
+  ~55 assets; homepage keys were remapped to source indices (same
+  images — homepage visuals unchanged, verified).
+- Classification preserved: Mithila renders labelled
+  Architectural/Interior Visualisation; site pics Site Photograph;
+  drawings Drawing. Site section explicitly notes construction is
+  ongoing. Aranya has no site photos — section omitted.
+- Next 16 note: `[slug]` page exports `instant = false` (whole page is
+  URL-data-dependent; no meaningful static shell).
+- Verification: lint/tsc/build clean (build prerenders all 6 project
+  routes). Playwright: all 3 EN + HI pages render, 0 broken images,
+  classification chips on every image, lightbox opens/closes (Esc),
+  prev/next nav works, `/projects` index links resolve, homepage
+  unchanged (22 images, 0 broken, detail links live). No horizontal
+  overflow at 360/375/768/1280/1440. Screenshots:
+  `/tmp/kalaka-verify/proj-*.png`.
+
 ### Homepage redesign with original client projects (commit pending — see git log)
 
 - Client supplied original project media under `assets/` for three
