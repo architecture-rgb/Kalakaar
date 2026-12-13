@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     # Local
     "apps.core",
     "apps.content",
+    "apps.whatsapp",
 ]
 
 MIDDLEWARE = [
@@ -154,7 +155,17 @@ REST_FRAMEWORK = {
         "rest_framework.filters.SearchFilter",
         "rest_framework.filters.OrderingFilter",
     ],
+    # Public POST endpoints are rate-limited per scope (views opt in).
+    "DEFAULT_THROTTLE_RATES": {
+        "consultation": "5/hour",
+        "whatsapp_click": "30/hour",
+    },
 }
+
+# WhatsApp provider — "mock" simulates sends without network calls.
+# A real provider (official WhatsApp Business Platform) slots in here
+# once Meta Business credentials exist. See apps/whatsapp/services.py.
+WHATSAPP_PROVIDER = env("WHATSAPP_PROVIDER", default="mock")
 
 # CORS — restricted to the frontend origin(s) from env
 # https://github.com/adaltas/django-cors-headers

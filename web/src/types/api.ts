@@ -73,3 +73,13 @@ export interface HealthResponse {
   status: "ok";
   service: string;
 }
+
+/** POST /api/v1/whatsapp/clicks/ — analytics event, not an enquiry. */
+export interface WhatsAppClickPayload {
+  /** Locale-stripped site path, e.g. "/consultation". Never a full URL. */
+  page_path: string;
+  locale: Locale;
+  cta_type: "general" | "project" | "service" | "consultation" | "contact";
+  project_slug?: string;
+  service_id?: string;
+}

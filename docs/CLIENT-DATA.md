@@ -9,12 +9,13 @@ Nothing here may be presented as real on the public site.
 |---|---|---|
 | Studio legal name / tagline approval | pending | `web/src/messages/*.json` (`site.name`, `site.tagline`) |
 | Official logo files | **missing** — temporary typographic wordmark in `web/src/components/wordmark.tsx`, replace there only | `web/src/components/wordmark.tsx` |
-| Confirmed services list | missing — footer links to `/services` only, no invented service names | `web/src/messages/*.json`, footer |
+| Confirmed services list | **now published on `/services`** — six services per client brief (Architecture, Interior Design, Turnkey Solutions, 3D Visualization, Renovation, Consultancy); descriptions pending client approval | `web/src/messages/*.json` (`services.*`), `/services` page |
 | Instagram handle | not provided — intentionally absent until verified | footer |
 | Architect name "Ar. Anurag Aman" | given in brief, confirm | `web/src/config/site.ts`, messages |
 | COA registration number | **missing — do not invent** | `web/src/config/site.ts` → `coaRegistration: null` |
-| Studio address / city | missing | not yet in config |
-| WhatsApp business number | missing | `NEXT_PUBLIC_WHATSAPP_NUMBER` env; header CTA hidden until set |
+| Studio address / city | **partial** — "Ayachi Nagar, Darbhanga, Bihar 846003" per `ANURAG AMAN_PERSONAL INFO.pdf`; published on `/studio` intro + architect facts; footer still shows only "Darbhanga, Bihar" | `web/src/messages/*.json` (`studio.intro.facts`, `studio.architect.facts`), footer |
+| WhatsApp business number | **candidate** — PDF lists phone +91 82391 46691; confirm it is WhatsApp-enabled AND a dedicated business line before setting `NEXT_PUBLIC_WHATSAPP_NUMBER` (site still shows demo state; the personal number must not be assumed). Going live also needs Meta Business verification for the provider layer — click-to-chat needs none of that | `NEXT_PUBLIC_WHATSAPP_NUMBER` env; header CTA + `/contact` channel hidden until set |
+| Studio phone +91 82391 46691 | **published** on `/contact` as `tel:` link (from `ANURAG AMAN_PERSONAL INFO.pdf`) | `web/src/config/site.ts` `contact.phone` |
 | WhatsApp prefilled message | missing | `NEXT_PUBLIC_WHATSAPP_MESSAGE` env |
 | Email | intentionally absent (no email contact anywhere) | — |
 
@@ -25,7 +26,7 @@ Nothing here may be presented as real on the public site.
 | Project list, titles, summaries (en + Hinglish) | none yet — `/projects` is a placeholder page |
 | Project photos/renders with alt text, source, usage rights | none in `assets/` yet |
 | Studio/about copy | placeholder page only |
-| Contact/consultation copy | placeholder page only |
+| Contact/consultation copy | `/consultation` now live — form + copy pending client approval; endpoint persists to `ConsultationRequest` (staff see it in Django admin) |
 | Testimonials, awards, statistics, client names | **must not be invented** — omit until supplied |
 | Project taxonomy (`content_type`, `category`) | provisional values in model help text |
 
@@ -48,72 +49,80 @@ Nothing here may be presented as real on the public site.
 - `assets-raw/` remains empty; `assets/` is being used by the client as
   the originals drop zone for this project.
 
-### Client-supplied homepage media (homepage redesign)
+### Client-supplied project media (homepage + case studies)
 
 All temporary Wikimedia imagery (`web/public/images/tmp/`) has been
-removed. The homepage now uses only client-supplied media, classified
-visibly via `mediaKind` chips in `MediaFigure`. Full manifest with
-provenance: `web/src/content/media.ts`.
+removed. The site uses only client-supplied media, classified visibly
+via `mediaKind` chips in `MediaFigure`. Full manifest with provenance:
+`web/src/content/media.ts`. Filenames now match source numbering —
+e.g. `exterior-03.jpg` = the project's third exterior file — and ALL
+supplied project images are published (optimised derivatives only;
+originals stay in `assets/`).
 
 **Aranya Courtyard House** (`assets/ARANYA COURTYARD HOUSE/`;
 Jhanjharpur, Madhubani — courtyard residence per project PDF; built-up
-~4,437 sqft on ~26,366 sqft site; status "Ongoing"/design phase per PDF):
+~4,437 sqft on ~26,366 sqft site; status "Design Phase" per PDF):
 
-| Web file | Source file | media_kind | Used in |
+| Web files | Source files | media_kind | Used in |
 |---|---|---|---|
-| `projects/aranya-courtyard/exterior-01.jpg` | `ARANYA COURTYARD_EXTERIOR 2.jpeg` | photo | Hero + Selected Work |
-| `projects/aranya-courtyard/exterior-02.jpg` | `ARANYA COURTYARD_EXTERIOR 3.jpeg` | photo | Selected Work |
-| `projects/aranya-courtyard/interior-01.jpg` | `ARANYA COURTYARD_INTERIOR 2.jpeg` | photo | Interiors |
-| `projects/aranya-courtyard/interior-02.jpg` | `ARANYA COURTYARD_INTERIOR 4.jpeg` | photo | Interiors |
-| `projects/aranya-courtyard/floor-plan.png` | `FLOOR PLAN.pdf` (rasterised) | drawing | Philosophy |
+| `projects/aranya-courtyard/exterior-01..05.jpg` | `ARANYA COURTYARD_EXTERIOR 1-5.jpeg` | photo | Hero (02), Selected Work, case study |
+| `projects/aranya-courtyard/interior-01..07.jpg` | `ARANYA COURTYARD_INTERIOR 1-7.jpeg` | photo | Homepage Interiors, case study |
+| `projects/aranya-courtyard/drawings/floor-plan.png` | `ARANYA COURYARD_FLOOR PLAN.pdf` (rasterised @200dpi) | drawing | Homepage Philosophy, case study |
 
 **Meera Mansion** (`assets/MEERA MANSION/`; ~4,500 sqft per PDF;
-status ongoing/design phase):
+status "Ongoing Project" per PDF):
 
-| Web file | Source file | media_kind | Used in |
+| Web files | Source files | media_kind | Used in |
 |---|---|---|---|
-| `projects/meera-mansion/exterior-01.jpg` | `MEERA MANSION_EXTERIOR1.jpg` | photo | Selected Work |
-| `projects/meera-mansion/exterior-02.jpg` | `MEERA MANSION_EXTERIOR2.jpg` | photo | Selected Work |
-| `projects/meera-mansion/interior-01.jpg` | `MEERA MANSION_INTERIOR1.jpg` | photo | Interiors |
-| `projects/meera-mansion/interior-02.jpg` | `MEERA MANSION_INTERIOR4.jpg` | photo | Interiors |
-| `projects/meera-mansion/site-01..04.jpg` | `MEERA MANSION_SITE PIC1/3/5/7/8.jpg` (4 of 5 selected) | photo | Design-to-Execution, Philosophy |
+| `projects/meera-mansion/exterior-01..07.jpg` | `MEERA MANSION_EXTERIOR1-7.jpg` | photo | Selected Work, case study |
+| `projects/meera-mansion/interior-01..05.jpg` | `MEERA MANSION_INTERIOR1-5.jpg` | photo | Homepage Interiors, case study |
+| `projects/meera-mansion/site-01..09.jpg` | `MEERA MANSION_SITE PIC1-9` | photo | Design-to-Execution, Turnkey, case study site section |
+| `projects/meera-mansion/drawings/floor-plan.png` | `MEERA MANSION_FLOOR PLAN.pdf` | drawing | case study |
+| `projects/meera-mansion/drawings/elevation.png` | `MEERA MANSION_ELEVATION DRAWING.pdf` | drawing | case study |
+| `projects/meera-mansion/drawings/section.png` | `MEERA MANSION_SECTIONAL DRAWING.pdf` | drawing | case study |
+| `projects/meera-mansion/drawings/site-plan.png` | `MEERA MANSION_SITE PLAN.pdf` | drawing | case study |
 
 **Mithila Torana** (`assets/MITHILA TORANA/`; ~5,000 sqft per PDF;
-status ongoing/design phase):
+status "Ongoing – Residential Architecture" per PDF):
 
-| Web file | Source file | media_kind | Used in |
+| Web files | Source files | media_kind | Used in |
 |---|---|---|---|
-| `projects/mithila-torana/exterior-01.jpg` | `MITHILA TORANA_EXT RENDER1.jpg` | render → "Architectural Visualisation" | Selected Work |
-| `projects/mithila-torana/exterior-02.jpg` | `MITHILA TORANA_EXT RENDER5.jpg` | render | Selected Work |
-| `projects/mithila-torana/interior-01.jpg` | `MITHILA TORANA_INT RENDER4.jpg` | render → "Interior Visualisation" | Interiors |
-| `projects/mithila-torana/interior-02.jpg` | `MITHILA TORANA_INT RENDER5.jpg` | render | Interiors |
-| `projects/mithila-torana/site-01..04.jpg` | `MITHILA TORANA_SITE EXT 1/2/4`, `SITE INT 1/3` | photo | Design-to-Execution |
-| `projects/mithila-torana/floor-plan.png` | project PDF (rasterised) | drawing | available |
+| `projects/mithila-torana/exterior-01..06.jpg` | `MITHILA TORANA_EXT RENDER1-6.jpg` | render → "Architectural Visualisation" | Selected Work, case study |
+| `projects/mithila-torana/interior-01..05.jpg` | `MITHILA TORANA_INT RENDER1-5.jpg` | render → "Interior Visualisation" | Homepage Interiors, case study |
+| `projects/mithila-torana/site-ext-01..06.jpg` | `MITHILA TORANA_SITE EXT 1-6.jpeg` | photo | Design-to-Execution, case study |
+| `projects/mithila-torana/site-int-01..04.jpg` | `MITHILA TORANA_SITE INT 1-4.jpeg` | photo | Design-to-Execution, case study |
+| `projects/mithila-torana/drawings/floor-plan.png` | `MITHILA TORANA_FLOOR PLAN.pdf` | drawing | Homepage Philosophy, case study |
+| `projects/mithila-torana/drawings/elevation.png` | `MITHILA TORANA_ELEVATION DRAWING.pdf` | drawing | case study |
 
 **Studio**: `studio/anurag-aman.jpg` ← `ANURAG AMAN_PROFILE.jpeg`
 (client-supplied portrait, approved for the Architect section).
-`ANURAG AMAN_PERSONAL INFO.pdf` was used only to confirm facts — it is
-NOT a web asset and must not be published.
+`ANURAG AMAN_PERSONAL INFO.pdf` contents verified (Step 4): full name
+ANURAG AMAN, designation PRINCIPAL ARCHITECT, firm KALAKAAR DESIGN
+STUDIOS, email architecture@kalakaardesignstudios.com (NOT published —
+no-email rule), phone +91 82391 46691 (now published as `tel:` link on `/contact` — see business-identity table), address AYACHI NAGAR, DARBHANGA, BIHAR (846003) — address now
+used on `/studio`. The PDF contains no biography, education or
+credentials; the architect section uses only these facts plus the
+previously approved NIT Jaipur line.
 
-**Deliberately excluded source files** (kept in `assets/`, not copied
-to `web/public/`): all duplicate/alternate exterior & interior frames,
-remaining site pics (Meera SITE PIC2/4/6/9, Mithila SITE EXT 3/5/6,
-SITE INT 2/4), elevation/section/site-plan PDFs beyond the two floor
-plans used, `IMG-20241225-WA0037.jpg`, and the personal-info PDF.
-Rationale: avoid redundant near-identical frames; reserve alternates
-for project detail pages.
+**Deliberately excluded source files** (kept in `assets/`, not published
+to `web/public/`): `IMG-20241225-WA0037.jpg` (unidentified WhatsApp
+image — content unverified) and `ANURAG AMAN_PERSONAL INFO.pdf`.
+Everything else supplied is now published as optimised derivatives.
 
 ### Remaining client approvals
 
 - Written confirmation of usage rights/credits for the supplied media
-  (manifest currently records "Client supplied — rights to confirm").
-- Project detail pages for the three projects (routes do not exist yet;
-  Selected Work currently links to `/projects`).
-- Confirmation of exact project facts to publish (locations, areas,
-  statuses — PDFs say "Ongoing"/design phase; nothing is presented as
-  completed).
-- Which Meera/Mithila site photographs should be prioritised.
-- WhatsApp number still unset → CTAs show demo badge.
+  (manifest records "Client supplied project asset").
+- Confirmation of exact project facts now published on the case-study
+  pages (names, categories, locations, areas, statuses, concept/features/
+  materials text adapted from the project PDFs — please review wording).
+- Whether `IMG-20241225-WA0037.jpg` should be used anywhere (currently
+  excluded as unverified).
+- WhatsApp number still unset → CTAs show demo badge. When confirmed:
+  set `NEXT_PUBLIC_WHATSAPP_NUMBER` (digits only, country code). The
+  click-tracking endpoint and provider mock are already live; outbound
+  messaging additionally requires Meta Business verification — see
+  `docs/BACKEND-ARCHITECTURE-REPORT.md` §12.
 - `assets/` (144 MB) is untracked; decide whether originals belong in
   git or a separate asset store.
 
@@ -128,7 +137,16 @@ are stated):
   site execution coordinated by the same studio", "a single point of
   contact from concept to handover", "what you approve on paper is what
   gets built on site" (`home.turnkey`, `home.services.items.turnkey`,
-  `home.services.turnkeyPoints`).
+  `home.services.turnkeyPoints`, `services.flagship.body/points`).
+- Services page copy (`services.*` in messages) is draft pending client
+  approval — especially service scope wording for 3D Visualization,
+  Renovation and Consultancy, which describe general capability rather
+  than documented project examples.
+- Consultation page copy (`consultation.*`) and the enquiry form fields
+  are draft pending client approval — confirm the project-type/stage
+  option lists match how the studio wants to triage enquiries, and who
+  monitors `ConsultationRequest` rows in Django admin (status workflow
+  new → contacted → closed is a suggestion, not confirmed process).
 - Services section intro: "six disciplines under one roof … guided by a
   single team" (`home.services.description`).
 - Architect bio wording around the aesthetics-first approach

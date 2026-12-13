@@ -12,6 +12,7 @@ import { MediaFigure } from "@/components/media-figure";
 export async function Turnkey() {
   const t = await getTranslations("home.turnkey");
   const tMedia = await getTranslations("home.media");
+  const tTurnkey = await getTranslations("home.services.items.turnkey");
 
   return (
     <section
@@ -47,22 +48,28 @@ export async function Turnkey() {
               )}
             </ul>
             <div className="mt-10">
-              <WhatsAppButton variant="inverse" label={t("cta")} />
+              <WhatsAppButton
+                variant="inverse"
+                label={t("cta")}
+                cta="service"
+                detail={tTurnkey("name")}
+                serviceId="turnkey"
+              />
             </div>
           </div>
 
           <div className="grid content-start gap-8 sm:grid-cols-2 lg:col-span-6">
             <MediaFigure
-              media={media.meeraSite3}
-              alt={tMedia(media.meeraSite3.altKey)}
+              media={media.meeraSite1}
+              alt={tMedia(media.meeraSite1.altKey)}
               sizes="(max-width: 640px) 100vw, 30vw"
               imgClassName="aspect-[4/5] w-full"
               caption={tMedia("siteCaption")}
               dark
             />
             <MediaFigure
-              media={media.mithilaSite4}
-              alt={tMedia(media.mithilaSite4.altKey)}
+              media={media.mithilaSiteExt5}
+              alt={tMedia(media.mithilaSiteExt5.altKey)}
               sizes="(max-width: 640px) 100vw, 30vw"
               imgClassName="aspect-[4/5] w-full translate-y-8 sm:translate-y-14"
               caption={tMedia("siteCaption")}

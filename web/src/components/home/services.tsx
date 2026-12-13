@@ -11,6 +11,7 @@ import { WhatsAppButton } from "@/components/whatsapp-button";
  */
 export async function Services() {
   const t = await getTranslations("home.services");
+  const tTurnkey = await getTranslations("home.services.items.turnkey");
 
   const standard = serviceIds.filter((id) => id !== featuredServiceId);
 
@@ -55,6 +56,9 @@ export async function Services() {
                 <WhatsAppButton
                   variant="inverse"
                   label={t("turnkeyCta")}
+                  cta="service"
+                  detail={tTurnkey("name")}
+                  serviceId="turnkey"
                 />
                 <Link
                   href="/services"
