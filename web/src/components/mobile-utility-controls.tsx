@@ -95,7 +95,7 @@ export function MobileUtilityControls() {
   return (
     <div
       ref={rootRef}
-      className="mobile-utility-controls flex flex-col gap-2"
+      className="mobile-utility-controls flex flex-col"
     >
       <div className="relative">
         <button

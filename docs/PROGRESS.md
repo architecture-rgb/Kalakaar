@@ -1092,3 +1092,34 @@ Re-verified the shipped shell (no code changes required):
   reduced-motion behavior, all three locale choices, and locale switches
   preserving query/hash. Inspected 390px consultation screenshots with the
   controls collapsed and the Light/Dark panel open.
+
+### Mobile navigation + Devanagari typography (2026-12-13)
+
+- Removed the numeric prefixes and duplicate language/theme selectors from
+  the mobile menu; kept the primary links, separators and existing WhatsApp
+  action. Desktop navigation and its selectors are unchanged.
+- Moved the compact mobile controls to 72vh (68vh in short landscape) with a
+  safe-area-aware bottom cap and a 16px gap. At 375/390/430px their collapsed
+  bounds did not intersect consultation fields or buttons.
+- Kept the self-hosted Noto Sans Devanagari `next/font` face; its 400/500/600/
+  700 weights and Devanagari shaping loaded correctly. The visual break was
+  inherited Latin tracking (`-1.2px` on a display heading and `3.36px` on an
+  eyebrow) plus tight heading line heights. Added a `hi-Deva`-only reset for
+  letter/word spacing and 1.65 body / 1.35 heading line-height. English and
+  Latin Hindi retain Cormorant/Manrope styles.
+- Browser QA captured the mobile menu, homepage, project index, Aranya and
+  Mithila detail pages, studio, services, consultation form/validation and
+  contact at 390px; also checked the homepage at 1440px and light/dark themes.
+  A 63-case sweep of all nine Devanagari routes at 375, 390, 430, 768, 1024,
+  1440 and 1920px found no horizontal overflow, missing headings or unloaded
+  Devanagari fonts. At 375×667 the menu's six links scroll while the WhatsApp
+  action remains visible; language and theme choices work through the
+  floating controls.
+- Verification: web lint, typecheck, 23 tests and isolated production build
+  pass; API check and 40 tests pass. `verify-ui` was unavailable, so screenshots
+  and interaction checks were performed directly in the browser.
+- Remaining dev-console diagnostics: a React script-tag warning appears on
+  client-side locale changes (the existing beforeInteractive theme script is
+  in the dynamic locale layout), alongside Next image/preload advisories.
+  Direct route loads and the tested UI remain functional; this task did not
+  change the theme-script architecture.

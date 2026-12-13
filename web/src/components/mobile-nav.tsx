@@ -4,9 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Wordmark } from "./wordmark";
-import { LocaleSwitcher } from "./locale-switcher";
 import { WhatsAppButton } from "./whatsapp-button";
-import { ThemeSwitcher } from "./theme-switcher";
 
 const navItems = [
   { key: "home", href: "/" },
@@ -114,7 +112,7 @@ export function MobileNav() {
             className="flex flex-1 flex-col justify-center px-6"
           >
             <ul className="flex flex-col gap-1">
-              {navItems.map((item, i) => {
+              {navItems.map((item) => {
                 const active =
                   item.href === "/"
                     ? pathname === "/"
@@ -128,9 +126,6 @@ export function MobileNav() {
                         active ? "text-accent-ink" : "text-charcoal hover:text-accent-ink"
                       }`}
                     >
-                      <span className="mr-4 text-sm font-sans font-medium text-charcoal/40">
-                        0{i + 1}
-                      </span>
                       {t(item.key)}
                     </Link>
                   </li>
@@ -140,8 +135,6 @@ export function MobileNav() {
           </nav>
 
           <div className="flex flex-col gap-4 border-t border-charcoal/10 px-6 py-6">
-            <ThemeSwitcher />
-            <LocaleSwitcher />
             <WhatsAppButton variant="primary" className="w-full" />
           </div>
         </div>
