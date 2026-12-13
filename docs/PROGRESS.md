@@ -2,7 +2,7 @@
 
 ## Completed tasks
 
-### Step 3 — Homepage implementation
+### Step 3 — Homepage implementation (commit `e625aa4`)
 
 - All seven homepage sections built as server components under
   `web/src/components/home/`: `hero` (cinematic asymmetric opening, one
