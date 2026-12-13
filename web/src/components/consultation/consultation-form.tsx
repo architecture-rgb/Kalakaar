@@ -9,6 +9,7 @@ import {
   projectTypeValues,
 } from "@/content/consultation";
 import { buttonClasses } from "@/components/ui/button-classes";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 import { submitEnquiry, type SubmitPhase } from "@/lib/submission";
 
 type Status = "idle" | "working" | "success" | "error";
@@ -96,6 +97,10 @@ export function ConsultationForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [phase, setPhase] = useState<SubmitPhase>("connecting");
   const [formError, setFormError] = useState("");
+  // True only when the outcome is genuinely uncertain (deadline hit,
+  // retries exhausted, lost response) — drives the apology panel with
+  // direct contact options. Validation errors keep the inline path.
+  const [unavailable, setUnavailable] = useState(false);
   // Idempotency key for the current logical submission. Kept in memory
   // only (never localStorage/sessionStorage) and bound to the payload
   // fingerprint — an identical retry reuses it, an edited enquiry gets a
@@ -124,6 +129,7 @@ export function ConsultationForm() {
   async function submit() {
     if (status === "working") return;
     setFormError("");
+    setUnavailable(false);
     if (!validate()) return;
 
     const honeypot =
@@ -178,9 +184,10 @@ export function ConsultationForm() {
       setErrors(next);
       setFormError(t("errors.reviewFields"));
     } else {
-      // Unavailable / retries exhausted: honest error, key retained so
-      // the manual Retry button resubmits the identical request safely.
-      setFormError(t("errors.unavailable"));
+      // Unavailable / retries exhausted: honest apology with direct
+      // contact options. The idempotency key is retained so the Retry
+      // button resubmits the identical request safely — no duplicate.
+      setUnavailable(true);
     }
     setStatus("error");
   }
@@ -230,6 +237,34 @@ export function ConsultationForm() {
           autoComplete="off"
         />
       </div>
+
+      {unavailable && (
+        <div
+          role="alert"
+          className="border border-charcoal/20 bg-[#e6dcc9] p-6 md:p-8"
+        >
+          <h3 className="font-display text-2xl font-medium leading-tight text-charcoal md:text-3xl">
+            {t("errors.unavailableTitle")}
+          </h3>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-charcoal/75">
+            {t("errors.unavailable")}
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-4">
+            <WhatsAppButton
+              cta="consultation"
+              label={t("errors.unavailableWhatsApp")}
+            />
+            <a
+              href={`tel:${siteConfig.contact.phone}`}
+              className={buttonClasses("secondary")}
+            >
+              {t("errors.unavailablePhone", {
+                phone: siteConfig.contact.phoneDisplay,
+              })}
+            </a>
+          </div>
+        </div>
+      )}
 
       <div className="grid gap-8 sm:grid-cols-2">
         <Field

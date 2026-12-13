@@ -164,7 +164,15 @@ test("en + hi message files both define the new status strings", () => {
     for (const key of ["connecting", "database", "submitting", "retrying"]) {
       assert.ok(form.status[key], `${loc} missing status.${key}`);
     }
-    for (const key of ["retry", "checkField", "reviewFields", "unavailable"]) {
+    for (const key of [
+      "retry",
+      "checkField",
+      "reviewFields",
+      "unavailable",
+      "unavailableTitle",
+      "unavailableWhatsApp",
+      "unavailablePhone",
+    ]) {
       const path = key === "retry" ? ["retry"] : ["errors", key];
       const node = path.reduce((o, k) => o?.[k], form);
       assert.ok(node, `${loc} missing ${path.join(".")}`);

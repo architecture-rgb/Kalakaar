@@ -578,7 +578,10 @@
         "serverError": "Abhi aapki enquiry nahi bhej paaye. Kripya thodi der mein dobara try karein.",
         "checkField": "Kripya is field ko check karein.",
         "reviewFields": "Kuch details ko dobara dekhna hoga — kripya highlight kiye fields check karein.",
-        "unavailable": "Abhi aapki enquiry confirm nahi ho paayi. Kripya dobara try karein — retry karne se duplicate enquiry nahi banegi."
+        "unavailable": "Hamara system confirm nahi kar paaya ki aapki request studio tak pahunchi. Kripya dobara try karein, ya humse directly contact karein — hum khushi se aapki madad karenge.",
+        "unavailableTitle": "Maaf kijiye — aapki enquiry confirm nahi ho paayi.",
+        "unavailableWhatsApp": "WhatsApp par message karein",
+        "unavailablePhone": "{phone} par call karein"
       },
       "success": {
         "eyebrow": "Enquiry mil gayi",

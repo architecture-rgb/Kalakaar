@@ -578,7 +578,10 @@
         "serverError": "We couldn't send your enquiry right now. Please try again in a moment.",
         "checkField": "Please check this field.",
         "reviewFields": "Some details need a second look — please check the highlighted fields.",
-        "unavailable": "We couldn't confirm your enquiry just now. Please try again — retrying is safe and won't create a duplicate."
+        "unavailable": "Our system wasn't able to confirm that your request reached the studio. Please try again, or contact us directly — we'll be happy to help.",
+        "unavailableTitle": "We're sorry — we couldn't confirm your enquiry.",
+        "unavailableWhatsApp": "Message us on WhatsApp",
+        "unavailablePhone": "Call {phone}"
       },
       "success": {
         "eyebrow": "Enquiry received",

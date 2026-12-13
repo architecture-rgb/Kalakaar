@@ -2,6 +2,32 @@
 
 ## Completed tasks
 
+### Step 12F review — unavailable-state contact options
+
+- The Step 12F error path previously showed only a one-line
+  `errors.unavailable` message. Review against the consultation UX
+  requirement found the apology + direct-contact fallback missing.
+- `consultation-form.tsx`: new `unavailable` state (set only for
+  genuinely uncertain outcomes — deadline, exhausted retries, lost
+  response; validation 400s keep the inline field-error path). Renders
+  an `role="alert"` panel with apology title/body plus two direct
+  contact actions: `WhatsAppButton cta="consultation"` (existing
+  config-driven integration → real `wa.me/918239146691` link, click
+  tracked best-effort, non-blocking) and a `tel:+918239146691` link
+  labelled with `siteConfig.contact.phoneDisplay`. The Try again button
+  is unchanged — same payload fingerprint → same `client_request_id`.
+- New strings (en + Hinglish hi-Latn): `errors.unavailableTitle`,
+  `errors.unavailableWhatsApp`, `errors.unavailablePhone` (`{phone}`
+  ICU param fed from config); `errors.unavailable` rewritten to the
+  fuller apology body. Message-parity test extended to the new keys.
+- Verified on prod build against a stub API (health ok + POST 500 →
+  bounded retries → unavailable): en desktop + hi mobile (390 px, no
+  overflow) both show the panel; stub logs confirmed 6 POSTs across
+  auto-retries + manual Try again all carried the same UUID; switching
+  the stub to 201 → success panel, no error state. WhatsApp href
+  confirmed `https://wa.me/918239146691?text=…book a consultation…`,
+  tel href `tel:+918239146691`. Lint/tsc/build clean, 11/11 tests pass.
+
 ### Step 12F — frontend consultation wake-up & retry
 
 - New `web/src/lib/submission.ts`: pure, injectable submission engine —
