@@ -571,6 +571,25 @@
       "submit": "Enquiry bhejein",
       "submitting": "Bhej rahe hain…",
       "retry": "Dobara try karein",
+      "waiting": {
+        "eyebrow": "Intezaar ke dauraan ek khayal",
+        "title": "Zara intezaar karein...",
+        "formLegend": "Aapki enquiry ki details",
+        "quotes": {
+          "1": "Sochi-samjhi space ki shuruaat un logon ko samajhne se hoti hai jo usmein rahenge.",
+          "2": "Achhi architecture dhyaan nahi maangti; woh apni jagah bana leti hai.",
+          "3": "Ghar sirf deewaron se nahi banta; usmein jee jaane wali zindagi hi use ghar banati hai.",
+          "4": "Har material ka apna mizaaj hai. Har space ki apni kahaani hai.",
+          "5": "Behtareen design rozmarra ki zindagi ko aasaan bana dete hain.",
+          "6": "Roshni, space aur proportion kisi jagah ka ehsaas badal sakte hain.",
+          "7": "Maayne rakhne wala design drawing se nahi, sunne se shuru hota hai.",
+          "8": "Architecture sirf banane ke baare mein nahi, balki logon ke space ko mehsoos karne ke baare mein bhi hai.",
+          "9": "Achhi tarah design kiya ghar apnon ke saath aur apne saath waqt bitane, dono ke liye jagah banata hai.",
+          "10": "Details khamosh ho sakti hain, par space ka mizaaj wahi banati hain.",
+          "11": "Achha design space mein jeene ke tareeke mein khoobsurti dhoondhta hai.",
+          "12": "Har ghar aise design ka haqdar hai jo wahan rehne walon ko samjhe."
+        }
+      },
       "status": {
         "connecting": "Studio se connect ho rahe hain. Server shuru hone mein thoda waqt lag sakta hai…",
         "database": "Bas thoda aur waqt — studio ka system ready ho raha hai…",
@@ -588,8 +607,9 @@
         "reviewFields": "Kuch details theek karni hain. Kripya highlighted fields check karein.",
         "reviewTitle": "Kripya apni details check karein.",
         "reviewBody": "Kuch zaroori details khaali hain ya sahi nahi hain. Kripya highlighted fields theek karein.",
-        "unavailable": "Hum confirm nahi kar paaye ki aapki request studio tak pahunchi hai ya nahi. Aap dobara try kar sakte hain ya seedhe studio se baat kar sakte hain.",
+        "unavailable": "Ho sakta hai aapki enquiry studio tak na pahunchi ho. Anurag se seedhe baat karein ya dobara bhejne ki koshish karein.",
         "unavailableTitle": "Maaf kijiye — hum aapki enquiry receive hone ki pushti nahi kar paaye.",
+        "unavailableTalk": "Anurag se baat karein",
         "unavailableWhatsApp": "WhatsApp par message karein",
         "unavailablePhone": "{phone} par call karein"
       },

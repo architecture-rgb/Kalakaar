@@ -73,17 +73,68 @@ test("health timeout/network error -> down -> recovers", async () => {
   assert.equal(result.kind, "success");
 });
 
-test("150s deadline -> unavailable, no POST attempted", async () => {
-  let t = 0;
-  const now = () => (t += 1000); // each call advances 1s
+test("shared deadline bounds health polling and prevents a late POST", async () => {
+  let elapsed = 0;
+  const sleeps = [];
+  const sleep = async (ms) => {
+    sleeps.push(ms);
+    elapsed += ms;
+  };
   const { fetchImpl, calls } = mockFetch([healthDegraded]); // never ready
   const result = await submitEnquiry({
     apiBaseUrl: API, payload: PAYLOAD, clientRequestId: KEY,
-    fetchImpl, sleep: instantSleep, random: instantRandom, now,
-    deadlineMs: 150_000,
+    fetchImpl, sleep, random: instantRandom, now: () => elapsed,
+    deadlineMs: 7_000,
   });
   assert.equal(result.kind, "unavailable");
+  assert.equal(sleeps.reduce((sum, ms) => sum + ms, 0), 7_000);
+  assert.equal(gets(calls).length, 3);
   assert.equal(posts(calls).length, 0);
+});
+
+test("Retry-After wait cannot exceed the shared deadline", async () => {
+  let elapsed = 0;
+  const sleeps = [];
+  const sleep = async (ms) => {
+    sleeps.push(ms);
+    elapsed += ms;
+  };
+  const { fetchImpl, calls } = mockFetch([
+    healthOk,
+    jsonRes({}, { status: 429, headers: { "retry-after": "60" } }),
+  ]);
+  const result = await submitEnquiry({
+    apiBaseUrl: API,
+    payload: PAYLOAD,
+    clientRequestId: KEY,
+    fetchImpl,
+    sleep,
+    random: instantRandom,
+    now: () => elapsed,
+    deadlineMs: 10_000,
+  });
+  assert.equal(result.kind, "unavailable");
+  assert.deepEqual(sleeps, [10_000]);
+  assert.equal(posts(calls).length, 1);
+});
+
+test("hung POST is cancelled at its request timeout", async () => {
+  const { fetchImpl, calls } = mockFetch([
+    healthOk,
+    () => new Promise(() => {}),
+  ]);
+  const result = await submitEnquiry({
+    apiBaseUrl: API,
+    payload: PAYLOAD,
+    clientRequestId: KEY,
+    fetchImpl,
+    sleep: instantSleep,
+    random: instantRandom,
+    postTimeoutMs: 10,
+    maxPostAttempts: 1,
+  });
+  assert.equal(result.kind, "unavailable");
+  assert.equal(posts(calls).length, 1);
 });
 
 test("lost POST response -> retry with the SAME uuid", async () => {
@@ -172,10 +223,17 @@ test("all website locales define the new status strings", () => {
       "unavailableTitle",
       "unavailableWhatsApp",
       "unavailablePhone",
+      "unavailableTalk",
     ]) {
       const path = key === "retry" ? ["retry"] : ["errors", key];
       const node = path.reduce((o, k) => o?.[k], form);
       assert.ok(node, `${loc} missing ${path.join(".")}`);
     }
+    assert.ok(form.waiting.title, `${loc} missing waiting.title`);
+    assert.equal(
+      Object.keys(form.waiting.quotes).length,
+      12,
+      `${loc} should define all twelve waiting quotes`,
+    );
   }
 });

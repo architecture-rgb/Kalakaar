@@ -4,8 +4,8 @@
  * Two-phase flow:
  *   1. Wake-up — poll GET /health/ until it reports database:"ok"
  *      (Render free spins down after 15 min idle; Neon compute resumes
- *      after 5 min). Bounded by a 150 s deadline with exponential
- *      backoff + jitter.
+ *      after 5 min). Bounded by a 60 s end-to-end deadline with
+ *      exponential backoff + jitter.
  *   2. Submit — POST /consultations/ with a stable client_request_id
  *      (UUID). The same key is reused for every retry of this logical
  *      submission; the backend dedupes on it, so a lost response can
@@ -41,38 +41,49 @@ export interface SubmitEnquiryOptions {
   random?: () => number;
   healthTimeoutMs?: number;
   postTimeoutMs?: number;
-  /** Overall wake-up budget. Default 150 000 ms. */
+  /** Overall health-check and submission budget. Default 60 000 ms. */
   deadlineMs?: number;
   /** POST attempts per submission. Default 3. */
   maxPostAttempts?: number;
-  /** Cap on a single Retry-After wait. Default 90 000 ms. */
+  /** Cap on a single Retry-After wait. Default 15 000 ms. */
   maxWait429Ms?: number;
 }
 
 const DEFAULTS = {
-  healthTimeoutMs: 10_000,
-  postTimeoutMs: 20_000,
-  deadlineMs: 150_000,
+  healthTimeoutMs: 8_000,
+  postTimeoutMs: 15_000,
+  deadlineMs: 60_000,
   maxPostAttempts: 3,
-  maxWait429Ms: 90_000,
+  maxWait429Ms: 15_000,
 } as const;
 
 function backoffMs(attempt: number, random: () => number): number {
-  return Math.min(2000 * 2 ** attempt, 15_000) * (0.5 + random());
+  return Math.min(1000 * 2 ** attempt, 8000) * (0.5 + random());
 }
 
-async function fetchWithTimeout(
+async function fetchWithTimeout<T>(
   fetchImpl: typeof fetch,
   url: string,
   init: RequestInit,
   timeoutMs: number,
-): Promise<Response> {
+  readResponse: (response: Response) => T | Promise<T>,
+): Promise<T> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timedOut = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      controller.abort();
+      reject(new Error("Request timed out"));
+    }, timeoutMs);
+  });
   try {
-    return await fetchImpl(url, { ...init, signal: controller.signal });
+    const request = fetchImpl(url, {
+      ...init,
+      signal: controller.signal,
+    }).then(readResponse);
+    return await Promise.race([request, timedOut]);
   } finally {
-    clearTimeout(timer);
+    if (timer !== undefined) clearTimeout(timer);
   }
 }
 
@@ -91,24 +102,26 @@ async function probeHealth(
   timeoutMs: number,
 ): Promise<Probe> {
   try {
-    const res = await fetchWithTimeout(
+    return await fetchWithTimeout(
       fetchImpl,
       url,
       { method: "GET", headers: { Accept: "application/json" } },
       timeoutMs,
+      async (res) => {
+        if (!res.ok) return "down";
+        const contentType = res.headers.get("content-type") ?? "";
+        if (!contentType.includes("json")) return "down";
+        const body: unknown = await res.json();
+        if (
+          body !== null &&
+          typeof body === "object" &&
+          (body as Record<string, unknown>).database === "ok"
+        ) {
+          return "ready";
+        }
+        return "degraded";
+      },
     );
-    if (!res.ok) return "down";
-    const contentType = res.headers.get("content-type") ?? "";
-    if (!contentType.includes("json")) return "down";
-    const body: unknown = await res.json();
-    if (
-      body !== null &&
-      typeof body === "object" &&
-      (body as Record<string, unknown>).database === "ok"
-    ) {
-      return "ready";
-    }
-    return "degraded";
   } catch {
     return "down";
   }
@@ -152,20 +165,24 @@ export async function submitEnquiry(
 
   const base = opts.apiBaseUrl.replace(/\/+$/, "");
   const deadline = now() + deadlineMs;
+  const remainingMs = () => Math.max(0, deadline - now());
 
   // Phase 1 — wake-up: poll health until the database reports ready or
-  // the overall deadline passes. Never claims success from this phase.
+  // the shared 60-second deadline passes. Never claims success here.
   let healthAttempt = 0;
   for (;;) {
+    const remaining = remainingMs();
+    if (remaining <= 0) return { kind: "unavailable" };
     const probe = await probeHealth(
       fetchImpl,
       `${base}/health/`,
-      healthTimeout,
+      Math.min(healthTimeout, remaining),
     );
     if (probe === "ready") break;
-    if (now() >= deadline) return { kind: "unavailable" };
+    const timeLeft = remainingMs();
+    if (timeLeft <= 0) return { kind: "unavailable" };
     onPhase?.(probe === "degraded" ? "database" : "connecting");
-    await sleep(backoffMs(healthAttempt, random));
+    await sleep(Math.min(backoffMs(healthAttempt, random), timeLeft));
     healthAttempt += 1;
   }
 
@@ -178,10 +195,16 @@ export async function submitEnquiry(
   const url = `${base}/consultations/`;
 
   for (let attempt = 0; attempt < maxPostAttempts; attempt += 1) {
+    const remaining = remainingMs();
+    if (remaining <= 0) return { kind: "unavailable" };
     onPhase?.(attempt === 0 ? "submitting" : "retrying");
-    let res: Response;
+    let response: {
+      status: number;
+      fields: string[];
+      retryAfterMs: number | null;
+    };
     try {
-      res = await fetchWithTimeout(
+      response = await fetchWithTimeout(
         fetchImpl,
         url,
         {
@@ -192,35 +215,47 @@ export async function submitEnquiry(
           },
           body,
         },
-        postTimeout,
+        Math.min(postTimeout, remaining),
+        async (res) => ({
+          status: res.status,
+          fields:
+            res.status === 400 ? await readErrorFields(res) : [],
+          retryAfterMs: res.status === 429 ? parseRetryAfterMs(res) : null,
+        }),
       );
     } catch {
       // Network error or AbortController timeout — the request may or
       // may not have committed; the stable key makes a retry safe.
       if (attempt === maxPostAttempts - 1) return { kind: "unavailable" };
-      await sleep(backoffMs(attempt, random));
+      const timeLeft = remainingMs();
+      if (timeLeft <= 0) return { kind: "unavailable" };
+      await sleep(Math.min(backoffMs(attempt, random), timeLeft));
       continue;
     }
 
-    if (res.status === 201) return { kind: "success" };
+    if (response.status === 201) return { kind: "success" };
 
-    if (res.status === 400) {
+    if (response.status === 400) {
       // Validation failure — deterministic, never retried automatically.
-      return { kind: "validation", fields: await readErrorFields(res) };
+      return { kind: "validation", fields: response.fields };
     }
 
-    if (res.status === 429) {
+    if (response.status === 429) {
       // Honour Retry-After when present, capped so the form can't hang
-      // for a whole throttle window; exhaustion falls back to manual retry.
+      // for a whole throttle window or exceed the overall deadline.
       if (attempt === maxPostAttempts - 1) return { kind: "unavailable" };
-      const retryAfter = parseRetryAfterMs(res) ?? 60_000;
-      await sleep(Math.min(retryAfter, maxWait429));
+      const retryAfter = response.retryAfterMs ?? 60_000;
+      const timeLeft = remainingMs();
+      if (timeLeft <= 0) return { kind: "unavailable" };
+      await sleep(Math.min(retryAfter, maxWait429, timeLeft));
       continue;
     }
 
-    if (res.status >= 500) {
+    if (response.status >= 500) {
       if (attempt === maxPostAttempts - 1) return { kind: "unavailable" };
-      await sleep(backoffMs(attempt, random));
+      const timeLeft = remainingMs();
+      if (timeLeft <= 0) return { kind: "unavailable" };
+      await sleep(Math.min(backoffMs(attempt, random), timeLeft));
       continue;
     }
 

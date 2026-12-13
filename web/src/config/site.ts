@@ -13,7 +13,10 @@ export const siteConfig = {
     coaRegistration: null,
   },
   contact: {
-    // WhatsApp number comes from env; no email contact option anywhere.
+    // Client-approved primary studio number, published as a tel: link.
+    phone: "+918239146691",
+    phoneDisplay: "+91 82391 46691",
+    // The client-approved WhatsApp number is only linked when configured.
     whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? null,
     whatsappMessage: process.env.NEXT_PUBLIC_WHATSAPP_MESSAGE ?? null,
   },

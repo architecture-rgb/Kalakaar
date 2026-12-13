@@ -571,6 +571,25 @@
       "submit": "Send enquiry",
       "submitting": "Sending…",
       "retry": "Try again",
+      "waiting": {
+        "eyebrow": "A note while you wait",
+        "title": "Wait...",
+        "formLegend": "Your enquiry details",
+        "quotes": {
+          "1": "A thoughtful space begins with understanding the people who will live in it.",
+          "2": "Good architecture doesn't demand attention. It earns it.",
+          "3": "A home is more than its walls; it is the life that unfolds within them.",
+          "4": "Every material has a character. Every space has a story.",
+          "5": "The best designs make everyday living feel effortless.",
+          "6": "Light, space and proportion can change how a place feels.",
+          "7": "A meaningful design begins with listening, not drawing.",
+          "8": "Architecture is not only about what we build, but how people experience it.",
+          "9": "A well-designed home makes room for both connection and solitude.",
+          "10": "Details may be quiet, but they shape the character of a space.",
+          "11": "Good design finds beauty in the way a space is lived in.",
+          "12": "Every home deserves a design that understands its people."
+        }
+      },
       "status": {
         "connecting": "Connecting to the studio. This may take a little longer while the server starts…",
         "database": "Almost ready — we're preparing the studio's records…",
@@ -588,8 +607,9 @@
         "reviewFields": "Some details need your attention. Please check the highlighted fields.",
         "reviewTitle": "Please check your details.",
         "reviewBody": "Some required details are missing or incorrect. Please correct the highlighted fields.",
-        "unavailable": "We couldn't confirm that your request reached the studio. Please try again or contact us directly.",
+        "unavailable": "Your enquiry may not have reached our studio successfully. Please contact Anurag directly, or try submitting again.",
         "unavailableTitle": "We're sorry — we couldn't confirm your enquiry.",
+        "unavailableTalk": "Talk to Anurag",
         "unavailableWhatsApp": "Message us on WhatsApp",
         "unavailablePhone": "Call {phone}"
       },

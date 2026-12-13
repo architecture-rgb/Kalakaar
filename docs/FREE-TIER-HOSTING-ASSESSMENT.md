@@ -203,7 +203,7 @@ by the Render service; nightly `pg_dump` exports land in R2/B2.
 
 ---
 
-## 7. Cold-start and retry design (Part 4 — design only, not implemented)
+## 7. Cold-start and retry behavior (implemented)
 
 ### 7.1 Problem
 
@@ -213,61 +213,56 @@ second resume). A cold submission can see: connection refused → Render
 interstitial (non-JSON) → Django up but DB resuming → success. Total worst
 case ≈ 60–90 s.
 
-### 7.2 Proposed flow
+### 7.2 Submission flow
 
 ```
 User submits form
-  → generate client_request_id = crypto.randomUUID() once per form session
-  → UI state: "connecting" (copy: waking up / taking a moment)
-  → loop until deadline T_max = 150 s:
-       GET {API}/health/  (Accept: application/json, timeout 10 s)
+  → obtain a stable client_request_id for this payload
+  → show the busy button and editorial waiting panel immediately
+  → poll health until the shared 60 s deadline:
+       GET {API}/health/ (Accept: application/json, timeout ≤8 s)
        - 200 + database:"ok"      → proceed to submit
        - 200 + database:"degraded"→ keep waiting (Neon resuming)
        - 5xx / interstitial HTML / network error → backoff
-       delay = min(2s * 2^n, 15s) * (0.5 + random())   // exponential + jitter
-  → deadline exceeded → honest error state: "couldn't reach the studio,
-    please try again or WhatsApp us" + Retry button (same key retained)
+       delay = min(1s * 2^n, 8s) * (0.5 + random())   // exponential + jitter
   → POST /consultations/ with body + client_request_id
-       - 201 {"status":"received"} → success panel (only now)
-       - network error / 5xx / lost response → retry POST with SAME key
-         (bounded, e.g. 3 attempts, same backoff)
-       - 400 → validation error (no retry); 429 → wait-and-retry once
+       - timeout ≤15 s; POST attempts + waits also share the 60 s deadline
+       - 201 {"status":"received"} → existing success acknowledgement
+       - network error / 5xx / lost response → bounded retry with SAME key
+       - 400 → translated field errors (no retry)
+       - 429 → honor Retry-After, capped at 15 s and remaining deadline
+  → deadline exhausted → stop quotes and show honest uncertainty copy,
+    direct contact and a manual Retry action that retains the same key
 ```
 
-### 7.3 Idempotency design (backend changes — future task, not implemented)
+The 60 s cap is intentional. The slowest free-tier Render cold start is
+itself about a minute, before allowing for database readiness and submission.
+Some worst-case cold starts can therefore reach the fallback. The visitor can
+retry without changing the request key; the smallest infrastructure-side
+improvement is an always-on API service, not a longer unbounded wait.
 
-- `ConsultationRequest.client_request_id`: `UUIDField(null=True,
-  blank=True, unique=True)` + migration. Nullable so honeypot/dedupe-less
-  rows and old rows coexist; uniqueness enforced at DB level.
-- Serializer accepts optional `client_request_id` (UUID validation).
-- View: `get_or_create(client_request_id=...)` inside the request
-  transaction; on `IntegrityError` (concurrent duplicate) re-fetch and
-  return the existing row's receipt. **Return `201 {"status":"received"}`
-  only after the transaction commits** (Django autocommit: create → commit
-  → response).
-- Replays with the same key return the original result — never a second
-  row, never an error.
-- Throttle interaction: `ScopedRateThrottle` (5/hour) counts requests, not
-  submissions. Same-key retries could exhaust it during a long cold start.
-  Design decision for implementation: perform idempotent replay lookup
-  **before** throttle consumption, or give the consultation scope a
-  higher ceiling (e.g. 20/hour) since the UUID makes abuse bounded.
-- Frontend key storage: keep the UUID **in memory** (ref/state) for the
-  session; optionally `sessionStorage` (survives accidental reload, dies
-  with the tab, contains no PII). Do **not** persist form contents
-  anywhere — the constraint stands: no sensitive enquiry details in
-  localStorage; a bare random UUID is not sensitive.
-- Failure matrix:
+### 7.3 Idempotency
+
+- `ConsultationRequest.client_request_id` is an optional unique UUID;
+  database uniqueness and a concurrent-insert recovery path ensure one
+  consultation record per logical request.
+- Replays with a persisted key return the same minimal receipt. Existing
+  key replays bypass the throttle because they cannot create another row.
+- The frontend retains the key in memory for the unchanged payload, locks
+  form fields after an uncertain result, and reuses that key for manual
+  retries. It does not persist form data or keys in web storage.
+
+Failure matrix:
 
 | Scenario | Behaviour |
 |---|---|
-| Lost HTTP response after commit | Retry with same key → `get_or_create` hit → original 201 receipt → success shown. Correct. |
-| Render cold start | Health probe absorbs ~60 s; bounded 150 s deadline covers it. |
-| Neon cold start | `database:"degraded"` keeps the loop waiting; usually <5 s. |
-| Network interruption mid-submit | Same-key retry; idempotent. |
+| Lost HTTP response after commit | Retry with same key → existing row receipt → success shown; no duplicate. |
+| Render cold start | Health polling is bounded by the 60 s end-to-end deadline; the fallback may appear on the slowest cold starts. |
+| Neon cold start | `database:"degraded"` keeps polling while time remains; usually <5 s. |
+| Network interruption mid-submit | Same-key retry; idempotent. If confirmation remains unavailable, the visitor can safely retry. |
 | User closes tab | Enquiry either committed (row exists, studio sees it) or not (user retries fresh). No false confirmation possible — success UI only renders on a real 2xx. |
-| Retry exhaustion | Honest error + Retry; WhatsApp CTA remains as fallback channel (already on page). |
-| DB unavailable | Health reports degraded/unreachable; loop times out → honest error. Never claims receipt. |
+| Retry exhaustion | Honest uncertainty panel + same-key Retry + verified phone; configured, approved WhatsApp is offered when available. |
+| DB unavailable | Health reports degraded/unreachable; shared deadline expires → honest fallback. Never claims receipt. |
 
 ### 7.4 WhatsApp tracking
 
@@ -276,17 +271,15 @@ blocks navigation or submission, never a prerequisite. During a cold start
 a click-tracking POST may itself be lost — acceptable (analytics is
 best-effort by design).
 
-### 7.5 Test strategy (for the implementation task)
+### 7.5 Verification
 
-- Unit (Django): same `client_request_id` twice → one row, identical 201;
-  concurrent duplicate → IntegrityError path returns existing; missing key
-  → current behaviour; invalid UUID → 400; replay bypasses throttle.
-- Integration (web): mock fetch sequence — health degraded→ok→submit;
-  submit network-fail→retry same key→201; deadline exceeded→error UI;
-  assert exactly one POST body per key; assert no localStorage writes of
-  form data.
-- Manual: cold-start both services, submit, verify single DB row; kill
-  network mid-submit, verify dedupe.
+- Backend tests cover same-key retries, one row per key, concurrent insert,
+  invalid UUID, honeypot precedence, and throttle-exempt replay.
+- Web tests cover readiness polling, lost responses and same-key retry,
+  bounded health and POST waits, 400/429/5xx/network handling, and locale
+  parity for the waiting and fallback copy.
+- Browser verification should exercise the pending/success/fallback states,
+  reduced motion, themes, locales and responsive layouts.
 
 ---
 
@@ -395,13 +388,14 @@ Step 12E; frontend pending
    `web/src/lib/submission.ts` (framework-agnostic, injectable
    fetch/sleep/clock) + `consultation-form.tsx` wiring. Health poll
    (`GET /health/`, requires `database:"ok"`, non-JSON interstitials
-   treated as down), 150 s deadline, backoff `min(2s·2^n,15s)·(0.5+rand)`,
+   treated as down), 60 s shared deadline, backoff `min(1s·2^n,8s)·(0.5+rand)`,
    AbortController timeouts, POST retries with stable UUID, 400 → field
-   errors (no retry), 429 → Retry-After (capped 90 s), 5xx/network →
-   bounded retries, honest unavailable state + manual Retry retaining
-   the key. UUID regenerated only when payload fingerprint changes or
-   after confirmed success; held in memory only — no web storage.
-   `web/tests/submission.test.mjs`: 11 node:test cases, all passing.
+   errors (no retry), 429 → Retry-After (capped 15 s and shared deadline),
+   5xx/network → bounded retries, honest unavailable state + manual Retry
+   retaining the key. UUID regenerated only when a new payload is started
+   or after confirmed success; held in memory only — no web storage.
+   Editorial quote panel, translated quotes and reduced-motion handling
+   added in the consultation waiting-experience task.
 9. ✅ Backend tests added (10 new; suite now 40/40 OK): first/replay
    receipts, one row per key, real IntegrityError race (genuine DB unique
    violation via hidden-row simulation), threaded concurrency → 1 row,

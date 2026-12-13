@@ -271,14 +271,15 @@
   no React/Next imports. Phase 1 polls `GET {API}/health/` until
   `database:"ok"` (non-2xx, non-JSON interstitial HTML, timeouts and
   network errors all count as "down"; valid JSON with degraded DB counts
-  as "database" phase); 150 s overall deadline; per-request
-  AbortController (10 s health / 20 s POST); backoff
-  `min(2000·2^attempt,15000)·(0.5+random())`.
+  as "database" phase); a shared 60 s deadline covers health checks,
+  POSTs and retry waits; per-request AbortController (8 s health / 15 s
+  POST); backoff `min(1000·2^attempt,8000)·(0.5+random())`.
 - Phase 2 POSTs `/consultations/` with `client_request_id` embedded once
   and reused for every attempt: 201 → success; 400 → `validation` with
-  DRF field names (never retried); 429 → sleeps `Retry-After` (capped
-  90 s); 5xx/network/timeout → bounded retries (default 3 attempts);
-  anything else → `unavailable`. Success is only reported on a real 201.
+  DRF field names (never retried); 429 → respects `Retry-After` (capped
+  at 15 s and the shared deadline); 5xx/network/timeout → bounded retries
+  (default 3 attempts); anything else → `unavailable`. Success is only
+  reported on a real 201.
 - `consultation-form.tsx`: status union now idle/working/success/error +
   `phase` state; accessible `role="status"` phase line and `role="alert"`
   errors; secondary "Try again" button on error resubmits the identical
@@ -288,10 +289,10 @@
 - New strings in `messages/{en,hi}.json`: `form.status.*` (4 phases),
   `form.retry`, `errors.checkField/reviewFields/unavailable` (Hinglish
   hi-Latn). No email, no PII logging, WhatsApp untouched.
-- Tests: `web/tests/submission.test.mjs` — 11 `node:test` cases with
+- Tests: `web/tests/submission.test.mjs` — `node:test` cases with
   mocked fetch/sleep/clock (no new dependency; Node 24 type-strips the
   `.ts` import): degraded→ready→POST, interstitial HTML retry, health
-  network error, 150 s deadline → unavailable with zero POSTs, lost POST
+  network error, bounded shared deadline → unavailable with zero POSTs, lost POST
   → same-UUID retry, bounded 5xx exhaustion, 400 no-retry + field
   parsing, 429 Retry-After honoured, manual-retry key reuse, no-storage/
   no-logging source guard, en+hi message parity. **11/11 pass.**
@@ -304,6 +305,36 @@
   submitted successfully.
 - Commit also carries earlier uncommitted consultation-page files
   (form/messages are shared with steps 7–10 work — inseparable).
+
+### Consultation waiting experience (2026-12-13)
+
+- Added a localized editorial waiting panel beside the form, shown only
+  while the request is pending. Twelve original, unattributed architecture
+  quotes rotate on a stable-height panel; the panel pauses off-screen and
+  quote motion is disabled for reduced-motion preferences.
+- The form remains visible and its fields are locked during submission and
+  uncertain outcomes. Success remains the existing acknowledgement; failure
+  replaces the quotes with an honest uncertainty message, a same-key retry,
+  the verified studio phone (+91 82391 46691), and WhatsApp only when the
+  approved number is configured. The unverified secondary number is omitted.
+- Health polling, database readiness, POST attempts and all waits now share
+  a 60 s maximum. Health checks stop once ready; request timeouts and
+  `Retry-After` waits are bounded by the remaining budget. This is a
+  deliberate trade-off: the slowest free-tier Render cold starts (about a
+  minute) may reach the fallback rather than delaying visitors further.
+  A retry keeps the original `client_request_id`; backend uniqueness and
+  replay handling prevent duplicate consultation rows if an earlier POST
+  was accepted but its receipt was lost.
+- New waiting, quote and fallback copy is provided in English, Hinglish
+  (`hi-Latn`) and Devanagari Hindi.
+- Verification: web lint and typecheck pass; all 22 web tests pass; the
+  production build succeeds. Django system check reports 0 issues and all
+  40 API tests pass. Browser checks covered pending quote rotation, a mocked
+  201 acknowledgement, unavailable fallback, reduced motion, light mode at
+  375 px, and 375/430/768/1024/1440 px across all three locales with no
+  horizontal overflow or page errors. One dev-only hydration warning
+  referenced existing `data-revealed` mutations on unrelated reveal sections;
+  the quote component itself rendered its deterministic initial quote.
 
 ### Step 12E — consultation submission idempotency (backend)
 

@@ -11,6 +11,7 @@ import {
 import { buttonClasses } from "@/components/ui/button-classes";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { submitEnquiry, type SubmitPhase } from "@/lib/submission";
+import { QuoteRotation } from "./quote-rotation";
 import {
   ENQUIRY_FIELD_ORDER,
   validateEnquiry,
@@ -86,6 +87,7 @@ export function ConsultationForm() {
   const t = useTranslations("consultation.form");
   const locale = useLocale();
   const [values, setValues] = useState<Values>(EMPTY);
+  const valuesRef = useRef(values);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [phase, setPhase] = useState<SubmitPhase>("connecting");
@@ -98,6 +100,7 @@ export function ConsultationForm() {
   // retries exhausted, lost response) — drives the apology panel with
   // direct contact options. Validation errors keep the inline path.
   const [unavailable, setUnavailable] = useState(false);
+  const submissionInFlightRef = useRef(false);
   // Idempotency key for the current logical submission. Kept in memory
   // only (never localStorage/sessionStorage) and bound to the payload
   // fingerprint — an identical retry reuses it, an edited enquiry gets a
@@ -107,7 +110,8 @@ export function ConsultationForm() {
   );
 
   const set = (key: keyof Values) => (value: string) => {
-    const nextValues = { ...values, [key]: value };
+    const nextValues = { ...valuesRef.current, [key]: value };
+    valuesRef.current = nextValues;
     setValues(nextValues);
     // Clear the review warning (and stale field errors) as soon as the
     // whole form validates again — no submit attempt needed.
@@ -120,8 +124,8 @@ export function ConsultationForm() {
     }
   };
 
-  function validate(): boolean {
-    const result = validateEnquiry(values);
+  function validate(valuesToValidate = valuesRef.current): boolean {
+    const result = validateEnquiry(valuesToValidate);
     const next: Partial<Record<keyof Values, string>> = {};
     for (const [field, kind] of Object.entries(result)) {
       next[field as keyof Values] = t(`errors.${kind}`);
@@ -135,25 +139,26 @@ export function ConsultationForm() {
   }
 
   async function submit() {
-    if (status === "working") return;
+    if (submissionInFlightRef.current || status === "working") return;
     setFormError("");
     setReviewWarning(false);
     setUnavailable(false);
-    if (!validate()) return;
+    const currentValues = valuesRef.current;
+    if (!validate(currentValues)) return;
 
     const honeypot =
       (document.getElementById("website") as HTMLInputElement | null)
         ?.value ?? "";
 
     const payload = {
-      name: values.name.trim(),
-      phone: values.phone.trim(),
-      email: values.email.trim(),
-      project_type: values.project_type,
-      project_location: values.project_location.trim(),
-      project_area: values.project_area.trim(),
-      project_stage: values.project_stage,
-      message: values.message.trim(),
+      name: currentValues.name.trim(),
+      phone: currentValues.phone.trim(),
+      email: currentValues.email.trim(),
+      project_type: currentValues.project_type,
+      project_location: currentValues.project_location.trim(),
+      project_area: currentValues.project_area.trim(),
+      project_stage: currentValues.project_stage,
+      message: currentValues.message.trim(),
       locale: locale === "en" ? "en" : "hi",
       website: honeypot,
     };
@@ -169,6 +174,7 @@ export function ConsultationForm() {
     }
     const clientRequestId = requestKeyRef.current.id;
 
+    submissionInFlightRef.current = true;
     setStatus("working");
     setPhase("connecting");
     const result = await submitEnquiry({
@@ -177,6 +183,7 @@ export function ConsultationForm() {
       clientRequestId,
       onPhase: setPhase,
     });
+    submissionInFlightRef.current = false;
 
     if (result.kind === "success") {
       // Only a persisted receipt earns the confirmation; the key is
@@ -188,7 +195,9 @@ export function ConsultationForm() {
     if (result.kind === "validation") {
       const next: Partial<Record<keyof Values, string>> = {};
       for (const field of result.fields) {
-        if (field in values) next[field as keyof Values] = t("errors.checkField");
+        if (field in currentValues) {
+          next[field as keyof Values] = t("errors.checkField");
+        }
       }
       setErrors(next);
       setFormError(t("errors.reviewFields"));
@@ -234,7 +243,7 @@ export function ConsultationForm() {
     errors[key] ? `${key}-error` : undefined;
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-8">
+    <form onSubmit={onSubmit} noValidate>
       {/* Honeypot — hidden from users and assistive tech; bots fill it. */}
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
         <label htmlFor="website">Website</label>
@@ -247,35 +256,13 @@ export function ConsultationForm() {
         />
       </div>
 
-      {unavailable && (
-        <div
-          role="alert"
-          className="border border-charcoal/20 bg-background-secondary p-6 md:p-8"
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(16rem,0.85fr)] lg:items-start lg:gap-8">
+        <fieldset
+          disabled={status === "working" || unavailable}
+          className="min-w-0 space-y-8 border-0 p-0"
         >
-          <h3 className="font-display text-2xl font-medium leading-tight text-charcoal md:text-3xl">
-            {t("errors.unavailableTitle")}
-          </h3>
-          <p className="mt-3 max-w-xl text-base leading-relaxed text-charcoal/75">
-            {t("errors.unavailable")}
-          </p>
-          <div className="mt-6 flex flex-wrap items-center gap-4">
-            <WhatsAppButton
-              cta="consultation"
-              label={t("errors.unavailableWhatsApp")}
-            />
-            <a
-              href={`tel:${siteConfig.contact.phone}`}
-              className={buttonClasses("secondary")}
-            >
-              {t("errors.unavailablePhone", {
-                phone: siteConfig.contact.phoneDisplay,
-              })}
-            </a>
-          </div>
-        </div>
-      )}
-
-      <div className="grid gap-8 sm:grid-cols-2">
+        <legend className="sr-only">{t("waiting.formLegend")}</legend>
+        <div className="grid gap-8 sm:grid-cols-2">
         <Field
           id="name"
           label={t("fields.name.label")}
@@ -457,32 +444,90 @@ export function ConsultationForm() {
         </div>
       )}
 
-      {status === "working" && (
-        <p role="status" className="text-sm text-charcoal/70">
-          {t(`status.${phase}`)}
-        </p>
-      )}
-
-      <div className="flex flex-wrap items-center gap-5 border-t border-charcoal/15 pt-8">
-        <button
-          type="submit"
-          disabled={status === "working"}
-          className={buttonClasses("primary", "disabled:cursor-not-allowed disabled:opacity-60")}
-        >
-          {status === "working" ? t("submitting") : t("submit")}
-        </button>
-        {status === "error" && (
+        <div className="flex flex-wrap items-center gap-5 border-t border-charcoal/15 pt-8">
           <button
-            type="button"
-            onClick={() => void submit()}
-            className={buttonClasses("secondary")}
+            type="submit"
+            disabled={status === "working"}
+            aria-busy={status === "working"}
+            className={buttonClasses("primary", "disabled:cursor-not-allowed disabled:opacity-60")}
           >
-            {t("retry")}
+            {status === "working" ? t("submitting") : t("submit")}
           </button>
+          <p className="max-w-sm text-xs leading-relaxed text-charcoal/55">
+            {t("privacyNote")}
+          </p>
+        </div>
+        </fieldset>
+
+        {status === "working" && (
+          <aside
+            aria-labelledby="consultation-waiting-title"
+            className="min-w-0 border border-border bg-background-secondary p-6 md:p-8"
+          >
+            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-foreground-muted">
+              {t("waiting.eyebrow")}
+            </p>
+            <h3
+              id="consultation-waiting-title"
+              className="mt-2 font-display text-3xl font-medium text-foreground"
+            >
+              {t("waiting.title")}
+            </h3>
+            <p
+              role="status"
+              aria-live="polite"
+              className="mt-3 text-xs leading-relaxed text-foreground-muted"
+            >
+              {t(`status.${phase}`)}
+            </p>
+            <div className="mt-7 border-t border-border pt-6">
+              <QuoteRotation />
+            </div>
+          </aside>
         )}
-        <p className="max-w-sm text-xs leading-relaxed text-charcoal/55">
-          {t("privacyNote")}
-        </p>
+
+        {unavailable && (
+          <aside
+            role="alert"
+            className="min-w-0 border border-border bg-background-secondary p-6 md:p-8"
+          >
+            <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-foreground-muted">
+              {t("waiting.eyebrow")}
+            </p>
+            <h3 className="mt-2 font-display text-2xl font-medium leading-tight text-foreground md:text-3xl">
+              {t("errors.unavailableTitle")}
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-foreground-secondary">
+              {t("errors.unavailable")}
+            </p>
+            <p className="mt-6 text-sm font-semibold text-foreground">
+              {t("errors.unavailableTalk")}
+            </p>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              {siteConfig.contact.whatsappNumber && (
+                <WhatsAppButton
+                  cta="consultation"
+                  label={t("errors.unavailableWhatsApp")}
+                />
+              )}
+              <a
+                href={`tel:${siteConfig.contact.phone}`}
+                className={buttonClasses("secondary")}
+              >
+                {t("errors.unavailablePhone", {
+                  phone: siteConfig.contact.phoneDisplay,
+                })}
+              </a>
+            </div>
+            <button
+              type="button"
+              onClick={() => void submit()}
+              className={`${buttonClasses("secondary")} mt-5`}
+            >
+              {t("retry")}
+            </button>
+          </aside>
+        )}
       </div>
     </form>
   );
