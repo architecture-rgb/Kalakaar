@@ -34,7 +34,7 @@ const EMPTY: Values = {
 };
 
 const inputClasses =
-  "w-full border border-control-border bg-input-background px-4 py-3 text-base text-charcoal placeholder:text-charcoal/40 transition-colors duration-200 focus:border-charcoal focus:outline-none";
+  "w-full border border-control-border bg-input-background px-4 py-3 text-base text-charcoal placeholder:text-foreground-muted transition-colors duration-200 focus:border-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring";
 
 function Field({
   id,

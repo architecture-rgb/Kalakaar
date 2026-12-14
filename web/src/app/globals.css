@@ -70,6 +70,8 @@
   --theme-stone: #a49a83;
   --theme-olive: #68705c;
   --theme-accent-ink: #8a4630;
+  --theme-image-filter: none;
+  --theme-image-ring: transparent;
 }
 
 :root[data-theme="light"] {
@@ -84,31 +86,34 @@
   --theme-palette: dark;
   --theme-icon-sun-display: none;
   --theme-icon-moon-display: block;
-  --theme-background: #242522;
-  --theme-background-secondary: #2d2e2a;
-  --theme-surface: #30312c;
-  --theme-surface-elevated: #353630;
-  --theme-foreground: #e9e2d6;
-  --theme-foreground-secondary: #b9b1a4;
-  --theme-foreground-muted: #aaa296;
-  --theme-border: #494941;
-  --theme-control-border: #858174;
-  --theme-accent: #d39477;
-  --theme-accent-hover: #e0a587;
-  --theme-accent-foreground: #242522;
-  --theme-navigation-background: #242522;
-  --theme-card-background: #353630;
-  --theme-input-background: #353630;
-  --theme-focus-ring: #d39477;
-  --theme-inverse-surface: #2d2e2a;
-  --theme-inverse-foreground: #e9e2d6;
-  --theme-inverse-foreground-secondary: #b9b1a4;
-  --theme-action: #c17b60;
-  --theme-action-hover: #d39477;
-  --theme-action-foreground: #242522;
-  --theme-stone: #b9b1a4;
-  --theme-olive: #858b73;
-  --theme-accent-ink: #d39477;
+  /* Night Courtyard — ink-dark environment; imagery carries the light. */
+  --theme-background: #151411;
+  --theme-background-secondary: #1c1a17;
+  --theme-surface: #23211d;
+  --theme-surface-elevated: #2d2b26;
+  --theme-foreground: #ede5d8;
+  --theme-foreground-secondary: #c5bcb0;
+  --theme-foreground-muted: #a8a095;
+  --theme-border: rgb(237 229 216 / 0.2);
+  --theme-control-border: #76756f;
+  --theme-accent: #cf8166;
+  --theme-accent-hover: #da8b6e;
+  --theme-accent-foreground: #1b1512;
+  --theme-navigation-background: #151411;
+  --theme-card-background: #23211d;
+  --theme-input-background: #23211d;
+  --theme-focus-ring: #e39e84;
+  --theme-inverse-surface: #0c0b09;
+  --theme-inverse-foreground: #ede5d8;
+  --theme-inverse-foreground-secondary: #c5bcb0;
+  --theme-action: #cf8166;
+  --theme-action-hover: #da8b6e;
+  --theme-action-foreground: #1b1512;
+  --theme-stone: #8f8674;
+  --theme-olive: #8e9077;
+  --theme-accent-ink: #e39e84;
+  --theme-image-filter: brightness(0.92) contrast(1.03);
+  --theme-image-ring: rgb(237 229 216 / 0.12);
 }
 
 .theme-icon-sun {
@@ -122,31 +127,33 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --theme-background: #242522;
-    --theme-background-secondary: #2d2e2a;
-    --theme-surface: #30312c;
-    --theme-surface-elevated: #353630;
-    --theme-foreground: #e9e2d6;
-    --theme-foreground-secondary: #b9b1a4;
-    --theme-foreground-muted: #aaa296;
-    --theme-border: #494941;
-    --theme-control-border: #858174;
-    --theme-accent: #d39477;
-    --theme-accent-hover: #e0a587;
-    --theme-accent-foreground: #242522;
-    --theme-navigation-background: #242522;
-    --theme-card-background: #353630;
-    --theme-input-background: #353630;
-    --theme-focus-ring: #d39477;
-    --theme-inverse-surface: #2d2e2a;
-    --theme-inverse-foreground: #e9e2d6;
-    --theme-inverse-foreground-secondary: #b9b1a4;
-    --theme-action: #c17b60;
-    --theme-action-hover: #d39477;
-    --theme-action-foreground: #242522;
-    --theme-stone: #b9b1a4;
-    --theme-olive: #858b73;
-    --theme-accent-ink: #d39477;
+    --theme-background: #151411;
+    --theme-background-secondary: #1c1a17;
+    --theme-surface: #23211d;
+    --theme-surface-elevated: #2d2b26;
+    --theme-foreground: #ede5d8;
+    --theme-foreground-secondary: #c5bcb0;
+    --theme-foreground-muted: #a8a095;
+    --theme-border: rgb(237 229 216 / 0.2);
+    --theme-control-border: #76756f;
+    --theme-accent: #cf8166;
+    --theme-accent-hover: #da8b6e;
+    --theme-accent-foreground: #1b1512;
+    --theme-navigation-background: #151411;
+    --theme-card-background: #23211d;
+    --theme-input-background: #23211d;
+    --theme-focus-ring: #e39e84;
+    --theme-inverse-surface: #0c0b09;
+    --theme-inverse-foreground: #ede5d8;
+    --theme-inverse-foreground-secondary: #c5bcb0;
+    --theme-action: #cf8166;
+    --theme-action-hover: #da8b6e;
+    --theme-action-foreground: #1b1512;
+    --theme-stone: #8f8674;
+    --theme-olive: #8e9077;
+    --theme-accent-ink: #e39e84;
+    --theme-image-filter: brightness(0.92) contrast(1.03);
+    --theme-image-ring: rgb(237 229 216 / 0.12);
     --theme-icon-sun-display: none;
     --theme-icon-moon-display: block;
   }
@@ -170,6 +177,15 @@ html[lang="hi-Deva"] :where(h1, h2, h3, h4, h5, h6) {
 body {
   background: var(--color-background);
   color: var(--color-foreground);
+}
+
+/* Night Courtyard photography treatment — applied only to architectural
+   project imagery (photos and renders) via .project-imagery. Light theme
+   keeps the originals untouched; dark lifts brightness slightly, keeps
+   contrast neutral and sets a 1px paper inner ring. */
+.project-imagery {
+  filter: var(--theme-image-filter);
+  box-shadow: inset 0 0 0 1px var(--theme-image-ring);
 }
 
 .mobile-utility-controls {

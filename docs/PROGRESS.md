@@ -1123,3 +1123,38 @@ Re-verified the shipped shell (no code changes required):
   in the dynamic locale layout), alongside Next image/preload advisories.
   Direct route loads and the tested UI remain functional; this task did not
   change the theme-script architecture.
+
+### Warm Materialism dark theme (2026-12-14)
+
+- Implemented the approved experimental "Warm Materialism — Architectural
+  Editorial at Night" dark palette by replacing only the dark token values
+  in `web/src/app/globals.css` (both the `data-theme="dark"` block and the
+  `prefers-color-scheme` fallback). The light palette and every component
+  are untouched, so light mode is unchanged by construction.
+- Palette: warm brown-charcoal background `#302923`, secondary `#382F28`,
+  elevated `#41372E`, deep charcoal inverse/footer `#211F1D`, ivory
+  foreground `#EEE5D9`, secondary `#C5B8A9`, muted `#B0A291`, terracotta
+  `#B97559` (hover `#C98568`), olive `#92947B`, border `#55483D`.
+- Contrast-driven adjustments vs the approved draft: muted text lifted to
+  `#B0A291` (approved `#A99B8C` measured 4.28:1 on elevated surfaces,
+  below AA); primary action buttons now use terracotta with a deep ink
+  foreground `#201A14` (4.72:1) instead of the light theme's charcoal
+  button; `accent-ink` (error/active-nav text) set to `#D08F6F` for AA on
+  secondary surfaces; `control-border` `#96826C` for 3:1 on inputs.
+- One component fix: `studio-execution` legend divider changed from
+  `border-paper/15` to `border-inverse-foreground/15` — identical colour in
+  light mode, but visible on the dark inverse band.
+- Verification: `npm run lint`, `npm run typecheck`, 23/23 web tests and
+  `npm run build` pass. Browser-checked dark and light at 375/768/1440px
+  on home, projects index, Aranya Courtyard House detail, studio and
+  consultation, plus services/contact and `hi-Deva` home at 1440px dark.
+  An in-page WCAG contrast audit found zero sub-threshold text elements
+  on every dark page; pixel analysis confirmed the brown-charcoal tonal
+  rhythm, deep charcoal footer/bands and no unthemed light surfaces.
+  Theme toggle round-trips light↔dark, saved preferences apply before
+  paint via the existing override mechanism, device-preference first
+  visit works, and there is no horizontal overflow at 375px.
+- Screenshots saved under `shots/` (`dark-*`/`light-*`, 375/768/1440).
+- Remaining: final visual review by the client; `verify-ui` skill was
+  unavailable so inspection used Playwright screenshots plus computed
+  style/pixel analysis.

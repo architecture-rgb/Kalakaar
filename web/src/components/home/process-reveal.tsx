@@ -105,7 +105,13 @@ export function ProcessReveal({
           alt={tMedia(stage.media.altKey)}
           fill
           sizes={large ? "(max-width: 1024px) 100vw, 80vw" : "(max-width: 640px) 100vw, 30vw"}
-          className="object-cover"
+          className={`object-cover${
+            (stage.media.mediaKind === "photo" ||
+              stage.media.mediaKind === "render") &&
+            stage.media.visualClass !== "portrait"
+              ? " project-imagery"
+              : ""
+          }`}
         />
         {stage.media.placeholder && (
           <span className="absolute bottom-2.5 left-2.5 max-w-[calc(100%-1.25rem)] bg-inverse-surface/85 px-2 py-1 text-[0.65rem] font-semibold uppercase leading-tight tracking-[0.12em] text-inverse-foreground">

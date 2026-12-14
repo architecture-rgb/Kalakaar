@@ -210,6 +210,12 @@ REST_FRAMEWORK = {
         "consultation": "5/hour",
         "whatsapp_click": "30/hour",
     },
+    # Exactly one trusted proxy: Render's edge. DRF then derives the
+    # throttle identity from the RIGHTMOST X-Forwarded-For address — the
+    # one Render appends — so clients cannot rotate identities by
+    # prepending spoofed addresses. Do NOT raise this if another proxy
+    # layer is added in front; do NOT set it for direct/exposed deploys.
+    "NUM_PROXIES": 1,
 }
 
 # WhatsApp provider — "mock" simulates sends without network calls.

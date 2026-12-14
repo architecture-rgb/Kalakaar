@@ -37,6 +37,11 @@ class ProjectViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Project.objects.all()
     filterset_class = ProjectFilter
     lookup_field = "slug"
+    # Scalar fields only — never gallery (M2M join duplicates rows),
+    # JSONFields (title/summary/location have no ordering meaning), or
+    # internal fields. Anything else is ignored and falls back to the
+    # model's default ordering.
+    ordering_fields = ["featured", "created_at", "slug"]
 
 
 class ConsultationRequestView(APIView):

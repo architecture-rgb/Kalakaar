@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { media, type MediaItem } from "@/content/media";
 import { projectIds } from "@/content/home";
+import { projects as projectDefs } from "@/content/projects";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { MediaFigure } from "@/components/media-figure";
@@ -13,16 +14,16 @@ interface ProjectEntry {
 }
 
 const projects: ProjectEntry[] = [
-  { id: "aranya", images: [media.aranyaExt1, media.aranyaExt2] },
+  { id: "aranya", images: [media.aranyaExt2, media.aranyaExt3] },
   { id: "meera", images: [media.meeraExt2, media.meeraExt1], reverse: true },
-  { id: "mithila", images: [media.mithilaExt1, media.mithilaExt2] },
+  { id: "mithila", images: [media.mithilaExt1, media.mithilaExt5] },
 ];
 
 /**
  * Selected projects — three verified client projects in an editorial
  * alternating composition. Names, categories, locations and statuses
  * come from the client-supplied project documents (docs/CLIENT-DATA.md);
- * nothing is invented. Links go to /projects until detail routes exist.
+ * nothing is invented. Each card links to its case-study page.
  */
 export async function SelectedWork() {
   const t = await getTranslations("home.work");
@@ -86,7 +87,7 @@ export async function SelectedWork() {
                   </div>
                 </dl>
                 <Link
-                  href="/projects"
+                  href={`/projects/${projectDefs.find((p) => p.id === project.id)?.slug}`}
                   className="mt-7 inline-flex w-fit items-center gap-2 text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 transition-colors hover:decoration-charcoal"
                 >
                   {t("viewProject")}

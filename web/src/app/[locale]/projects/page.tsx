@@ -1,8 +1,23 @@
+import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { localeAlternates } from "@/lib/seo";
+import { ProjectIndex } from "@/components/project/project-index";
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/projects">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "projects.index" });
+  return {
+    title: t("title"),
+    description: t("description"),
+    alternates: localeAlternates(locale, "/projects"),
+  };
+}
 
 export default async function ProjectsPage({
   params,
@@ -14,5 +29,5 @@ export default async function ProjectsPage({
   }
 
   setRequestLocale(locale);
-  return <PlaceholderPage />;
+  return <ProjectIndex />;
 }

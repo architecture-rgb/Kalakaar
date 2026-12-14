@@ -6,7 +6,7 @@ const base =
 const variants: Record<ButtonVariant, string> = {
   primary: "bg-action text-action-foreground hover:bg-action-hover",
   secondary:
-    "border border-charcoal/40 text-charcoal hover:border-charcoal hover:bg-charcoal/5",
+    "border border-control-border text-charcoal hover:border-foreground hover:bg-foreground/5",
   inverse: "bg-background text-foreground hover:bg-background-secondary",
 };
 

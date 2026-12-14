@@ -49,7 +49,7 @@ export async function Philosophy() {
                 media={media.aranyaPlan}
                 alt={tMedia(media.aranyaPlan.altKey)}
                 sizes="(max-width: 640px) 80vw, 25vw"
-                imgClassName="aspect-[4/3] w-full border border-charcoal/15 bg-white"
+                imgClassName="aspect-[4/3] w-full border border-charcoal/15 bg-surface-elevated"
                 caption={t("figAranya")}
                 objectPosition="center"
               />
@@ -57,7 +57,7 @@ export async function Philosophy() {
                 media={media.mithilaPlan}
                 alt={tMedia(media.mithilaPlan.altKey)}
                 sizes="(max-width: 640px) 90vw, 30vw"
-                imgClassName="aspect-[4/3] w-full translate-y-10 border border-charcoal/15 bg-white sm:translate-y-16"
+                imgClassName="aspect-[4/3] w-full translate-y-10 border border-charcoal/15 bg-surface-elevated sm:translate-y-16"
                 caption={t("figMithila")}
                 objectPosition="center"
               />

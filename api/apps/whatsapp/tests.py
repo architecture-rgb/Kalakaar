@@ -128,3 +128,30 @@ class WhatsAppClickEndpointTests(TestCase):
         response = self.client.post(URL, VALID, format="json")
         self.assertEqual(response.status_code, 429)
         self.assertEqual(WhatsAppClick.objects.count(), 30)
+
+    def test_spoofed_leftmost_xff_cannot_rotate_throttle_identity(self):
+        # NUM_PROXIES=1: identity = rightmost XFF (Render-appended client
+        # IP). Varying the spoofed leftmost value must NOT evade the limit.
+        for i in range(30):
+            response = self.client.post(
+                URL,
+                VALID,
+                format="json",
+                HTTP_X_FORWARDED_FOR=f"198.51.100.{i + 1}, 203.0.113.7",
+            )
+            self.assertEqual(response.status_code, 201, i)
+        response = self.client.post(
+            URL,
+            VALID,
+            format="json",
+            HTTP_X_FORWARDED_FOR="192.0.2.55, 203.0.113.7",
+        )
+        self.assertEqual(response.status_code, 429)
+        # A genuinely different trusted client IP still gets its own bucket.
+        response = self.client.post(
+            URL,
+            VALID,
+            format="json",
+            HTTP_X_FORWARDED_FOR="198.51.100.1, 203.0.113.8",
+        )
+        self.assertEqual(response.status_code, 201)

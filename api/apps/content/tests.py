@@ -407,6 +407,129 @@ class ConsultationIdempotencyConcurrencyTests(TransactionTestCase):
         )
 
 
+class ThrottleProxyIdentityTests(TestCase):
+    """NUM_PROXIES=1: throttle identity comes from the rightmost XFF
+    address (the one Render's edge appends), so clients cannot rotate
+    identities by prepending spoofed addresses (audit finding F2.1)."""
+
+    def setUp(self):
+        self.client = APIClient()
+        self.url = "/api/v1/consultations/"
+        from django.core.cache import cache
+
+        cache.clear()
+        self.valid = {
+            "name": "Proxy Client",
+            "phone": "+91 82391 46691",
+            "project_type": "general",
+        }
+
+    def test_spoofed_leftmost_xff_shares_one_throttle_bucket(self):
+        # Scope is 5/hour. Five requests with DIFFERENT spoofed leftmost
+        # XFF values but the SAME trusted rightmost client IP must share
+        # one bucket — the sixth is throttled.
+        for i in range(5):
+            response = self.client.post(
+                self.url,
+                self.valid,
+                format="json",
+                HTTP_X_FORWARDED_FOR=f"198.51.100.{i + 1}, 203.0.113.7",
+            )
+            self.assertEqual(response.status_code, 201, i)
+        response = self.client.post(
+            self.url,
+            self.valid,
+            format="json",
+            HTTP_X_FORWARDED_FOR="192.0.2.99, 203.0.113.7",
+        )
+        self.assertEqual(response.status_code, 429)
+
+    def test_different_trusted_client_ip_gets_own_bucket(self):
+        for _ in range(5):
+            self.client.post(
+                self.url,
+                self.valid,
+                format="json",
+                HTTP_X_FORWARDED_FOR="198.51.100.1, 203.0.113.7",
+            )
+        # A different rightmost (trusted) IP is a different identity —
+        # still allowed.
+        response = self.client.post(
+            self.url,
+            self.valid,
+            format="json",
+            HTTP_X_FORWARDED_FOR="198.51.100.1, 203.0.113.8",
+        )
+        self.assertEqual(response.status_code, 201)
+
+    def test_throttle_scopes_and_rates_unchanged(self):
+        from rest_framework.settings import api_settings
+
+        self.assertEqual(
+            api_settings.DEFAULT_THROTTLE_RATES["consultation"], "5/hour"
+        )
+        self.assertEqual(
+            api_settings.DEFAULT_THROTTLE_RATES["whatsapp_click"], "30/hour"
+        )
+        from apps.whatsapp.views import WhatsAppClickView
+
+        from .views import ConsultationRequestView
+
+        self.assertEqual(ConsultationRequestView.throttle_scope, "consultation")
+        self.assertEqual(WhatsAppClickView.throttle_scope, "whatsapp_click")
+
+
+class ProjectOrderingTests(TestCase):
+    """ordering_fields allowlist: scalar fields only — gallery (M2M),
+    JSONFields and arbitrary names must be ignored safely (audit F2.2)."""
+
+    def setUp(self):
+        self.client = APIClient()
+        media_a = make_media(url="https://example.com/a.jpg")
+        media_b = make_media(url="https://example.com/b.jpg")
+        # Two gallery items on one project: ordering by the M2M would
+        # duplicate the row without the allowlist.
+        p1 = make_project(slug="aaa-first", featured=True)
+        p1.gallery.add(media_a, media_b)
+        make_project(slug="bbb-second", featured=False)
+        make_project(slug="ccc-third", featured=False)
+        make_project(slug="draft-hidden", publication_status="draft")
+
+    def _slugs(self, response):
+        return [p["slug"] for p in response.json()["results"]]
+
+    def test_allowed_ordering_fields_work(self):
+        response = self.client.get("/api/v1/projects/?ordering=slug")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            self._slugs(response), ["aaa-first", "bbb-second", "ccc-third"]
+        )
+
+        response = self.client.get("/api/v1/projects/?ordering=-featured")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(self._slugs(response)[0], "aaa-first")
+
+    def test_gallery_ordering_ignored_no_duplicates(self):
+        response = self.client.get("/api/v1/projects/?ordering=gallery")
+        self.assertEqual(response.status_code, 200)
+        results = response.json()["results"]
+        self.assertEqual(len(results), 3)
+        self.assertEqual(len({p["id"] for p in results}), 3)
+
+    def test_jsonfield_and_invalid_ordering_ignored(self):
+        for param in ("title", "summary", "location", "bogus", "-gallery"):
+            response = self.client.get(f"/api/v1/projects/?ordering={param}")
+            self.assertEqual(response.status_code, 200, param)
+            results = response.json()["results"]
+            self.assertEqual(len(results), 3, param)
+            self.assertEqual(len({p["id"] for p in results}), 3, param)
+
+    def test_published_only_intact_under_ordering(self):
+        response = self.client.get("/api/v1/projects/?ordering=-created_at")
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn("draft-hidden", self._slugs(response))
+
+
 class ConsultationLeadManagementTests(TestCase):
     """Internal lead fields on ConsultationRequest (staff/admin side)."""
 

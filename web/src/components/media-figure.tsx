@@ -50,6 +50,11 @@ export async function MediaFigure({
   const needsLabels =
     media.placeholder ||
     (media.visualClass !== undefined && BADGE_CLASSES.has(media.visualClass));
+  // Night Courtyard treatment: architectural photos and renders only —
+  // never drawings, sketches, portraits or UI artwork.
+  const isProjectImagery =
+    (media.mediaKind === "photo" || media.mediaKind === "render") &&
+    media.visualClass !== "portrait";
   const tMedia = needsLabels ? await getTranslations("home.media") : null;
   const tLabels =
     media.visualClass && BADGE_CLASSES.has(media.visualClass)
@@ -69,7 +74,7 @@ export async function MediaFigure({
           fill
           sizes={sizes}
           preload={priority}
-          className="object-cover"
+          className={`object-cover${isProjectImagery ? " project-imagery" : ""}`}
           style={{ objectPosition }}
         />
         {media.visualClass && tLabels && (

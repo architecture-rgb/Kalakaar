@@ -12,12 +12,12 @@ interface InteriorItem {
 }
 
 const items: InteriorItem[] = [
-  { media: media.aranyaInt1, ratio: "aspect-[4/3]", span: "lg:col-span-5", offset: "" },
+  { media: media.aranyaInt2, ratio: "aspect-[4/3]", span: "lg:col-span-5", offset: "" },
   { media: media.meeraInt1, ratio: "aspect-[4/5]", span: "lg:col-span-4", offset: "lg:mt-16" },
-  { media: media.mithilaInt1, ratio: "aspect-[4/3]", span: "lg:col-span-3", offset: "lg:mt-8" },
-  { media: media.mithilaInt2, ratio: "aspect-[4/5]", span: "lg:col-span-4", offset: "lg:mt-10" },
-  { media: media.meeraInt2, ratio: "aspect-[4/3]", span: "lg:col-span-4", offset: "" },
-  { media: media.aranyaInt2, ratio: "aspect-[4/3]", span: "lg:col-span-4", offset: "" },
+  { media: media.mithilaInt4, ratio: "aspect-[4/3]", span: "lg:col-span-3", offset: "lg:mt-8" },
+  { media: media.mithilaInt5, ratio: "aspect-[4/5]", span: "lg:col-span-4", offset: "lg:mt-10" },
+  { media: media.meeraInt4, ratio: "aspect-[4/3]", span: "lg:col-span-4", offset: "" },
+  { media: media.aranyaInt4, ratio: "aspect-[4/3]", span: "lg:col-span-4", offset: "" },
 ];
 
 /**

@@ -1,0 +1,87 @@
+import { getTranslations } from "next-intl/server";
+import { studioStages } from "@/content/studio";
+import { media } from "@/content/media";
+import { Container } from "@/components/ui/container";
+import { SectionHeading } from "@/components/ui/section-heading";
+import { MediaFigure } from "@/components/media-figure";
+
+/**
+ * From idea to space — the studio's working sequence as an editorial
+ * numbered list. Stages without a verified same-project asset stay
+ * text-only; figures are labelled by their media classification.
+ */
+export async function StudioProcess() {
+  const t = await getTranslations("studio.process");
+  const tMedia = await getTranslations("home.media");
+
+  return (
+    <section
+      aria-labelledby="studio-process-heading"
+      className="border-y border-charcoal/10 bg-background-secondary py-20 md:py-28"
+    >
+      <Container>
+        <div className="mb-14 max-w-2xl md:mb-20">
+          <SectionHeading
+            eyebrow={t("eyebrow")}
+            title={<span id="studio-process-heading">{t("title")}</span>}
+            description={t("description")}
+          />
+        </div>
+
+        <ol className="border-t border-charcoal/15">
+          {studioStages.map((stage, i) => {
+            const figure = stage.image ? media[stage.image] : null;
+            const textSpan = figure
+              ? stage.side === "left"
+                ? "lg:col-span-5 lg:col-start-8"
+                : "lg:col-span-5"
+              : "lg:col-span-7";
+            const imgSpan =
+              stage.side === "left"
+                ? "lg:col-span-6 lg:order-first"
+                : "lg:col-span-6 lg:col-start-7";
+            return (
+              <li
+                key={stage.key}
+                data-reveal
+                data-reveal-delay={String((i % 4) + 1)}
+                className="grid gap-6 border-b border-charcoal/15 py-10 lg:grid-cols-12 lg:gap-10 lg:py-14"
+              >
+                <div className={`${textSpan} flex gap-5`}>
+                  <span
+                    aria-hidden="true"
+                    className="font-display text-2xl leading-none text-charcoal/40"
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-2xl font-medium leading-snug text-charcoal md:text-3xl">
+                      {t(`stages.${stage.key}.title`)}
+                    </h3>
+                    <p className="mt-3 max-w-md text-base leading-relaxed text-charcoal/70">
+                      {t(`stages.${stage.key}.text`)}
+                    </p>
+                  </div>
+                </div>
+
+                {figure && (
+                  <div className={imgSpan}>
+                    <MediaFigure
+                      media={figure}
+                      alt={tMedia(figure.altKey)}
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      imgClassName={`${stage.ratio} w-full border border-charcoal/15 ${
+                        figure.mediaKind === "drawing" ? "bg-surface-elevated" : ""
+                      }`}
+                      caption={t(`stageCaptions.${stage.key}`)}
+                    />
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </Container>
+    </section>
+  );
+}

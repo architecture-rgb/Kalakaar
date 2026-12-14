@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Wordmark } from "./wordmark";
@@ -76,14 +77,20 @@ export function MobileNav() {
         </svg>
       </button>
 
-      {open && (
-        <div
-          id="mobile-nav"
-          role="dialog"
-          aria-modal="true"
-          aria-label={tHeader("mobileNav")}
-          className="fixed inset-0 z-50 flex flex-col bg-paper"
-        >
+      {/* The dialog is portalled to <body>: the sticky header uses
+          backdrop-filter, which makes it the containing block for
+          position:fixed descendants — an in-header overlay would be
+          trapped inside the ~64px header box instead of covering the
+          viewport. */}
+      {open &&
+        createPortal(
+          <div
+            id="mobile-nav"
+            role="dialog"
+            aria-modal="true"
+            aria-label={tHeader("mobileNav")}
+            className="fixed inset-0 z-50 flex flex-col bg-paper"
+          >
           <div className="flex h-16 items-center justify-between px-5 md:px-8">
             <Wordmark />
             <button
@@ -109,7 +116,7 @@ export function MobileNav() {
 
           <nav
             aria-label={tHeader("mobileNav")}
-            className="flex flex-1 flex-col justify-center px-6"
+            className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto px-6"
           >
             <ul className="flex flex-col gap-1">
               {navItems.map((item) => {
@@ -137,8 +144,9 @@ export function MobileNav() {
           <div className="flex flex-col gap-4 border-t border-charcoal/10 px-6 py-6">
             <WhatsAppButton variant="primary" className="w-full" />
           </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </div>
   );
 }

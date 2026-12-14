@@ -4,10 +4,10 @@ import { Container } from "@/components/ui/container";
 import { MediaFigure } from "@/components/media-figure";
 
 const siteImages = [
-  { media: media.meeraSite1, ratio: "aspect-[16/10]", offset: "" },
-  { media: media.meeraSite2, ratio: "aspect-[16/10]", offset: "lg:mt-14" },
-  { media: media.mithilaSite1, ratio: "aspect-[16/10]", offset: "lg:mt-4" },
-  { media: media.mithilaSite2, ratio: "aspect-[16/10]", offset: "" },
+  { media: media.meeraSite5, ratio: "aspect-[16/10]", offset: "" },
+  { media: media.meeraSite7, ratio: "aspect-[16/10]", offset: "lg:mt-14" },
+  { media: media.mithilaSiteExt2, ratio: "aspect-[16/10]", offset: "lg:mt-4" },
+  { media: media.mithilaSiteInt3, ratio: "aspect-[16/10]", offset: "" },
 ];
 
 /**

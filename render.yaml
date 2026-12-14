@@ -1,0 +1,89 @@
+# Render Blueprint — Kalakaar Design Studios Django API.
+#
+# Deploys a single Render *Free* web service. See docs/RENDER-DEPLOYMENT.md
+# for the full runbook and docs/BACKEND-PRODUCTION-READINESS-AUDIT.md for
+# the audit that motivated this file.
+#
+# Notes:
+# - Free plan: 512 MB RAM, 0.1 CPU, spins down after 15 min idle,
+#   single instance only. No preDeployCommand on Free — migrations run
+#   inside buildCommand instead (see runbook §Migrations).
+# - No Render database is defined: PostgreSQL is Neon Free, supplied via
+#   the DATABASE_URL secret below (pooled "-pooler" endpoint).
+# - sync:false env vars are prompted for in the Render Dashboard at
+#   blueprint-creation time and are never stored in this file.
+
+services:
+  - type: web
+    name: kalakaar-api
+    runtime: python
+    plan: free
+    region: singapore # closest Render region to India; change if needed
+    rootDir: api
+
+    # Runs once per deploy, before the new version takes traffic.
+    # Order: deps -> collectstatic (WhiteNoise needs hashed assets for
+    # /admin/) -> migrate (final gate; failure aborts the deploy and the
+    # previous release keeps serving).
+    buildCommand: >-
+      pip install -r requirements.txt &&
+      python manage.py collectstatic --noinput &&
+      python manage.py migrate --noinput
+
+    # Pure WSGI server — migrations deliberately do NOT run here so cold
+    # starts stay fast and a Neon resume can't block the boot. Flags are
+    # sized for 512 MB: 2 workers, worker recycling to bound memory and
+    # periodically reset the in-process throttle cache.
+    startCommand: >-
+      gunicorn config.wsgi:application
+      --bind 0.0.0.0:$PORT
+      --workers 2
+      --timeout 30
+      --graceful-timeout 10
+      --max-requests 1000
+      --max-requests-jitter 100
+
+    # Returns HTTP 200 even when the DB reports "degraded", so a Neon
+    # cold resume cannot fail a deploy's health check.
+    healthCheckPath: /api/v1/health/
+
+    envVars:
+      # Matches the local development minor (api/.venv is Python 3.14).
+      - key: PYTHON_VERSION
+        value: "3.14.10"
+
+      # Generated once by Render at blueprint creation — never commit
+      # a real value here.
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+
+      - key: DJANGO_DEBUG
+        value: "false"
+
+      # The service's default onrender.com hostname. When a custom API
+      # domain is added later, append it here (comma-separated), e.g.
+      # "kalakaar-api.onrender.com,api.example.com".
+      - key: DJANGO_ALLOWED_HOSTS
+        value: kalakaar-api.onrender.com
+
+      # Render terminates TLS at its edge and forwards
+      # X-Forwarded-Proto — required for is_secure(), secure cookies
+      # and SECURE_SSL_REDIRECT to behave correctly.
+      - key: DJANGO_TRUST_PROXY
+        value: "true"
+
+      # Neon Free pooled endpoint, e.g.
+      # postgresql://USER:PASS@ep-xxx-pooler.REGION.aws.neon.tech/DBNAME?sslmode=require
+      # Prompted at deploy time; treat as a secret.
+      - key: DATABASE_URL
+        sync: false
+
+      # Exact frontend origin(s), e.g. https://www.example.com — no
+      # trailing slash, comma-separated if multiple. Prompted because
+      # the production domain is decided at launch.
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+
+      # Mock provider until official WhatsApp Business credentials exist.
+      - key: WHATSAPP_PROVIDER
+        value: mock
