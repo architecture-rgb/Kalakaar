@@ -1361,3 +1361,42 @@ Re-verified the shipped shell (no code changes required):
   At 1440px the rail is hidden as before. With `prefers-reduced-motion:
   reduce` all hero content renders fully visible at both widths.
   Lint, typecheck, build and all 23 web tests pass.
+
+### Homepage redesign — Milestone 2: SelectedWork editorial showcase (2026-12-18)
+
+- Rebuilt only `web/src/components/home/selected-work.tsx`. The repeated
+  meta-column + image-pair rows are replaced by an editorial showcase:
+  each of the three projects is a single large `<Link>` (accessible name
+  "View project: {name}") containing a wide lead image with a smaller
+  offset accent image, beside a quiet meta column (index, name,
+  location · status, one-line description, view-project affordance).
+- Desktop (lg): asymmetric 12-column rows alternating meta side —
+  Aranya meta-left/images-right, Meera meta-right/images-left (secondary
+  image order-swapped to the left), Mithila meta-left with a narrower
+  image block; meta vertically centred against the image group.
+  Secondary accent images carry per-project vertical offsets
+  (`lg:mt-8/16/20`) for staggered rhythm.
+- Mobile (<sm): clean vertical sequence — lead image (natural 16:9,
+  full content width) then meta; secondary accent images are
+  `hidden sm:block` so phones get one strong image per project without
+  tiny crops or excess height. No horizontal overflow at 390px
+  (scrollWidth = clientWidth = 375).
+- Imagery: all six images reuse the media manifest — Aranya/Meera
+  photographs (`projectPhoto` chips) and Mithila Torana architectural
+  visualisations (`archViz` chips verified live). `fit="natural"` keeps
+  source proportions (no crops); `imageReveal` clip reveals staggered
+  1–2 plus `hoverScale` feedback inside the `group` link — the section's
+  motion stays within the existing CSS primitives and reduced-motion
+  gates.
+- Content integrity: names, locations, statuses and the new one-line
+  descriptions reuse existing translations only — `home.work.items.*`
+  plus `projects.{id}.description` (already translated in en, hi and
+  hi-Deva). No new message keys were needed; no facts invented.
+- Verified on production build (`next start -p 4789`): lint, typecheck,
+  build and all 23 web tests pass (i18n parity intact). At 1920px the
+  three rows measure ~460px each with correct side alternation and no
+  overlap; at 390px each project is ~490–510px with one visible image;
+  scroll-reveal fires once per figure; `/hi` renders Hinglish copy and
+  links correctly; console clean.
+- Scope: SelectedWork only — hero, other homepage sections, project
+  pages, navigation and backend untouched.

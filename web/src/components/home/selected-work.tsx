@@ -9,24 +9,52 @@ import { MediaFigure } from "@/components/media-figure";
 
 interface ProjectEntry {
   id: (typeof projectIds)[number];
-  images: [MediaItem, MediaItem];
-  reverse?: boolean;
+  /** Large lead image. */
+  primary: MediaItem;
+  /** Secondary accent image — desktop only, offset for editorial stagger. */
+  secondary: MediaItem;
+  /** Meta column side on desktop. */
+  metaSide: "left" | "right";
+  /** Secondary image offset distance (desktop). */
+  secondaryOffset: string;
 }
 
 const projects: ProjectEntry[] = [
-  { id: "aranya", images: [media.aranyaExt2, media.aranyaExt3] },
-  { id: "meera", images: [media.meeraExt2, media.meeraExt1], reverse: true },
-  { id: "mithila", images: [media.mithilaExt1, media.mithilaExt5] },
+  {
+    id: "aranya",
+    primary: media.aranyaExt2,
+    secondary: media.aranyaExt1,
+    metaSide: "left",
+    secondaryOffset: "lg:mt-16",
+  },
+  {
+    id: "meera",
+    primary: media.meeraExt1,
+    secondary: media.meeraExt3,
+    metaSide: "right",
+    secondaryOffset: "lg:mt-20",
+  },
+  {
+    id: "mithila",
+    primary: media.mithilaExt1,
+    secondary: media.mithilaExt3,
+    metaSide: "left",
+    secondaryOffset: "lg:mt-8",
+  },
 ];
 
 /**
- * Selected projects — three verified client projects in an editorial
- * alternating composition. Names, categories, locations and statuses
- * come from the client-supplied project documents (docs/CLIENT-DATA.md);
- * nothing is invented. Each card links to its case-study page.
+ * Selected projects — an editorial showcase rather than a catalogue.
+ * Each project is a single large link: a wide lead photograph with a
+ * smaller offset accent image, beside a quiet meta column (name,
+ * location, status, one-line description from the project pages).
+ * Desktop alternates the meta side; mobile stacks image-then-info.
+ * All facts come from the client-supplied project documents; media
+ * classification chips keep renders distinct from photographs.
  */
 export async function SelectedWork() {
   const t = await getTranslations("home.work");
+  const tProjects = await getTranslations("projects");
   const tMedia = await getTranslations("home.media");
 
   return (
@@ -40,89 +68,83 @@ export async function SelectedWork() {
           />
         </div>
 
-        <div className="flex flex-col gap-20 md:gap-28">
-          {projects.map((project, i) => (
-            <article
-              key={project.id}
-              data-reveal
-              data-reveal-delay={String((i % 4) + 1)}
-              className="grid gap-8 lg:grid-cols-12 lg:gap-12"
-            >
-              {/* Meta column */}
-              <div
-                className={`flex flex-col justify-center lg:col-span-3 ${
-                  project.reverse ? "lg:order-2" : ""
-                }`}
+        <div className="flex flex-col gap-16 md:gap-20 lg:gap-24">
+          {projects.map((project, i) => {
+            const slug = projectDefs.find((p) => p.id === project.id)?.slug;
+            const name = t(`items.${project.id}.name`);
+            const metaLeft = project.metaSide === "left";
+            return (
+              <article
+                key={project.id}
+                data-reveal
+                data-reveal-delay={String((i % 4) + 1)}
+                className="border-t border-charcoal/10 pt-10 lg:pt-14"
               >
-                <p className="font-display text-lg italic text-charcoal/50">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className="mt-3 font-display text-3xl font-medium leading-tight text-charcoal md:text-4xl">
-                  {t(`items.${project.id}.name`)}
-                </h3>
-                <dl className="mt-6 flex flex-col gap-2 border-t border-charcoal/15 pt-5 text-sm">
-                  <div className="flex justify-between gap-4">
-                    <dt className="uppercase tracking-[0.14em] text-charcoal/55">
-                      {t("categoryLabel")}
-                    </dt>
-                    <dd className="text-right text-charcoal/80">
-                      {t(`items.${project.id}.category`)}
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="uppercase tracking-[0.14em] text-charcoal/55">
-                      {t("locationLabel")}
-                    </dt>
-                    <dd className="text-right text-charcoal/80">
-                      {t(`items.${project.id}.location`)}
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-4">
-                    <dt className="uppercase tracking-[0.14em] text-charcoal/55">
-                      {t("statusLabel")}
-                    </dt>
-                    <dd className="text-right text-charcoal/80">
-                      {t(`items.${project.id}.status`)}
-                    </dd>
-                  </div>
-                </dl>
                 <Link
-                  href={`/projects/${projectDefs.find((p) => p.id === project.id)?.slug}`}
-                  className="mt-7 inline-flex w-fit items-center gap-2 text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 transition-colors hover:decoration-charcoal"
+                  href={`/projects/${slug}`}
+                  aria-label={`${t("viewProject")}: ${name}`}
+                  className="group grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10"
                 >
-                  {t("viewProject")}
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </div>
+                  {/* Image group — lead photo with offset secondary accent */}
+                  <div
+                    className={`flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-8 lg:col-span-8 lg:row-start-1 ${
+                      metaLeft ? "lg:col-start-5" : "lg:col-start-1"
+                    }`}
+                  >
+                    <MediaFigure
+                      media={project.primary}
+                      alt={tMedia(project.primary.altKey)}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 62vw, 55vw"
+                      imgClassName="w-full"
+                      fit="natural"
+                      imageReveal
+                      imageRevealDelay={1}
+                      hoverScale
+                      className="sm:w-[62%]"
+                    />
+                    <MediaFigure
+                      media={project.secondary}
+                      alt={tMedia(project.secondary.altKey)}
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 30vw, 24vw"
+                      imgClassName="w-full"
+                      fit="natural"
+                      imageReveal
+                      imageRevealDelay={2}
+                      hoverScale
+                      className={`hidden sm:block sm:w-[32%] ${project.secondaryOffset} ${
+                        metaLeft ? "" : "sm:order-first"
+                      }`}
+                    />
+                  </div>
 
-              {/* Image pair */}
-              <div
-                className={`grid gap-6 sm:grid-cols-2 lg:col-span-9 ${
-                  project.reverse ? "lg:order-1" : ""
-                }`}
-              >
-                <MediaFigure
-                  media={project.images[0]}
-                  alt={tMedia(project.images[0].altKey)}
-                  sizes="(max-width: 1024px) 100vw, 55vw"
-                  imgClassName="w-full"
-                  fit="natural"
-                  imageReveal
-                  imageRevealDelay={1}
-                />
-                <MediaFigure
-                  media={project.images[1]}
-                  alt={tMedia(project.images[1].altKey)}
-                  sizes="(max-width: 1024px) 100vw, 40vw"
-                  imgClassName="w-full translate-y-0 sm:translate-y-10 lg:translate-y-16"
-                  fit="natural"
-                  objectPosition="center 30%"
-                  imageReveal
-                  imageRevealDelay={2}
-                />
-              </div>
-            </article>
-          ))}
+                  {/* Meta column */}
+                  <div
+                    className={`flex flex-col gap-3 lg:col-span-4 ${
+                      metaLeft ? "lg:col-start-1 lg:row-start-1" : "lg:col-start-9 lg:row-start-1"
+                    }`}
+                  >
+                    <p className="font-display text-lg italic text-charcoal/50">
+                      {String(i + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="font-display text-3xl font-medium leading-tight text-charcoal md:text-4xl">
+                      {name}
+                    </h3>
+                    <p className="text-sm text-charcoal/70">
+                      {t(`items.${project.id}.location`)} ·{" "}
+                      {t(`items.${project.id}.status`)}
+                    </p>
+                    <p className="max-w-md text-sm leading-relaxed text-charcoal/75">
+                      {tProjects(`${project.id}.description`)}
+                    </p>
+                    <p className="mt-3 inline-flex w-fit items-center gap-2 text-sm font-medium text-charcoal">
+                      {t("viewProject")}
+                      <span aria-hidden="true">→</span>
+                    </p>
+                  </div>
+                </Link>
+              </article>
+            );
+          })}
         </div>
       </Container>
     </section>
