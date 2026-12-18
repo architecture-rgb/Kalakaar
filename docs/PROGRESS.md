@@ -1400,3 +1400,27 @@ Re-verified the shipped shell (no code changes required):
   links correctly; console clean.
 - Scope: SelectedWork only — hero, other homepage sections, project
   pages, navigation and backend untouched.
+
+### SelectedWork mobile consistency refinement (2026-12-18)
+
+- Follow-up to Milestone 2. Mobile sequence verified uniform at 390px:
+  lead image → number/name → location · status → description → view
+  link for all three projects, with an identical 32px image-to-meta gap
+  (the `gap-8` on the link grid). All desktop-only behaviour was already
+  breakpoint-scoped (`sm:`/`lg:` order, offsets and column placement do
+  not apply below 640px); the reported inconsistency was most likely the
+  stale preview server on port 3000 serving the pre-Milestone-2 build.
+- Added `scroll-mt-24` to the `#work-heading` target so section
+  navigation clears the 64px sticky header.
+- Aranya secondary image changed from `aranyaExt1` to `aranyaInt2`
+  (interior photograph): pixel-diff check showed exterior-03 is a
+  near-duplicate of exterior-02 (RMSE 0.5) and exterior-01/02 are
+  similar facade views (RMSE 55); an interior gives the pair genuine
+  contrast while staying a verified `projectPhoto` asset. No new imagery.
+- Verified on production build (`next start -p 4789`): at 390px all
+  three articles measure ~491–513px with image-first ordering and
+  consistent spacing, no horizontal overflow; at 1440px the asymmetric
+  alternating layout is unchanged (meta x=58/x=957, images opposite,
+  secondary accents visible). Element screenshots saved to `shots/`
+  (work-section-1440.png, work-section-390.png — untracked). Lint,
+  typecheck, build and all 23 web tests pass.

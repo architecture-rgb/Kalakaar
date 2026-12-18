@@ -23,7 +23,7 @@ const projects: ProjectEntry[] = [
   {
     id: "aranya",
     primary: media.aranyaExt2,
-    secondary: media.aranyaExt1,
+    secondary: media.aranyaInt2,
     metaSide: "left",
     secondaryOffset: "lg:mt-16",
   },
@@ -63,7 +63,11 @@ export async function SelectedWork() {
         <div className="mb-14 md:mb-20">
           <SectionHeading
             eyebrow={t("eyebrow")}
-            title={<span id="work-heading">{t("title")}</span>}
+            title={
+              <span id="work-heading" className="block scroll-mt-24">
+                {t("title")}
+              </span>
+            }
             description={t("description")}
           />
         </div>
