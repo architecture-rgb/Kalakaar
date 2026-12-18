@@ -19,20 +19,21 @@ export async function StudioArchitect() {
     >
       <Container>
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
-          <div data-reveal className="lg:col-span-5">
+          <div data-reveal className="lg:col-span-4">
             <MediaFigure
               media={media.architectPortrait}
               alt={tMedia(media.architectPortrait.altKey)}
-              sizes="(max-width: 1024px) 100vw, 40vw"
+              sizes="(max-width: 1024px) 100vw, 33vw"
               imgClassName="aspect-[4/5] w-full border border-charcoal/15"
               caption={t("imageCaption")}
+              imageReveal
             />
           </div>
 
           <div
             data-reveal
             data-reveal-delay="1"
-            className="flex flex-col justify-center lg:col-span-6 lg:col-start-7"
+            className="flex flex-col justify-center lg:col-span-7 lg:col-start-6"
           >
             <p className="text-xs font-medium uppercase tracking-[0.25em] text-charcoal/60">
               {t("eyebrow")}

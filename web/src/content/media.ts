@@ -27,6 +27,12 @@ export interface MediaItem {
   /** Path under /public — served by Next.js image optimization. */
   src: string;
   mediaKind: MediaKind;
+  /**
+   * Intrinsic width/height ratio of the source file. `MediaFigure`'s
+   * `fit="natural"` mode sizes the frame from this so the image keeps
+   * its source proportions with no crop.
+   */
+  aspect: number;
   /** Key under `home.media` in messages/*.json holding alt text (en + hi). */
   altKey: string;
   /** Classification badge shown on the image; omit for none. */
@@ -48,11 +54,40 @@ export interface MediaItem {
 const CLIENT = "Client-supplied project asset";
 const CREDIT = "Kalakaar Design Studios";
 
-type Entry = Omit<MediaItem, "license" | "credit" | "placeholder" | "aiGenerated">;
+type Entry = Omit<
+  MediaItem,
+  "license" | "credit" | "placeholder" | "aiGenerated" | "aspect"
+>;
+
+/**
+ * Intrinsic aspect ratios (width / height) for sources that differ
+ * from the ~16:9 default used by project photography and renders.
+ * Measured from the files in `web/public/images/`.
+ */
+const ASPECT_OVERRIDES: Record<string, number> = {
+  // Architectural drawings exported from PDF — slightly wider than 4:3.
+  "/images/projects/aranya-courtyard/floor-plan.png": 1.416,
+  "/images/projects/meera-mansion/drawings/elevation.png": 1.416,
+  "/images/projects/meera-mansion/drawings/floor-plan.png": 1.416,
+  "/images/projects/meera-mansion/drawings/section.png": 1.416,
+  "/images/projects/meera-mansion/drawings/site-plan.png": 1.416,
+  "/images/projects/mithila-torana/drawings/elevation.png": 1.416,
+  "/images/projects/mithila-torana/floor-plan.png": 1.416,
+  // Portrait phone photographs from site documentation.
+  "/images/projects/meera-mansion/site-03.jpg": 0.45,
+  "/images/projects/meera-mansion/site-04.jpg": 0.562,
+  "/images/projects/meera-mansion/site-08.jpg": 0.562,
+  "/images/projects/meera-mansion/site-09.jpg": 0.562,
+  "/images/projects/mithila-torana/site-ext-05.jpg": 0.562,
+  "/images/projects/mithila-torana/site-ext-06.jpg": 0.562,
+  // Architect portrait.
+  "/images/studio/anurag-aman.jpg": 0.812,
+};
 
 function item(e: Entry): MediaItem {
   return {
     ...e,
+    aspect: ASPECT_OVERRIDES[e.src] ?? 16 / 9,
     license: CLIENT,
     credit: CREDIT,
     placeholder: false,
@@ -173,7 +208,7 @@ export const media = {
     source: `${A}/ARANYA COURTYARD_INTERIOR 7.jpeg`,
   }),
   aranyaPlan: item({
-    src: "/images/projects/aranya-courtyard/drawings/floor-plan.png",
+    src: "/images/projects/aranya-courtyard/floor-plan.png",
     mediaKind: "drawing",
     altKey: "aranyaPlan",
     visualClass: "drawing",
@@ -553,7 +588,7 @@ export const media = {
     source: `${T}/MITHILA TORANA_SITE INT 4.jpeg`,
   }),
   mithilaPlan: item({
-    src: "/images/projects/mithila-torana/drawings/floor-plan.png",
+    src: "/images/projects/mithila-torana/floor-plan.png",
     mediaKind: "drawing",
     altKey: "mithilaPlan",
     visualClass: "drawing",

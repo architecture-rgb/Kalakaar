@@ -21,7 +21,7 @@ export async function ProjectHero({
         <p className="enter text-xs font-medium uppercase tracking-[0.25em] text-charcoal/55">
           {t("category")}
         </p>
-        <h1 className="enter enter-d1 mt-4 max-w-4xl font-display text-5xl font-medium leading-[1.05] tracking-tight text-charcoal md:text-7xl">
+        <h1 className="enter-title enter-d1 mt-4 max-w-4xl font-display text-5xl font-medium leading-[1.05] tracking-tight text-charcoal md:text-7xl">
           {t("name")}
         </h1>
         <p className="enter enter-d2 mt-6 max-w-2xl text-base leading-relaxed text-charcoal/75 md:text-lg">
@@ -48,14 +48,14 @@ export async function ProjectHero({
           </div>
         </dl>
       </Container>
-      <Container className="enter-media mt-10 md:mt-14">
+      <Container className="mt-10 md:mt-14">
         <MediaFigure
           media={hero}
           alt={tMedia(hero.altKey)}
           sizes="100vw"
           priority
-          imgClassName="aspect-[16/9] w-full md:aspect-[21/9]"
-        />
+          imageReveal
+          imgClassName="aspect-[16/10] lg:aspect-[16/9] w-full"        />
       </Container>
     </section>
   );

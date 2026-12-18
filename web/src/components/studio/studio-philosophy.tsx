@@ -67,19 +67,20 @@ export async function StudioPhilosophy() {
           </div>
 
           <div data-reveal data-reveal-delay="1" className="relative lg:col-span-6">
-            <div className="grid gap-8 sm:grid-cols-[1.1fr_1fr]">
-              {philosophyFigures.map((fig) => {
+            <div className="flex flex-col gap-8">
+              {philosophyFigures.map((fig, i) => {
                 const item = media[fig.media];
                 return (
-                  <MediaFigure
-                    key={item.src}
-                    media={item}
-                    alt={tMedia(item.altKey)}
-                    sizes="(max-width: 640px) 85vw, 28vw"
-                    imgClassName={`${fig.ratio} w-full border border-charcoal/15 bg-surface-elevated`}
-                    caption={t(`figures.${fig.captionKey}`)}
-                    objectPosition="center"
-                  />
+                  <div key={item.src} className={i === 1 ? "sm:ml-12 md:ml-16 lg:ml-20" : ""}>
+                    <MediaFigure
+                      media={item}
+                      alt={tMedia(item.altKey)}
+                      sizes="(max-width: 1024px) 85vw, 40vw"
+                      imgClassName={`${fig.ratio} w-full lg:w-3/4 border border-charcoal/15 bg-surface-elevated`}
+                      caption={t(`figures.${fig.captionKey}`)}
+                      objectPosition="center"
+                    />
+                  </div>
                 );
               })}
             </div>

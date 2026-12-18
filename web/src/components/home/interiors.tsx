@@ -6,18 +6,17 @@ import { MediaFigure } from "@/components/media-figure";
 
 interface InteriorItem {
   media: (typeof media)[keyof typeof media];
-  ratio: string;
   span: string;
   offset?: string;
 }
 
 const items: InteriorItem[] = [
-  { media: media.aranyaInt2, ratio: "aspect-[4/3]", span: "lg:col-span-5", offset: "" },
-  { media: media.meeraInt1, ratio: "aspect-[4/5]", span: "lg:col-span-4", offset: "lg:mt-16" },
-  { media: media.mithilaInt4, ratio: "aspect-[4/3]", span: "lg:col-span-3", offset: "lg:mt-8" },
-  { media: media.mithilaInt5, ratio: "aspect-[4/5]", span: "lg:col-span-4", offset: "lg:mt-10" },
-  { media: media.meeraInt4, ratio: "aspect-[4/3]", span: "lg:col-span-4", offset: "" },
-  { media: media.aranyaInt4, ratio: "aspect-[4/3]", span: "lg:col-span-4", offset: "" },
+  { media: media.aranyaInt2, span: "lg:col-span-5", offset: "" },
+  { media: media.meeraInt1, span: "lg:col-span-4", offset: "lg:mt-16" },
+  { media: media.mithilaInt4, span: "lg:col-span-3", offset: "lg:mt-8" },
+  { media: media.mithilaInt5, span: "lg:col-span-4", offset: "lg:mt-10" },
+  { media: media.meeraInt4, span: "lg:col-span-4", offset: "" },
+  { media: media.aranyaInt4, span: "lg:col-span-4", offset: "" },
 ];
 
 /**
@@ -57,7 +56,8 @@ export async function Interiors() {
                 media={item.media}
                 alt={tMedia(item.media.altKey)}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                imgClassName={`${item.ratio} w-full border border-charcoal/10`}
+                imgClassName="w-full border border-charcoal/10"
+                fit="natural"
               />
             </li>
           ))}

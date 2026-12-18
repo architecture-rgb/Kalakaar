@@ -23,7 +23,7 @@ export async function StudioHero() {
           </p>
           <h1
             id="studio-intro-heading"
-            className="enter enter-d1 font-display text-5xl font-medium leading-[1.03] tracking-tight text-charcoal md:text-6xl lg:text-[4.1rem]"
+            className="enter-title enter-d1 font-display text-5xl font-medium leading-[1.03] tracking-tight text-charcoal md:text-6xl lg:text-[4.1rem]"
           >
             {t("title")}
           </h1>
@@ -47,12 +47,14 @@ export async function StudioHero() {
           </dl>
         </div>
 
-        <div className="enter-media lg:col-span-7">
+        <div className="lg:col-span-7">
           <MediaFigure
             media={media.aranyaExt3}
             alt={tMedia(media.aranyaExt3.altKey)}
             sizes="(max-width: 1024px) 100vw, 58vw"
-            imgClassName="aspect-[4/3] w-full sm:aspect-[16/10] lg:aspect-[5/4]"
+            imageReveal
+            imgClassName="w-full"
+            fit="natural"
             caption={t("imageCaption")}
           />
         </div>

@@ -59,16 +59,16 @@ export function SiteHeader() {
                 key={item.key}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative py-1 text-sm font-medium transition-colors duration-200 ${
+                className={`group/nav relative py-1 text-sm font-medium motion-safe:transition-colors duration-200 ${
                   active ? "text-charcoal" : "text-charcoal/70 hover:text-charcoal"
                 }`}
               >
                 {t(item.key)}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 -bottom-0.5 h-px bg-accent-ink transition-transform duration-300 ${
+                  className={`absolute inset-x-0 -bottom-0.5 h-px origin-left bg-accent-ink motion-safe:transition-transform duration-300 ${
                     active ? "scale-x-100" : "scale-x-0"
-                  }`}
+                  } group-hover/nav:scale-x-100`}
                 />
               </Link>
             );

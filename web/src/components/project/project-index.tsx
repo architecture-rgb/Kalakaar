@@ -51,7 +51,11 @@ export async function ProjectIndex() {
                     <p className="font-display text-lg italic text-charcoal/50">
                       {String(i + 1).padStart(2, "0")}
                     </p>
-                    <h2 className="mt-3 font-display text-3xl font-medium leading-tight text-charcoal transition-colors group-hover:text-terracotta md:text-4xl">
+                    <h2
+                      data-reveal
+                      data-reveal-delay="1"
+                      className="editorial-reveal mt-3 font-display text-3xl font-medium leading-tight text-charcoal transition-colors group-hover:text-terracotta md:text-4xl"
+                    >
                       {projectT[project.id]("name")}
                     </h2>
                     <p className="mt-4 max-w-sm text-sm leading-relaxed text-charcoal/70">
@@ -77,7 +81,12 @@ export async function ProjectIndex() {
                     </dl>
                     <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 transition-colors group-hover:decoration-charcoal">
                       {t("viewProject")}
-                      <span aria-hidden="true">→</span>
+                      <span
+                        aria-hidden="true"
+                        className="motion-safe:transition-transform duration-200 motion-safe:group-hover:translate-x-1"
+                      >
+                        →
+                      </span>
                     </span>
                   </div>
                   <div className={`lg:col-span-8 ${reverse ? "lg:order-1" : ""}`}>
@@ -87,6 +96,8 @@ export async function ProjectIndex() {
                       sizes="(max-width: 1024px) 100vw, 60vw"
                       imgClassName="aspect-[16/10] w-full"
                       priority={i === 0}
+                      imageReveal
+                      hoverScale
                     />
                   </div>
                 </Link>

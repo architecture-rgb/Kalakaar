@@ -105,14 +105,20 @@ export async function SelectedWork() {
                   media={project.images[0]}
                   alt={tMedia(project.images[0].altKey)}
                   sizes="(max-width: 1024px) 100vw, 55vw"
-                  imgClassName="aspect-[4/3] w-full sm:aspect-[16/10]"
+                  imgClassName="w-full"
+                  fit="natural"
+                  imageReveal
+                  imageRevealDelay={1}
                 />
                 <MediaFigure
                   media={project.images[1]}
                   alt={tMedia(project.images[1].altKey)}
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  imgClassName="aspect-[4/5] w-full translate-y-0 sm:translate-y-10 lg:translate-y-16"
+                  imgClassName="w-full translate-y-0 sm:translate-y-10 lg:translate-y-16"
+                  fit="natural"
                   objectPosition="center 30%"
+                  imageReveal
+                  imageRevealDelay={2}
                 />
               </div>
             </article>

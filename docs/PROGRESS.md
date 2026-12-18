@@ -55,6 +55,39 @@
   asset work was left untouched. Implementation should begin only after
   review of this direction.
 
+### Website-wide image aspect-ratio and distortion audit (uncommitted — awaiting review)
+
+- **Root cause:** `MediaFigure` always rendered `next/image` with `fill` +
+  `object-cover` inside fixed `aspect-*` containers, so every source was
+  cropped to a frame that often mismatched its real ratio. All project
+  photography and renders are ~16:9 (1.778), drawings ~1.42, several site
+  photos are portrait (0.562, one 0.45), and the architect portrait is
+  0.812 — yet containers forced 4:5, 4:3, 16:10, 5:4 and 21:9 frames.
+  Worst cases: landscapes in `aspect-[4/5]` (~45% of the frame visible),
+  the 0.45 site photo in `aspect-[4/3]` (~34% visible), drawings in
+  `aspect-[4/5]`, and the portrait in landscape hero frames.
+- **Fix:** added `aspect` (intrinsic width/height, measured from
+  `web/public/images/`) to every `MediaItem` in `src/content/media.ts`,
+  and a `fit="natural"` mode to `MediaFigure` that sizes the frame from
+  `media.aspect` — source proportions preserved with zero crop. All
+  gallery/editorial usages (project galleries, home interiors, selected
+  work pairs, turnkey band, design-execution-adjacent figures, studio
+  process/execution, services figures, page heroes) now use natural fit;
+  grid spans, offsets, captions and classification chips are unchanged.
+- **Deliberate crops kept:** project hero `16:9 → 2:1` at md+ (~11% side
+  crop, cinematic); projects-index cards `16:10` (~10%); design-execution
+  band `16:10`; drawings in `4:3` frames (~6%); architect portrait in
+  `4:5` frames (~2%, matches source 0.812). Drawing lightbox already used
+  `object-contain`. No `object-fit: fill` anywhere.
+- **Verified** at 360/390/768/1440px on `/`, `/hi`, project detail pages,
+  `/projects`, `/studio`, `/services`, `/consultation`, `/contact`: every
+  rendered frame matches its source ratio (or an intentional mild crop
+  listed above); no horizontal overflow; dark mode unaffected. Lint,
+  typecheck, production build and all 23 frontend tests pass.
+- Note: `meera-mansion/site-03.jpg` is an extremely tall source (0.45);
+  it now renders at full height, producing a tall editorial figure —
+  intentional per the preserve-proportions rule.
+
 ### Third website locale — Hindi in Devanagari (`hi-Deva`)
 
 - Added `/hi-Deva/...` alongside the unchanged `/en/...` and `/hi/...`
@@ -1158,3 +1191,105 @@ Re-verified the shipped shell (no code changes required):
 - Remaining: final visual review by the client; `verify-ui` skill was
   unavailable so inspection used Playwright screenshots plus computed
   style/pixel analysis.
+
+### Motion and interaction refinement (2026-12-14)
+
+- Existing motion stack: CSS entrance/stagger classes in `globals.css`, one
+  shared `RevealObserver` using `IntersectionObserver` (plus a
+  `MutationObserver` for streamed/client-added content), and opt-in
+  `data-reveal` targets. No GSAP, Framer Motion or other animation dependency
+  was present; none was added.
+- Added a reusable opt-in clipped reveal to `MediaFigure`. The observer watches
+  the figure, while CSS clips its inner image wrapper; this keeps the target
+  measurable by IntersectionObserver. Applied to the homepage hero and
+  selected-work pairs, project-list images and detail-page focal galleries,
+  Studio/architect imagery, and the Services, Consultation and Contact heroes.
+  Related home images use a short 50ms stagger. Labels, captions, crops,
+  aspect ratios and source assets are unchanged.
+- Refined the homepage and shared editorial hero choreography: display
+  headings use a short clip-mask entrance, supporting copy follows, and the
+  two homepage actions have a brief stagger. Major `SectionHeading` titles
+  and project-index titles receive a small upward scroll reveal. The sequence
+  remains CSS-only and finishes within roughly one second.
+- Added restrained interaction feedback: active and hovered navigation links
+  share an underline transition without affecting sibling links; project-index
+  images scale to 1.02 only on hover/focus-capable devices; project titles,
+  arrows and buttons use existing semantic accent/action tokens. Button
+  movement, image scaling and underline transitions are gated by
+  `prefers-reduced-motion`.
+- The existing observer still reveals once and unobserves. Missing observer
+  APIs or constructor failures reveal all targets immediately (failures are
+  logged). CSS motion states are disabled for reduced motion and when browser
+  scripting is disabled. Reveal effects do not change layout dimensions,
+  use no scroll handler, add no client bundle dependency, and do not animate
+  image transforms during the reveal.
+- No page composition, content, translations, locale routing, theme tokens or
+  image classification was changed. No page-transition layer was added.
+- Browser verification on the local site covered the homepage, projects index,
+  Aranya detail, Studio, Services, Consultation and Contact; light/dark
+  screenshots; a 390px mobile homepage; project image hover; keyboard focus;
+  scroll-triggered image-group reveal; client navigation; `en` → `hi` →
+  `hi-Deva` locale switching with the case-study slug retained; and browser
+  Back. No horizontal overflow was found at the checked mobile/desktop sizes.
+  Reduced-motion emulation confirmed no heading animation, no image clip and
+  immediate reveals. A mid-transition browser check confirmed the image clip
+  progresses to its fully revealed state.
+- Verification: web lint and typecheck pass; all 23 web tests pass; the
+  production build succeeds and generates all 46 static/partial-prerendered
+  pages. API `manage.py check` is clean and all 48 API tests pass. The build
+  ran in a separate hard-linked validation copy so it would not replace the
+  active local preview's `.next` directory. No commit was created.
+- Limitations: a JavaScript-disabled browser context was not available for
+  direct testing; the existing `scripting` media-query guard keeps hidden
+  states off when scripting is disabled. The local development browser still
+  reports the previously documented theme-script hydration warning and
+  occasional Next Image preload advisories; these were not introduced or
+  changed by this motion pass. `verify-ui` was not available, so verification
+  used the shared browser and Playwright tools directly.
+
+### Mobile image delivery and Contact portrait (2026-12-14)
+
+- Audited the complete media manifest against `web/public/images/`: of 62
+  unique image URLs, 17 resolved exactly, two floor plans existed at the
+  project directory root but were referenced under a nonexistent `drawings/`
+  directory, and 43 derivatives were absent. The current `assets/` working
+  tree contained only `.gitkeep`; the approved originals were read from
+  repository history and used read-only to regenerate those 43 derivatives.
+  Photo/render derivatives were generated as JPEGs at max 2048px and quality
+  82; missing PDF sheets were rasterised to PNG at 200 DPI. No originals were
+  changed or restored to the working tree.
+- Root cause was the expanded manifest no longer matching the published
+  derivative set, plus the two incorrect floor-plan paths—not a global
+  optimizer or mobile-only failure. Before repair, Chrome at 360px on
+  Services selected the `aranya-courtyard/interior-05.jpg` 384px candidate,
+  which returned 404 from both its direct URL and `/_next/image`.
+- Updated the two floor-plan manifest URLs to their exact existing paths.
+  Every one of the 62 manifest URLs now exists and serves image data. The
+  existing Next Image optimizer/configuration remains enabled.
+- Production CSS inspection showed the `MediaFigure` image's computed
+  `object-fit` was `fill` despite its `object-cover` utility class. Set
+  `objectFit: "cover"` explicitly in its inline style. The Contact portrait
+  now uses a 4:5 mobile frame, retains the existing 16:10 small/tablet and
+  5:4 desktop frames, and uses `object-position: center 35%`. A 390px
+  production screenshot confirmed the face and upper body remain visible
+  without distortion.
+- Fresh production browser checks covered Home, Projects index, Services and
+  Contact at 360, 390, 768 and 1440px (16 route/viewport combinations; 164
+  image observations), plus all three project case studies at those same
+  widths (12 more combinations; 256 image observations). All loaded with
+  positive natural dimensions, all lazy images revealed after scrolling,
+  and there were no image 4xx/5xx responses, failed requests, console errors
+  or horizontal overflow. All 62 direct source URLs and 124 384px/640px
+  optimizer candidates returned valid image data.
+- Verification: `npm run lint`, `npm run typecheck`, and a clean-cache
+  production `npm run build` all pass. Browser checks ran against that fresh
+  production build in an isolated copy, leaving the existing preview build
+  untouched. Django `manage.py check` is clean and all 48 API tests pass;
+  no backend code was changed.
+- Limitation: the pre-existing `next start` process on port 3000 was started
+  before these new public files and continued to return stale 404s; it was
+  left running. Restart it to refresh its public-asset map. No Cloudflare
+  tunnel hostname was supplied, so the tunnel itself could not be verified.
+- No referenced image assets remain missing. The approved originals are still
+  absent from the current `assets/` working tree; future replacements require
+  the client archive.

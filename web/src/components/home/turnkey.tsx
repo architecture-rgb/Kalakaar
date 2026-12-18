@@ -67,7 +67,8 @@ export async function Turnkey() {
               media={media.meeraSite1}
               alt={tMedia(media.meeraSite1.altKey)}
               sizes="(max-width: 640px) 100vw, 30vw"
-              imgClassName="aspect-[4/5] w-full"
+              imgClassName="w-full"
+              fit="natural"
               caption={tMedia("siteCaption")}
               dark
             />
@@ -75,7 +76,8 @@ export async function Turnkey() {
               media={media.mithilaSiteExt5}
               alt={tMedia(media.mithilaSiteExt5.altKey)}
               sizes="(max-width: 640px) 100vw, 30vw"
-              imgClassName="aspect-[4/5] w-full translate-y-8 sm:translate-y-14"
+              imgClassName="w-full translate-y-8 sm:translate-y-14"
+              fit="natural"
               caption={tMedia("siteCaption")}
               dark
             />

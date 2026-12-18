@@ -23,18 +23,24 @@ export async function Hero() {
           </p>
           <h1
             id="hero-heading"
-            className="enter enter-d1 font-display text-5xl font-medium leading-[1.02] tracking-tight text-charcoal md:text-6xl lg:text-[4.25rem]"
+            className="enter-title enter-d1 font-display text-5xl font-medium leading-[1.02] tracking-tight text-charcoal md:text-6xl lg:text-[4.25rem]"
           >
             {t("heading")}
           </h1>
           <p className="enter enter-d2 mt-6 max-w-md text-base leading-relaxed text-charcoal/75 md:text-lg">
             {t("subheading")}
           </p>
-          <div className="enter enter-d3 mt-9 flex flex-wrap items-center gap-4">
-            <Link href="/projects" className={buttonClasses("primary")}>
+          <div className="mt-9 flex flex-wrap items-center gap-4">
+            <Link
+              href="/projects"
+              className={`${buttonClasses("primary")} enter enter-d3`}
+            >
               {t("ctaProjects")}
             </Link>
-            <Link href="/consultation" className={buttonClasses("secondary")}>
+            <Link
+              href="/consultation"
+              className={`${buttonClasses("secondary")} enter enter-d4`}
+            >
               {t("ctaConsultation")}
             </Link>
           </div>
@@ -46,7 +52,10 @@ export async function Hero() {
             alt={tMedia(media.hero.altKey)}
             sizes="(max-width: 1024px) 100vw, 58vw"
             priority
-            imgClassName="enter-media aspect-[4/3] w-full sm:aspect-[16/10] lg:aspect-auto lg:h-[78vh]"
+            imageReveal
+            imageRevealDelay={1}
+            imgClassName="w-full"
+            fit="natural"
             caption={t("imageCaption")}
           />
         </div>

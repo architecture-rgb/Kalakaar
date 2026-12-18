@@ -18,18 +18,17 @@ export interface StudioStage {
   /** Key under `studio.process.stages` in messages/*.json. */
   key: string;
   image?: MediaKey;
-  ratio: string;
   /** Which side the figure sits on at lg; alternates for rhythm. */
   side: "left" | "right";
 }
 
 export const studioStages: StudioStage[] = [
-  { key: "understanding", side: "right", ratio: "aspect-[4/3]" },
-  { key: "concept", image: "mithilaElevation", side: "left", ratio: "aspect-[4/3]" },
-  { key: "planning", image: "meeraPlan", side: "right", ratio: "aspect-[4/3]" },
-  { key: "visualisation", image: "mithilaExt2", side: "left", ratio: "aspect-[4/3]" },
-  { key: "execution", image: "meeraSite4", side: "right", ratio: "aspect-[4/3]" },
-  { key: "handover", side: "left", ratio: "aspect-[4/3]" },
+  { key: "understanding", side: "right" },
+  { key: "concept", image: "mithilaElevation", side: "left" },
+  { key: "planning", image: "meeraPlan", side: "right" },
+  { key: "visualisation", image: "mithilaExt2", side: "left" },
+  { key: "execution", image: "meeraSite4", side: "right" },
+  { key: "handover", side: "left" },
 ];
 
 /** Design philosophy themes — keys under `studio.philosophy.themes`. */
@@ -58,35 +57,30 @@ export const executionExamples: {
   /** Key under `studio.execution.legend`. */
   key: string;
   media: MediaItem;
-  ratio: string;
   span: string;
   offset?: string;
 }[] = [
   {
     key: "archViz",
     media: m("mithilaExt3"),
-    ratio: "aspect-[4/3]",
     span: "lg:col-span-7",
     offset: "",
   },
   {
     key: "intViz",
     media: m("mithilaInt3"),
-    ratio: "aspect-[4/5]",
     span: "lg:col-span-5",
     offset: "lg:mt-16",
   },
   {
     key: "sitePhoto",
     media: m("meeraSite6"),
-    ratio: "aspect-[4/3]",
     span: "lg:col-span-5",
     offset: "lg:mt-10",
   },
   {
     key: "drawing",
     media: m("meeraElevation"),
-    ratio: "aspect-[4/5]",
     span: "lg:col-span-4",
     offset: "lg:col-start-9 lg:mt-24",
   },

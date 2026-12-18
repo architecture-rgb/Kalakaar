@@ -52,8 +52,10 @@ export async function ProjectGallery({
                 media={item.media}
                 alt={tMedia(item.media.altKey)}
                 sizes={sizes}
-                imgClassName={`${item.ratio} w-full`}
+                imgClassName="w-full"
+                fit="natural"
                 dark={dark}
+                imageReveal={i === 0}
               />
             </li>
           ))}

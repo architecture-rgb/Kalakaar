@@ -37,7 +37,7 @@ export async function ServicesSupporting() {
               data-reveal-delay={String((i % 4) + 1)}
               className="grid gap-6 border-b border-charcoal/15 py-10 md:grid-cols-12 md:items-center md:gap-10 md:py-12"
             >
-              <div className="flex gap-5 md:col-span-7">
+              <div className="flex gap-5 md:col-span-6">
                 <span
                   aria-hidden="true"
                   className="font-display text-2xl leading-none text-charcoal/40"
@@ -54,16 +54,17 @@ export async function ServicesSupporting() {
                 </div>
               </div>
 
-              <div className="md:col-span-4 md:col-start-9">
+              <div className={`md:col-span-5 md:col-start-8 ${i === 2 ? "md:translate-x-12" : ""}`}>
                 <MediaFigure
                   media={item.media}
                   alt={tMedia(item.media.altKey)}
-                  sizes="(max-width: 768px) 100vw, 30vw"
-                  imgClassName={`${item.ratio} w-full ${
+                  sizes="(max-width: 768px) 100vw, 42vw"
+                  imgClassName={`w-full ${
                     item.media.mediaKind === "drawing"
                       ? "border border-charcoal/15 bg-surface-elevated"
                       : ""
                   }`}
+                  fit="natural"
                   caption={t(`captions.${item.captionKey}`)}
                 />
               </div>

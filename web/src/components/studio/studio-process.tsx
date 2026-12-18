@@ -70,9 +70,10 @@ export async function StudioProcess() {
                       media={figure}
                       alt={tMedia(figure.altKey)}
                       sizes="(max-width: 1024px) 100vw, 45vw"
-                      imgClassName={`${stage.ratio} w-full border border-charcoal/15 ${
+                      imgClassName={`w-full border border-charcoal/15 ${
                         figure.mediaKind === "drawing" ? "bg-surface-elevated" : ""
                       }`}
+                      fit="natural"
                       caption={t(`stageCaptions.${stage.key}`)}
                     />
                   </div>

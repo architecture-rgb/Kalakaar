@@ -42,12 +42,15 @@ Nothing here may be presented as real on the public site.
 
 ## Assets
 
-- `assets/` now holds client-supplied originals (144 MB, untracked in
-  git — committing that volume of binaries is a repo-owner decision).
-  Optimised web derivatives live under `web/public/images/`; originals
-  are never modified.
-- `assets-raw/` remains empty; `assets/` is being used by the client as
-  the originals drop zone for this project.
+- Optimised client-supplied derivatives live under `web/public/images/`;
+  source originals are never modified. The current `assets/` working-tree
+  directory contains only `.gitkeep`. During the mobile image repair, the
+  approved source files were recovered read-only from repository history
+  to regenerate the missing derivatives; the originals were not restored
+  into the working tree. Future replacements should use the approved client
+  archive.
+- `assets-raw/` remains empty; `assets/` remains the intended originals
+  drop zone for this project.
 
 ### Client-supplied project media (homepage + case studies)
 
@@ -57,7 +60,9 @@ via `mediaKind` chips in `MediaFigure`. Full manifest with provenance:
 `web/src/content/media.ts`. Filenames now match source numbering —
 e.g. `exterior-03.jpg` = the project's third exterior file — and ALL
 supplied project images are published (optimised derivatives only;
-originals stay in `assets/`).
+originals stay in `assets/`). Each `MediaItem` carries its intrinsic
+`aspect` ratio; `MediaFigure` uses `fit="natural"` so images keep source
+proportions, and `fit="cover"` only for deliberate crops.
 
 **Aranya Courtyard House** (`assets/ARANYA COURTYARD HOUSE/`;
 Jhanjharpur, Madhubani — courtyard residence per project PDF; built-up
@@ -67,7 +72,7 @@ Jhanjharpur, Madhubani — courtyard residence per project PDF; built-up
 |---|---|---|---|
 | `projects/aranya-courtyard/exterior-01..05.jpg` | `ARANYA COURTYARD_EXTERIOR 1-5.jpeg` | photo | Hero (02), Selected Work, case study |
 | `projects/aranya-courtyard/interior-01..07.jpg` | `ARANYA COURTYARD_INTERIOR 1-7.jpeg` | photo | Homepage Interiors, case study |
-| `projects/aranya-courtyard/drawings/floor-plan.png` | `ARANYA COURYARD_FLOOR PLAN.pdf` (rasterised @200dpi) | drawing | Homepage Philosophy, case study |
+| `projects/aranya-courtyard/floor-plan.png` | `ARANYA COURYARD_FLOOR PLAN.pdf` (rasterised @200dpi) | drawing | Homepage Philosophy, case study |
 
 **Meera Mansion** (`assets/MEERA MANSION/`; ~4,500 sqft per PDF;
 status "Ongoing Project" per PDF):
@@ -91,7 +96,7 @@ status "Ongoing – Residential Architecture" per PDF):
 | `projects/mithila-torana/interior-01..05.jpg` | `MITHILA TORANA_INT RENDER1-5.jpg` | render → "Interior Visualisation" | Homepage Interiors, case study |
 | `projects/mithila-torana/site-ext-01..06.jpg` | `MITHILA TORANA_SITE EXT 1-6.jpeg` | photo | Design-to-Execution, case study |
 | `projects/mithila-torana/site-int-01..04.jpg` | `MITHILA TORANA_SITE INT 1-4.jpeg` | photo | Design-to-Execution, case study |
-| `projects/mithila-torana/drawings/floor-plan.png` | `MITHILA TORANA_FLOOR PLAN.pdf` | drawing | Homepage Philosophy, case study |
+| `projects/mithila-torana/floor-plan.png` | `MITHILA TORANA_FLOOR PLAN.pdf` (rasterised @200dpi) | drawing | Homepage Philosophy, case study |
 | `projects/mithila-torana/drawings/elevation.png` | `MITHILA TORANA_ELEVATION DRAWING.pdf` | drawing | case study |
 
 **Studio**: `studio/anurag-aman.jpg` ← `ANURAG AMAN_PROFILE.jpeg`
@@ -104,9 +109,9 @@ used on `/studio`. The PDF contains no biography, education or
 credentials; the architect section uses only these facts plus the
 previously approved NIT Jaipur line.
 
-**Deliberately excluded source files** (kept in `assets/`, not published
-to `web/public/`): `IMG-20241225-WA0037.jpg` (unidentified WhatsApp
-image — content unverified) and `ANURAG AMAN_PERSONAL INFO.pdf`.
+**Deliberately excluded source files** (not published to `web/public/`):
+`IMG-20241225-WA0037.jpg` (unidentified WhatsApp image — content
+unverified) and `ANURAG AMAN_PERSONAL INFO.pdf`.
 Everything else supplied is now published as optimised derivatives.
 
 ### Remaining client approvals

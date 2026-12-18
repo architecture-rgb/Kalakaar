@@ -30,7 +30,11 @@ export async function MediaFigure({
   caption,
   dark = false,
   objectPosition = "center",
+  fit = "cover",
   revealDelay,
+  imageReveal = false,
+  imageRevealDelay,
+  hoverScale = false,
 }: {
   media: MediaItem;
   alt: string;
@@ -44,8 +48,21 @@ export async function MediaFigure({
   dark?: boolean;
   /** CSS object-position for deliberate crops. */
   objectPosition?: string;
+  /**
+   * `cover` (default) crops the source into the frame sized by
+   * `imgClassName`'s aspect utilities — use only for deliberate crops.
+   * `natural` sizes the frame to the source's intrinsic aspect ratio
+   * (`media.aspect`) so the image is never cropped or distorted.
+   */
+  fit?: "cover" | "natural";
   /** When set (1–4), the figure gets a scroll-reveal with this stagger step. */
   revealDelay?: number;
+  /** Opts the image into the shared, clipped architectural reveal. */
+  imageReveal?: boolean;
+  /** Stagger step (1–4) for a coordinated image group. */
+  imageRevealDelay?: number;
+  /** Adds restrained image feedback when this figure is inside an interactive card. */
+  hoverScale?: boolean;
 }) {
   const needsLabels =
     media.placeholder ||
@@ -66,8 +83,18 @@ export async function MediaFigure({
       className={className}
       data-reveal={revealDelay ? "" : undefined}
       data-reveal-delay={revealDelay ? String(revealDelay) : undefined}
+      data-image-reveal={imageReveal ? "" : undefined}
+      data-image-reveal-delay={
+        imageReveal && imageRevealDelay
+          ? String(imageRevealDelay)
+          : undefined
+      }
     >
-      <div className={`relative overflow-hidden bg-stone/25 ${imgClassName}`}>
+      <div
+        data-image-hover={hoverScale ? "" : undefined}
+        className={`media-figure-image relative overflow-hidden bg-stone/25 ${imgClassName}`}
+        style={fit === "natural" ? { aspectRatio: media.aspect } : undefined}
+      >
         <Image
           src={media.src}
           alt={alt}
@@ -75,7 +102,7 @@ export async function MediaFigure({
           sizes={sizes}
           preload={priority}
           className={`object-cover${isProjectImagery ? " project-imagery" : ""}`}
-          style={{ objectPosition }}
+          style={{ objectFit: "cover", objectPosition }}
         />
         {media.visualClass && tLabels && (
           <span className="absolute right-2.5 top-2.5 bg-paper/85 px-2 py-1 text-[0.6rem] font-semibold uppercase leading-tight tracking-[0.14em] text-charcoal">

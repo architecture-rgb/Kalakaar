@@ -74,9 +74,10 @@ export async function StudioExecution() {
                   media={item.media}
                   alt={tMedia(item.media.altKey)}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 35vw"
-                  imgClassName={`${item.ratio} w-full ${
+                  imgClassName={`w-full ${
                     item.media.mediaKind === "drawing" ? "bg-surface-elevated" : ""
                   }`}
+                  fit="natural"
                   caption={t(`captions.${item.key}`)}
                   dark
                 />

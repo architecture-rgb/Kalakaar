@@ -78,7 +78,8 @@ export async function ServicesFlagship() {
                   media={item}
                   alt={tMedia(item.altKey)}
                   sizes="(max-width: 640px) 100vw, 35vw"
-                  imgClassName={`${fig.ratio} w-full ${fig.offset}`}
+                  imgClassName={`w-full ${fig.offset}`}
+                  fit="natural"
                   caption={t(`captions.${fig.captionKey}`)}
                   dark
                   revealDelay={(i % 4) + 1}

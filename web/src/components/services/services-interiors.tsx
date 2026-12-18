@@ -52,7 +52,8 @@ export async function ServicesInteriors() {
                     media={item}
                     alt={tMedia(item.altKey)}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 40vw"
-                    imgClassName={`${fig.ratio} w-full`}
+                    imgClassName="w-full"
+                    fit="natural"
                     caption={t(`captions.${fig.captionKey}`)}
                   />
                 </li>
