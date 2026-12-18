@@ -191,10 +191,9 @@ body {
 .mobile-utility-controls {
   position: fixed;
   z-index: 35;
-  top: min(72vh, calc(100dvh - 8rem - env(safe-area-inset-bottom, 0px)));
+  top: 4.5rem;
   inset-inline-start: max(0px, env(safe-area-inset-left));
   display: flex;
-  transform: translateY(-50%);
   flex-direction: column;
   gap: 1rem;
 }
@@ -207,14 +206,7 @@ body {
 
 @media (min-width: 768px) and (max-width: 1023px) and (max-height: 520px) {
   .mobile-utility-controls {
-    top: 58%;
     display: flex;
-  }
-}
-
-@media (orientation: landscape) and (max-height: 520px) {
-  .mobile-utility-controls {
-    top: min(68vh, calc(100dvh - 8rem - env(safe-area-inset-bottom, 0px)));
   }
 }
 

@@ -1331,3 +1331,33 @@ Re-verified the shipped shell (no code changes required):
   `ClosingCta` are unchanged pending later milestones.
 - Note: stale `next start`/`next dev` processes already occupy ports
   3000/3100/3101/3210 serving older builds; verification used port 4789.
+
+### Hero refinement — copy polish and mobile utility controls (2026-12-18)
+
+- Targeted follow-up to Milestone 1; hero composition, CTAs, imagery and
+  component structure unchanged.
+- `home.hero.subheading` rewritten in all three locales to a concise,
+  customer-focused welcome covering new homes, renovations and commercial
+  spaces (en: "Welcome to Kalakaar Design Studios. We are an architecture
+  and interior design studio for new homes, renovations and commercial
+  spaces."; hi: Hinglish equivalent; hi-Deva: Devanagari equivalent).
+  Headline "Spaces, Thought Differently." already in place from Milestone 1.
+- `media.hero` classification confirmed correct and left unchanged:
+  `mediaKind: "photo"`, `visualClass: "projectPhoto"`, source
+  `ARANYA COURTYARD_EXTERIOR 2.jpeg` — a client-supplied photograph, so the
+  "Project Photograph" chip is accurate.
+- Mobile utility controls (`globals.css` `.mobile-utility-controls`):
+  repositioned from mid-viewport (~72vh, where they overlaid the new
+  edge-to-edge hero photo) to `top: 4.5rem`, anchored in the 24px left
+  gutter directly below the sticky header. Removed the `translateY(-50%)`
+  centering and the two vertical-repositioning media queries (landscape
+  variants now inherit the same top anchor; the 768–1023px short-landscape
+  `display:flex` exception is preserved). Component logic, IDs, aria
+  attributes and panel behaviour untouched.
+- Verified on production build (`next start -p 4789`): at 390px the rail
+  sits at x=0 y=72–176, fully inside the left gutter — horizontally
+  adjacent to but not overlapping hero text (x≥24) or imagery (y≥509);
+  language panel opens with all three locales; no horizontal overflow.
+  At 1440px the rail is hidden as before. With `prefers-reduced-motion:
+  reduce` all hero content renders fully visible at both widths.
+  Lint, typecheck, build and all 23 web tests pass.
