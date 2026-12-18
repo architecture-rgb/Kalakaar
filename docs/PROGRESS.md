@@ -2,6 +2,29 @@
 
 ## Completed tasks
 
+### Project detail pages — visual & responsive refinement (Phase 3.3)
+
+- Duplicate hero imagery removed: `[slug]/page.tsx` now filters the
+  hero media out of the exterior/interior galleries (content data and
+  manifest untouched).
+- `project-gallery.tsx`: per-item `sizes` derived from each cell's
+  `lg:col-span-N` (was a flat 33vw for all); portrait documentation
+  photos (aspect < 0.85) are width-constrained below `lg` so they read
+  as plates instead of extreme strips — nothing is cropped.
+- `project-drawings.tsx`: thumbnails switched to `fit="natural"`
+  (aspect 1.416) — floor plans/elevations are no longer cover-cropped;
+  lightbox unchanged.
+- `project-hero.tsx`: metadata block labelled "At a glance"
+  (location/status/area); render heroes (Mithila) get an explicit
+  architectural-visualisation note under the image.
+- `projects.detail` gains `atAGlance`, `heroVizNote`, `vizGalleryNote`
+  in all three locales; galleries made entirely of renders (Mithila
+  exterior + interior) show the viz note under the section heading.
+- Verified on prod build (:4173): lint/typecheck/build/4 tests clean;
+  no horizontal overflow at 360/390/768/1440 across locales; drawing
+  lightbox still opens; prev/next, WhatsApp and SEO unchanged.
+  Screenshots in `audit/detail3-*.png` (untracked).
+
 ### Projects listing redesign (Phase 3.2)
 
 - `project-index.tsx` rebuilt as a curated editorial index: typographic

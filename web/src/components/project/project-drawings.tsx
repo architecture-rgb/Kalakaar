@@ -46,7 +46,8 @@ export async function ProjectDrawings({
                     media={item}
                     alt={alt}
                     sizes="(max-width: 640px) 100vw, 50vw"
-                    imgClassName="aspect-[4/3] w-full border border-charcoal/10 bg-surface-elevated"
+                    imgClassName="w-full border border-charcoal/10 bg-surface-elevated"
+                    fit="natural"
                     caption={tLabels(item.visualClass ?? "drawing")}
                   />
                 </DrawingLightbox>

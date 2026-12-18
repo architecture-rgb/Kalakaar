@@ -823,7 +823,10 @@
       "closingCta": "Apne project par baat karein",
       "locationLabel": "Location",
       "statusLabel": "Status",
-      "areaLabel": "Area"
+      "areaLabel": "Area",
+      "atAGlance": "Ek nazar mein",
+      "heroVizNote": "Shuru ki image proposed design ki architectural visualisation hai — site ki photos neeche gallery mein hain.",
+      "vizGalleryNote": "Is section ki images proposed design ki architectural visualisations hain — ye completed project ki photos nahi hain."
     },
     "aranya": {
       "name": "Aranya Courtyard House",

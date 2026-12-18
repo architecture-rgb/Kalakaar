@@ -27,26 +27,31 @@ export async function ProjectHero({
         <p className="enter enter-d2 mt-6 max-w-2xl text-base leading-relaxed text-charcoal/75 md:text-lg">
           {t("description")}
         </p>
-        <dl className="enter enter-d3 mt-8 flex flex-wrap gap-x-10 gap-y-3 border-t border-charcoal/15 pt-6 text-sm">
-          <div>
-            <dt className="uppercase tracking-[0.14em] text-charcoal/50">
-              {td("locationLabel")}
-            </dt>
-            <dd className="mt-1 text-charcoal/85">{t("location")}</dd>
-          </div>
-          <div>
-            <dt className="uppercase tracking-[0.14em] text-charcoal/50">
-              {td("statusLabel")}
-            </dt>
-            <dd className="mt-1 text-charcoal/85">{t("status")}</dd>
-          </div>
-          <div>
-            <dt className="uppercase tracking-[0.14em] text-charcoal/50">
-              {td("areaLabel")}
-            </dt>
-            <dd className="mt-1 text-charcoal/85">{t("area")}</dd>
-          </div>
-        </dl>
+        <div className="enter enter-d3 mt-8 border-t border-charcoal/15 pt-6">
+          <p className="text-xs font-medium uppercase tracking-[0.22em] text-charcoal/55">
+            {td("atAGlance")}
+          </p>
+          <dl className="mt-4 flex flex-wrap gap-x-10 gap-y-3 text-sm">
+            <div>
+              <dt className="uppercase tracking-[0.14em] text-charcoal/50">
+                {td("locationLabel")}
+              </dt>
+              <dd className="mt-1 text-charcoal/85">{t("location")}</dd>
+            </div>
+            <div>
+              <dt className="uppercase tracking-[0.14em] text-charcoal/50">
+                {td("statusLabel")}
+              </dt>
+              <dd className="mt-1 text-charcoal/85">{t("status")}</dd>
+            </div>
+            <div>
+              <dt className="uppercase tracking-[0.14em] text-charcoal/50">
+                {td("areaLabel")}
+              </dt>
+              <dd className="mt-1 text-charcoal/85">{t("area")}</dd>
+            </div>
+          </dl>
+        </div>
       </Container>
       <Container className="mt-10 md:mt-14">
         <MediaFigure
@@ -55,7 +60,13 @@ export async function ProjectHero({
           sizes="100vw"
           priority
           imageReveal
-          imgClassName="aspect-[16/10] lg:aspect-[16/9] w-full"        />
+          imgClassName="aspect-[16/10] lg:aspect-[16/9] w-full"
+        />
+        {hero.mediaKind === "render" && (
+          <p className="mt-4 max-w-2xl text-xs leading-relaxed text-charcoal/60">
+            {td("heroVizNote")}
+          </p>
+        )}
       </Container>
     </section>
   );

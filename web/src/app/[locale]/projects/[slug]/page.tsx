@@ -5,6 +5,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { localeAlternates } from "@/lib/seo";
 import { getProjectBySlug, projects } from "@/content/projects";
+import { media } from "@/content/media";
 import { ProjectHero } from "@/components/project/project-hero";
 import { ProjectNarrative } from "@/components/project/project-narrative";
 import { ProjectGallery } from "@/components/project/project-gallery";
@@ -50,6 +51,24 @@ export default async function ProjectDetailPage({
 
   setRequestLocale(locale);
   const t = await getTranslations("projects.detail.sections");
+  const td = await getTranslations("projects.detail");
+
+  // The hero already shows the project's lead image — never repeat it
+  // as the first gallery frame.
+  const heroSrc = media[project.hero].src;
+  const exteriors = project.exteriors.filter(
+    (item) => item.media.src !== heroSrc,
+  );
+  const interiors = project.interiors.filter(
+    (item) => item.media.src !== heroSrc,
+  );
+  // Sections made up entirely of visualisations get an explicit note so
+  // renders are never mistaken for photographs of completed work.
+  const vizNoteFor = (items: typeof project.exteriors) =>
+    items.length > 0 &&
+    items.every((item) => item.media.mediaKind === "render")
+      ? td("vizGalleryNote")
+      : undefined;
 
   return (
     <>
@@ -58,14 +77,14 @@ export default async function ProjectDetailPage({
       <ProjectGallery
         eyebrow={t("exteriorEyebrow")}
         title={t("exterior")}
-        items={project.exteriors}
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        description={vizNoteFor(exteriors)}
+        items={exteriors}
       />
       <ProjectGallery
         eyebrow={t("interiorEyebrow")}
         title={t("interior")}
-        items={project.interiors}
-        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        description={vizNoteFor(interiors)}
+        items={interiors}
       />
       {project.sitePhotos.length > 0 && (
         <ProjectGallery
@@ -73,7 +92,6 @@ export default async function ProjectDetailPage({
           title={t("site")}
           description={t("siteNote")}
           items={project.sitePhotos}
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           dark
         />
       )}

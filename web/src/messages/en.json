@@ -823,7 +823,10 @@
       "closingCta": "Discuss your project",
       "locationLabel": "Location",
       "statusLabel": "Status",
-      "areaLabel": "Area"
+      "areaLabel": "Area",
+      "atAGlance": "At a glance",
+      "heroVizNote": "The opening image is an architectural visualisation of the proposed design — site photographs appear in the gallery below.",
+      "vizGalleryNote": "Views in this section are architectural visualisations of the proposed design — not photographs of the completed build."
     },
     "aranya": {
       "name": "Aranya Courtyard House",
