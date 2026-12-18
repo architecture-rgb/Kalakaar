@@ -1293,3 +1293,41 @@ Re-verified the shipped shell (no code changes required):
 - No referenced image assets remain missing. The approved originals are still
   absent from the current `assets/` working tree; future replacements require
   the client archive.
+
+### Homepage redesign — Milestone 1: image-led hero (2026-12-18)
+
+- Rebuilt only the homepage hero (`web/src/components/home/hero.tsx`) per the
+  approved plan. The split 5/7 composition is replaced by an editorial,
+  image-led layout: small-caps eyebrow, an oversized Cormorant headline
+  ("Spaces, Thought Differently." at `clamp(3rem,10vw,6.75rem)`), then a
+  5/7 grid pairing the supporting copy + CTAs (left) with a large
+  architectural photograph (right, `aspect-[2/1]` deliberate crop of the
+  16:9 source — same crop family previously used for this image).
+- Mobile-first: single column stacks eyebrow → headline → copy/CTAs →
+  image. The photo runs edge-to-edge via negative margins matching the
+  shared `Container` padding (`-mx-[clamp(1.5rem,4vw,5rem)]`, reset at
+  `lg`); the frame auto-sizes into the margins (no `w-full`, which left a
+  right-side gap — caught and fixed during browser verification).
+  `aspect-[16/10]` below `lg` keeps the crop mild (~10% side crop).
+- Imagery unchanged: `media.hero` (Aranya Courtyard House exterior-02,
+  `projectPhoto` chip retained), `MediaFigure` with `priority`/`preload`,
+  `imageReveal` clip reveal and `.enter*` text stagger — the page's single
+  orchestrated motion moment. No transforms on reveal ancestors; no new
+  dependencies; tokens only.
+- CTAs: "Explore Our Work" → `/projects`, "Start a Project" →
+  `/consultation` (existing enquiry flow). `home.hero.*` copy updated in
+  `en.json`, `hi.json` (Hinglish `hi-Latn`) and `hi-Deva.json` (Devanagari)
+  with key parity — 23/23 web tests pass including the i18n parity suite.
+- Verified on a fresh production build (`next start -p 4789`): lint,
+  typecheck and build clean; no horizontal overflow at 390px (mobile,
+  edge-to-edge image confirmed x=0 w=viewport) or 1440px; `/hi` and
+  `/hi-Deva` render translated hero copy in the correct scripts; with
+  `prefers-reduced-motion: reduce` all hero content is fully visible
+  (opacity 1, no clip-path). Console clean apart from the documented
+  Next/Image srcset over-fetch advisory (pre-existing Chrome quirk, also
+  present on other pages).
+- Scope: hero only. `SelectedWork`, `Interiors`, `DesignExecution`,
+  `Philosophy`, `Services`, `Architect`, `Turnkey`, `ProcessReveal` and
+  `ClosingCta` are unchanged pending later milestones.
+- Note: stale `next start`/`next dev` processes already occupy ports
+  3000/3100/3101/3210 serving older builds; verification used port 4789.
