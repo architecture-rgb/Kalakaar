@@ -782,9 +782,19 @@
       "eyebrow": "Our projects",
       "title": "Homes designed for their location and the people who live in them.",
       "description": "Explore three of our current residential projects. Each one has its own design, materials and connection to its surroundings.",
+      "scopeNote": "The work shown here is our current residential selection. If you are planning a renovation or a commercial space, we would still like to hear about it.",
       "categoryLabel": "Project type",
       "locationLabel": "Location",
-      "viewProject": "View project"
+      "statusLabel": "Status",
+      "vizNote": "Exterior views shown as architectural visualisations — not photographs of a completed build.",
+      "viewProject": "View project",
+      "closing": {
+        "eyebrow": "Start a project",
+        "title": "Planning a space of your own?",
+        "body": "Whether it is a new home, a renovation or a commercial space — tell us what you have in mind.",
+        "ctaProject": "Start a project",
+        "ctaWhatsApp": "Chat on WhatsApp"
+      }
     },
     "detail": {
       "sections": {

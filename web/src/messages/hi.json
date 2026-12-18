@@ -782,9 +782,19 @@
       "eyebrow": "Hamare projects",
       "title": "Aise ghar jo apni location aur wahan rehne wale logon ke hisaab se design kiye gaye hain.",
       "description": "Hamare teen current residential projects dekhein. Har project ka apna design, materials aur aas-paas ke mahaul se connection hai.",
+      "scopeNote": "Yahan jo kaam dikhaya gaya hai wo hamara current residential selection hai. Agar aap renovation ya commercial space plan kar rahe hain, toh humse baat zaroor karein.",
       "categoryLabel": "Project type",
       "locationLabel": "Location",
-      "viewProject": "Project dekhein"
+      "statusLabel": "Status",
+      "vizNote": "Exterior views architectural visualisations ke roop mein hain — ye completed project ki photos nahi hain.",
+      "viewProject": "Project dekhein",
+      "closing": {
+        "eyebrow": "Project shuru karein",
+        "title": "Apni space plan kar rahe hain?",
+        "body": "Chahe naya ghar ho, renovation ya commercial space — apne idea ke baare mein humein batayein.",
+        "ctaProject": "Project shuru karein",
+        "ctaWhatsApp": "WhatsApp par baat karein"
+      }
     },
     "detail": {
       "sections": {

@@ -2,6 +2,36 @@
 
 ## Completed tasks
 
+### Projects listing redesign (Phase 3.2)
+
+- `project-index.tsx` rebuilt as a curated editorial index: typographic
+  intro (H1 + description + residential-scope note), three deliberately
+  different project compositions — Aranya as a poster entry (category
+  line, full-width lead photo, oversized title, meta column), Meera as
+  the two-image feature (exterior + interior detail, quiet meta
+  column), Mithila as a text-led entry with its render framed and a
+  written visualisation note — plus a charcoal closing enquiry block
+  (consultation + WhatsApp CTAs).
+- Metadata rows now include Status (data already existed in messages).
+- New `projects.index` keys in all three locales: `scopeNote`,
+  `statusLabel`, `vizNote`, `closing.{eyebrow,title,body,ctaProject,
+  ctaWhatsApp}`. No detail-page, manifest or content-data changes.
+- Verified on prod build (:4173): lint, `tsc --noEmit`, `next build`
+  and all 4 node tests clean; no horizontal overflow at 360/390/768/1440
+  in en/hi/hi-Deva; dark theme and reduced-motion paths unchanged.
+  Screenshots in `audit/redesign-index-*.png` (untracked).
+
+### Phase 3.1 — Projects section audit (audit only, no code changes)
+
+- Full audit of `/projects` listing + all three case-study templates,
+  media manifest, locales, SEO and responsive behaviour. Key findings:
+  hero image duplicated as first gallery image on every detail page,
+  drawings cover-cropped to 4:3, gallery `sizes` undersells wide spans,
+  portrait site photos render as extreme strips, no mid-page CTA,
+  4 orphaned near-duplicate `mithila-torana/site-0*.jpg` files, generic
+  alt text, no per-page OG image or JSON-LD. Detail-page fixes deferred
+  to a later phase.
+
 ### Homepage visual redesign — "Paper & Ink" editorial identity
 
 - **New visual system** (`docs/DESIGN-SYSTEM.md`): warm chalk `#F1EBDD`
