@@ -45,6 +45,7 @@
       "subheading": "Welcome to Kalakaar Design Studios. We are an architecture and interior design studio for new homes, renovations and commercial spaces.",
       "ctaProjects": "Explore Our Work",
       "ctaConsultation": "Start a Project",
+      "scope": "New homes · Renovations · Commercial spaces",
       "imageCaption": "Aranya Courtyard House — Jhanjharpur, Madhubani, Bihar"
     },
     "work": {
@@ -121,6 +122,7 @@
         "coordination": "The design team stays involved during construction."
       },
       "servicesLink": "View all services",
+      "ctaStart": "Not sure where to start? Start a project",
       "items": {
         "architecture": {
           "name": "Architecture",
@@ -174,9 +176,53 @@
       "built": "Built"
     },
     "closing": {
+      "eyebrow": "Start a project",
       "title": "Planning a new space? Let's discuss your idea.",
+      "body": "Whether it is a new home, a renovation or a commercial space — tell us about your project.",
+      "ctaConsultation": "Start a project",
       "ctaWhatsApp": "Discuss your project on WhatsApp",
       "ctaServices": "View services"
+    },
+    "needs": {
+      "eyebrow": "Who we help",
+      "title": "Every space starts with a conversation.",
+      "note": "Tell us what you have in mind — we will help you find the right starting point.",
+      "cta": "Start a project",
+      "items": {
+        "newHome": {
+          "title": "Building a new home",
+          "text": "A home designed around your family, your plot and your budget — from the first sketch to handover."
+        },
+        "renovation": {
+          "title": "Renovating your space",
+          "text": "Improve the look, comfort and use of a space you already have, without losing what works."
+        },
+        "commercial": {
+          "title": "Designing a commercial space",
+          "text": "Architectural planning and interiors for shops, offices and commercial buildings."
+        }
+      }
+    },
+    "spaces": {
+      "eyebrow": "Architecture & interiors",
+      "title": "Rooms, roofs and the spaces between.",
+      "note": "A glimpse of the kind of spaces we design — homes, interiors and work in progress. Every image is labelled as a photograph, drawing or 3D visual."
+    },
+    "approach": {
+      "eyebrow": "Our approach",
+      "title": "A space should not only look beautiful. It should work well for the people who use it.",
+      "body": "Good design begins with listening — to how you live, work and spend time together. The result is a space that feels right, not just a picture."
+    },
+    "journey": {
+      "eyebrow": "How it works",
+      "title": "From the first conversation to handover.",
+      "steps": {
+        "one": "We understand your requirements and budget.",
+        "two": "We discuss the site and check what is feasible.",
+        "three": "We present the design proposal.",
+        "four": "We share estimated costs and execution options.",
+        "five": "Work begins after your approval."
+      }
     },
     "labels": {
       "archViz": "Architectural Visualisation",

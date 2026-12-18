@@ -48,7 +48,7 @@ export async function ProjectIndex() {
                   <div
                     className={`lg:col-span-4 ${reverse ? "lg:order-2" : ""}`}
                   >
-                    <p className="font-display text-lg italic text-charcoal/50">
+                    <p className="font-display text-lg font-medium text-accent-ink">
                       {String(i + 1).padStart(2, "0")}
                     </p>
                     <h2

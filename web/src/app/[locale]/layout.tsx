@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope, Noto_Sans_Devanagari } from "next/font/google";
+import { Manrope, Noto_Sans_Devanagari, Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -13,10 +13,10 @@ import { MobileUtilityControls } from "@/components/mobile-utility-controls";
 import { THEME_OVERRIDE_STYLE_ID, THEME_STORAGE_KEY } from "@/lib/theme";
 import "../globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const grotesk = Space_Grotesk({
+  variable: "--font-grotesk",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
 });
 
 const manrope = Manrope({
@@ -76,7 +76,7 @@ export default async function LocaleLayout({
     <html
       lang={htmlLang}
       data-scroll-behavior="smooth"
-      className={`${cormorant.variable} ${manrope.variable} ${
+      className={`${grotesk.variable} ${manrope.variable} ${
         locale === "hi-Deva" ? devanagari.variable : ""
       } h-full antialiased`}
     >

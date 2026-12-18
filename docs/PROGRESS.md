@@ -2,6 +2,54 @@
 
 ## Completed tasks
 
+### Homepage visual redesign — "Paper & Ink" editorial identity
+
+- **New visual system** (`docs/DESIGN-SYSTEM.md`): warm chalk `#F1EBDD`
+  canvas, warm-white `#FAF8F2` alternating sections, deep-charcoal
+  `#292923` dramatic chapters, terracotta accents. All values live in
+  the existing `:root` theme tokens in `globals.css` — light palette
+  updated, dark "Night Courtyard" theme unchanged. Accent/action colours
+  were darkened (`#9C4F33`/`#7F3E27`) so buttons and small text keep
+  WCAG AA; muted text moved to `#6B6860` (4.7:1 on chalk).
+- **Typography**: display face swapped from Cormorant Garamond to
+  Space Grotesk (`--font-grotesk`, weights 400–700) via `next/font`;
+  Manrope body and the Noto Sans Devanagari `hi-Deva` override are
+  unchanged. Site-wide `font-display` usages pick up the new face.
+  Buttons are now square, uppercase and semibold (were pill/medium).
+- **Homepage rebuilt** as a consumer journey, not a portfolio:
+  Hero (oversized headline + meta scope row + wide photo with an
+  overlapping interior plate) → Needs (three numbered pathways —
+  new home / renovation / commercial; commercial gets an olive
+  grid-line panel because no verified commercial photography exists)
+  → Spaces (asymmetric photo + labelled-render collage with
+  project/location captions) → SelectedWork (restyled, same verified
+  facts) → Approach (charcoal chapter: value statement + idea →
+  drawings → space + site photos) → Services (numbered editorial
+  index, turnkey stays featured inline) → Journey (5 plain-language
+  steps) → ClosingCta (charcoal enquiry block: Start a project +
+  WhatsApp + services). `ProcessReveal` remains mounted but disabled.
+- **Removed** the homepage-only `architect`, `turnkey`, `interiors`,
+  `design-execution` and `philosophy` components (superseded by the
+  new sections; their copy/media remain available in messages/manifest
+  where reused — e.g. `home.philosophy.steps` powers Approach).
+- **New strings** added to all three locales: `home.hero.scope`,
+  `home.needs.*`, `home.spaces.*`, `home.approach.*`, `home.journey.*`,
+  `home.services.ctaStart`, `home.closing.{eyebrow,body,ctaConsultation}`.
+  hi = Hinglish (hi-Latn), hi-Deva = Devanagari; parity test passes.
+- **Header fix**: the header WhatsApp button is now `xl`-only — the
+  wider uppercase label overflowed the viewport at exactly 1024px.
+- **Verification** (prod build on :4173, Playwright): no horizontal
+  overflow at 360/390/430/768/1024/1440/1920 on `/en`, `/hi`,
+  `/hi-Deva`; all 17 homepage images load; Space Grotesk confirmed on
+  h1/h2; hi-Deva keeps Noto Sans Devanagari; dark theme and
+  prefers-reduced-motion verified (all 39 reveals visible, no
+  animation). Lint, `tsc --noEmit`, `next build` clean; 23/23 node
+  tests pass. Known pre-existing quirk unchanged: hero image preload
+  picks w=640 while the img fetches the correct larger candidate
+  (Chrome "preloaded but not used" warning).
+- `verify-ui` skill unavailable; UI checked directly via Playwright
+  screenshots in `shots/redesign-*.png` (untracked).
+
 ### Phase 1 — visual audit and creative direction
 
 - Audited the rendered site on the current worktree at 375, 430, 768,

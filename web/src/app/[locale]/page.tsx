@@ -5,13 +5,12 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { localeAlternates } from "@/lib/seo";
 import { Hero } from "@/components/home/hero";
+import { Needs } from "@/components/home/needs";
+import { Spaces } from "@/components/home/spaces";
 import { SelectedWork } from "@/components/home/selected-work";
-import { Interiors } from "@/components/home/interiors";
-import { DesignExecution } from "@/components/home/design-execution";
-import { Philosophy } from "@/components/home/philosophy";
+import { Approach } from "@/components/home/approach";
 import { Services } from "@/components/home/services";
-import { Architect } from "@/components/home/architect";
-import { Turnkey } from "@/components/home/turnkey";
+import { Journey } from "@/components/home/journey";
 import { ClosingCta } from "@/components/home/closing-cta";
 import { ProcessReveal } from "@/components/home/process-reveal";
 
@@ -36,13 +35,12 @@ export default async function HomePage({
   return (
     <>
       <Hero />
+      <Needs />
+      <Spaces />
       <SelectedWork />
-      <Interiors />
-      <DesignExecution />
-      <Philosophy />
+      <Approach />
       <Services />
-      <Architect />
-      <Turnkey />
+      <Journey />
       {/* Disabled until a verified sketch/render/built triplet of one
           project exists — see docs/CLIENT-DATA.md. */}
       <ProcessReveal />

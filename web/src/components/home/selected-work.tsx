@@ -44,10 +44,10 @@ const projects: ProjectEntry[] = [
 ];
 
 /**
- * Selected projects — an editorial showcase rather than a catalogue.
- * Each project is a single large link: a wide lead photograph with a
- * smaller offset accent image, beside a quiet meta column (name,
- * location, status, one-line description from the project pages).
+ * Selected projects — evidence of capability, not the point of the
+ * site. Each project is a single large link: a wide lead photograph
+ * with a smaller offset accent image, beside a quiet meta column
+ * (index numeral, name, location, status, one-line description).
  * Desktop alternates the meta side; mobile stacks image-then-info.
  * All facts come from the client-supplied project documents; media
  * classification chips keep renders distinct from photographs.
@@ -58,7 +58,10 @@ export async function SelectedWork() {
   const tMedia = await getTranslations("home.media");
 
   return (
-    <section aria-labelledby="work-heading" className="py-20 md:py-28">
+    <section
+      aria-labelledby="work-heading"
+      className="border-b border-border bg-background-secondary py-20 md:py-28"
+    >
       <Container>
         <div className="mb-14 md:mb-20">
           <SectionHeading
@@ -82,7 +85,7 @@ export async function SelectedWork() {
                 key={project.id}
                 data-reveal
                 data-reveal-delay={String((i % 4) + 1)}
-                className="border-t border-charcoal/10 pt-10 lg:pt-14"
+                className="border-t border-border pt-10 lg:pt-14"
               >
                 <Link
                   href={`/projects/${slug}`}
@@ -99,7 +102,7 @@ export async function SelectedWork() {
                       media={project.primary}
                       alt={tMedia(project.primary.altKey)}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 62vw, 55vw"
-                      imgClassName="w-full"
+                      imgClassName="w-full border border-border"
                       fit="natural"
                       imageReveal
                       imageRevealDelay={1}
@@ -110,7 +113,7 @@ export async function SelectedWork() {
                       media={project.secondary}
                       alt={tMedia(project.secondary.altKey)}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 30vw, 24vw"
-                      imgClassName="w-full"
+                      imgClassName="w-full border border-border"
                       fit="natural"
                       imageReveal
                       imageRevealDelay={2}
@@ -127,22 +130,27 @@ export async function SelectedWork() {
                       metaLeft ? "lg:col-start-1 lg:row-start-1" : "lg:col-start-9 lg:row-start-1"
                     }`}
                   >
-                    <p className="font-display text-lg italic text-charcoal/50">
+                    <p className="font-display text-xl font-medium leading-none text-accent">
                       {String(i + 1).padStart(2, "0")}
                     </p>
-                    <h3 className="font-display text-3xl font-medium leading-tight text-charcoal md:text-4xl">
+                    <h3 className="font-display text-3xl font-medium leading-tight tracking-tight text-foreground transition-colors duration-200 group-hover:text-accent-ink md:text-4xl">
                       {name}
                     </h3>
-                    <p className="text-sm text-charcoal/70">
+                    <p className="text-sm text-foreground-secondary">
                       {t(`items.${project.id}.location`)} ·{" "}
                       {t(`items.${project.id}.status`)}
                     </p>
-                    <p className="max-w-md text-sm leading-relaxed text-charcoal/75">
+                    <p className="max-w-md text-sm leading-relaxed text-foreground-secondary">
                       {tProjects(`${project.id}.description`)}
                     </p>
-                    <p className="mt-3 inline-flex w-fit items-center gap-2 text-sm font-medium text-charcoal">
+                    <p className="mt-3 inline-flex w-fit items-center gap-2 text-sm font-semibold text-foreground">
                       {t("viewProject")}
-                      <span aria-hidden="true">→</span>
+                      <span
+                        aria-hidden="true"
+                        className="transition-transform duration-200 group-hover:translate-x-1"
+                      >
+                        →
+                      </span>
                     </p>
                   </div>
                 </Link>

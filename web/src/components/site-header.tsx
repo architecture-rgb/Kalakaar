@@ -82,7 +82,7 @@ export function SiteHeader() {
           <div className="hidden lg:block">
             <LocaleSwitcher />
           </div>
-          <div className="hidden lg:block">
+          <div className="hidden xl:block">
             <WhatsAppButton variant="secondary" className="px-4 py-2 text-xs" />
           </div>
           <MobileNav key={pathname} />

@@ -32,8 +32,9 @@
   --color-olive: var(--theme-olive);
   --color-accent-ink: var(--theme-accent-ink);
 
-  /* Type */
-  --font-display: var(--font-cormorant), "Noto Sans Devanagari", serif;
+  /* Type — Space Grotesk display + Manrope text; Noto Sans Devanagari
+     covers hi-Deva via the html[lang] override below. */
+  --font-display: var(--font-grotesk), "Noto Sans Devanagari", sans-serif;
   --font-sans: var(--font-manrope), "Noto Sans Devanagari", sans-serif;
 
   /* Motion */
@@ -45,31 +46,34 @@
   --theme-palette: default;
   --theme-icon-sun-display: block;
   --theme-icon-moon-display: none;
-  --theme-background: #ede5d8;
-  --theme-background-secondary: #e6dcc9;
-  --theme-surface: #f2ece2;
-  --theme-surface-elevated: #fbf8f2;
-  --theme-foreground: #343630;
-  --theme-foreground-secondary: #55564f;
-  --theme-foreground-muted: #626055;
-  --theme-border: #343630;
-  --theme-control-border: #77756b;
-  --theme-accent: #a75d43;
-  --theme-accent-hover: #8a4630;
-  --theme-accent-foreground: #ede5d8;
-  --theme-navigation-background: #ede5d8;
-  --theme-card-background: #e6dcc9;
-  --theme-input-background: #f7f2e9;
-  --theme-focus-ring: #343630;
-  --theme-inverse-surface: #343630;
-  --theme-inverse-foreground: #ede5d8;
-  --theme-inverse-foreground-secondary: #c7c0b4;
-  --theme-action: #343630;
-  --theme-action-hover: #282a25;
-  --theme-action-foreground: #ede5d8;
+  /* Warm editorial canvas — "Paper & Ink" light palette.
+     Accent/action colours are darkened from the brand terracotta so
+     small text and button labels keep WCAG AA contrast. */
+  --theme-background: #f1ebdd;
+  --theme-background-secondary: #e9e1cf;
+  --theme-surface: #faf8f2;
+  --theme-surface-elevated: #fdfbf5;
+  --theme-foreground: #292923;
+  --theme-foreground-secondary: #4c4a41;
+  --theme-foreground-muted: #6b6860;
+  --theme-border: #d7d0c3;
+  --theme-control-border: #6b6860;
+  --theme-accent: #b9684d;
+  --theme-accent-hover: #9e5138;
+  --theme-accent-foreground: #faf8f2;
+  --theme-navigation-background: #f1ebdd;
+  --theme-card-background: #e9e1cf;
+  --theme-input-background: #faf8f2;
+  --theme-focus-ring: #292923;
+  --theme-inverse-surface: #292923;
+  --theme-inverse-foreground: #f1ebdd;
+  --theme-inverse-foreground-secondary: #cfc8b8;
+  --theme-action: #9c4f33;
+  --theme-action-hover: #7f3e27;
+  --theme-action-foreground: #faf8f2;
   --theme-stone: #a49a83;
-  --theme-olive: #68705c;
-  --theme-accent-ink: #8a4630;
+  --theme-olive: #737b63;
+  --theme-accent-ink: #9c4f33;
   --theme-image-filter: none;
   --theme-image-ring: transparent;
 }

@@ -45,6 +45,7 @@
       "subheading": "Kalakaar Design Studios mein aapka swagat hai. Hum naye ghar, renovation aur commercial spaces ke liye architecture aur interior design karte hain.",
       "ctaProjects": "Hamara kaam dekhein",
       "ctaConsultation": "Project shuru karein",
+      "scope": "Naye ghar · Renovation · Commercial spaces",
       "imageCaption": "Aranya Courtyard House — Jhanjharpur, Madhubani, Bihar"
     },
     "work": {
@@ -121,6 +122,7 @@
         "coordination": "Construction ke dauran bhi design team project ke saath judi rehti hai."
       },
       "servicesLink": "Saari services dekhein",
+      "ctaStart": "Pata nahi kahan se shuru karein? Project shuru karein",
       "items": {
         "architecture": {
           "name": "Architecture",
@@ -174,9 +176,53 @@
       "built": "Built"
     },
     "closing": {
+      "eyebrow": "Project shuru karein",
       "title": "Koi nayi space plan kar rahe hain? Aaiye, apne idea par baat karte hain.",
+      "body": "Chahe naya ghar ho, renovation ya commercial space — humein apne project ke baare mein batayein.",
+      "ctaConsultation": "Project shuru karein",
       "ctaWhatsApp": "WhatsApp par apne project ke baare mein baat karein",
       "ctaServices": "Services dekhein"
+    },
+    "needs": {
+      "eyebrow": "Hum kiske liye kaam karte hain",
+      "title": "Har space ki shuruaat ek baatcheet se hoti hai.",
+      "note": "Humein apne idea ke baare mein batayein — hum sahi shuruaat point dhoondhne mein madad karenge.",
+      "cta": "Project shuru karein",
+      "items": {
+        "newHome": {
+          "title": "Naya ghar banana",
+          "text": "Aapke parivaar, plot aur budget ke hisaab se design kiya gaya ghar — pehli sketch se lekar handover tak."
+        },
+        "renovation": {
+          "title": "Apni space ka renovation",
+          "text": "Jo space aapke paas hai, uski shape, comfort aur use behtar banana — uski achhi baaton ko khoye bina."
+        },
+        "commercial": {
+          "title": "Commercial space ka design",
+          "text": "Dukaan, office aur commercial buildings ke liye architectural planning aur interiors."
+        }
+      }
+    },
+    "spaces": {
+      "eyebrow": "Architecture aur interiors",
+      "title": "Rooms, roofs aur beech ki spaces.",
+      "note": "Hamare design ki spaces ki झलक — homes, interiors aur ongoing kaam. Har image par bataya gaya hai ki woh photo, drawing ya 3D visual hai."
+    },
+    "approach": {
+      "eyebrow": "Hamara approach",
+      "title": "Koi space sirf sundar nahi honi chahiye. Use wahan ke logon ke liye kaam bhi aana chahiye.",
+      "body": "Achha design sunne se shuru hota hai — aap kaise rehte hain, kaam karte hain aur apna waqt bitate hain, ye samajhne se. Natije mein aisi space banti hai jo sahi feel hoti hai, sirf ek tasveer nahi."
+    },
+    "journey": {
+      "eyebrow": "Kaise kaam hota hai",
+      "title": "Pehli baatcheet se lekar handover tak.",
+      "steps": {
+        "one": "Hum aapki requirements aur budget samajhte hain.",
+        "two": "Hum site par baat karte hain aur dekhte hain ki kya possible hai.",
+        "three": "Hum design proposal pesh karte hain.",
+        "four": "Hum estimated costs aur execution options batate hain.",
+        "five": "Aapki approval ke baad kaam shuru hota hai."
+      }
     },
     "labels": {
       "archViz": "Architectural Visualisation",
