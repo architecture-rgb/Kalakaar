@@ -31,6 +31,7 @@
   --color-stone: var(--theme-stone);
   --color-olive: var(--theme-olive);
   --color-accent-ink: var(--theme-accent-ink);
+  --color-media-chip: var(--theme-media-chip);
 
   /* Type — Space Grotesk display + Manrope text; Noto Sans Devanagari
      covers hi-Deva via the html[lang] override below. */
@@ -42,10 +43,12 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --theme-palette: default;
   --theme-icon-sun-display: block;
   --theme-icon-moon-display: none;
+  --theme-logo-light-display: block;
+  --theme-logo-dark-display: none;
   /* Warm editorial canvas — "Paper & Ink" light palette.
      Accent/action colours are darkened from the brand terracotta so
      small text and button labels keep WCAG AA contrast. */
@@ -55,7 +58,7 @@
   --theme-surface-elevated: #fdfbf5;
   --theme-foreground: #292923;
   --theme-foreground-secondary: #4c4a41;
-  --theme-foreground-muted: #6b6860;
+  --theme-foreground-muted: #5f5c53;
   --theme-border: #d7d0c3;
   --theme-control-border: #6b6860;
   --theme-accent: #b9684d;
@@ -73,9 +76,38 @@
   --theme-action-foreground: #faf8f2;
   --theme-stone: #a49a83;
   --theme-olive: #737b63;
-  --theme-accent-ink: #9c4f33;
+  --theme-accent-ink: #8f4529;
   --theme-image-filter: none;
   --theme-image-ring: transparent;
+  --theme-media-chip: rgb(241 235 221 / 0.85);
+  /* Light backdrop treatment — the scroll video stays visible through
+     transparent sections. A low-alpha warm paper scrim plus a gentle
+     ivory wash keep the footage rich; a localized hero scrim protects
+     headline/copy contrast without bleaching the whole frame. */
+  --theme-backdrop-scrim: rgb(240 234 222 / 0.3);
+  --theme-backdrop-wash: linear-gradient(
+    180deg,
+    rgb(250 247 239 / 0.16) 0%,
+    rgb(244 238 226 / 0.1) 42%,
+    rgb(237 230 218 / 0.24) 100%
+  );
+  --theme-hero-scrim: linear-gradient(
+    155deg,
+    rgb(240 234 222 / 0.36) 0%,
+    rgb(240 234 222 / 0.24) 32%,
+    rgb(240 234 222 / 0.1) 58%,
+    transparent 72%
+  );
+  /* Section scrim — applied only to sections that carry text while
+     staying transparent over the scroll video. A warm chalk veil keeps
+     footage perceptible as soft tonal texture while giving body,
+     caption and metadata text a stable light surface on any frame.
+     Dark mode resolves to none: its glass sections are already approved. */
+  --theme-section-scrim: linear-gradient(
+    180deg,
+    rgb(240 234 222 / 0.85) 0%,
+    rgb(237 230 218 / 0.83) 100%
+  );
 }
 
 :root[data-theme="light"] {
@@ -83,6 +115,8 @@
   --theme-palette: light;
   --theme-icon-sun-display: block;
   --theme-icon-moon-display: none;
+  --theme-logo-light-display: block;
+  --theme-logo-dark-display: none;
 }
 
 :root[data-theme="dark"] {
@@ -90,11 +124,17 @@
   --theme-palette: dark;
   --theme-icon-sun-display: none;
   --theme-icon-moon-display: block;
-  /* Night Courtyard — ink-dark environment; imagery carries the light. */
-  --theme-background: #151411;
-  --theme-background-secondary: #1c1a17;
-  --theme-surface: #23211d;
-  --theme-surface-elevated: #2d2b26;
+  --theme-logo-light-display: none;
+  --theme-logo-dark-display: block;
+  /* Night Courtyard — ink-dark environment; imagery carries the light.
+     Surfaces are translucent dark glass so the scroll-driven backdrop
+     stays visible through section boundaries. Alpha rises with surface
+     hierarchy: main sections are the most see-through, nav/inputs the
+     most opaque. */
+  --theme-background: rgb(12 11 9 / 0.45);
+  --theme-background-secondary: rgb(14 13 11 / 0.55);
+  --theme-surface: rgb(17 16 14 / 0.58);
+  --theme-surface-elevated: rgb(21 19 16 / 0.66);
   --theme-foreground: #ede5d8;
   --theme-foreground-secondary: #c5bcb0;
   --theme-foreground-muted: #a8a095;
@@ -103,11 +143,11 @@
   --theme-accent: #cf8166;
   --theme-accent-hover: #da8b6e;
   --theme-accent-foreground: #1b1512;
-  --theme-navigation-background: #151411;
-  --theme-card-background: #23211d;
-  --theme-input-background: #23211d;
+  --theme-navigation-background: rgb(11 10 8 / 0.8);
+  --theme-card-background: rgb(19 17 15 / 0.62);
+  --theme-input-background: rgb(15 14 12 / 0.75);
   --theme-focus-ring: #e39e84;
-  --theme-inverse-surface: #0c0b09;
+  --theme-inverse-surface: rgb(9 8 7 / 0.82);
   --theme-inverse-foreground: #ede5d8;
   --theme-inverse-foreground-secondary: #c5bcb0;
   --theme-action: #cf8166;
@@ -118,6 +158,152 @@
   --theme-accent-ink: #e39e84;
   --theme-image-filter: brightness(0.92) contrast(1.03);
   --theme-image-ring: rgb(237 229 216 / 0.12);
+  --theme-media-chip: rgb(12 11 9 / 0.8);
+  --theme-backdrop-scrim: rgb(8 7 6 / 0.55);
+  --theme-backdrop-wash: none;
+  --theme-hero-scrim: none;
+  --theme-section-scrim: none;
+}
+
+/* ------------------------------------------------------------------
+   HOMEPAGE ENTRANCE TIMING — manually configurable.
+
+   Every value below is a CSS custom property consumed by the
+   .home-enter-* / .home-rest rules inside the
+   `prefers-reduced-motion: no-preference` block further down this
+   file. Edit these numbers to retime the opening sequence — no
+   React, TypeScript or markup changes needed.
+
+   For each stage there is a `*-delay` (when the fade STARTS, in ms
+   after first paint) and a `*-duration` (how long the fade takes).
+   The `*-hold-*` variables are HOLD durations: how long an element
+   stays fully visible after its fade completes before the next gated
+   stage begins. Gated delays are expressed with calc(), so editing a
+   hold or a duration automatically re-times everything downstream.
+
+   Stage order on the page:
+
+     line        → thin divider above the hero copy
+     headline    → H1 "What could your space become?"
+     logo        → Kalakaar wordmark in the header
+     descriptor  → "Architecture & Interior Design Studio" eyebrow
+     categories  → "New Homes · Renovations · Commercial Spaces"
+     navigation  → desktop nav links / mobile hamburger + header
+                   theme, language and WhatsApp controls (one stage)
+     copy        → hero supporting paragraph
+     cta         → "Start a Project" / "Explore Our Work" buttons
+     image       → hero architectural photograph
+     rest        → all remaining homepage sections
+
+   Hold gates:
+     --intro-hold-headline → logo starts after H1 fade + this hold
+     --intro-hold-logo     → first text stage starts after logo fade + hold
+     --intro-hold-text     → photo/body start after CTA fade + hold
+
+   Examples:
+   - Whole sequence faster: reduce every `*-delay` and `*-duration`.
+   - Whole sequence slower: increase every `*-delay` and `*-duration`.
+   - Longer pause after the headline: --intro-hold-headline: 1300ms → 2000ms.
+   - Two elements together: give them the same `*-delay` value.
+------------------------------------------------------------------ */
+:root {
+  /* HOLD durations — pause after a stage's fade completes. */
+  --intro-hold-headline: 100ms;
+  --intro-hold-logo: 50ms;
+  --intro-hold-text: 250ms;
+
+  --intro-line-delay: 0ms;
+  --intro-line-duration: 300ms;
+
+  --intro-headline-delay: 0ms;
+  --intro-headline-duration: 400ms;
+
+  --intro-logo-delay: calc(
+    var(--intro-headline-delay) + var(--intro-headline-duration) +
+      var(--intro-hold-headline)
+  );
+  --intro-logo-duration: 700ms;
+
+  --intro-descriptor-delay: calc(
+    var(--intro-logo-delay) + var(--intro-logo-duration) +
+      var(--intro-hold-logo)
+  );
+  --intro-descriptor-duration: 500ms;
+
+  --intro-categories-delay: calc(var(--intro-descriptor-delay) + 150ms);
+  --intro-categories-duration: 500ms;
+
+  --intro-navigation-delay: calc(var(--intro-categories-delay) + 150ms);
+  --intro-navigation-duration: 300ms;
+
+  --intro-copy-delay: calc(var(--intro-navigation-delay) + 150ms);
+  --intro-copy-duration: 500ms;
+
+  --intro-cta-delay: calc(var(--intro-copy-delay) + 150ms);
+  --intro-cta-duration: 300ms;
+
+  /* Photo + body wait for the CTA (the last quick stage) to finish
+     plus the text hold. */
+  --intro-image-delay: calc(
+    var(--intro-cta-delay) + var(--intro-cta-duration) +
+      var(--intro-hold-text)
+  );
+  --intro-image-duration: 400ms;
+
+  /* Body starts after the hero image fade completes + breathing room. */
+  --intro-rest-delay: calc(
+    var(--intro-image-delay) + var(--intro-image-duration) + 150ms
+  );
+  --intro-rest-duration: 400ms;
+
+  /* Mobile overrides — same stage order, hold values and fade
+     durations, tighter ~100ms inter-stage stagger for viewports
+     below 768px. Independently editable via the --mobile-intro-*
+     variables; desktop values above are untouched. */
+  --mobile-intro-hold-headline: 150ms;
+  --mobile-intro-hold-logo: 70ms;
+  --mobile-intro-hold-text: 250ms;
+
+  --mobile-intro-line-delay: 0ms;
+  --mobile-intro-line-duration: 200ms;
+
+  --mobile-intro-headline-delay: 0ms;
+  --mobile-intro-headline-duration: 400ms;
+
+  --mobile-intro-logo-delay: calc(
+    var(--mobile-intro-headline-delay) + var(--mobile-intro-headline-duration) +
+      var(--mobile-intro-hold-headline)
+  );
+  --mobile-intro-logo-duration: 700ms;
+
+  --mobile-intro-descriptor-delay: calc(
+    var(--mobile-intro-logo-delay) + var(--mobile-intro-logo-duration) +
+      var(--mobile-intro-hold-logo)
+  );
+  --mobile-intro-descriptor-duration: 500ms;
+
+  --mobile-intro-categories-delay: calc(var(--mobile-intro-descriptor-delay) + 100ms);
+  --mobile-intro-categories-duration: 500ms;
+
+  --mobile-intro-navigation-delay: calc(var(--mobile-intro-categories-delay) + 100ms);
+  --mobile-intro-navigation-duration: 300ms;
+
+  --mobile-intro-copy-delay: calc(var(--mobile-intro-navigation-delay) + 100ms);
+  --mobile-intro-copy-duration: 500ms;
+
+  --mobile-intro-cta-delay: calc(var(--mobile-intro-copy-delay) + 100ms);
+  --mobile-intro-cta-duration: 300ms;
+
+  --mobile-intro-image-delay: calc(
+    var(--mobile-intro-cta-delay) + var(--mobile-intro-cta-duration) +
+      var(--mobile-intro-hold-text)
+  );
+  --mobile-intro-image-duration: 400ms;
+
+  --mobile-intro-rest-delay: calc(
+    var(--mobile-intro-image-delay) + var(--mobile-intro-image-duration) + 100ms
+  );
+  --mobile-intro-rest-duration: 400ms;
 }
 
 .theme-icon-sun {
@@ -128,46 +314,37 @@
   display: var(--theme-icon-moon-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    color-scheme: dark;
-    --theme-background: #151411;
-    --theme-background-secondary: #1c1a17;
-    --theme-surface: #23211d;
-    --theme-surface-elevated: #2d2b26;
-    --theme-foreground: #ede5d8;
-    --theme-foreground-secondary: #c5bcb0;
-    --theme-foreground-muted: #a8a095;
-    --theme-border: rgb(237 229 216 / 0.2);
-    --theme-control-border: #76756f;
-    --theme-accent: #cf8166;
-    --theme-accent-hover: #da8b6e;
-    --theme-accent-foreground: #1b1512;
-    --theme-navigation-background: #151411;
-    --theme-card-background: #23211d;
-    --theme-input-background: #23211d;
-    --theme-focus-ring: #e39e84;
-    --theme-inverse-surface: #0c0b09;
-    --theme-inverse-foreground: #ede5d8;
-    --theme-inverse-foreground-secondary: #c5bcb0;
-    --theme-action: #cf8166;
-    --theme-action-hover: #da8b6e;
-    --theme-action-foreground: #1b1512;
-    --theme-stone: #8f8674;
-    --theme-olive: #8e9077;
-    --theme-accent-ink: #e39e84;
-    --theme-image-filter: brightness(0.92) contrast(1.03);
-    --theme-image-ring: rgb(237 229 216 / 0.12);
-    --theme-icon-sun-display: none;
-    --theme-icon-moon-display: block;
-  }
+/* The supplied lockups are 1774×887 canvases with ~50% transparent
+   padding; object-view-box crops to the artwork (~3.2:1) so the
+   displayed height matches the visible logo, not the canvas. */
+.theme-logo-light,
+.theme-logo-dark {
+  object-view-box: inset(24.9% 9.7% 25.1% 9.9%);
+  object-fit: contain;
+  aspect-ratio: 3.21 / 1;
 }
 
+.theme-logo-light {
+  display: var(--theme-logo-light-display);
+}
+
+.theme-logo-dark {
+  display: var(--theme-logo-dark-display);
+}
+
+/* Devanagari typography — hi-Deva only.
+   Display text (font-display) uses Noto Serif Devanagari, an editorial
+   serif that gives headings real hierarchy instead of "bold body".
+   Body copy stays on Noto Sans Devanagari. The latin subsets of both
+   fonts keep embedded project names and English terms consistent. */
 html[lang="hi-Deva"] {
-  --font-display: var(--font-devanagari), sans-serif;
-  --font-sans: var(--font-devanagari), sans-serif;
+  --font-display: var(--font-serif-deva), var(--font-devanagari), serif;
+  --font-sans: var(--font-devanagari), var(--font-manrope), sans-serif;
 }
 
+/* Devanagari needs air for matras and conjuncts; Latin-style tracking
+   and overly tight leading break the script. These unlayered rules win
+   over the Tailwind tracking/leading utilities on hi-Deva pages. */
 html[lang="hi-Deva"] :where(*) {
   letter-spacing: normal;
   word-spacing: normal;
@@ -175,12 +352,20 @@ html[lang="hi-Deva"] :where(*) {
 }
 
 html[lang="hi-Deva"] :where(h1, h2, h3, h4, h5, h6) {
-  line-height: 1.35;
+  /* Medium weight — Noto Serif Devanagari reads refined at 500;
+     heavier weights turn it back into "bold body text". */
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.3;
 }
 
 body {
   background: var(--color-background);
   color: var(--color-foreground);
+  /* Body copy sits at 500 — the rest of the type scale is medium/semibold,
+     so inherited 400 read thin at caption and description sizes. Elements
+     with explicit weights (headings, buttons, labels) are unaffected. */
+  font-weight: 500;
 }
 
 /* Night Courtyard photography treatment — applied only to architectural
@@ -192,43 +377,18 @@ body {
   box-shadow: inset 0 0 0 1px var(--theme-image-ring);
 }
 
-.mobile-utility-controls {
-  position: fixed;
-  z-index: 35;
-  top: 4.5rem;
-  inset-inline-start: max(0px, env(safe-area-inset-left));
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+/* Scroll-backdrop layers — driven entirely by theme variables so dark
+   mode (where both resolve to none) is visually unchanged. */
+.scroll-backdrop-wash {
+  background: var(--theme-backdrop-wash);
 }
 
-@media (min-width: 768px) {
-  .mobile-utility-controls {
-    display: none;
-  }
+.hero-backdrop-scrim {
+  background-image: var(--theme-hero-scrim), var(--theme-section-scrim);
 }
 
-@media (min-width: 768px) and (max-width: 1023px) and (max-height: 520px) {
-  .mobile-utility-controls {
-    display: flex;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .mobile-utility-panel {
-    animation: mobile-utility-enter 150ms ease-out both;
-  }
-
-  @keyframes mobile-utility-enter {
-    from {
-      opacity: 0;
-      transform: translateX(-0.2rem);
-    }
-    to {
-      opacity: 1;
-      transform: translateX(0);
-    }
-  }
+.section-backdrop-scrim {
+  background-image: var(--theme-section-scrim);
 }
 
 ::selection {
@@ -333,6 +493,160 @@ body {
     to {
       opacity: 1;
       clip-path: inset(0);
+    }
+  }
+
+  /* Homepage first-load entrance — one choreographed sequence: hero
+     divider → H1 + wordmark → eyebrow → scope → nav + controls →
+     subcopy → CTAs → photo → remaining sections (.home-rest). Roughly
+     350ms of breathing room between stages; ~7s total. CSS-only: no
+     JavaScript gate, so content is never hidden when scripting is
+     delayed; reduced-motion renders static. */
+  .home-enter {
+    animation: home-enter var(--home-enter-duration, 450ms)
+      var(--ease-editorial) var(--home-enter-delay, 0ms) both;
+  }
+  .home-enter-divider {
+    --home-enter-delay: var(--intro-line-delay);
+    --home-enter-duration: var(--intro-line-duration);
+    --home-enter-y: 2px;
+  }
+  .home-enter-headline {
+    --home-enter-delay: var(--intro-headline-delay);
+    --home-enter-duration: var(--intro-headline-duration);
+    --home-enter-y: 8px;
+  }
+  .home-enter-logo {
+    --home-enter-delay: var(--intro-logo-delay);
+    --home-enter-duration: var(--intro-logo-duration);
+    --home-enter-y: 8px;
+  }
+  .home-enter-eyebrow {
+    --home-enter-delay: var(--intro-descriptor-delay);
+    --home-enter-duration: var(--intro-descriptor-duration);
+    --home-enter-y: 8px;
+  }
+  .home-enter-scope {
+    --home-enter-delay: var(--intro-categories-delay);
+    --home-enter-duration: var(--intro-categories-duration);
+    --home-enter-y: 8px;
+  }
+  .home-enter-nav {
+    --home-enter-delay: var(--intro-navigation-delay);
+    --home-enter-duration: var(--intro-navigation-duration);
+    --home-enter-y: 8px;
+  }
+  .home-enter-controls {
+    --home-enter-delay: var(--intro-navigation-delay);
+    --home-enter-duration: var(--intro-navigation-duration);
+    --home-enter-y: 8px;
+  }
+  .home-enter-copy {
+    --home-enter-delay: var(--intro-copy-delay);
+    --home-enter-duration: var(--intro-copy-duration);
+    --home-enter-y: 8px;
+  }
+  .home-enter-cta {
+    --home-enter-delay: var(--intro-cta-delay);
+    --home-enter-duration: var(--intro-cta-duration);
+    --home-enter-y: 8px;
+  }
+  .home-enter-photo {
+    animation: home-photo-in var(--intro-image-duration)
+      var(--ease-editorial) var(--intro-image-delay) both;
+  }
+  .home-rest {
+    animation: home-rest-in var(--intro-rest-duration)
+      var(--ease-editorial) var(--intro-rest-delay) both;
+  }
+
+  /* Mobile entrance (<768px): same stage order, tighter pacing and a
+     gentler 6px rise. The photograph swaps its desktop clip-path wipe
+     for a plain opacity/translate fade — no large clip movement on
+     small screens. Desktop rules above are unchanged. */
+  @media (max-width: 767px) {
+    .home-enter {
+      --home-enter-y: 6px;
+    }
+    .home-enter-divider {
+      --home-enter-delay: var(--mobile-intro-line-delay);
+      --home-enter-duration: var(--mobile-intro-line-duration);
+      --home-enter-y: 2px;
+    }
+    .home-enter-headline {
+      --home-enter-delay: var(--mobile-intro-headline-delay);
+      --home-enter-duration: var(--mobile-intro-headline-duration);
+    }
+    .home-enter-logo {
+      --home-enter-delay: var(--mobile-intro-logo-delay);
+      --home-enter-duration: var(--mobile-intro-logo-duration);
+    }
+    .home-enter-eyebrow {
+      --home-enter-delay: var(--mobile-intro-descriptor-delay);
+      --home-enter-duration: var(--mobile-intro-descriptor-duration);
+    }
+    .home-enter-scope {
+      --home-enter-delay: var(--mobile-intro-categories-delay);
+      --home-enter-duration: var(--mobile-intro-categories-duration);
+    }
+    .home-enter-nav {
+      --home-enter-delay: var(--mobile-intro-navigation-delay);
+      --home-enter-duration: var(--mobile-intro-navigation-duration);
+    }
+    .home-enter-controls {
+      --home-enter-delay: var(--mobile-intro-navigation-delay);
+      --home-enter-duration: var(--mobile-intro-navigation-duration);
+    }
+    .home-enter-copy {
+      --home-enter-delay: var(--mobile-intro-copy-delay);
+      --home-enter-duration: var(--mobile-intro-copy-duration);
+    }
+    .home-enter-cta {
+      --home-enter-delay: var(--mobile-intro-cta-delay);
+      --home-enter-duration: var(--mobile-intro-cta-duration);
+    }
+    .home-enter-photo {
+      --home-enter-y: 6px;
+      animation: home-enter var(--mobile-intro-image-duration)
+        var(--ease-editorial) var(--mobile-intro-image-delay) both;
+    }
+    .home-rest {
+      --home-rest-y: 6px;
+      animation: home-rest-in var(--mobile-intro-rest-duration)
+        var(--ease-editorial) var(--mobile-intro-rest-delay) both;
+    }
+  }
+
+  @keyframes home-enter {
+    from {
+      opacity: 0;
+      transform: translateY(var(--home-enter-y, 10px));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes home-photo-in {
+    from {
+      opacity: 0;
+      clip-path: inset(0 0 100%);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes home-rest-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--home-rest-y, 8px));
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
     }
   }
 }

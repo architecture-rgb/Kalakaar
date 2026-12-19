@@ -34,9 +34,9 @@ function readSavedTheme(): Theme | null {
 }
 
 function getDeviceTheme(): Theme {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
+  // First-time visitors always get the light theme; the OS-level dark
+  // preference is intentionally not inherited.
+  return "light";
 }
 
 function applyTheme(theme: Theme | null) {

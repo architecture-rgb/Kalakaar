@@ -129,7 +129,7 @@ export function ProcessReveal({
   );
 
   return (
-    <section aria-label={projectLabel} className="py-10 md:py-16">
+    <section aria-label={projectLabel} className="section-backdrop-scrim py-10 md:py-16">
       <Container>
         <p className="mb-6 text-xs font-medium uppercase tracking-[0.25em] text-charcoal/60">
           {t("eyebrow")} — {projectLabel}

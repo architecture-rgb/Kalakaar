@@ -6,6 +6,8 @@ import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { Wordmark } from "./wordmark";
 import { WhatsAppButton } from "./whatsapp-button";
+import { LocaleSwitcher } from "./locale-switcher";
+import { useTheme } from "./theme-provider";
 
 const navItems = [
   { key: "home", href: "/" },
@@ -16,10 +18,24 @@ const navItems = [
   { key: "contact", href: "/contact" },
 ] as const;
 
+const utilityLabelClass =
+  "text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-charcoal/60";
+
+const themeOptionClass = (active: boolean) =>
+  `flex min-h-11 items-center justify-between rounded px-3 text-left text-sm transition-colors ${
+    active
+      ? "bg-action text-action-foreground"
+      : "text-charcoal hover:bg-charcoal/10"
+  }`;
+
 export function MobileNav() {
   const [open, setOpen] = useState(false);
   const t = useTranslations("navigation");
   const tHeader = useTranslations("header");
+  const tSite = useTranslations("site");
+  const tLanguage = useTranslations("language");
+  const tTheme = useTranslations("theme");
+  const { theme, setTheme } = useTheme();
   const pathname = usePathname();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -89,9 +105,9 @@ export function MobileNav() {
             role="dialog"
             aria-modal="true"
             aria-label={tHeader("mobileNav")}
-            className="fixed inset-0 z-50 flex flex-col bg-paper"
+            className="fixed inset-0 z-50 flex flex-col bg-paper backdrop-blur-md"
           >
-          <div className="flex h-16 items-center justify-between px-5 md:px-8">
+          <div className="flex h-16 shrink-0 items-center justify-between px-6">
             <Wordmark />
             <button
               ref={closeRef}
@@ -114,34 +130,69 @@ export function MobileNav() {
             </button>
           </div>
 
-          <nav
-            aria-label={tHeader("mobileNav")}
-            className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto px-6"
-          >
-            <ul className="flex flex-col gap-1">
-              {navItems.map((item) => {
-                const active =
-                  item.href === "/"
-                    ? pathname === "/"
-                    : pathname.startsWith(item.href);
-                return (
-                  <li key={item.key}>
-                    <Link
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      className={`block border-b border-charcoal/10 py-4 font-display text-4xl font-medium tracking-tight transition-colors ${
-                        active ? "text-accent-ink" : "text-charcoal hover:text-accent-ink"
-                      }`}
-                    >
-                      {t(item.key)}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
+          <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+            <p className="px-6 pt-2 text-sm text-charcoal/60">
+              {tSite("tagline")}
+            </p>
 
-          <div className="flex flex-col gap-4 border-t border-charcoal/10 px-6 py-6">
+            <nav
+              aria-label={tHeader("mobileNav")}
+              className="flex flex-col gap-1 px-6 py-8"
+            >
+              <ul className="flex flex-col gap-1">
+                {navItems.map((item) => {
+                  const active =
+                    item.href === "/"
+                      ? pathname === "/"
+                      : pathname.startsWith(item.href);
+                  return (
+                    <li key={item.key}>
+                      <Link
+                        href={item.href}
+                        aria-current={active ? "page" : undefined}
+                        className={`block border-b border-charcoal/10 py-4 font-display text-4xl font-medium tracking-tight transition-colors ${
+                          active ? "text-accent-ink" : "text-charcoal hover:text-accent-ink"
+                        }`}
+                      >
+                        {t(item.key)}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+
+            <div className="flex flex-col gap-8 border-t border-charcoal/10 px-6 py-8">
+              <div>
+                <p className={utilityLabelClass}>{tLanguage("label")}</p>
+                <div className="mt-2">
+                  <LocaleSwitcher
+                    variant="panel"
+                    onSelect={() => setOpen(false)}
+                  />
+                </div>
+              </div>
+
+              <div role="group" aria-label={tTheme("appearanceLabel")}>
+                <p className={utilityLabelClass}>{tTheme("appearanceLabel")}</p>
+                <div className="mt-2 flex flex-col gap-1">
+                  {(["light", "dark"] as const).map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      aria-pressed={theme === option}
+                      onClick={() => setTheme(option)}
+                      className={themeOptionClass(theme === option)}
+                    >
+                      {tTheme(option)}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex shrink-0 flex-col gap-4 border-t border-charcoal/10 px-6 py-6">
             <WhatsAppButton variant="primary" className="w-full" />
           </div>
           </div>,

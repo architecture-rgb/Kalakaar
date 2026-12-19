@@ -16,7 +16,7 @@ export async function StudioPhilosophy() {
   return (
     <section
       aria-labelledby="studio-philosophy-heading"
-      className="py-20 md:py-28"
+      className="section-backdrop-scrim py-20 md:py-28"
     >
       <Container>
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">

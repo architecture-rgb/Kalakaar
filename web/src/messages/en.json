@@ -3,7 +3,7 @@
     "name": "Kalakaar Design Studios",
     "nameHi": "कलाकार डिज़ाइन स्टूडियोज़",
     "architect": "Ar. Anurag Aman",
-    "tagline": "Spaces shaped by imagination."
+    "tagline": "Spaces, imagined differently."
   },
   "navigation": {
     "home": "Home",
@@ -21,6 +21,7 @@
   },
   "theme": {
     "label": "Theme",
+    "appearanceLabel": "Appearance",
     "toggle": "Switch to {theme} mode",
     "toggleGeneric": "Toggle colour theme",
     "light": "Light",
@@ -40,18 +41,18 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Architecture & Interior Design Studio",
-      "heading": "Spaces, Thought Differently.",
-      "subheading": "Welcome to Kalakaar Design Studios. We are an architecture and interior design studio for new homes, renovations and commercial spaces.",
+      "eyebrow": "Your architecture & interior design studio",
+      "heading": "What could<br></br>*YOur spaCE*<br></br>become...!!!",
+      "subheading": "Planning a new home, giving a space you already have a new life, or designing a place for your business? Tell us your dream — we'll help you find what fits.",
       "ctaProjects": "Explore Our Work",
       "ctaConsultation": "Start a Project",
       "scope": "New homes · Renovations · Commercial spaces",
-      "imageCaption": "Aranya Courtyard House — Jhanjharpur, Madhubani, Bihar"
+      "imageCaption": "Mithila Torana — Darbhanga, Bihar"
     },
     "work": {
       "eyebrow": "Our projects",
-      "title": "Three projects, each with its own character.",
-      "description": "Explore our current residential projects. Each home is designed around its location, materials and the needs of the people who will live there.",
+      "title": "Three projects, three different stories.",
+      "description": "Take a look at our current homes. Each one is designed around its setting, its materials and the people who'll call it home.",
       "categoryLabel": "Type",
       "locationLabel": "Location",
       "statusLabel": "Status",
@@ -99,15 +100,15 @@
       "steps": {
         "idea": {
           "label": "Idea",
-          "text": "Every project starts with a conversation and an initial sketch."
+          "text": "Every project starts with a good chat and a rough first sketch."
         },
         "drawing": {
           "label": "Drawings",
-          "text": "We develop the idea through floor plans, sections and 3D models."
+          "text": "We grow the idea through floor plans, sections and 3D models."
         },
         "space": {
           "label": "The space",
-          "text": "The drawings guide the creation of spaces that people can use and enjoy every day."
+          "text": "Those drawings become spaces people use, enjoy and come home to every day."
         }
       },
       "figAranya": "Fig. 01 — Aranya Courtyard House, floor plan",
@@ -116,13 +117,13 @@
     },
     "services": {
       "eyebrow": "Our services",
-      "title": "One studio, from the first idea to the finished space.",
-      "description": "We offer six services under one roof. One team can guide your project from the first discussion to the final work.",
+      "title": "One studio for the whole journey — first idea to finished space.",
+      "description": "Six services under one roof — one team can take your project from the first discussion to the final finish.",
       "featuredLabel": "Featured service",
-      "turnkeyCta": "Discuss a turnkey project",
+      "turnkeyCta": "Chat about a turnkey project",
       "turnkeyPoints": {
-        "oneTeam": "One team manages your project from design to completion.",
-        "accountability": "You have one point of contact throughout the project.",
+        "oneTeam": "One team owns your project from design to completion.",
+        "accountability": "One point of contact — you always know who to call.",
         "coordination": "The design team stays involved during construction."
       },
       "servicesLink": "View all services",
@@ -130,27 +131,27 @@
       "items": {
         "architecture": {
           "name": "Architecture",
-          "description": "Design for homes and other buildings, from the initial idea to detailed drawings."
+          "description": "Design for homes and buildings — from the first idea to the detailed drawings that make it happen."
         },
         "interior": {
           "name": "Interior Design",
-          "description": "Interior spaces planned around your daily needs, with attention to lighting, materials and layout."
+          "description": "Interiors planned around your everyday life, with care for light, materials and layout."
         },
         "turnkey": {
           "name": "Turnkey Projects",
-          "description": "Design and construction managed by one team, from the first sketch to the finished space."
+          "description": "Design and construction by one team — from the first sketch to the finished space."
         },
         "visualization": {
           "name": "3D Visualisation",
-          "description": "3D images and walkthroughs that help you see how your space may look before construction."
+          "description": "3D images and walkthroughs that show you your space before a single wall goes up."
         },
         "renovation": {
           "name": "Renovation",
-          "description": "Improve an existing home or interior while keeping its useful features and character."
+          "description": "A fresh new look for a home you already have — keeping its best bits and character."
         },
         "consultancy": {
           "name": "Consultancy",
-          "description": "Advice on design, materials and approvals for your project."
+          "description": "Guidance on design, materials and approvals whenever you need a helping hand."
         }
       }
     },
@@ -181,51 +182,51 @@
     },
     "closing": {
       "eyebrow": "Start a project",
-      "title": "Planning a new space? Let's discuss your idea.",
-      "body": "Whether it is a new home, a renovation or a commercial space — tell us about your project.",
+      "title": "Have a space in mind? Come, let's talk about it.",
+      "body": "New home, renovation or commercial space — tell us what you have in mind and we'll take it from there.",
       "ctaConsultation": "Start a project",
       "ctaWhatsApp": "Discuss your project on WhatsApp",
       "ctaServices": "View services"
     },
     "needs": {
-      "eyebrow": "Who we help",
+      "eyebrow": "Who we design for",
       "title": "Every space starts with a conversation.",
-      "note": "Tell us what you have in mind — we will help you find the right starting point.",
+      "note": "Tell us what's on your mind — we'll help you find the perfect place to begin.",
       "cta": "Start a project",
       "items": {
         "newHome": {
           "title": "Building a new home",
-          "text": "A home designed around your family, your plot and your budget — from the first sketch to handover."
+          "text": "A home shaped around your family, your plot and your budget — from the first sketch to handover."
         },
         "renovation": {
-          "title": "Renovating your space",
-          "text": "Improve the look, comfort and use of a space you already have, without losing what works."
+          "title": "Giving your space a new life",
+          "text": "Make the space you already have more comfortable and easier to use — without losing what already works."
         },
         "commercial": {
           "title": "Designing a commercial space",
-          "text": "Architectural planning and interiors for shops, offices and commercial buildings."
+          "text": "Architecture and interiors for shops, offices and commercial buildings."
         }
       }
     },
     "spaces": {
       "eyebrow": "Architecture & interiors",
       "title": "Rooms, roofs and the spaces between.",
-      "note": "A glimpse of the kind of spaces we design — homes, interiors and work in progress. Every image is labelled as a photograph, drawing or 3D visual."
+      "note": "A peek into the kind of spaces we design — homes, interiors and work in progress. Every image is honestly labelled: photograph, drawing or 3D visual."
     },
     "approach": {
       "eyebrow": "Our approach",
-      "title": "A space should not only look beautiful. It should work well for the people who use it.",
-      "body": "Good design begins with listening — to how you live, work and spend time together. The result is a space that feels right, not just a picture."
+      "title": "A space should look beautiful — and work beautifully for the people who use it.",
+      "body": "Great design starts with listening — to how you live, work and spend your days together. What you get is a space that feels right, not just a pretty picture."
     },
     "journey": {
       "eyebrow": "How it works",
-      "title": "From the first conversation to handover.",
+      "title": "From first chat to the final handover.",
       "steps": {
-        "one": "We understand your requirements and budget.",
-        "two": "We discuss the site and check what is feasible.",
-        "three": "We present the design proposal.",
-        "four": "We share estimated costs and execution options.",
-        "five": "Work begins after your approval."
+        "one": "We get to know your needs and budget.",
+        "two": "We discuss your site and explore what's possible.",
+        "three": "We share a design proposal you can really picture.",
+        "four": "We talk through costs and construction options, clearly.",
+        "five": "Once you give the go-ahead, we start building."
       }
     },
     "labels": {
@@ -237,7 +238,7 @@
     },
     "media": {
       "disclosure": "Temporary reference — not Kalakaar work",
-      "siteCaption": "Site photograph — construction in progress.",
+      "siteCaption": "Site photo — work in progress.",
       "hero": "Exterior photograph of Aranya Courtyard House.",
       "aranyaExt1": "Exterior photograph of Aranya Courtyard House.",
       "aranyaExt2": "Exterior photograph of Aranya Courtyard House.",
@@ -270,13 +271,14 @@
       "meeraSite4": "Site photograph of Meera Mansion — construction in progress.",
       "meeraSite5": "Site photograph of Meera Mansion — construction in progress.",
       "meeraSite6": "Site photograph of Meera Mansion — construction in progress.",
-      "meeraSite7": "Site photograph of Meera Mansion — construction in progress.",
+      "meeraSite7": "Site photo of Meera Mansion — work in progress.",
       "meeraSite8": "Site photograph of Meera Mansion — construction in progress.",
-      "meeraSite9": "Site photograph of Meera Mansion — construction in progress.",
+      "meeraSite9": "Site photo of Meera Mansion — work in progress.",
       "meeraPlan": "Floor plan of Meera Mansion.",
       "meeraElevation": "Elevation drawing of Meera Mansion.",
       "meeraSection": "Section drawing of Meera Mansion.",
       "meeraSitePlan": "Site plan of Meera Mansion.",
+      "mithilaHeroVideo": "Exterior 3D visualisation of Mithila Torana at dusk.",
       "mithilaExt1": "Exterior 3D visualisation of Mithila Torana.",
       "mithilaExt2": "Exterior 3D visualisation of Mithila Torana.",
       "mithilaExt3": "Exterior 3D visualisation of Mithila Torana.",
@@ -296,7 +298,7 @@
       "mithilaSiteExt6": "Site photograph of Mithila Torana — construction in progress.",
       "mithilaSiteInt1": "Site photograph of Mithila Torana — construction in progress.",
       "mithilaSiteInt2": "Site photograph of Mithila Torana — construction in progress.",
-      "mithilaSiteInt3": "Site photograph of Mithila Torana — construction in progress.",
+      "mithilaSiteInt3": "Site photo of Mithila Torana — work in progress.",
       "mithilaSiteInt4": "Site photograph of Mithila Torana — construction in progress.",
       "mithilaPlan": "Floor plan of Mithila Torana.",
       "mithilaElevation": "Elevation drawing of Mithila Torana.",
@@ -767,7 +769,7 @@
     "body": "This section is being prepared. We'll add the content once it is approved by the studio."
   },
   "footer": {
-    "tagline": "Spaces shaped by imagination.",
+    "tagline": "Spaces, imagined differently.",
     "explore": "Explore",
     "visit": "Visit us",
     "location": "Darbhanga, Bihar",
@@ -838,7 +840,7 @@
       "location": "Jhanjharpur, Madhubani, Bihar",
       "status": "Design phase",
       "area": "4,437 sq ft built-up · 26,366 sq ft site",
-      "description": "A farmhouse set within an existing mango grove, designed around a central courtyard, curved walls and open connections to the landscape.",
+      "description": "A farmhouse set in an existing mango grove, centred on a courtyard, with curved walls and open connections to the outdoors.",
       "concept": "Aranya Courtyard House is planned within a clearing in an existing mango grove, with the aim of preserving the trees. The layout is organised around a courtyard, with curved walls and open spaces connecting the indoors with the gardens. Shaded walkways and a central pool add to this connection. The design uses local building materials and techniques such as exposed brick, terracotta filler slabs, a Rohtak dome, rammed earth and lime plaster. Natural light and cross-ventilation are important parts of the design.",
       "features": [
         "Existing mango trees preserved",
@@ -858,7 +860,7 @@
       "location": "Darbhanga, Bihar",
       "status": "Ongoing",
       "area": "4,500 sq ft built-up",
-      "description": "A contemporary home in Darbhanga that combines modern design with natural materials, carefully planned spaces and filtered natural light.",
+      "description": "A modern home in Darbhanga where clean geometry meets natural materials, carefully planned spaces and soft, filtered light.",
       "concept": "Meera Mansion uses geometric shapes, brick textures and natural light to create its character. The brick façade features three circular windows, while double-height spaces and a connected staircase create a sense of openness between floors. Cross-ventilation and landscaped balconies improve the connection between indoor and outdoor spaces. Exposed materials give the home a simple and distinctive look.",
       "features": [
         "Three circular windows arranged vertically",
@@ -875,7 +877,7 @@
       "location": "Darbhanga, Bihar",
       "status": "Ongoing",
       "area": "5,000 sq ft built-up",
-      "description": "A contemporary home inspired by the traditional arched gateways of Mithila, with clean shapes, textured brick and a balance of open and solid spaces.",
+      "description": "A modern home inspired by Mithila's traditional arched gateways — clean lines, textured brick and a thoughtful balance of open and enclosed spaces.",
       "concept": "Mithila Torana takes inspiration from the traditional arches of the Mithila region. The design uses simple geometric forms, textured brick and a mix of open and solid spaces. Arched openings, curved edges and layered terraces give the home its identity while allowing natural light and ventilation. Exposed brick is paired with white surfaces, while planters, landscaped balconies and a rooftop pergola bring greenery into everyday living.",
       "features": [
         "Arched openings inspired by traditional Mithila architecture",

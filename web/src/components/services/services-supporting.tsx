@@ -16,7 +16,7 @@ export async function ServicesSupporting() {
   return (
     <section
       aria-labelledby="services-supporting-heading"
-      className="py-20 md:py-28"
+      className="section-backdrop-scrim py-20 md:py-28"
     >
       <Container>
         <div className="mb-12 max-w-2xl md:mb-16">
@@ -55,6 +55,8 @@ export async function ServicesSupporting() {
               </div>
 
               <div className={`md:col-span-5 md:col-start-8 ${i === 2 ? "md:translate-x-12" : ""}`}>
+                {/* Portrait site photos crop into an editorial frame so a
+                    single figure cannot dominate the row (see needs rows). */}
                 <MediaFigure
                   media={item.media}
                   alt={tMedia(item.media.altKey)}
@@ -63,8 +65,8 @@ export async function ServicesSupporting() {
                     item.media.mediaKind === "drawing"
                       ? "border border-charcoal/15 bg-surface-elevated"
                       : ""
-                  }`}
-                  fit="natural"
+                  } ${item.media.aspect < 0.85 ? "aspect-[4/3]" : ""}`}
+                  fit={item.media.aspect < 0.85 ? "cover" : "natural"}
                   caption={t(`captions.${item.captionKey}`)}
                 />
               </div>

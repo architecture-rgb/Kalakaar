@@ -3,7 +3,7 @@
     "name": "Kalakaar Design Studios",
     "nameHi": "कलाकार डिज़ाइन स्टूडियोज़",
     "architect": "Ar. Anurag Aman",
-    "tagline": "Aapke ideas se bani khoobsurat spaces."
+    "tagline": "Alag soch, alag spaces."
   },
   "navigation": {
     "home": "Home",
@@ -21,6 +21,7 @@
   },
   "theme": {
     "label": "Theme",
+    "appearanceLabel": "Appearance",
     "toggle": "Theme {theme} karein",
     "toggleGeneric": "Light/dark theme badlein",
     "light": "Light",
@@ -41,12 +42,12 @@
   "home": {
     "hero": {
       "eyebrow": "Architecture aur Interior Design Studio",
-      "heading": "Different thinking, different spaces.",
-      "subheading": "Kalakaar Design Studios mein aapka swagat hai. Hum naye ghar, renovation aur commercial spaces ke liye architecture aur interior design karte hain.",
+      "heading": "Aapki space<br></br>kya ban sakti hai?",
+      "subheading": "Naya ghar banana, purani space improve karni ya business ke liye nayi jagah design karni? Chaliye dekhein aapke liye kya best rahega.",
       "ctaProjects": "Hamara kaam dekhein",
       "ctaConsultation": "Project shuru karein",
       "scope": "Naye ghar · Renovation · Commercial spaces",
-      "imageCaption": "Aranya Courtyard House — Jhanjharpur, Madhubani, Bihar"
+      "imageCaption": "Mithila Torana — Darbhanga, Bihar"
     },
     "work": {
       "eyebrow": "Hamare projects",
@@ -277,6 +278,7 @@
       "meeraElevation": "Meera Mansion ki elevation drawing.",
       "meeraSection": "Meera Mansion ki section drawing.",
       "meeraSitePlan": "Meera Mansion ka site plan.",
+      "mithilaHeroVideo": "Mithila Torana ka shaam ka exterior 3D visual.",
       "mithilaExt1": "Mithila Torana ka exterior 3D visual.",
       "mithilaExt2": "Mithila Torana ka exterior 3D visual.",
       "mithilaExt3": "Mithila Torana ka exterior 3D visual.",
@@ -767,7 +769,7 @@
     "body": "Is section par abhi kaam chal raha hai. Studio ki approval ke baad yahan content add kiya jayega."
   },
   "footer": {
-    "tagline": "Aapke ideas se bani khoobsurat spaces.",
+    "tagline": "Alag soch, alag spaces.",
     "explore": "Dekhein",
     "visit": "Humse milne aayein",
     "location": "Darbhanga, Bihar",

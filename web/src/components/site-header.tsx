@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { Link, usePathname } from "@/i18n/navigation";
-import { Wordmark } from "./wordmark";
 import { LocaleSwitcher } from "./locale-switcher";
 import { WhatsAppButton } from "./whatsapp-button";
 import { MobileNav } from "./mobile-nav";
@@ -25,6 +25,10 @@ export function SiteHeader() {
   const tSite = useTranslations("site");
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  // The choreographed homepage entrance (headline → eyebrow → brand →
+  // nav → controls) applies only on the home route; other pages show
+  // the header immediately.
+  const isHome = pathname === "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -42,14 +46,29 @@ export function SiteHeader() {
         <Link
           href="/"
           aria-label={`${tSite("name")} — ${t("home")}`}
-          className="shrink-0"
+          className={`inline-flex shrink-0 ${isHome ? "home-enter home-enter-logo" : ""}`}
         >
-          <Wordmark />
+          <Image
+            src="/LightMode.png"
+            alt="Kalakaar Design Studios"
+            width={1774}
+            height={887}
+            className="theme-logo-light h-11 w-auto md:h-12 md:group-data-[scrolled]:h-10"
+          />
+          <Image
+            src="/DarkMode.png"
+            alt="Kalakaar Design Studios"
+            width={1774}
+            height={887}
+            className="theme-logo-dark h-11 w-auto md:h-12 md:group-data-[scrolled]:h-10"
+          />
         </Link>
 
         <nav
           aria-label={tHeader("primaryNav")}
-          className="hidden items-center gap-4 lg:flex xl:gap-6"
+          className={`hidden items-center gap-4 lg:flex xl:gap-6 ${
+            isHome ? "home-enter home-enter-nav" : ""
+          }`}
         >
           {navItems.map((item) => {
             const active =
@@ -75,7 +94,11 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div
+          className={`flex items-center gap-3 ${
+            isHome ? "home-enter home-enter-controls" : ""
+          }`}
+        >
           <div className="hidden lg:block">
             <ThemeSwitcher />
           </div>

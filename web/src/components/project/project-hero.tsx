@@ -16,7 +16,7 @@ export async function ProjectHero({
   const hero = media[project.hero];
 
   return (
-    <section className="border-b border-charcoal/10">
+    <section className="section-backdrop-scrim border-b border-charcoal/10">
       <Container className="pt-10 md:pt-16">
         <p className="enter text-xs font-medium uppercase tracking-[0.25em] text-charcoal/55">
           {t("category")}

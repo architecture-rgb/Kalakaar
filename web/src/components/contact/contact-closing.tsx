@@ -9,7 +9,7 @@ export async function ContactClosing() {
   return (
     <section
       aria-labelledby="contact-closing-heading"
-      className="py-24 md:py-32"
+      className="section-backdrop-scrim py-24 md:py-32"
     >
       <Container>
         <div data-reveal className="max-w-3xl">

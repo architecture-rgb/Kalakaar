@@ -115,7 +115,7 @@ export async function MediaFigure({
           style={{ objectFit: "cover", objectPosition }}
         />
         {media.visualClass && tLabels && (
-          <span className="absolute right-2.5 top-2.5 bg-paper/85 px-2 py-1 text-[0.6rem] font-semibold uppercase leading-tight tracking-[0.14em] text-charcoal">
+          <span className="absolute right-2.5 top-2.5 bg-media-chip px-2 py-1 text-[0.6rem] font-semibold uppercase leading-tight tracking-[0.14em] text-charcoal">
             {tLabels(media.visualClass)}
           </span>
         )}

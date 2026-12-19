@@ -12,7 +12,7 @@ import { useTranslations } from "next-intl";
 import type { MediaItem } from "@/content/media";
 
 const CHIP =
-  "absolute px-2 py-1 text-[0.6rem] font-semibold uppercase leading-tight tracking-[0.14em] bg-paper/85 text-charcoal";
+  "absolute px-2 py-1 text-[0.6rem] font-semibold uppercase leading-tight tracking-[0.14em] bg-media-chip text-charcoal";
 
 /**
  * Architectural design study — an elevation drawing resolves into its

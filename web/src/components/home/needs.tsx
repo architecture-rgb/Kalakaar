@@ -14,6 +14,12 @@ interface NeedItem {
   imageOffset?: string;
   /** Text column placement when the image leads on desktop. */
   textSpan?: string;
+  /** `natural` keeps the source aspect; `cover` crops into `imageFrame`. */
+  imageFit?: "natural" | "cover";
+  /** Aspect-ratio utility for the frame when `imageFit` is "cover". */
+  imageFrame?: string;
+  /** Focal point for cover crops. */
+  imagePosition?: string;
 }
 
 const items: NeedItem[] = [
@@ -30,6 +36,11 @@ const items: NeedItem[] = [
     imageSpan: "lg:col-span-4 lg:col-start-1",
     imageOffset: "lg:mt-10",
     textSpan: "lg:col-span-6 lg:col-start-7",
+    // Portrait site photo (~9:16) — natural sizing made the row
+    // dominate the page, so it is cropped into an editorial frame.
+    imageFit: "cover",
+    imageFrame: "aspect-[4/3]",
+    imagePosition: "center",
   },
   {
     key: "commercial",
@@ -42,8 +53,8 @@ const items: NeedItem[] = [
  * recognise their own project type within seconds. Editorial ledger
  * rows (number, title, one-line explanation, route to consultation)
  * instead of identical cards. Commercial work has no verified project
- * photography yet, so its row closes with a typographic panel —
- * honest, and it breaks the image rhythm deliberately.
+ * photography yet, so its row is a typographic panel — honest, and it
+ * breaks the image rhythm deliberately.
  */
 export async function Needs() {
   const t = await getTranslations("home.needs");
@@ -83,6 +94,40 @@ export async function Needs() {
 
         <ol className="mt-14 border-t border-border md:mt-20">
           {items.map((item, i) => {
+            if (!item.image) {
+              return (
+                <li
+                  key={item.key}
+                  data-reveal
+                  data-reveal-delay={String((i % 4) + 1)}
+                  className="border-b border-border py-10 lg:py-14"
+                >
+                  <div className="border border-border bg-olive/10 p-8 md:p-12">
+                    <div className="grid gap-8 md:grid-cols-12 md:gap-10">
+                      <span className="font-display text-7xl font-medium leading-none text-olive md:col-span-3 md:text-8xl">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <div className="flex flex-col gap-4 md:col-span-9">
+                        <h3 className="font-display text-3xl font-medium leading-tight tracking-tight text-foreground md:text-4xl">
+                          {t(`items.${item.key}.title`)}
+                        </h3>
+                        <p className="max-w-md text-sm leading-relaxed text-foreground-secondary md:text-base">
+                          {t(`items.${item.key}.text`)}
+                        </p>
+                        <Link
+                          href="/consultation"
+                          className="mt-2 inline-flex w-fit items-center gap-2 text-sm font-semibold text-foreground underline decoration-accent-ink/50 underline-offset-4 transition-colors hover:decoration-accent-ink"
+                        >
+                          {t("cta")}
+                          <span aria-hidden="true">→</span>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              );
+            }
+
             return (
               <li
                 key={item.key}
@@ -109,38 +154,19 @@ export async function Needs() {
                   </Link>
                 </div>
 
-                {item.image ? (
+                {item.image && (
                   <div className={`${item.imageSpan} ${item.imageOffset ?? ""}`}>
                     <MediaFigure
                       media={item.image}
                       alt={tMedia(item.image.altKey)}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 60vw, 40vw"
-                      imgClassName="w-full"
-                      fit="natural"
+                      imgClassName={`w-full ${item.imageFrame ?? ""}`}
+                      fit={item.imageFit ?? "natural"}
+                      objectPosition={item.imagePosition ?? "center"}
                       imageReveal
                       imageRevealDelay={2}
                       hoverScale
                     />
-                  </div>
-                ) : (
-                  <div className="lg:col-span-4 lg:col-start-9">
-                    <div
-                      aria-hidden="true"
-                      className="flex aspect-[4/3] flex-col justify-between border border-border bg-olive/10 p-6"
-                      style={{
-                        backgroundImage:
-                          "repeating-linear-gradient(0deg, transparent, transparent 31px, color-mix(in srgb, var(--color-olive) 18%, transparent) 31px, color-mix(in srgb, var(--color-olive) 18%, transparent) 32px), repeating-linear-gradient(90deg, transparent, transparent 31px, color-mix(in srgb, var(--color-olive) 18%, transparent) 31px, color-mix(in srgb, var(--color-olive) 18%, transparent) 32px)",
-                      }}
-                    >
-                      <span className="font-display text-7xl font-medium leading-none text-olive">
-                        03
-                      </span>
-                      <span aria-hidden="true" className="flex gap-2 text-foreground-muted">
-                        <span>+</span>
-                        <span>+</span>
-                        <span>+</span>
-                      </span>
-                    </div>
                   </div>
                 )}
               </li>

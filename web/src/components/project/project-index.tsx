@@ -84,7 +84,7 @@ export async function ProjectIndex() {
   return (
     <>
       {/* A — editorial introduction */}
-      <section className="pb-16 pt-14 md:pb-24 md:pt-20">
+      <section className="section-backdrop-scrim pb-16 pt-14 md:pb-24 md:pt-20">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
@@ -111,7 +111,7 @@ export async function ProjectIndex() {
       </section>
 
       {/* B — selected projects */}
-      <section aria-label={t("eyebrow")} className="pb-24 md:pb-32">
+      <section aria-label={t("eyebrow")} className="section-backdrop-scrim pb-24 md:pb-32">
         <Container>
           <div className="flex flex-col gap-24 md:gap-32">
             {/* Aranya — poster entry: category line, wide lead

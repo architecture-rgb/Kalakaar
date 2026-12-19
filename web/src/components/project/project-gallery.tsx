@@ -46,7 +46,7 @@ export async function ProjectGallery({
   return (
     <section
       aria-label={title}
-      className={dark ? "bg-inverse-surface py-20 text-inverse-foreground md:py-28" : "py-20 md:py-28"}
+      className={dark ? "bg-inverse-surface py-20 text-inverse-foreground md:py-28" : "section-backdrop-scrim py-20 md:py-28"}
     >
       <Container>
         <div className="mb-12 md:mb-16">

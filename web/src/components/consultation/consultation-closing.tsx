@@ -11,7 +11,7 @@ export async function ConsultationClosing() {
   return (
     <section
       aria-labelledby="consultation-closing-heading"
-      className="border-t border-charcoal/10 py-24 md:py-32"
+      className="section-backdrop-scrim border-t border-charcoal/10 py-24 md:py-32"
     >
       <Container>
         <div data-reveal className="max-w-3xl">

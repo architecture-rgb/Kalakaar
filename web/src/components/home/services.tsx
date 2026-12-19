@@ -19,7 +19,7 @@ export async function Services() {
   return (
     <section
       aria-labelledby="services-heading"
-      className="border-b border-border py-20 md:py-28"
+      className="section-backdrop-scrim border-b border-border py-20 md:py-28"
     >
       <Container>
         <SectionHeading

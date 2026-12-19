@@ -14,7 +14,7 @@ export async function ProjectNarrative({
   const features = t.raw("features") as string[];
 
   return (
-    <section aria-labelledby="narrative-heading" className="py-16 md:py-24">
+    <section aria-labelledby="narrative-heading" className="section-backdrop-scrim py-16 md:py-24">
       <Container>
         <div className="grid gap-10 lg:grid-cols-12">
           <div data-reveal className="lg:col-span-4">

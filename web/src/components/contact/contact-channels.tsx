@@ -16,7 +16,7 @@ export async function ContactChannels() {
   return (
     <section
       aria-labelledby="contact-channels-heading"
-      className="py-20 md:py-28"
+      className="section-backdrop-scrim py-20 md:py-28"
     >
       <Container>
         <div className="mb-12 max-w-2xl md:mb-16">

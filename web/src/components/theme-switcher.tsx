@@ -2,7 +2,6 @@
 
 import { useTranslations } from "next-intl";
 import { useTheme } from "./theme-provider";
-import type { Theme } from "@/lib/theme";
 
 export function ThemeIcons() {
   return (
@@ -39,12 +38,6 @@ export function ThemeIcons() {
   );
 }
 
-function getDeviceTheme(): Theme {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-}
-
 export function ThemeSwitcher() {
   const t = useTranslations("theme");
   const { theme, setTheme } = useTheme();
@@ -59,9 +52,7 @@ export function ThemeSwitcher() {
       type="button"
       title={controlLabel}
       aria-label={controlLabel}
-      onClick={() =>
-        setTheme(theme === null ? (getDeviceTheme() === "dark" ? "light" : "dark") : nextTheme)
-      }
+      onClick={() => setTheme(nextTheme)}
       className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded border border-control-border bg-background text-foreground transition-colors hover:bg-background-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
     >
       <ThemeIcons />

@@ -31,6 +31,10 @@ export async function StudioProcess() {
         <ol className="border-t border-charcoal/15">
           {studioStages.map((stage, i) => {
             const figure = stage.image ? media[stage.image] : null;
+            // Portrait site photos (aspect < 0.85) would dominate the
+            // ledger row at natural size — crop into an editorial frame,
+            // same treatment as the homepage needs rows.
+            const portrait = figure !== null && figure.aspect < 0.85;
             const textSpan = figure
               ? stage.side === "left"
                 ? "lg:col-span-5 lg:col-start-8"
@@ -72,8 +76,8 @@ export async function StudioProcess() {
                       sizes="(max-width: 1024px) 100vw, 45vw"
                       imgClassName={`w-full border border-charcoal/15 ${
                         figure.mediaKind === "drawing" ? "bg-surface-elevated" : ""
-                      }`}
-                      fit="natural"
+                      } ${portrait ? "aspect-[4/3]" : ""}`}
+                      fit={portrait ? "cover" : "natural"}
                       caption={t(`stageCaptions.${stage.key}`)}
                     />
                   </div>

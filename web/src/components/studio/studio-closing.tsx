@@ -10,7 +10,7 @@ export async function StudioClosing() {
   return (
     <section
       aria-labelledby="studio-closing-heading"
-      className="py-24 md:py-32"
+      className="section-backdrop-scrim py-24 md:py-32"
     >
       <Container>
         <div data-reveal className="max-w-3xl">

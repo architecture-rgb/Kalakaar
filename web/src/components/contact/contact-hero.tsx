@@ -16,7 +16,7 @@ export async function ContactHero() {
   return (
     <section
       aria-labelledby="contact-hero-heading"
-      className="border-b border-charcoal/10"
+      className="section-backdrop-scrim border-b border-charcoal/10"
     >
       <Container className="grid gap-10 pt-12 pb-14 md:pt-16 lg:grid-cols-12 lg:gap-14 lg:pt-24 lg:pb-20">
         <div className="flex flex-col justify-center lg:col-span-5">

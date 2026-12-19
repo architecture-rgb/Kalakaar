@@ -1606,3 +1606,603 @@ Re-verified the shipped shell (no code changes required):
   secondary accents visible). Element screenshots saved to `shots/`
   (work-section-1440.png, work-section-390.png — untracked). Lint,
   typecheck, build and all 23 web tests pass.
+
+### Visual review captures — homepage light/dark (2026-12-18)
+
+- Review-only task; no application code changed. Production build
+  (`next build` + `next start -p 3100`) screenshotted with Playwright at
+  390px and 1440px, full page, both themes.
+- Theme mechanics confirmed: `kalakaar-theme` localStorage wins;
+  otherwise `prefers-color-scheme` decides (globals.css dark media
+  query). Earlier dark-everywhere screenshots came from a dark OS/UA
+  colour scheme with no saved preference — not a palette bug.
+- Captures in `shots/`: review-light-390.png, review-dark-390.png,
+  review-light-1440.png, review-dark-1440.png, review-menu-390.png,
+  review-controls-390.png.
+- Findings reported to user: mobile utility tabs are fixed edge
+  controls that overlay full-bleed imagery while scrolling; the mobile
+  menu contains no tagline (hero h1 is "Spaces, Thought Differently."
+  in en, but hi.json hero heading still reads "Different thinking,
+  different spaces." and site/footer tagline is "Spaces shaped by
+  imagination." — three different strings in use).
+
+### Mobile nav integration, tagline consolidation, light-first theme, commercial panel (2026-12-18)
+
+- Removed the floating `MobileUtilityControls` edge tabs entirely:
+  component deleted, render removed from `[locale]/layout.tsx`, and the
+  `.mobile-utility-controls` / `.mobile-utility-panel` CSS plus its
+  keyframes removed from `globals.css`. Language and theme selection now
+  live inside the mobile nav drawer.
+- `mobile-nav.tsx` drawer rebuilt: header (wordmark + close, 24px
+  gutter) → tagline descriptor (`site.tagline`) → primary nav →
+  LANGUAGE group (`LocaleSwitcher` panel variant, route/query/hash
+  preserved, drawer closes on select) → APPEARANCE group (Light/Dark via
+  existing `useTheme`, `aria-pressed`, active = `bg-action`) → pinned
+  WhatsApp CTA. Middle region scrolls (`overflow-y-auto`); CTA stays
+  pinned. Verified at 390×844 (no scroll needed), 375×667 and 844×390
+  (scrolls, CTA visible at bottom).
+- Tagline consolidated to "Spaces, Thought Differently." (en),
+  "Alag soch, alag spaces." (hi), "अलग सोच, अलग जगहें।" (hi-Deva)
+  across `site.tagline`, `footer.tagline` and `home.hero.heading`.
+  Added `theme.appearanceLabel` to all three message files for the
+  drawer APPEARANCE label.
+- Theme default is now light for first-time visitors: removed the
+  `prefers-color-scheme: dark` fallback block from `globals.css`, set
+  `:root color-scheme: light`, and `theme-provider`/`theme-switcher`
+  fall back to `"light"` instead of the OS preference. Saved
+  `kalakaar-theme` still wins both ways; no new storage key, no
+  hydration mismatch (init script unchanged — it only applies a saved
+  theme before paint).
+- Commercial pathway: grid-line/blueprint panel replaced with a
+  typographic editorial panel (olive-tinted field, thin border, large
+  `03`, heading, description, CTA) containing the row's full content —
+  no grid lines, diagrams or pseudo-imagery.
+- Files changed: `src/components/mobile-nav.tsx`,
+  `src/components/mobile-utility-controls.tsx` (deleted),
+  `src/components/theme-provider.tsx`, `src/components/theme-switcher.tsx`,
+  `src/components/home/needs.tsx`, `src/app/[locale]/layout.tsx`,
+  `src/app/globals.css`, `src/messages/{en,hi,hi-Deva}.json`.
+- Verified: `npm run lint`, `npm run typecheck`, `node --test
+  tests/*.test.mjs` (23 pass), `npm run build` — all clean. Production
+  screenshots via `next start -p 3200` in `shots/review2-*.png`.
+  Browser-verified: Escape closes + focus returns to hamburger, locale
+  switch /en→/hi preserves route and closes drawer, theme Light/Dark
+  applies instantly and persists, empty-storage + dark OS emulation
+  renders light, saved dark renders dark, no console errors, no
+  horizontal overflow, reduced-motion OK.
+
+### Homepage hero headline + first-load entrance (2026-12-18)
+
+- Hero heading replaced with the customer-centred question and new
+  supporting copy in all three locales. `site.tagline`/`footer.tagline`
+  keep "Spaces, Thought Differently." — the hero question is page copy,
+  not the brand line.
+- Headline now Space Grotesk 600, `clamp(2.9rem,7.2vw,6.5rem)` (~104px
+  at 1440, ~46px at 390/360), line-height 0.98, explicit `<br></br>`
+  breaks via next-intl `t.rich` (self-closing `<br/>` is NOT parsed by
+  use-intl — it renders escaped and caused a 95px overflow; fixed).
+- Entrance is CSS-only (`.home-enter-*` in globals.css, scoped to the
+  homepage — the shared `.enter` system used by other page heroes is
+  unchanged): meta 0ms/300ms, headline 100ms/450ms +18px, subcopy
+  500ms/350ms +10px, CTAs grouped 600ms/350ms +8px, hero photo keeps
+  the existing clipped reveal held to 650ms/450ms, `.home-rest` wraps
+  sections 2+ in a single 750ms/450ms +8px fade. Verified by sampling
+  computed opacity/transform/clip-path every ~60ms from navigation
+  commit: headline leads, rest follows, all settle by ~1.3s.
+- Reduced-motion: `animation-name: none`, opacity 1 — verified.
+- Verified on production build (`next start -p 3200`): lint, typecheck,
+  23/23 tests, build all clean. No horizontal overflow at 360/390/1440.
+  CTA → /en/consultation works. Under 6× CPU + ~200KB/s throttle the
+  h1 is in the DOM at commit (SSR) and visible ~1.1s — no JS gate, no
+  blank page. Locales render translated headlines with correct breaks.
+- Screenshots in `shots/hero2-*.png` (home + hero viewport, 390/1440,
+  light/dark).
+
+### Choreographed homepage entrance sequence (2026-12-18)
+
+- Replaced the previous loose hero timing with one 9-stage sequence,
+  measured from first paint: H1 0ms/550ms → eyebrow+scope 250/400 →
+  wordmark 500/450 → desktop nav 700/450 → header controls (theme,
+  locale, WhatsApp, mobile hamburger) 850/400 → subcopy 900/450 → CTAs
+  1100/450 → hero photo 1250/600 → remaining sections (.home-rest)
+  1500/500. All opacity + ≤12px translateY (clip-path for the photo),
+  ease-editorial, CSS-only inside prefers-reduced-motion:no-preference.
+- Header entrance is route-scoped: `SiteHeader` applies
+  `.home-enter-brand/-nav/-controls` only when `usePathname() === "/"`,
+  so other routes render the header immediately. Wordmark link made
+  `inline-flex` so the transform applies.
+- Hero photo moved off the JS IntersectionObserver reveal to a pure CSS
+  `.home-enter-photo` animation (opacity + clip-path) — deterministic
+  timing, no hydration dependency; `imageReveal` props removed from the
+  two hero MediaFigures; `.home-hero-media` override CSS deleted.
+- `.home-rest` delay/duration updated to 1500ms/500ms; old
+  `.home-enter-title` (-18px) replaced by `.home-enter-h1` (12px).
+- Verified on production build (`next start -p 3200`): computed-style
+  sampling every 100ms at 1440 and 150ms at 390 shows each stage
+  becoming visible in order and all complete by ~1.9s; sequence frames
+  saved to `shots/seq-{0,300,600,900,1300,1900}ms.png`. No overflow at
+  360/390/430/768/1440, /en/projects header unaffected, /hi renders
+  translated headline in sequence, reduced-motion shows everything
+  immediately (animation-name none, opacity 1), zero console messages.
+- Lint, typecheck, 23/23 tests, build — all clean.
+
+### Homepage entrance re-choreographed (2026-12-18, correction)
+
+- Reordered into the approved 9-stage editorial sequence with ~350ms of
+  breathing room between stages (~7s total): hero divider 0/500 → H1 +
+  wordmark together 850/550 → eyebrow 1750/450 → scope 2550/450 →
+  desktop nav + header controls (one stage) 3350/450 → subcopy
+  4150/450 → CTAs 4950/450 → hero photo 5750/600 → .home-rest
+  6650/500. All inside prefers-reduced-motion:no-preference, CSS-only.
+- The hero meta row was split: eyebrow and scope are now separate
+  .home-enter-eyebrow/.home-enter-scope elements, and the row's
+  border-b was replaced by an explicit .home-enter-divider element
+  (h-px bg-border, aria-hidden) so the rule can fade in alone first.
+- H1 and header wordmark share .home-enter-identity (same delay/
+  duration); nav and controls share the stage-5 timing. Header classes
+  remain home-route-only.
+- Verified on production build via Playwright run_code sampling every
+  ~100-250ms from navigation commit at 1440 and 390: every stage
+  becomes visible strictly in order, H1+wordmark before both
+  descriptor lines, all complete ~7.3s. No overflow at 360/390/430/
+  768/1440, /en/projects header unaffected, /hi translated headline
+  sequences, reduced-motion renders all immediately (animation none),
+  dark theme fine, zero console errors (one pre-existing image-preload
+  warning). Lint/typecheck/23 tests/build clean.
+- Frames: shots/seq3-{500,1000,...,7000}ms.png, seq3-reduced-motion.png,
+  seq3-hi-loaded.png, seq3-dark-loaded.png.
+
+### Homepage entrance shortened + manually configurable (2026-12-18)
+
+- Sequence retimed to ~1.7s settle: divider 0/300 → H1+wordmark
+  200/350 → eyebrow 400/300 → scope 550/300 → nav+controls 700/300 →
+  copy 850/350 → CTAs 1000/300 → photo 1150/450 → .home-rest
+  1300/400. Same DOM/classes as the previous choreography.
+- All timing now lives in one documented `:root` block in
+  globals.css (`--intro-line-*` … `--intro-rest-*`, delay + duration
+  per stage); the .home-enter-* rules only map class → variable, so
+  retiming needs CSS edits only, no React/TS changes.
+- Verified on production build: computed animation-delay/duration for
+  all 11 elements match the spec exactly at 1440 and 390; identical
+  order confirmed by opacity sampling; reduced-motion shows all
+  immediately; /en/projects header unaffected; hi-Deva dark fine;
+  no overflow at 360; 0 console errors on fresh loads.
+  Lint/typecheck/23 tests/build clean.
+
+### Mobile-specific homepage entrance (2026-12-18)
+
+- Root cause of "missing" mobile transition: no CSS override bug —
+  the desktop-timed sequence did run on mobile (verified by opacity
+  sampling), but its ~1.7s spread plus 8px travel made it subtle, and
+  on slower devices first paint can lag style resolution so early
+  stages finish before the first visible frame.
+- Added a `--mobile-intro-*` variable set to the same :root config
+  block in globals.css (line ~176) and a nested
+  `@media (max-width: 767px)` inside the no-preference block that
+  remaps every .home-enter-* stage to the mobile values and drops
+  translateY to 6px. The hero photo swaps the desktop clip-path wipe
+  for a plain opacity/translate fade on mobile (home-enter keyframes);
+  .home-rest uses --home-rest-y (now var-driven, 6px mobile / 8px
+  desktop). Desktop and 768px+ computed values verified unchanged.
+- Mobile timing: divider 0/200 → identity 80/300 → descriptor
+  180/250 → categories 260/250 → nav+controls 320/250 → copy 380/300
+  → cta 480/250 → image 550/350 → rest 650/300; settles ~950ms.
+- Verified: dense in-page opacity sampling at 390px shows strict
+  stage order completing ~950ms; computed delay/duration match spec
+  at 360/390/430; desktop 1440 and tablet 768 unchanged; dark theme,
+  hi, hi-Deva, reduced-motion all pass; 6x CPU + 200KB/s throttle →
+  first content ~880ms, all done ~1.9s, no blank page; no overflow.
+  Lint/typecheck/23 tests/build clean.
+- Frames: shots/mob-{0,150,300,500,750,1000,1200}ms.png,
+  mob-dark-1200ms.png.
+
+### Entrance retimed: exact durations, headline/logo split (2026-12-18)
+
+- New fade durations applied to BOTH desktop and mobile: headline
+  700ms, logo 500ms, descriptor/categories/navigation/copy/cta 300ms,
+  image 400ms, rest 400ms. Short staggered delays (each stage starts
+  after the previous has begun): desktop 0/200/400/550/700/850/1000/
+  1150/1300ms; mobile 0/120/240/340/440/540/640/740/840ms.
+- `.home-enter-identity` split into `.home-enter-headline` (H1) and
+  `.home-enter-logo` (wordmark) so they can have different durations;
+  hero.tsx and site-header.tsx class names updated.
+- All timing remains in the single :root config block in globals.css
+  (--intro-* desktop, --mobile-intro-* mobile); stage classes only map
+  to variables.
+- Verified on production build: computed animation-delay/duration for
+  all stages match spec at 1440, 768, 390 and 360; sequence order
+  preserved; reduced-motion immediate; /en/projects unaffected.
+  Lint/typecheck/23 tests/build clean.
+
+### Entrance durations retimed (2026-12-18)
+
+- Durations only, delays unchanged: headline 400ms, logo 700ms,
+  descriptor/categories/copy 1000ms (desktop + mobile vars). Navigation,
+  CTA, image, rest, divider untouched. Verified computed values at
+  1440 and 390 on production build; lint/typecheck/build clean.
+
+### Entrance holds added (2026-12-18)
+
+- Three hold variables added to the :root timing config; dependent
+  stage delays are now calc()-derived so holds genuinely pause the
+  sequence (measured from fade END): --intro-hold-after-headline
+  1300ms (H1 fade end → logo start), --intro-hold-after-logo 800ms
+  (logo fade end → descriptor start), --intro-hold-before-body 450ms
+  (copy fade end → .home-rest). Mobile equivalents
+  --mobile-intro-hold-* with same values and 100ms staggers.
+- Verified computed delays on production build: desktop logo 1.7s,
+  descriptor 3.2s, rest 5.1s; mobile logo 1.7s, descriptor 3.2s,
+  rest 4.95s. Opacity sampling shows the visible pauses; frames in
+  shots/hold-{0,1000,2000,3000,4000,5000,5500}ms.png. Reduced-motion
+  and other routes unaffected. Lint/typecheck/build clean.
+
+### Entrance holds added (2026-12-18)
+
+- Three HOLD durations added to the :root timing config in globals.css:
+  --intro-hold-headline 1300ms, --intro-hold-logo 800ms,
+  --intro-hold-text 450ms (plus --mobile-intro-hold-* equivalents).
+  Holds = pause after a stage's fade completes before the next gated
+  stage starts. Gated delays are calc() chains, so editing a hold or
+  duration re-times everything downstream automatically.
+- Resolved desktop timeline: H1 0/400 → logo 1700/700 → text group
+  3200-4100 (descriptor/categories/nav/copy/cta, 1000/300ms fades,
+  150ms stagger) → photo 5100/400 → rest 5250/400 (settle ~5.6s).
+  Mobile: same holds, 100ms stagger (image 4950, rest 5050).
+- Verified: computed delays resolve the calc chains exactly at 1440
+  and 390; dense opacity sampling shows the three holds as visible
+  pauses; reduced-motion immediate; hi-Deva dark fine; no overflow.
+  Lint/typecheck/build clean.
+- Frames: shots/hold-{400,1800,2600,3400,4200,5000,5600}ms.png.
+
+### Entrance timing corrected (2026-12-18)
+
+- Holds reduced: --intro-hold-headline 1300→400ms, --intro-hold-logo
+  800→300ms, --intro-hold-text 450→250ms (mobile mirrored). Text fades
+  descriptor/categories/copy 1000→500ms (mobile mirrored).
+- --intro-image-delay re-gated from copy completion to CTA completion
+  + hold-text (calc chain); --intro-rest-delay now waits for the
+  image fade to finish + 150ms desktop / 100ms mobile breathing room.
+- Resolved desktop: H1 full 0.4s, logo 0.8→1.5s, text 1.8s, copy full
+  2.75s, CTA full 2.7s, image 2.95→3.35s, body starts 3.5s — matches
+  targets exactly. Mobile: image 2.75→3.15s, body 3.25s.
+- Verified computed values at 1440/390 on production build;
+  reduced-motion immediate; other routes unaffected.
+  Lint/typecheck/build clean.
+
+### Theme-aware favicon (2026-12-18)
+
+- Replaced default favicon with the supplied PNGs via metadata.icons
+  in [locale]/layout.tsx: /LightMode.png for prefers-color-scheme
+  light, /DarkMode.png for dark (system scheme, independent of the
+  site's saved theme). Deleted src/app/favicon.ico so no competing
+  icon is registered. Title/OG metadata untouched.
+- Verified: both links emit in HTML with correct media attributes,
+  both assets return 200, lint/typecheck/build clean.
+
+### Theme-aware navbar logo (2026-12-18)
+
+- Header wordmark replaced with the supplied PNG lockups via two
+  next/image elements (.theme-logo-light/.theme-logo-dark, h-8 w-auto,
+  alt "Kalakaar Design Studios") inside the existing logo Link —
+  entrance animation and layout untouched.
+- Swap mechanism follows the established theme-icon pattern: new
+  --theme-logo-light/dark-display vars added to :root, [data-theme
+  light] and [data-theme dark] blocks in globals.css; the theme
+  provider/init script copies them into the override stylesheet, so
+  the logo tracks the SAVED site theme (not OS prefers-color-scheme)
+  and switches instantly without reload.
+- Scope: site-header only — mobile-nav drawer and footer still use
+  the typographic Wordmark (footer uses `dark` variant).
+- Verified live: light→LightMode.png, saved dark→DarkMode.png, theme
+  toggle swaps without reload, mobile 390 correct, favicon links and
+  title unchanged. Lint/typecheck/build clean.
+
+### Navbar logo sizing fix (2026-12-18)
+
+- PNG lockups are 1774×887 canvases with ~50% transparent padding
+  (artwork ~1423×444, 3.2:1). Added object-view-box crop +
+  object-fit:contain + aspect-ratio:3.21/1 to .theme-logo-light/
+  .theme-logo-dark so displayed height = visible artwork height.
+- Sizes: h-9 (36px) mobile, md:h-10 (40px) desktop, md:group-data-
+  [scrolled]:h-9 when header shrinks to 56px. w-auto + aspect ratio
+  preserved; theme swap mechanism unchanged; home-enter-logo intact.
+- Verified: 128×40px @1440 top, 116×36px scrolled & @390, dark theme
+  correct. Lint/typecheck/build clean.
+- Shots: shots/logo-{desktop-top,desktop-scrolled,mobile,mobile-dark}.png
+
+### Navbar logo enlarged (2026-12-18)
+
+- site-header.tsx only: logo classes now h-11 (44px) mobile,
+  md:h-12 (48px) desktop, md:group-data-[scrolled]:h-10 (40px
+  scrolled). globals.css crop/aspect/theme rules untouched.
+- Verified: 154×48 @1440, 128×40 scrolled, 141×44 @390, dark theme
+  ok. Lint/typecheck/build clean.
+
+### Dark-mode favicon swapped (2026-12-18)
+
+- [locale]/layout.tsx icons.icon dark entry now points to
+  /DarkModeFavicon.png (light stays /LightMode.png). Verified both
+  link tags in HTML and asset 200. Caveat: DarkModeFavicon.png is
+  JPEG-encoded data served as image/png — browsers generally sniff
+  and render it, but the file may need re-export as real PNG.
+
+### Favicon "not appearing" — root cause was stale server (2026-12-18)
+
+- Investigation: HTML/config were already correct on production builds
+  (:3000 dev, :3200 prod both emit the two media-keyed icon links; no
+  app/icon.*, favicon.*, or manual link tags exist). Chromium decodes
+  DarkModeFavicon.png fine despite JPEG-in-PNG.
+- Actual cause: a stale `next start` server on :3100 (started before the
+  favicon changes) kept the old build manifest in memory and served
+  `/favicon.ico?...` — the old icon — regardless of reloads.
+- Fix: restarted :3100 with `next start -p 3100`; it now emits the
+  correct light/dark icon links. If Chrome still shows old icons, clear
+  the per-site favicon cache (chrome://favicon or site data) — Chrome
+  caches favicons aggressively.
+
+### Single favicon for whole site (2026-12-18)
+
+- [locale]/layout.tsx icons.icon simplified to one unmediated entry:
+  /DarkModeFavicon.png (image/png). Light/dark media-keyed pair removed.
+- No app/icon.*, favicon.*, or manual link tags exist — nothing competes.
+- Navbar logo still uses /LightMode.png + /DarkMode.png via theme vars
+  (unchanged, not favicons). Title, OG, theme switching untouched.
+- Verified: single <link rel="icon"> on /en, /hi, /hi-Deva across
+  :3000/:3100/:3200; asset 200 image/png. Lint/typecheck/build clean.
+
+### System-scheme favicon pair restored (2026-12-18)
+
+- [locale]/layout.tsx icons.icon back to two media-keyed entries:
+  light -> /LightModeFavicon.png, dark -> /DarkModeFavicon.png
+  (both real 321x310 PNGs, type image/png). Follows
+  prefers-color-scheme, independent of site theme.
+- Verified: both links in HTML on all locales/servers; both assets 200.
+  Lint/typecheck/build clean; :3100/:3200 restarted on new build.
+
+### Mithila Torana 3D assembly prototype (2026-12-19, uncommitted)
+
+- No client 3D source exists; reconstructed parametric Blender scene at
+  web/motion-work/mithila/ (build_mithila.py -> mithila_scene.blend).
+- 72-frame @24fps assembly: elevation-sheet backdrop -> masses rise ->
+  openings resolve -> roof/enclosure -> sheet fades -> dusk settle with
+  lit windows (matches evening character of exterior-02).
+- Deliverables: preview stills, anim frames, contact_sheet.jpg,
+  mithila_assembly.mp4/.webm, hero stills at 1600x1000, README with
+  assumptions + export plan (~1.2-1.7MB WebP sequence est.).
+- Fidelity: massing/proportions estimated from floor-plan + renders;
+  camera is generic 3/4, not pixel-matched to exterior-02. Reconstruction,
+  not the client model. Visual QC limited — stills/video need human review.
+- Nothing placed in web/public; homepage untouched; not committed.
+
+### Mithila assembly v2 revision (2026-12-19, uncommitted)
+
+- Evidence-based rebuild in web/motion-work/mithila/ (build_mithila_v2.py,
+  mithila_scene_v2.blend, renders_v2/). v1 preserved in mithila-v1-backup/.
+- Facade rebuilt from elevation.png: 5 tall arches GF + arched windows FF
+  per long face, recessed frame/reveal/glow construction, lit arches at
+  dusk, balconies, pergola, boundary piers, lawn/hedges/driveway.
+- Dusk lighting arc matches exterior-02 mood (final mean 132 vs ref 143).
+- Deliverables for review: preview_clay/mid/final, comparison_ext02.jpg,
+  comparison_3up.jpg, contact_sheet_v2.jpg + sheet frames.
+- Stopped before full 72f render per preview-first workflow.
+
+### Mithila assembly v2.1 facade revision (2026-12-19, uncommitted)
+
+- build_mithila_v2_1.py + mithila_scene_v2_1.blend + renders_v2_1/.
+- Fixed inside-out N/S arch panels (arch_panel rebuilt in XZ plane),
+  removed mullion crosses + plaster placeholder frames, layered
+  surround/glass/sill openings, bay tightened w/ string courses,
+  dual cameras (CamA courtyard facade eval, Cam hero), settle-in
+  choreography, better trees.
+- Previews + comparisons + contact sheet delivered; awaiting visual
+  review before full 72f render.
+
+### Scroll-driven cinematic background (2026-12-19, uncommitted)
+
+- New client island `web/src/components/scroll-background.tsx`, mounted
+  once in `src/app/[locale]/layout.tsx` (applies to all pages).
+- Fixed `-z-10` layer, `pointer-events-none`, `aria-hidden`; poster
+  `<picture>` + scroll-synced `<video>` (paused, muted, playsInline,
+  preload=metadata) + theme-aware `bg-background/60` scrim.
+- Sources: `/sunlight_casting.mp4` (>=768px) / `/Vertical_video.mp4`
+  (mobile), chosen via matchMedia; only the relevant file is fetched.
+  Posters: `public/images/scroll-bg-{desktop,mobile}.jpg` (f@2.5s).
+- Scroll progress maps to full ~5.04s duration; rAF-throttled, 0.05s
+  seek deadband, seeks only at readyState>=1. Reduced-motion: no src is
+  ever attached — poster only. No scroll hijacking, no new deps.
+- Verified: lint/typecheck/build clean; scrollY↔currentTime linear both
+  directions; single-video network requests; reduced-motion sends no
+  mp4 request; 0 console errors. Screenshots in
+  `web/motion-work/scroll-bg/`. Not committed.
+
+### Dark glass material pass (2026-12-19, uncommitted)
+
+- `globals.css` dark theme tokens converted from opaque hex to
+  hierarchical translucent rgba (background 0.45 → inverse-surface
+  0.82); light theme tokens untouched. New tokens: `--theme-media-chip`
+  (replaces `bg-paper/85` on image kind labels — old alpha would have
+  been diluted by the translucent paper token) and
+  `--theme-backdrop-scrim` (scroll-bg overlay, was `bg-background/60`
+  which would have weakened once the token turned translucent).
+- `scroll-background.tsx` overlay now `bg-[var(--theme-backdrop-scrim)]`.
+- `mobile-nav.tsx` overlay gained `backdrop-blur-md` (bg-paper is now
+  translucent). Header already had `bg-navigation-background/90` +
+  `backdrop-blur-md` → effective ~0.72 smoked glass.
+- All section/card/form/footer surfaces are token-driven, so the whole
+  site went glass automatically; images/video unchanged.
+- Verified: lint/typecheck/build clean; computed bg alphas correct per
+  section; light theme still fully opaque; 0 console errors.
+  Screenshots in `web/motion-work/glass-pass/`. Not committed.
+
+### Hero video repositioning (2026-12-19, uncommitted)
+
+- `hero.tsx` only: media column `relative order-first lg:order-none
+  lg:col-span-8 lg:-mt-44`; h1 gained `relative z-10`; grid mobile
+  spacing `mt-10 gap-10` → `mt-8 gap-8` (lg values unchanged).
+- Desktop 1440: video top 564→388, ~512/561px visible incl. building.
+- Mobile 390: video reordered above copy/CTA, top 654→398, fully
+  visible; primary CTA fully in view, secondary peeks at fold bottom.
+- Positioning only — playback, assets, animation untouched. Lint,
+  typecheck, build clean. Screenshots in `web/motion-work/hero-reposition/`.
+
+### Hero video repositioning v2 (2026-12-19, uncommitted)
+
+- Reverted `lg:-mt-44` overlap and h1 `relative z-10`; reclaimed space
+  via spacing only: Container `pt-10/14/16` → `pt-8/12/10`, eyebrow
+  row `pb-4`→`pb-2`, h1 `mt-8/10`→`mt-6/8`, grid `lg:mt-14` removed
+  (mt-8 all breakpoints).
+- Desktop 1440: h1 bottom 468, video top 500 — 32px clear gap, zero
+  overlap, no z-index layering; ~400px of frame visible incl. upper
+  building. Mobile 390: order-first kept, video 380–639 fully visible,
+  primary CTA fully in view, secondary bottom ~29px below fold.
+- hero.tsx only; lint/typecheck/build clean. Screenshots in
+  web/motion-work/hero-reposition/*-v2.png.
+
+### Hero video repositioning v3 (2026-12-19, uncommitted)
+
+- hero.tsx: media column `lg:col-span-7 lg:col-start-6 lg:w-full
+  lg:max-w-[730px] lg:justify-self-end lg:-mt-20
+  min-[1330px]:-mt-28`; h1 gained lg-only size clamp
+  `lg:text-[clamp(2.75rem,6.4vw,5.6rem)]` (mobile clamp untouched).
+- 1440: video 730px wide, top 354, fully in viewport; headline right
+  edges all left of video left edge — zero overlap possible.
+- 1280: video fluid 658px, top 348, 21px clear of headline line 2.
+- Mobile 390 unchanged (order-first, original type size, CTAs same).
+- lint/typecheck/build clean. Screenshots *-v4.png in
+  web/motion-work/hero-reposition/.
+
+### Hero two-column restructure (2026-12-19, uncommitted)
+
+- hero.tsx: h1 moved inside the hero grid as first child; media is
+  second child placed `lg:col-start-2 lg:row-start-1 lg:row-span-2
+  lg:self-center`; copy/CTA third at `lg:col-start-1 lg:row-start-2`.
+  Grid is `lg:grid-cols-[minmax(0,7fr)_minmax(0,13fr)] lg:gap-12`.
+- DOM order headline→video→copy preserves the mobile sequence with no
+  order classes; all previous -mt/order hacks removed.
+- 1440: video 820px wide, top 212, vertically centred beside headline
+  (h1 top 155); 48px horizontal clearance, zero overlap possible.
+  1280: video 725px, top 254, same clearance.
+- Trade-off: headline now wraps in ~440px column (more lines, bottom
+  ~594) — typography itself unchanged. Mobile verified ~unchanged.
+- lint/typecheck/build clean. Screenshots *-v5.png.
+
+### Hero headline tablet wrap fix (2026-12-19, uncommitted)
+
+- hero.tsx only: added `lg:max-xl:` (1024–1279px) overrides —
+  grid cols `8fr/12fr` (was 7fr/13fr) and headline
+  `text-[clamp(2.5rem,5vw,4.8rem)]` (was 6.4vw clamp).
+- 1024: all three headline segments single-line (was 2 lines each);
+  1279: clean; 768/820 unchanged (single column, never wrapped).
+- NOTE: identical wrapping still occurs at >=1280 (xl+) — left
+  column ~390-440px vs headline needs ~450-500px. Left for desktop
+  per scope; flagged for follow-up.
+- lint/typecheck/build clean. Screenshots tablet-{1024,1279}-v6.png.
+
+### hi-Deva display serif + needs image crop (2026-12-19, uncommitted)
+
+- layout.tsx: added `Noto_Serif_Devanagari` (variable, devanagari+latin
+  subsets, `preload:false`, `--font-serif-deva`) applied only for
+  `hi-Deva`; added `latin` subset to `Noto_Sans_Devanagari` for embedded
+  English/project names.
+- globals.css `html[lang="hi-Deva"]`: `--font-display` now resolves to
+  serif-deva → sans-deva → serif; `--font-sans` to sans-deva → manrope.
+  Headings get `font-weight:500`, `letter-spacing:0`, `line-height:1.3`.
+  Existing `*` resets (tracking/word-spacing normal, leading 1.65)
+  unchanged. Colours untouched — hierarchy stays via existing tokens.
+- needs.tsx: `NeedItem` gained `imageFit`/`imageFrame`/`imagePosition`;
+  renovation row (`meeraSite9`, portrait 576×1025) now renders
+  `fit="cover"` in `aspect-[4/3]` frame, `object-position: center`.
+  Other rows keep `natural` sizing. Frame 410×307 @1440 (was ~410×730).
+- Verified: lint, typecheck, build, 4/4 node test files clean; /en
+  fonts unchanged (Space Grotesk 600, tracking intact, no Devanagari
+  vars); /hi-Deva h1/h2 = Noto Serif Devanagari 500. Screenshots in
+  shots/hi-Deva-{390,768,1024,1440}-{hero,needs}.png + en-1440-*.png.
+
+### Light-mode backdrop + contrast + portrait crops (2026-12-19, uncommitted)
+
+- globals.css `:root` (light): `--theme-backdrop-scrim` alpha 0.62→0.30;
+  added `--theme-backdrop-wash` (subtle ivory vertical gradient) and
+  `--theme-hero-scrim` (localized diagonal scrim behind hero text).
+  `--theme-foreground-muted` #6b6860→#5f5c53 (was 4.28:1 on
+  `--theme-background-secondary`, below AA; now ≥5.1:1 on all light
+  surfaces). Dark block: wash/hero-scrim = `none`, scrim unchanged.
+- scroll-background.tsx: added `.scroll-backdrop-wash` layer (inert in
+  dark). hero.tsx: `hero-backdrop-scrim` class on hero section.
+- Portrait site photos (aspect < 0.85) at natural size produced
+  stretched rows; now cropped to `aspect-[4/3]` cover frames, matching
+  the needs.tsx precedent: studio-process.tsx (meeraSite4, was
+  633×1128), services-flagship.tsx (meeraSite8, was 353×628),
+  services-supporting.tsx (meeraSite3, was 522×1161 → 522×392).
+  Project galleries keep their existing width-constrained portrait
+  treatment — intentional editorial plates, unchanged.
+- QA sweep: all /en + /hi-Deva routes audited at 1440/1024/768/390,
+  light+dark; no horizontal overflow anywhere (honeypot field excepted).
+  404 page clean. Dark mode verified inert (wash/hero-scrim compute
+  to none; muted stays #a8a095).
+- lint/typecheck/build clean; api `manage.py check` clean (tests need
+  Postgres :5433 — not running, unrelated to web changes).
+
+### Needs renovation row grid fix (2026-12-19, uncommitted)
+
+- needs.tsx: renovation `imageSpan` gained `lg:order-first`. Root cause:
+  sparse grid auto-placement — text (`lg:col-start-7`) took row 1 cols
+  7-12, then the image (`lg:col-start-1`) could not be placed before the
+  cursor in the same row, so it dropped into an implicit second row
+  (~358px below the copy at 1440, row height 778px). With order-first
+  the image claims row 1 cols 1-4 first; both items share one 347px row
+  (li height 460px, tops within ~5px). Mobile/tablet stacking unchanged
+  (order-first is lg+ only; DOM order preserved). 4:3 crop and focal
+  position untouched. Verified en+hi-Deva at 1440/1024, stacking at
+  768/390. Screenshots before/after-hidezva-needs-renovation.png,
+  after-en-needs-renovation-{1440,1024}.png.
+
+### Site-wide typography/contrast pass (2026-12-19, uncommitted)
+
+- globals.css `body`: inherited font-weight 400 → 500. The type scale
+  otherwise runs medium/semibold (headings 500+, buttons/labels explicit);
+  body/caption copy at 400 read thin at description sizes, especially in
+  hi-Deva Noto Sans Devanagari. Explicit-weight elements unaffected.
+  Applied globally — thin body text is the same defect in dark mode;
+  dark colours/contrast unchanged.
+- Live video-composited contrast probe (canvas sampling of actual video
+  frames + scrim 0.30 + wash): worst measured text element ≈5.0:1 desktop,
+  ≈5.2:1 mobile; only accent numeral "01" at 3.2:1 (large/decorative).
+  Opaque-surface tokens unchanged from prior pass (muted #5f5c53 ≥5.1:1).
+- Font audit: en = Space Grotesk display + Manrope body; hi-Deva =
+  Noto Serif Devanagari 500 headings (lh 1.3, no tracking) + Noto Sans
+  Devanagari body. All consistent; no changes needed to families,
+  sizes, tracking, or Devanagari heading design.
+- Screenshots (repo root): typo-light-{home,services,project-detail,
+  consultation,studio-process}.png, typo-hi-{home,studio}.png,
+  typo-dark-{home,home-mid}.png.
+- lint/typecheck/build clean.
+
+### Light-mode section scrims + accent-ink contrast (2026-12-19, uncommitted)
+
+- globals.css `:root`: added `--theme-section-scrim` (warm chalk
+  gradient, ~0.84 alpha) + `.section-backdrop-scrim` utility; applied
+  to every section that carries text while staying transparent over
+  the scroll video (home services/spaces/process-reveal, all studio/
+  services/consultation/contact heroes+closings+transparent bodies,
+  project hero/narrative/gallery-light, projects index sections,
+  404). `.hero-backdrop-scrim` now layers hero-scrim over
+  section-scrim. Dark: `--theme-section-scrim: none` — computed
+  `none`/`none, none` verified live, dark unchanged.
+- `--theme-accent-ink` #9c4f33 → #8f4529: form asterisks/errors and
+  index numerals measured 3.97–4.3:1 on light surfaces; now ≥4.6:1.
+- Video-composited contrast audit (canvas-sampled real frames +
+  scrim/wash/section layers, WCAG ratios) across /en + /hi-Deva routes
+  at 1440 and 390: all body/secondary/muted/caption/metadata text now
+  ≥4.5:1. Remaining sub-4.5 items are decorative accent numerals
+  ("01"–"06", "+") at ~3:1 — brand terracotta, intentional.
+- lint/typecheck/build clean. Probe script was temporary
+  (public/audit.js, deleted).
+
+### Git ignore cleanup (2026-12-19)
+
+- Added repository-wide ignores for `node_modules/` and tar archives
+  (`*.tar`, `*.tar.*`, `*.tgz`); broadened the web-local dependency
+  ignore to cover nested `node_modules` directories.
+- Confirmed no dependency-tree or tar archive files are tracked.
+  The untracked `web/motion-work/blender.tar.xz` (299 MB) is now ignored;
+  package manifests and lockfiles remain eligible for version control.

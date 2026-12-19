@@ -35,16 +35,20 @@ export default async function HomePage({
   return (
     <>
       <Hero />
-      <Needs />
-      <Spaces />
-      <SelectedWork />
-      <Approach />
-      <Services />
-      <Journey />
-      {/* Disabled until a verified sketch/render/built triplet of one
-          project exists — see docs/CLIENT-DATA.md. */}
-      <ProcessReveal />
-      <ClosingCta />
+      {/* Remaining homepage sections share one gentle first-load fade;
+          per-section scroll reveals inside are unchanged. */}
+      <div className="home-rest">
+        <Needs />
+        <Spaces />
+        <SelectedWork />
+        <Approach />
+        <Services />
+        <Journey />
+        {/* Disabled until a verified sketch/render/built triplet of one
+            project exists — see docs/CLIENT-DATA.md. */}
+        <ProcessReveal />
+        <ClosingCta />
+      </div>
     </>
   );
 }
