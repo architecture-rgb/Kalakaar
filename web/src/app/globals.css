@@ -369,6 +369,21 @@ body {
   [data-image-reveal-delay="2"] { --image-reveal-delay: 100ms; }
   [data-image-reveal-delay="3"] { --image-reveal-delay: 150ms; }
   [data-image-reveal-delay="4"] { --image-reveal-delay: 200ms; }
+  /* Architectural mask reveal — the image sits behind a mask that
+     opens left to right as the figure enters the viewport. Same
+     reveal observer and reduced-motion gating as [data-image-reveal]. */
+  [data-image-mask-reveal] > .media-figure-image {
+    transition: clip-path 950ms var(--ease-editorial)
+      var(--image-mask-reveal-delay, 0ms);
+    clip-path: inset(0 100% 0 0);
+  }
+  [data-image-mask-reveal][data-revealed] > .media-figure-image {
+    clip-path: inset(0);
+  }
+  [data-image-mask-reveal-delay="1"] { --image-mask-reveal-delay: 90ms; }
+  [data-image-mask-reveal-delay="2"] { --image-mask-reveal-delay: 180ms; }
+  [data-image-mask-reveal-delay="3"] { --image-mask-reveal-delay: 270ms; }
+  [data-image-mask-reveal-delay="4"] { --image-mask-reveal-delay: 360ms; }
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

@@ -2,6 +2,44 @@
 
 ## Completed tasks
 
+### Homepage — single architectural mask reveal (Approach site photos)
+
+- **React Bits note:** no React Bits MCP server is configured in this
+  environment (available: github, context7, shadcn, git, playwright).
+  Checked reactbits.dev directly: the only matching component, **Scroll
+  Mask** (image revealed through a mask on scroll), is **React Bits Pro**
+  (paid, license-gated registry). The free library has no image mask/
+  curtain scroll reveal — `Scroll Reveal` is text-only and
+  `Animated Content` is a GSAP wrapper, not an image mask. Per the task
+  fallback, implemented a lightweight CSS equivalent instead: no new
+  dependency, no rAF loop, no scroll hijacking.
+- **Implementation:** new opt-in `maskReveal` / `maskRevealDelay` props
+  on `MediaFigure` emit `data-image-mask-reveal` /
+  `data-image-mask-reveal-delay` on the figure. `RevealObserver`'s shared
+  IntersectionObserver now also watches the new attribute (same
+  once-only, reduced-motion and no-JS fallbacks). In `globals.css`,
+  gated by the existing `(prefers-reduced-motion: no-preference) and
+  (scripting: enabled)` block: `.media-figure-image` transitions
+  `clip-path` from `inset(0 100% 0 0)` to `inset(0)` over 950ms with
+  `--ease-editorial` and per-step delays (90–360ms). clip-path does not
+  affect layout, so no CLS; the `next/image` still loads normally and
+  stays visible without JS or under reduced motion.
+- **Applied to one composition only:** the two documentary site
+  photographs in the Approach (charcoal) chapter —
+  `mithilaSiteInt3` (delay 1) and `meeraSite7` (delay 3) — the only
+  homepage images that had no image reveal. Hero, all copy, structure,
+  existing `data-image-reveal` curtain timing and `home-rest` entrance
+  untouched. Same verified manifest assets; sitePhoto classification
+  and captions unchanged.
+- **Verified** on prod build (:4173): eslint, `tsc --noEmit`,
+  `next build` clean; 23/23 node tests pass. No horizontal overflow at
+  1440/768/390/360; both figures reveal exactly once on scroll in en,
+  hi (hi-Latn) and hi-Deva; dark theme fine; reduced-motion shows both
+  images immediately (`clip-path: none`, `data-revealed` set by
+  observer fallback). 0 console errors; the only warning is the
+  documented pre-existing hero preload/srcset quirk. Screenshots in
+  `shots/mask-reveal-*.png` (untracked).
+
 ### Project detail pages — visual & responsive refinement (Phase 3.3)
 
 - Duplicate hero imagery removed: `[slug]/page.tsx` now filters the

@@ -70,6 +70,8 @@ export async function Approach() {
                 fit="natural"
                 caption={tMedia("siteCaption")}
                 dark
+                maskReveal
+                maskRevealDelay={1}
               />
               <MediaFigure
                 media={media.meeraSite7}
@@ -79,6 +81,8 @@ export async function Approach() {
                 fit="natural"
                 caption={tMedia("siteCaption")}
                 dark
+                maskReveal
+                maskRevealDelay={3}
               />
             </div>
           </div>

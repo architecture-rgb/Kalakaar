@@ -5,8 +5,9 @@ import { useLocale } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
 
 const REVEAL_SELECTOR =
-  "[data-reveal]:not([data-revealed]), [data-image-reveal]:not([data-revealed])";
-const REVEAL_TARGET_SELECTOR = "[data-reveal], [data-image-reveal]";
+  "[data-reveal]:not([data-revealed]), [data-image-reveal]:not([data-revealed]), [data-image-mask-reveal]:not([data-revealed])";
+const REVEAL_TARGET_SELECTOR =
+  "[data-reveal], [data-image-reveal], [data-image-mask-reveal]";
 
 /**
  * Single shared IntersectionObserver for text and image reveals.

@@ -34,6 +34,8 @@ export async function MediaFigure({
   revealDelay,
   imageReveal = false,
   imageRevealDelay,
+  maskReveal = false,
+  maskRevealDelay,
   hoverScale = false,
 }: {
   media: MediaItem;
@@ -61,6 +63,10 @@ export async function MediaFigure({
   imageReveal?: boolean;
   /** Stagger step (1–4) for a coordinated image group. */
   imageRevealDelay?: number;
+  /** Opts the image into the horizontal mask-wipe reveal. */
+  maskReveal?: boolean;
+  /** Stagger step (1–4) for a coordinated mask-reveal group. */
+  maskRevealDelay?: number;
   /** Adds restrained image feedback when this figure is inside an interactive card. */
   hoverScale?: boolean;
 }) {
@@ -88,6 +94,10 @@ export async function MediaFigure({
         imageReveal && imageRevealDelay
           ? String(imageRevealDelay)
           : undefined
+      }
+      data-image-mask-reveal={maskReveal ? "" : undefined}
+      data-image-mask-reveal-delay={
+        maskReveal && maskRevealDelay ? String(maskRevealDelay) : undefined
       }
     >
       <div
