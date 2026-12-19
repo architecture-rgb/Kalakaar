@@ -2,6 +2,49 @@
 
 ## Completed tasks
 
+### Homepage — architectural drawing → visualisation study (Selected Work)
+
+- **Asset discovery:** only Mithila Torana has both drawings and
+  renders. Pair confirmed with the owner: `mithila-torana/
+  drawings/elevation.png` (6623×4678 PNG, `mediaKind: drawing`) ↔
+  `mithila-torana/exterior-02.jpg` (2048×1152 JPEG,
+  `visualClass: archViz`, `media.mithilaExt2`). Aranya and Meera have
+  drawings but no renders; no other pair exists. Casa Sol (21st.dev)
+  assessed and rejected: MIT but install-gated behind a 21st.dev API
+  key, GSAP-dependent, and a hero-style scene that conflicts with the
+  section constraints.
+- **New component** `home/design-study.tsx` (client): both images
+  `next/image fill` + `object-cover` in one shared `aspect-[16/10]`
+  frame — spatially aligned, no distortion. Render layer revealed
+  left→right via `clip-path` driven by a `--study-wipe` CSS var.
+  Scroll-scrubbed on entry (wipe 0→0.5 as the figure travels 90%→45%
+  of viewport height, throttled rAF, passive listeners — no loop);
+  draggable divider (pointer events, `touch-pan-y` preserves vertical
+  scroll) plus a `role="slider"` keyboard handle (arrows/Home/End,
+  Shift for larger steps). Once the visitor drags/keys, scroll stops
+  driving the wipe. Drag-end click is suppressed so the surrounding
+  project link doesn't navigate; plain click still does.
+- **Fallbacks:** no-JS and `prefers-reduced-motion` render a static
+  50/50 compare split with both classification chips ("Drawing" /
+  "Architectural Visualisation") — images visible immediately, no
+  grip or hint. Hint + grip appear only when the interactive path is
+  active. New strings `home.work.study.{compare,hint}` in en, hi
+  (Hinglish) and hi-Deva; key parity preserved.
+- **Placement:** Selected Work → Mithila Torana entry; the study
+  takes the primary image slot, secondary accent and meta column
+  unchanged. Hero, copy, section order and all entrance timings
+  untouched. `mithilaExt1` no longer appears on the homepage (still on
+  the project page).
+- **Verified** on prod build (:4173): eslint, `tsc --noEmit`,
+  `next build` clean; 23/23 node tests pass. Scroll scrub measured
+  (wipe tracks scroll position), drag sets wipe and disables scrub,
+  drag+click does not navigate, plain click navigates to
+  `/projects/mithila-torana`, keyboard End → wipe 1.0 / aria-valuenow
+  100. No horizontal overflow at 1440/768/390/360; en/hi/hi-Deva all
+  render; dark theme fine; reduced-motion shows the static split.
+  0 console errors (only the documented hero preload warning).
+  Screenshots in `shots/design-study-*.png` (untracked).
+
 ### Homepage — single architectural mask reveal (Approach site photos)
 
 - **React Bits note:** no React Bits MCP server is configured in this

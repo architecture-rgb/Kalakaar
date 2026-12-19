@@ -6,6 +6,7 @@ import { projects as projectDefs } from "@/content/projects";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { MediaFigure } from "@/components/media-figure";
+import { DesignStudy } from "@/components/home/design-study";
 
 interface ProjectEntry {
   id: (typeof projectIds)[number];
@@ -17,6 +18,11 @@ interface ProjectEntry {
   metaSide: "left" | "right";
   /** Secondary image offset distance (desktop). */
   secondaryOffset: string;
+  /**
+   * Optional drawing → visualisation study that replaces the primary
+   * image. Only used where a verified drawing/render pair exists.
+   */
+  study?: { drawing: MediaItem; render: MediaItem };
 }
 
 const projects: ProjectEntry[] = [
@@ -40,6 +46,9 @@ const projects: ProjectEntry[] = [
     secondary: media.mithilaExt3,
     metaSide: "left",
     secondaryOffset: "lg:mt-8",
+    // Verified pair: the project's elevation drawing resolves into
+    // exterior render 2 (confirmed against the client drawings).
+    study: { drawing: media.mithilaElevation, render: media.mithilaExt2 },
   },
 ];
 
@@ -98,17 +107,28 @@ export async function SelectedWork() {
                       metaLeft ? "lg:col-start-5" : "lg:col-start-1"
                     }`}
                   >
-                    <MediaFigure
-                      media={project.primary}
-                      alt={tMedia(project.primary.altKey)}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 62vw, 55vw"
-                      imgClassName="w-full border border-border"
-                      fit="natural"
-                      imageReveal
-                      imageRevealDelay={1}
-                      hoverScale
-                      className="sm:w-[62%]"
-                    />
+                    {project.study ? (
+                      <DesignStudy
+                        drawing={project.study.drawing}
+                        render={project.study.render}
+                        drawingAlt={tMedia(project.study.drawing.altKey)}
+                        renderAlt={tMedia(project.study.render.altKey)}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 62vw, 55vw"
+                        className="sm:w-[62%]"
+                      />
+                    ) : (
+                      <MediaFigure
+                        media={project.primary}
+                        alt={tMedia(project.primary.altKey)}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 62vw, 55vw"
+                        imgClassName="w-full border border-border"
+                        fit="natural"
+                        imageReveal
+                        imageRevealDelay={1}
+                        hoverScale
+                        className="sm:w-[62%]"
+                      />
+                    )}
                     <MediaFigure
                       media={project.secondary}
                       alt={tMedia(project.secondary.altKey)}

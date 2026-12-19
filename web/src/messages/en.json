@@ -56,6 +56,10 @@
       "locationLabel": "Location",
       "statusLabel": "Status",
       "viewProject": "View project",
+      "study": {
+        "compare": "Compare the elevation drawing with the architectural visualisation",
+        "hint": "Drag to compare"
+      },
       "items": {
         "aranya": {
           "name": "Aranya Courtyard House",

@@ -56,6 +56,10 @@
       "locationLabel": "जगह",
       "statusLabel": "प्रोजेक्ट की स्थिति",
       "viewProject": "प्रोजेक्ट देखें",
+      "study": {
+        "compare": "एलिवेशन ड्रॉइंग और आर्किटेक्चरल विज़ुअलाइज़ेशन की तुलना करें",
+        "hint": "तुलना के लिए खींचें"
+      },
       "items": {
         "aranya": {
           "name": "Aranya Courtyard House",
