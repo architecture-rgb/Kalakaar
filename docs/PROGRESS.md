@@ -2534,3 +2534,53 @@ Re-verified the shipped shell (no code changes required):
 - Note: the file was deleted once already; if it disappears again,
   check for stray `git checkout`/`git clean`/`git restore` runs.
   Not committed, not deployed.
+
+### Before/after comparison slider rolled out to all projects (2026-12-20, uncommitted)
+
+- Client approved the Mithila `DesignStudy` comparison and wants it
+  site-wide. `DesignStudy` moved `components/home/` →
+  `components/ui/design-study.tsx` (single reusable typed component;
+  added optional `compareLabel` prop so non-Mithila pairs get a
+  generic aria-label — Mithila keeps its render↔photo wording).
+- New client pairs (all confirmed photographs by client):
+  `ARANYA COURTYARD_L/R.jpeg` → `aranya-courtyard/study-left|right.jpg`
+  (1920w); `MEERA MANSION_L/R.jpg` → `meera-mansion/study-left|right.jpg`
+  (1920w / native 1139w). Mithila pair unchanged (CL render ↔ CR site
+  photo — already documented in media.ts).
+- media.ts: +4 MediaItems (mediaKind photo, visualClass projectPhoto,
+  provenance to root assets/ files) + aspect overrides.
+- Homepage Selected Work: `study` added to aranya + meera entries —
+  all three projects now use the slider; titles/meta/links unchanged.
+- /en/projects index: all three primaries replaced with DesignStudy at
+  identical aspect-[16/10] — fixes Aranya's inconsistent sizing;
+  Meera's two-image composition replaced by the single comparison;
+  Mithila vizNote retained.
+- Detail pages: new "Side by side / Two views of the project" section
+  directly after ProjectHero on all three case studies (study pairs
+  declared on ProjectDefinition; render pairs get the viz note,
+  photo pairs the photo note). Galleries/drawings/nav untouched.
+- en.json: +4 media alt keys, `study.comparePhotos`,
+  `projects.detail.study{Eyebrow,Title,PhotoNote,VizNote}`.
+- Verified on prod build :3211 — typecheck/lint clean, 23/23 node
+  tests pass, `next build` clean. Playwright: 3 sliders per location
+  with correct image pairs; mouse drag 0.5→0.8 + touch drag →0.7;
+  aria-valuenow tracks; identical 1.6 aspect at 360/390/768/1440;
+  no horizontal overflow at 360; dark-theme chips legible; 0 real
+  console errors (one synthetic-pointer setPointerCapture warning is
+  a test artifact). Screenshots: qa-home-selected-work-studies.png,
+  qa-projects-index-studies.png, qa-project-detail-study.png.
+- Not committed, not deployed.
+
+### Aranya study pair correction (2026-12-20, uncommitted)
+
+- Client correction: Aranya slider right/base image is now the
+  existing `aranya-courtyard/interior-03.jpg` (the literal path
+  `/images/projects/interior-03.jpg` does not exist — used the
+  project-scoped file). Left image unchanged
+  (`study-left.jpg` ← `ARANYA COURTYARD_L.jpeg`). Applies to
+  homepage, /en/projects and the case-study page via the single
+  `aranyaStudyRight` manifest entry. Orphaned `study-right.jpg`
+  derivative deleted; alt text updated to "Interior photograph…".
+- Verified on prod :3211 desktop+mobile: all three locations serve
+  interior-03 as base + study-left as reveal; image loads
+  (naturalWidth 390 @390px viewport). typecheck/lint/build clean.

@@ -83,6 +83,11 @@ const ASPECT_OVERRIDES: Record<string, number> = {
   "/images/projects/mithila-torana/study-site-photo.jpg": 0.5625,
   // Selected Work study pair — render (16:9) vs site photo (9:16).
   "/images/projects/mithila-torana/study-render.jpg": 1.779,
+  // Comparison pairs — aranya 16:9 both; meera left 16:9, right 4:3-ish.
+  "/images/projects/aranya-courtyard/study-left.jpg": 1.778,
+  "/images/projects/aranya-courtyard/interior-03.jpg": 1.778,
+  "/images/projects/meera-mansion/study-left.jpg": 1.778,
+  "/images/projects/meera-mansion/study-right.jpg": 1.353,
   // Architect portrait.
   "/images/studio/anurag-aman.jpg": 0.5625,
 };
@@ -217,6 +222,24 @@ export const media = {
     visualClass: "drawing",
     project: "aranya",
     source: `${A}/ARANYA COURYARD_FLOOR PLAN.pdf`,
+  }),
+
+  // ——— Aranya comparison pair (client photographs, same project) ———
+  aranyaStudyLeft: item({
+    src: "/images/projects/aranya-courtyard/study-left.jpg",
+    mediaKind: "photo",
+    altKey: "aranyaStudyLeft",
+    visualClass: "projectPhoto",
+    project: "aranya",
+    source: "assets/ARANYA COURTYARD_L.jpeg",
+  }),
+  aranyaStudyRight: item({
+    src: "/images/projects/aranya-courtyard/interior-03.jpg",
+    mediaKind: "photo",
+    altKey: "aranyaStudyRight",
+    visualClass: "projectPhoto",
+    project: "aranya",
+    source: "web/public/images/projects/aranya-courtyard/interior-03.jpg",
   }),
 
   // ——— Meera Mansion (photographs + site documentation) ———
@@ -419,6 +442,24 @@ export const media = {
     visualClass: "drawing",
     project: "meera",
     source: `${M}/MEERA MANSION_SITE PLAN.pdf`,
+  }),
+
+  // ——— Meera comparison pair (client photographs, same project) ———
+  meeraStudyLeft: item({
+    src: "/images/projects/meera-mansion/study-left.jpg",
+    mediaKind: "photo",
+    altKey: "meeraStudyLeft",
+    visualClass: "projectPhoto",
+    project: "meera",
+    source: "assets/MEERA MANSION_L.jpg",
+  }),
+  meeraStudyRight: item({
+    src: "/images/projects/meera-mansion/study-right.jpg",
+    mediaKind: "photo",
+    altKey: "meeraStudyRight",
+    visualClass: "projectPhoto",
+    project: "meera",
+    source: "assets/MEERA MANSION_R.jpg",
   }),
 
   // ——— Mithila Torana (architectural visualisations + site photos) ———

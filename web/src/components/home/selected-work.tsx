@@ -6,7 +6,7 @@ import { projects as projectDefs } from "@/content/projects";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { MediaFigure } from "@/components/media-figure";
-import { DesignStudy } from "@/components/home/design-study";
+import { DesignStudy } from "@/components/ui/design-study";
 
 interface ProjectEntry {
   id: (typeof projectIds)[number];
@@ -32,6 +32,10 @@ const projects: ProjectEntry[] = [
     secondary: media.aranyaInt2,
     metaSide: "left",
     secondaryOffset: "lg:mt-16",
+    study: {
+      base: media.aranyaStudyRight,
+      reveal: media.aranyaStudyLeft,
+    },
   },
   {
     id: "meera",
@@ -39,6 +43,10 @@ const projects: ProjectEntry[] = [
     secondary: media.meeraExt3,
     metaSide: "right",
     secondaryOffset: "lg:mt-20",
+    study: {
+      base: media.meeraStudyRight,
+      reveal: media.meeraStudyLeft,
+    },
   },
   {
     id: "mithila",
@@ -119,6 +127,11 @@ export async function SelectedWork() {
                         revealAlt={tMedia(project.study.reveal.altKey)}
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 62vw, 55vw"
                         className="sm:w-[62%]"
+                        compareLabel={
+                          project.id === "mithila"
+                            ? undefined
+                            : t("study.comparePhotos")
+                        }
                       />
                     ) : (
                       <MediaFigure

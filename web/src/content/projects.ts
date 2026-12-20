@@ -32,6 +32,11 @@ export interface ProjectDefinition {
   sitePhotos: ProjectGalleryItem[];
   /** Architectural drawings — empty when none exist (section skipped). */
   drawings: MediaKey[];
+  /**
+   * Optional two-image comparison shown near the top of the case study —
+   * `base` fills the frame, `reveal` wipes in from the left.
+   */
+  study?: { base: MediaKey; reveal: MediaKey };
 }
 
 const p = (key: MediaKey): MediaItem => media[key];
@@ -59,6 +64,7 @@ export const projects: ProjectDefinition[] = [
     ],
     sitePhotos: [],
     drawings: ["aranyaPlan"],
+    study: { base: "aranyaStudyRight", reveal: "aranyaStudyLeft" },
   },
   {
     id: "meera",
@@ -92,6 +98,7 @@ export const projects: ProjectDefinition[] = [
       { media: p("meeraSite9"), span: "lg:col-span-3", offset: "" },
     ],
     drawings: ["meeraPlan", "meeraElevation", "meeraSection", "meeraSitePlan"],
+    study: { base: "meeraStudyRight", reveal: "meeraStudyLeft" },
   },
   {
     id: "mithila",
@@ -125,6 +132,7 @@ export const projects: ProjectDefinition[] = [
       { media: p("mithilaSiteExt6"), span: "lg:col-span-3", offset: "" },
     ],
     drawings: ["mithilaPlan", "mithilaElevation"],
+    study: { base: "mithilaStudyPhoto", reveal: "mithilaStudyRender" },
   },
 ];
 

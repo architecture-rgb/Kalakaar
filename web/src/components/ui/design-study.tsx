@@ -36,6 +36,7 @@ export function DesignStudy({
   revealAlt,
   sizes,
   className = "",
+  compareLabel,
 }: {
   base: MediaItem;
   reveal: MediaItem;
@@ -43,6 +44,8 @@ export function DesignStudy({
   revealAlt: string;
   sizes: string;
   className?: string;
+  /** Slider aria-label; defaults to the Mithila render↔photo wording. */
+  compareLabel?: string;
 }) {
   const tLabels = useTranslations("home.labels");
   const tStudy = useTranslations("home.work.study");
@@ -234,7 +237,7 @@ export function DesignStudy({
           ref={gripRef}
           role="slider"
           tabIndex={interactive ? 0 : -1}
-          aria-label={tStudy("compare")}
+          aria-label={compareLabel ?? tStudy("compare")}
           aria-orientation="horizontal"
           aria-valuemin={0}
           aria-valuemax={100}

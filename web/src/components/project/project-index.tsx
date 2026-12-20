@@ -4,7 +4,7 @@ import { media } from "@/content/media";
 import { projects, type ProjectId } from "@/content/projects";
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { MediaFigure } from "@/components/media-figure";
+import { DesignStudy } from "@/components/ui/design-study";
 import { ButtonLink } from "@/components/ui/button";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 
@@ -62,6 +62,7 @@ export async function ProjectIndex() {
   const tMeera = await getTranslations("projects.meera");
   const tMithila = await getTranslations("projects.mithila");
   const tMedia = await getTranslations("home.media");
+  const tStudy = await getTranslations("home.work.study");
   const projectT = {
     aranya: tAranya,
     meera: tMeera,
@@ -133,14 +134,13 @@ export async function ProjectIndex() {
                   </p>
                 </div>
                 <div className="lg:col-span-12">
-                  <MediaFigure
-                    media={media.aranyaExt2}
-                    alt={tMedia(media.aranyaExt2.altKey)}
+                  <DesignStudy
+                    base={media.aranyaStudyRight}
+                    reveal={media.aranyaStudyLeft}
+                    baseAlt={tMedia(media.aranyaStudyRight.altKey)}
+                    revealAlt={tMedia(media.aranyaStudyLeft.altKey)}
                     sizes="(max-width: 1024px) 100vw, 92vw"
-                    priority
-                    imgClassName="aspect-[16/10] w-full"
-                    imageReveal
-                    hoverScale
+                    compareLabel={tStudy("comparePhotos")}
                   />
                 </div>
                 <div className="lg:col-span-7">
@@ -177,27 +177,14 @@ export async function ProjectIndex() {
                     {projectT.meera("name")}
                   </h2>
                 </div>
-                <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8 lg:col-span-8 lg:col-start-5 lg:row-span-2">
-                  <MediaFigure
-                    media={media.meeraExt1}
-                    alt={tMedia(media.meeraExt1.altKey)}
+                <div className="lg:col-span-8 lg:col-start-5 lg:row-span-2">
+                  <DesignStudy
+                    base={media.meeraStudyRight}
+                    reveal={media.meeraStudyLeft}
+                    baseAlt={tMedia(media.meeraStudyRight.altKey)}
+                    revealAlt={tMedia(media.meeraStudyLeft.altKey)}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 58vw, 46vw"
-                    imgClassName="w-full"
-                    fit="natural"
-                    imageReveal
-                    hoverScale
-                    className="sm:w-[62%]"
-                  />
-                  <MediaFigure
-                    media={media.meeraInt1}
-                    alt={tMedia(media.meeraInt1.altKey)}
-                    sizes="(max-width: 640px) 0vw, (max-width: 1024px) 28vw, 24vw"
-                    imgClassName="w-full"
-                    fit="natural"
-                    imageReveal
-                    imageRevealDelay={2}
-                    hoverScale
-                    className="hidden sm:block sm:w-[34%] lg:mt-14"
+                    compareLabel={tStudy("comparePhotos")}
                   />
                 </div>
                 <div className="lg:col-span-4 lg:row-start-2">
@@ -231,14 +218,12 @@ export async function ProjectIndex() {
                   </h2>
                 </div>
                 <div className="lg:col-span-5 lg:row-start-1 lg:row-span-2">
-                  <MediaFigure
-                    media={media.mithilaExt1}
-                    alt={tMedia(media.mithilaExt1.altKey)}
+                  <DesignStudy
+                    base={media.mithilaStudyPhoto}
+                    reveal={media.mithilaStudyRender}
+                    baseAlt={tMedia(media.mithilaStudyPhoto.altKey)}
+                    revealAlt={tMedia(media.mithilaStudyRender.altKey)}
                     sizes="(max-width: 1024px) 100vw, 40vw"
-                    imgClassName="w-full border border-border"
-                    fit="natural"
-                    imageReveal
-                    hoverScale
                   />
                   <p className="mt-3 max-w-sm text-xs leading-relaxed text-charcoal/60">
                     {t("vizNote")}

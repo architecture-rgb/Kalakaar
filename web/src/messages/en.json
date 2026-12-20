@@ -59,6 +59,7 @@
       "viewProject": "View project",
       "study": {
         "compare": "Compare the architectural visualisation with the site photograph",
+        "comparePhotos": "Compare the two project photographs",
         "hint": "Drag to compare"
       },
       "items": {
@@ -253,6 +254,8 @@
       "aranyaInt6": "Interior photograph of Aranya Courtyard House.",
       "aranyaInt7": "Interior photograph of Aranya Courtyard House.",
       "aranyaPlan": "Floor plan of Aranya Courtyard House.",
+      "aranyaStudyLeft": "Exterior photograph of Aranya Courtyard House — left-hand comparison view.",
+      "aranyaStudyRight": "Interior photograph of Aranya Courtyard House — right-hand comparison view.",
       "meeraExt1": "Exterior photograph of Meera Mansion.",
       "meeraExt2": "Exterior photograph of Meera Mansion.",
       "meeraExt3": "Exterior photograph of Meera Mansion.",
@@ -278,6 +281,8 @@
       "meeraElevation": "Elevation drawing of Meera Mansion.",
       "meeraSection": "Section drawing of Meera Mansion.",
       "meeraSitePlan": "Site plan of Meera Mansion.",
+      "meeraStudyLeft": "Exterior photograph of Meera Mansion — left-hand comparison view.",
+      "meeraStudyRight": "Exterior photograph of Meera Mansion — right-hand comparison view.",
       "mithilaHeroVideo": "Exterior 3D visualisation of Mithila Torana at dusk.",
       "mithilaExt1": "Exterior 3D visualisation of Mithila Torana.",
       "mithilaExt2": "Exterior 3D visualisation of Mithila Torana.",
@@ -825,7 +830,11 @@
       "areaLabel": "Area",
       "atAGlance": "At a glance",
       "heroVizNote": "The opening image is an architectural visualisation of the proposed design — site photographs appear in the gallery below.",
-      "vizGalleryNote": "Views in this section are architectural visualisations of the proposed design — not photographs of the completed build."
+      "vizGalleryNote": "Views in this section are architectural visualisations of the proposed design — not photographs of the completed build.",
+      "studyEyebrow": "Side by side",
+      "studyTitle": "Two views of the project",
+      "studyPhotoNote": "Drag the divider to compare the two photographs.",
+      "studyVizNote": "Drag the divider to compare the architectural visualisation with the site photograph."
     },
     "aranya": {
       "name": "Aranya Courtyard House",

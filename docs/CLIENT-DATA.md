@@ -73,6 +73,7 @@ Jhanjharpur, Madhubani — courtyard residence per project PDF; built-up
 | `projects/aranya-courtyard/exterior-01..05.jpg` | `ARANYA COURTYARD_EXTERIOR 1-5.jpeg` | photo | Hero (02), Selected Work, case study |
 | `projects/aranya-courtyard/interior-01..07.jpg` | `ARANYA COURTYARD_INTERIOR 1-7.jpeg` | photo | Homepage Interiors, case study |
 | `projects/aranya-courtyard/floor-plan.png` | `ARANYA COURYARD_FLOOR PLAN.pdf` (rasterised @200dpi) | drawing | Homepage Philosophy, case study |
+| `projects/aranya-courtyard/study-left.jpg` + `interior-03.jpg` (existing) | `ARANYA COURTYARD_L.jpeg` (root `assets/`) + `ARANYA COURTYARD_INTERIOR 3.jpeg` | photo | Selected Work, Projects index, case study comparison |
 
 **Meera Mansion** (`assets/MEERA MANSION/`; ~4,500 sqft per PDF;
 status "Ongoing Project" per PDF):
@@ -86,6 +87,7 @@ status "Ongoing Project" per PDF):
 | `projects/meera-mansion/drawings/elevation.png` | `MEERA MANSION_ELEVATION DRAWING.pdf` | drawing | case study |
 | `projects/meera-mansion/drawings/section.png` | `MEERA MANSION_SECTIONAL DRAWING.pdf` | drawing | case study |
 | `projects/meera-mansion/drawings/site-plan.png` | `MEERA MANSION_SITE PLAN.pdf` | drawing | case study |
+| `projects/meera-mansion/study-left.jpg` / `study-right.jpg` | `MEERA MANSION_L.jpg` / `MEERA MANSION_R.jpg` (root `assets/`) | photo | Selected Work, Projects index, case study comparison |
 
 **Mithila Torana** (`assets/MITHILA TORANA/`; ~5,000 sqft per PDF;
 status "Ongoing – Residential Architecture" per PDF):
@@ -98,6 +100,7 @@ status "Ongoing – Residential Architecture" per PDF):
 | `projects/mithila-torana/site-int-01..04.jpg` | `MITHILA TORANA_SITE INT 1-4.jpeg` | photo | Design-to-Execution, case study |
 | `projects/mithila-torana/floor-plan.png` | `MITHILA TORANA_FLOOR PLAN.pdf` (rasterised @200dpi) | drawing | Homepage Philosophy, case study |
 | `projects/mithila-torana/drawings/elevation.png` | `MITHILA TORANA_ELEVATION DRAWING.pdf` | drawing | case study |
+| `projects/mithila-torana/study-render.jpg` / `study-site-photo.jpg` | `assets/CL.jpeg` (render) / `assets/CR.jpeg` (site photo) | render + photo | Selected Work, Projects index, case study comparison |
 
 **Studio**: `studio/anurag-aman.jpg` ← `ANURAG AMAN_PROFILE.jpeg`
 (client-supplied portrait, approved for the Architect section).
