@@ -33,10 +33,9 @@
   --color-accent-ink: var(--theme-accent-ink);
   --color-media-chip: var(--theme-media-chip);
 
-  /* Type — Space Grotesk display + Manrope text; Noto Sans Devanagari
-     covers hi-Deva via the html[lang] override below. */
-  --font-display: var(--font-grotesk), "Noto Sans Devanagari", sans-serif;
-  --font-sans: var(--font-manrope), "Noto Sans Devanagari", sans-serif;
+  /* Type — Space Grotesk display + Manrope text. */
+  --font-display: var(--font-grotesk), sans-serif;
+  --font-sans: var(--font-manrope), sans-serif;
 
   /* Motion */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
@@ -372,33 +371,6 @@ header[data-scrolled] .navbar-brand-logo {
   header[data-scrolled] .navbar-brand-logo {
     height: calc(var(--navbar-logo-height-desktop) - 8px);
   }
-}
-
-/* Devanagari typography — hi-Deva only.
-   Display text (font-display) uses Noto Serif Devanagari, an editorial
-   serif that gives headings real hierarchy instead of "bold body".
-   Body copy stays on Noto Sans Devanagari. The latin subsets of both
-   fonts keep embedded project names and English terms consistent. */
-html[lang="hi-Deva"] {
-  --font-display: var(--font-serif-deva), var(--font-devanagari), serif;
-  --font-sans: var(--font-devanagari), var(--font-manrope), sans-serif;
-}
-
-/* Devanagari needs air for matras and conjuncts; Latin-style tracking
-   and overly tight leading break the script. These unlayered rules win
-   over the Tailwind tracking/leading utilities on hi-Deva pages. */
-html[lang="hi-Deva"] :where(*) {
-  letter-spacing: normal;
-  word-spacing: normal;
-  line-height: 1.65;
-}
-
-html[lang="hi-Deva"] :where(h1, h2, h3, h4, h5, h6) {
-  /* Medium weight — Noto Serif Devanagari reads refined at 500;
-     heavier weights turn it back into "bold body text". */
-  font-weight: 500;
-  letter-spacing: 0;
-  line-height: 1.3;
 }
 
 body {

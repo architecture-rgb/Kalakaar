@@ -1,15 +1,12 @@
 import { defineRouting } from "next-intl/routing";
 
+// English-only site. `/en` stays the canonical prefix (localePrefix
+// "always"); retired /hi and /hi-Deva URLs redirect in next.config.ts.
 export const routing = defineRouting({
-  locales: ["en", "hi", "hi-Deva"],
+  locales: ["en"],
   defaultLocale: "en",
   localePrefix: "always",
-  // Page metadata publishes the script-specific `hi-Latn` alternate.
   alternateLinks: false,
 });
 
 export type Locale = (typeof routing.locales)[number];
-
-export function localeToLanguageTag(locale: Locale): string {
-  return locale === "hi" ? "hi-Latn" : locale;
-}

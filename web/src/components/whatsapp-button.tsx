@@ -1,6 +1,6 @@
 "use client";
 
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
 import { siteConfig } from "@/config/site";
 import { trackWhatsAppClick } from "@/lib/api";
@@ -47,7 +47,6 @@ export function WhatsAppButton({
   serviceId?: string;
 }) {
   const t = useTranslations("whatsapp");
-  const locale = useLocale();
   const pathname = usePathname();
   const text = label ?? t("cta");
   const number = siteConfig.contact.whatsappNumber;
@@ -92,7 +91,7 @@ export function WhatsAppButton({
       onClick={() =>
         trackWhatsAppClick({
           page_path: pathname,
-          locale: locale === "en" ? "en" : "hi",
+          locale: "en",
           cta_type: cta,
           project_slug: projectSlug,
           service_id: serviceId,

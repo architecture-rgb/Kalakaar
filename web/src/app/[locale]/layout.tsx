@@ -1,17 +1,13 @@
 import type { Metadata } from "next";
-import {
-  Manrope,
-  Noto_Sans_Devanagari,
-  Noto_Serif_Devanagari,
-  Space_Grotesk,
-} from "next/font/google";
+import { Manrope, Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import Script from "next/script";
-import { localeToLanguageTag, routing } from "@/i18n/routing";
+import { routing } from "@/i18n/routing";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { MobileThemeToggle } from "@/components/theme-switcher";
 import { RevealObserver } from "@/components/reveal-observer";
 import { ScrollBackground } from "@/components/scroll-background";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -28,21 +24,6 @@ const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-});
-
-const devanagari = Noto_Sans_Devanagari({
-  variable: "--font-devanagari",
-  subsets: ["devanagari", "latin"],
-  weight: ["400", "500", "600", "700"],
-  preload: false,
-});
-
-// Editorial serif for hi-Deva display text — variable weight, latin
-// subset keeps project names and English terms on-brand.
-const serifDeva = Noto_Serif_Devanagari({
-  variable: "--font-serif-deva",
-  subsets: ["devanagari", "latin"],
-  preload: false,
 });
 
 export function generateStaticParams() {
@@ -79,7 +60,7 @@ export async function generateMetadata({
     openGraph: {
       siteName: t("name"),
       type: "website",
-      locale: locale === "en" ? "en_IN" : "hi_IN",
+      locale: "en_IN",
       images: ["/images/projects/aranya-courtyard/exterior-02.jpg"],
     },
   };
@@ -97,17 +78,11 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
 
-  const htmlLang = localeToLanguageTag(locale);
-
   return (
     <html
-      lang={htmlLang}
+      lang="en"
       data-scroll-behavior="smooth"
-      className={`${grotesk.variable} ${manrope.variable} ${
-        locale === "hi-Deva"
-          ? `${devanagari.variable} ${serifDeva.variable}`
-          : ""
-      } h-full antialiased`}
+      className={`${grotesk.variable} ${manrope.variable} h-full antialiased`}
     >
       <head>
         <style id="theme-override">
@@ -159,6 +134,7 @@ export default async function LocaleLayout({
             <SiteHeader />
             <main className="flex-1">{children}</main>
             <SiteFooter />
+            <MobileThemeToggle />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

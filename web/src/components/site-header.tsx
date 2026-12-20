@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link, usePathname } from "@/i18n/navigation";
-import { LocaleSwitcher } from "./locale-switcher";
 import { WhatsAppButton } from "./whatsapp-button";
 import { MobileNav } from "./mobile-nav";
 import { Container } from "./ui/container";
@@ -101,9 +100,6 @@ export function SiteHeader() {
         >
           <div className="hidden lg:block">
             <ThemeSwitcher />
-          </div>
-          <div className="hidden lg:block">
-            <LocaleSwitcher />
           </div>
           <div className="hidden xl:block">
             <WhatsAppButton variant="secondary" className="px-4 py-2 text-xs" />

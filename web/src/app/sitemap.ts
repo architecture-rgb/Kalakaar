@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { localeToLanguageTag, routing } from "@/i18n/routing";
+import { routing } from "@/i18n/routing";
 import { projects } from "@/content/projects";
 
 const PATHS = [
@@ -19,10 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${base}/${locale}${path}`,
       alternates: {
         languages: Object.fromEntries(
-          routing.locales.map((l) => [
-            localeToLanguageTag(l),
-            `${base}/${l}${path}`,
-          ]),
+          routing.locales.map((l) => [l, `${base}/${l}${path}`]),
         ),
       },
     })),

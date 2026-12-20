@@ -59,3 +59,32 @@ export function ThemeSwitcher() {
     </button>
   );
 }
+
+/**
+ * Floating theme toggle for screens below the lg breakpoint, where the
+ * navbar controls (including the desktop ThemeSwitcher) are hidden.
+ * Fixed to the bottom-left of the viewport so it stays reachable while
+ * scrolling and independent of the mobile nav drawer. Hidden at lg+
+ * where the navbar toggle takes over — never both at once.
+ */
+export function MobileThemeToggle() {
+  const t = useTranslations("theme");
+  const { theme, setTheme } = useTheme();
+  const nextTheme = theme === "dark" ? "light" : "dark";
+  const controlLabel =
+    theme === null
+      ? t("toggleGeneric")
+      : t("toggle", { theme: t(nextTheme) });
+
+  return (
+    <button
+      type="button"
+      title={controlLabel}
+      aria-label={controlLabel}
+      onClick={() => setTheme(nextTheme)}
+      className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-control-border bg-background/90 text-foreground shadow-sm backdrop-blur transition-colors hover:bg-background-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring lg:hidden"
+    >
+      <ThemeIcons />
+    </button>
+  );
+}

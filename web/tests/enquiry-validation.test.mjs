@@ -78,8 +78,8 @@ test("field order matches the visual form order for focus management", () => {
   ]);
 });
 
-test("all website locales define the review warning strings", () => {
-  for (const loc of ["en", "hi", "hi-Deva"]) {
+test("English messages define the review warning strings", () => {
+  for (const loc of ["en"]) {
     const messages = JSON.parse(
       readFileSync(join(HERE, `../src/messages/${loc}.json`), "utf8"),
     );

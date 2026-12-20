@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/config/site";
 import {
@@ -85,7 +85,6 @@ function Field({
  */
 export function ConsultationForm() {
   const t = useTranslations("consultation.form");
-  const locale = useLocale();
   const [values, setValues] = useState<Values>(EMPTY);
   const valuesRef = useRef(values);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
@@ -159,7 +158,7 @@ export function ConsultationForm() {
       project_area: currentValues.project_area.trim(),
       project_stage: currentValues.project_stage,
       message: currentValues.message.trim(),
-      locale: locale === "en" ? "en" : "hi",
+      locale: "en",
       website: honeypot,
     };
     const fingerprint = JSON.stringify(payload);

@@ -1,16 +1,17 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 
 const HERE = fileURLToPath(new URL(".", import.meta.url));
-const locales = ["en", "hi", "hi-Deva"];
+const MESSAGES_DIR = join(HERE, "../src/messages");
+const locales = ["en"];
 const messages = Object.fromEntries(
   locales.map((locale) => [
     locale,
     JSON.parse(
-      readFileSync(join(HERE, `../src/messages/${locale}.json`), "utf8"),
+      readFileSync(join(MESSAGES_DIR, `${locale}.json`), "utf8"),
     ),
   ]),
 );
@@ -31,32 +32,19 @@ function flatten(value, path = "", result = {}) {
   return result;
 }
 
-test("all three message files have identical keys and interpolation tokens", () => {
-  const flattened = Object.fromEntries(
-    locales.map((locale) => [locale, flatten(messages[locale])]),
-  );
-  const expectedKeys = Object.keys(flattened.en).sort();
-
-  for (const locale of locales.slice(1)) {
-    assert.deepEqual(Object.keys(flattened[locale]).sort(), expectedKeys);
-    for (const key of expectedKeys) {
-      const placeholders = (value) =>
-        [...String(value).matchAll(/\{[^}]+\}/g)]
-          .map(([placeholder]) => placeholder)
-          .sort();
-      assert.deepEqual(
-        placeholders(flattened[locale][key]),
-        placeholders(flattened.en[key]),
-        `${locale} placeholder mismatch at ${key}`,
-      );
-    }
-  }
+test("only the English message file ships", () => {
+  const files = readdirSync(MESSAGES_DIR)
+    .filter((file) => file.endsWith(".json"))
+    .sort();
+  assert.deepEqual(files, ["en.json"]);
 });
 
-test("language switcher labels distinguish both Hindi scripts", () => {
+test("en.json has no leftover language-switcher strings", () => {
   for (const locale of locales) {
-    assert.equal(messages[locale].language.en, "English");
-    assert.equal(messages[locale].language.hi, "Hindi");
-    assert.equal(messages[locale].language.hiDeva, "हिंदी");
+    assert.equal(messages[locale].language, undefined);
+    const flat = flatten(messages[locale]);
+    for (const key of Object.keys(flat)) {
+      assert.ok(!key.startsWith("language."), `unexpected key ${key}`);
+    }
   }
 });

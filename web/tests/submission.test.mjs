@@ -208,8 +208,8 @@ test("submission module never touches web storage", () => {
   assert.ok(!src.includes("console.")); // no PII logging
 });
 
-test("all website locales define the new status strings", () => {
-  for (const loc of ["en", "hi", "hi-Deva"]) {
+test("English messages define the new status strings", () => {
+  for (const loc of ["en"]) {
     const messages = JSON.parse(readFileSync(join(HERE, `../src/messages/${loc}.json`), "utf8"));
     const form = messages.consultation.form;
     for (const key of ["connecting", "database", "submitting", "retrying"]) {

@@ -2316,3 +2316,221 @@ Re-verified the shipped shell (no code changes required):
   overflow, theme swap intact. Lint/typecheck/build clean;
   0 console errors. Screenshots navbar-vars-*.png (repo root).
   Not committed.
+
+### English-only site + floating mobile theme toggle (2026-12-20, uncommitted)
+
+- Client requirement: English only; mobile theme toggle permanently
+  visible outside navbar/drawer.
+- i18n: `routing.locales` is now `["en"]` only; `/en` remains the
+  canonical prefix (`localePrefix: "always"` — smallest safe change,
+  all routes already live under `app/[locale]`). Removed
+  `localeToLanguageTag`; `seo.ts`/`sitemap.ts` now emit a single `en`
+  hreflang + `x-default`, canonical stays `/en/*`.
+- Redirects (next.config.ts, run before next-intl middleware):
+  `/hi` and `/hi/:path*` → `/en[/:path*]`, `/hi-Deva` and
+  `/hi-Deva/:path*` → `/en[/:path*]` (308 permanent). Verified:
+  `/hi` → `/en`, `/hi/projects` → `/en/projects`,
+  `/hi-Deva/studio` → `/en/studio`, `/hi/projects/<slug>` →
+  `/en/projects/<slug>`.
+- Removed: `LocaleSwitcher` component + usages (desktop navbar,
+  mobile drawer), `language` + unused `footer.languageLabel`
+  message keys, `messages/hi.json`, `messages/hi-Deva.json`,
+  Devanagari Google fonts (Noto Sans/Serif Devanagari) and the
+  `html[lang="hi-Deva"]` CSS blocks in globals.css. `lang="en"`,
+  `og:locale` fixed `en_IN`.
+- Locale payloads: WhatsApp click tracking and consultation form now
+  send `locale: "en"` literally; `useLocale` imports dropped.
+  `types/api.ts` `Locale = "en" | "hi"` kept — backend contract
+  unchanged, API untouched.
+- Mobile theme toggle: new `MobileThemeToggle` in theme-switcher.tsx,
+  rendered in `[locale]/layout.tsx` inside ThemeProvider +
+  NextIntlClientProvider. `position: fixed`, left 20px, bottom
+  `calc(1.25rem + env(safe-area-inset-bottom))`, 48px circular,
+  `z-40`, `lg:hidden` — desktop keeps the navbar ThemeSwitcher at
+  lg+, no duplicate at any breakpoint. Reuses ThemeIcons +
+  `theme.*` strings; localStorage `kalakaar-theme` persistence
+  unchanged. Mobile drawer no longer contains theme or language
+  sections.
+- Tests: i18n.test.mjs rewritten for single-locale (asserts only
+  en.json ships, no `language.*` keys); enquiry-validation and
+  submission tests now check `["en"]` only. `node --test
+  tests/*.test.mjs`: 23 pass.
+- Verified on prod build (:3100): `/` → 307 `/en`; all `/en/*`
+  routes 200; `/en/nonexistent` and `/en/fr/foo` → localized 404;
+  sitemap/robots emit `/en` URLs only. Playwright at 390/768/1024/
+  1440: floating toggle visible <lg only (20px left, 20px bottom,
+  48px), navbar toggle ≥lg, stays fixed while scrolling, toggles
+  light↔dark immediately, persists across reload/navigation;
+  drawer opens with nav + WhatsApp only. 0 console errors.
+  Lint, typecheck, `next build` clean. Screenshots at repo root:
+  mobile-390-{light,dark,drawer}.png, desktop-1440-navbar.png
+  (untracked). Not committed.
+
+### Mithila hero v2 — reveal into real photograph (2026-12-20, uncommitted, awaiting review)
+
+- Audit: deployed `mithila-hero.mp4` is byte-identical to
+  `motion-work/mithila/renders_v3_8_1/mithila_hero.mp4` (960×600, 24 fps,
+  5 s, H.264/yuv420p, faststart, no audio). Per-frame diff of the 120
+  masters shows all motion ends ~f83; f84–120 are bit-identical holds —
+  the 3D build already completes, so no Blender re-render was needed.
+- New sequence built entirely in post from approved masters +
+  `exterior-06.jpg` (2048×1152, centre-cropped to 16:10, no generative
+  edits): f0–107 render assembly+hold → 24f cross-dissolve → 132f Ken
+  Burns (zoom 1.00→1.06, ±14 px drift, smootherstep) → 36f final hold.
+  300 frames @24fps = 12.5 s, 960×600, ends on a static photo frame
+  (no loop reset; hero-video.tsx behaviour unchanged).
+- Outputs in `motion-work/mithila/hero_reveal/`: `build_hero.py`,
+  300 PNG masters, `mithila-hero-v2.mp4` (CRF21, 1.80 MB) and
+  `mithila-hero-v2-crf23.mp4` (CRF23, 1.39 MB), review stills in
+  `review/` + `review/video/`. Both MP4s verified: h264/yuv420p,
+  960×600, 24 fps, 12.5 s, moov before mdat (faststart), no audio.
+- NOT integrated: deployed MP4/poster untouched pending client review.
+  On approval: copy chosen MP4 over `mithila-hero.mp4` and optionally
+  regenerate the poster from the final frame.
+
+### Mithila hero v3 — directional wipe reveal (2026-12-20, uncommitted, awaiting review)
+
+- Client feedback: v2's 1 s cross-dissolve ghosted (render and photo
+  have different camera angles). Replaced with a soft-edged directional
+  wipe — 56 px feathered vertical mask edge sweeping left→right over
+  20 frames (0.83 s, smootherstep). Render fully concealed behind mask;
+  verified <0.4% sampled pixels blend (feather band only).
+- Assembly frames and exterior-06.jpg untouched; Ken Burns move,
+  drift, easing and final hold identical to v2. New timeline: 296
+  frames @24fps = 12.33 s (wipe is 7 frames shorter than the dissolve).
+- New candidates in `motion-work/mithila/hero_reveal/`:
+  `mithila-hero-v3.mp4` (CRF21, 1.66 MB) and
+  `mithila-hero-v3-crf23.mp4` (CRF23, 1.28 MB); v2 files preserved.
+  `build_hero_wipe.py` regenerates `frames_wipe/` + `review_wipe/`
+  stills/video-frame grabs. Specs verified: h264/yuv420p, 960×600,
+  24 fps, faststart (moov@36 < mdat), no audio.
+- Still NOT integrated; deployed MP4/poster untouched, nothing
+  committed.
+
+### Mithila hero v3 integrated as production hero video (2026-12-20, uncommitted)
+
+- Client approved v3 (directional wipe). Deployed:
+  `motion-work/mithila/hero_reveal/mithila-hero-v3.mp4` (CRF21) copied
+  over `web/public/images/projects/mithila-torana/mithila-hero.mp4`
+  (1,663,391 bytes, h264/yuv420p, 960×600, 24fps, 12.33s, faststart,
+  no audio). Previous 5s render-loop MP4 preserved at
+  `motion-work/mithila/renders_v3_8_1/mithila_hero.mp4`.
+- `mithila-hero-poster.jpg` regenerated from the final frame
+  (`frames_wipe/f_0295.png`, the exterior-06 photo at end of Ken
+  Burns) so reduced-motion users see the real photograph. 960×600,
+  q88 progressive JPEG.
+- `hero-video.tsx` untouched — play-once/viewport-pause/hold-last-frame/
+  reduced-motion behaviour verified live, no code changes needed.
+- Verified on prod build (:3000, `next start`): eslint clean, tsc
+  clean, `next build` clean (23 routes). Playwright desktop 1920 +
+  mobile 390: hero video autoplays on intersection (t→12.33, ended,
+  holds last frame), poster `<img>` loads via next/image, final video
+  frame and poster average-colour match (same photo scene), 0 console
+  errors. Screenshot `hero-final-desktop.png` (repo root, untracked).
+- Asset check through the Cloudflare origin: `localhost:3000` serves
+  the new MP4 (Content-Length 1,663,391 = new file) and poster. The
+  quick-tunnel hostname could not be recovered (ephemeral trycloudflare
+  URL printed to the tunnel's terminal; last known hostname is dead),
+  so end-to-end verification through the public hostname still needs
+  the current tunnel URL from the user.
+- Not committed, not deployed.
+
+### Mithila hero v4 — KICON signature ending (2026-12-20, uncommitted, awaiting review)
+
+- Client approved v3 integration, then requested a refined ending:
+  KICON mark fades in during the final ~1s over the still-moving
+  exterior-06 photo, settling into the hold as a brand signature.
+- Asset prep: `assets/KICON.jpeg` is 1600×1600 white line-art on pure
+  black; cropped to mark bbox (1348×648), luminance→alpha (black
+  dropped, JPEG noise floored), tinted charcoal #343630 — no
+  rectangular background or sticker box.
+- Timeline unchanged through f234 (assembly + wipe + Ken Burns are
+  the approved v3 frames, hardlinked). f235–f295 composite the icon:
+  smootherstep fade + scale 0.94→1.0 (A) / 0.96→1.0 (B), settled by
+  f274, static through hold. Two treatments rendered:
+  - A `mithila-hero-v4-a.mp4`: 520px, left-centre (262,250), op 0.90 —
+    1.73 MB
+  - B `mithila-hero-v4-b.mp4`: 360px, low-left (310,420), op 0.55 —
+    1.70 MB
+  Both h264/yuv420p 960×600 24fps 12.33s faststart no-audio CRF21.
+- Stills: `hero_reveal/review_v4/` (midfade/settled/final per
+  treatment) + `review_v4/video/` grabs from encoded MP4s.
+- Production `mithila-hero.mp4` and poster still the approved v3 —
+  NOT replaced. Nothing committed or deployed.
+
+### Mithila hero v5 — KICON brand reveal ending (2026-12-20, uncommitted, awaiting review)
+
+- Client rejected both v4 overlay treatments (tinted transparent
+  mark). New direction: the actual `web/public/KICON.jpeg` used
+  verbatim — full image with its black field, mark uncropped,
+  untinted — as a centred foreground card over the softened house.
+- v3 frames f0–f259 preserved bit-exact (hardlinks). New ending
+  f260–f359 (~4.2s, total 15.0s): house photo Gaussian-blurs
+  (0→13px A / 0→8px B), desaturates and dims; KICON fades in and
+  runs one continuous smootherstep zoom through the hold — no
+  velocity reversal, ends composed.
+- Candidates in `hero_reveal/`: `mithila-hero-v5-a.mp4` (house
+  fainter, KICON ~full-height, 2.02MB) and `mithila-hero-v5-b.mp4`
+  (house more visible, KICON smaller/gentler, 2.03MB). Both
+  h264/yuv420p 960×600 24fps faststart no-audio CRF21. Stills in
+  `review_v5/` + `review_v5/video/`.
+- Production `mithila-hero.mp4` + poster still approved v3 — NOT
+  replaced. Nothing committed/deployed. If approved: swap MP4 and
+  regenerate poster from the KICON final frame.
+
+### Mithila hero v5c — revised centred KICON reveal (2026-12-20, uncommitted, awaiting review)
+
+- Client feedback: v5a/b KICON too large (filled frame). v5c keeps
+  the house full-frame with gradual blur (0→8px), brightness→0.82,
+  contrast→0.90; actual `web/public/KICON.jpeg` verbatim as a centred
+  contained rectangle — final width 510px = 53.1% of 960px frame
+  (height 525px ≈ 87.5%), original aspect, full lockup visible.
+- Animation: bg softening leads, KICON fades in p0.10–0.55, scales
+  0.90→1.00 (p0–0.60) then gentle continuous zoom to ~1.03 through
+  the hold — all smootherstep, no jumps. v3 frames f0–f259 untouched
+  (verified bit-identical).
+- `mithila-hero-v5c.mp4`: 360f @24fps = 15.0s, h264/yuv420p,
+  faststart, no audio, CRF21, 2.02MB. Stills `review_v5c/` +
+  `review_v5c/video/`. Prior candidates preserved; production
+  unchanged; nothing committed.
+
+### Mithila hero v5c promoted to production (2026-12-20, uncommitted)
+
+- Client approved v5c. `mithila-hero-v5c.mp4` copied over
+  `web/public/images/projects/mithila-torana/mithila-hero.mp4`
+  (2,017,342 bytes; h264/yuv420p, 960×600, 24fps, 15.0s, faststart,
+  no audio — ffprobe verified). `mithila-hero-poster.jpg`
+  regenerated from `frames_v5c/f_0359.png` (960×600 JPEG q88) so
+  reduced-motion users see the KICON-over-blurred-house ending.
+- `hero-video.tsx` untouched. Verified on prod :3000: desktop
+  1440px — video autoplays, runs to t=15.0 ended=true and holds;
+  hero frame 820×513 (16:10). Mobile 390px — playing, frame
+  375×234 correctly contained with existing bleed. Poster loads
+  via next/image; 0 console errors. Screenshot
+  `hero-v5c-final-desktop.png` (repo root, untracked).
+- All prior candidates preserved under `motion-work/mithila/
+  hero_reveal/`. Not committed, not deployed.
+
+### Hero video playback fix — missing MP4 restored (2026-12-20, uncommitted)
+
+- Symptom reported: homepage hero showed only the static poster.
+- Root cause found: `web/public/images/projects/mithila-torana/
+  mithila-hero.mp4` was missing from the working tree (git status
+  showed it deleted — removed externally after the v5c promotion,
+  likely during local git operations). The component correctly
+  attached the src on intersection, the request 404'd, `play()`
+  never succeeded, and the poster <img> stayed visible by design.
+- No code change needed: `hero-video.tsx` and `hero.tsx` are correct.
+- Fix: re-copied the exact approved
+  `motion-work/mithila/hero_reveal/mithila-hero-v5c.mp4` (MD5
+  e86d901fb877996271f9f0b2f41c2bde identical) to the production
+  path. ffprobe: h264/yuv420p 960×600 24fps 15.0s 2,017,342B.
+- Verified on prod :3000 — desktop 1440: MP4 request 200, video
+  opacity fades in, currentTime advances (2.82s → 15.0s, ended=true,
+  holds final KICON frame). Mobile 390: playing, frame 375×234
+  contained. Reduced-motion emulation: video src never attached,
+  poster only — correct. 0 console errors. Screenshot
+  `hero-v5c-playing-final.png` (repo root).
+- Note: the file was deleted once already; if it disappears again,
+  check for stray `git checkout`/`git clean`/`git restore` runs.
+  Not committed, not deployed.

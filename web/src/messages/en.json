@@ -774,14 +774,7 @@
     "visit": "Visit us",
     "location": "Darbhanga, Bihar",
     "serving": "Working with clients across India.",
-    "rights": "All rights reserved.",
-    "languageLabel": "Language"
-  },
-  "language": {
-    "label": "Language",
-    "en": "English",
-    "hi": "Hindi",
-    "hiDeva": "हिंदी"
+    "rights": "All rights reserved."
   },
   "projects": {
     "index": {
