@@ -45,6 +45,14 @@
 :root {
   color-scheme: light;
   --theme-palette: default;
+  /* PRIMARY CONTROLS for the navbar brand logo's visible artwork
+     height — change these three values to resize the logo. The
+     scrolled state derives automatically (8px shorter). The KICON
+     assets are cropped tight to their artwork, so these heights
+     match the visible mark, not the transparent image box. */
+  --navbar-logo-height-desktop: 68px;
+  --navbar-logo-height-tablet: 62px;
+  --navbar-logo-height-mobile: 56px;
   --theme-icon-sun-display: block;
   --theme-icon-moon-display: none;
   --theme-logo-light-display: block;
@@ -314,22 +322,56 @@
   display: var(--theme-icon-moon-display);
 }
 
-/* The supplied lockups are 1774×887 canvases with ~50% transparent
-   padding; object-view-box crops to the artwork (~3.2:1) so the
-   displayed height matches the visible logo, not the canvas. */
-.theme-logo-light,
-.theme-logo-dark {
-  object-view-box: inset(24.9% 9.7% 25.1% 9.9%);
-  object-fit: contain;
-  aspect-ratio: 3.21 / 1;
-}
-
+/* KICON assets are pre-cropped to their artwork with transparent
+   backgrounds — contain only, no view-box crop. Each theme gets its
+   own supplied variant (KICONF for light, KICON for dark); aspect
+   ratios differ slightly so each keeps its own. Rendered height is
+   driven by the --navbar-logo-height-* tokens above; the scrolled
+   header trims 8px so the compact state stays balanced. */
 .theme-logo-light {
   display: var(--theme-logo-light-display);
 }
 
 .theme-logo-dark {
   display: var(--theme-logo-dark-display);
+}
+
+.theme-logo-light,
+.theme-logo-dark {
+  object-fit: contain;
+}
+
+.navbar-brand-logo {
+  height: var(--navbar-logo-height-mobile);
+  width: auto;
+}
+
+@media (min-width: 768px) {
+  .navbar-brand-logo {
+    height: var(--navbar-logo-height-tablet);
+  }
+}
+
+@media (min-width: 1024px) {
+  .navbar-brand-logo {
+    height: var(--navbar-logo-height-desktop);
+  }
+}
+
+header[data-scrolled] .navbar-brand-logo {
+  height: calc(var(--navbar-logo-height-mobile) - 8px);
+}
+
+@media (min-width: 768px) {
+  header[data-scrolled] .navbar-brand-logo {
+    height: calc(var(--navbar-logo-height-tablet) - 8px);
+  }
+}
+
+@media (min-width: 1024px) {
+  header[data-scrolled] .navbar-brand-logo {
+    height: calc(var(--navbar-logo-height-desktop) - 8px);
+  }
 }
 
 /* Devanagari typography — hi-Deva only.

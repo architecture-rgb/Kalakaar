@@ -25,6 +25,7 @@ export async function StudioArchitect() {
               alt={tMedia(media.architectPortrait.altKey)}
               sizes="(max-width: 1024px) 100vw, 33vw"
               imgClassName="aspect-[4/5] w-full border border-charcoal/15"
+              objectPosition="center 25%"
               caption={t("imageCaption")}
               imageReveal
             />

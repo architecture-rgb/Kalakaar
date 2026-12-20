@@ -80,8 +80,11 @@ const ASPECT_OVERRIDES: Record<string, number> = {
   "/images/projects/meera-mansion/site-09.jpg": 0.562,
   "/images/projects/mithila-torana/site-ext-05.jpg": 0.562,
   "/images/projects/mithila-torana/site-ext-06.jpg": 0.562,
+  "/images/projects/mithila-torana/study-site-photo.jpg": 0.5625,
+  // Selected Work study pair — render (16:9) vs site photo (9:16).
+  "/images/projects/mithila-torana/study-render.jpg": 1.779,
   // Architect portrait.
-  "/images/studio/anurag-aman.jpg": 0.812,
+  "/images/studio/anurag-aman.jpg": 0.5625,
 };
 
 function item(e: Entry): MediaItem {
@@ -604,6 +607,24 @@ export const media = {
     source: `${T}/MITHILA TORANA_ELEVATION DRAWING.pdf`,
   }),
 
+  // ——— Selected Work study pair (render ↔ site photo, same project) ———
+  mithilaStudyRender: item({
+    src: "/images/projects/mithila-torana/study-render.jpg",
+    mediaKind: "render",
+    altKey: "mithilaExt3",
+    visualClass: "archViz",
+    project: "mithila",
+    source: "assets/CL.jpeg",
+  }),
+  mithilaStudyPhoto: item({
+    src: "/images/projects/mithila-torana/study-site-photo.jpg",
+    mediaKind: "photo",
+    altKey: "mithilaSiteExt1",
+    visualClass: "sitePhoto",
+    project: "mithila",
+    source: "assets/CR.jpeg",
+  }),
+
   // ——— Studio ———
   architectPortrait: item({
     src: "/images/studio/anurag-aman.jpg",
@@ -611,7 +632,7 @@ export const media = {
     altKey: "architectPortrait",
     visualClass: "portrait",
     project: "studio",
-    source: "assets/ANURAG AMAN_PROFILE.jpeg",
+    source: "assets/KDP.jpeg",
   }),
 } as const satisfies Record<string, MediaItem>;
 

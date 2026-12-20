@@ -15,11 +15,12 @@ const CHIP =
   "absolute px-2 py-1 text-[0.6rem] font-semibold uppercase leading-tight tracking-[0.14em] bg-media-chip text-charcoal";
 
 /**
- * Architectural design study — an elevation drawing resolves into its
- * corresponding architectural visualisation.
+ * Design study — two views of the same project resolve into each
+ * other (currently: Mithila Torana architectural visualisation ↔
+ * site photograph).
  *
  * - Scroll-scrubbed: as the figure travels into the viewport a wipe edge
- *   progressively reveals the render (drawing → half visualisation).
+ *   progressively reveals the `reveal` image (base → half reveal).
  * - Draggable divider (pointer events, mouse + touch) lets the visitor
  *   compare both states; keyboard arrows adjust it too. Once the visitor
  *   takes control, scroll no longer moves the wipe.
@@ -29,22 +30,30 @@ const CHIP =
  *   wipe position lives in a CSS custom property.
  */
 export function DesignStudy({
-  drawing,
-  render,
-  drawingAlt,
-  renderAlt,
+  base,
+  reveal,
+  baseAlt,
+  revealAlt,
   sizes,
   className = "",
 }: {
-  drawing: MediaItem;
-  render: MediaItem;
-  drawingAlt: string;
-  renderAlt: string;
+  base: MediaItem;
+  reveal: MediaItem;
+  baseAlt: string;
+  revealAlt: string;
   sizes: string;
   className?: string;
 }) {
   const tLabels = useTranslations("home.labels");
   const tStudy = useTranslations("home.work.study");
+  // Classification chips come from each image's manifest visualClass so
+  // renders/photos are never mislabeled; "portrait" has no chip label.
+  const chipFor = (m: MediaItem) =>
+    m.visualClass && m.visualClass !== "portrait"
+      ? tLabels(m.visualClass as "archViz" | "intViz" | "projectPhoto" | "sitePhoto" | "drawing")
+      : null;
+  const baseChip = chipFor(base);
+  const revealChip = chipFor(reveal);
   const frameRef = useRef<HTMLDivElement>(null);
   const gripRef = useRef<HTMLSpanElement>(null);
   const wipeRef = useRef(0.5);
@@ -175,23 +184,25 @@ export function DesignStudy({
         onPointerCancel={endDrag}
         onClickCapture={onClickCapture}
       >
-        {/* Drawing layer — always fully rendered beneath the wipe. */}
+        {/* Base layer — fully rendered beneath the wipe; visible on
+            the right of the divider. */}
         <div className="absolute inset-0">
           <Image
-            src={drawing.src}
-            alt={drawingAlt}
+            src={base.src}
+            alt={baseAlt}
             fill
             sizes={sizes}
             draggable={false}
             className="object-cover"
             style={{ objectFit: "cover", objectPosition: "center" }}
           />
-          <span className={`${CHIP} left-2.5 top-2.5`}>
-            {tLabels("drawing")}
-          </span>
+          {baseChip && (
+            <span className={`${CHIP} right-2.5 top-2.5`}>{baseChip}</span>
+          )}
         </div>
 
-        {/* Render layer — revealed left→right by --study-wipe. */}
+        {/* Reveal layer — revealed left→right by --study-wipe; visible
+            on the left of the divider. */}
         <div
           className="absolute inset-0"
           style={{
@@ -200,17 +211,17 @@ export function DesignStudy({
           }}
         >
           <Image
-            src={render.src}
-            alt={renderAlt}
+            src={reveal.src}
+            alt={revealAlt}
             fill
             sizes={sizes}
             draggable={false}
             className="object-cover"
             style={{ objectFit: "cover", objectPosition: "center" }}
           />
-          <span className={`${CHIP} right-2.5 top-2.5`}>
-            {tLabels("archViz")}
-          </span>
+          {revealChip && (
+            <span className={`${CHIP} left-2.5 top-2.5`}>{revealChip}</span>
+          )}
         </div>
 
         {/* Wipe edge + drag/keyboard handle. */}

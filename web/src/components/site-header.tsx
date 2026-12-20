@@ -42,25 +42,25 @@ export function SiteHeader() {
       data-scrolled={scrolled || undefined}
       className="group sticky top-0 z-40 border-b border-charcoal/10 bg-navigation-background/90 backdrop-blur-md transition-colors duration-300 data-[scrolled]:border-charcoal/25"
     >
-      <Container className="flex h-16 items-center justify-between transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[scrolled]:h-14">
+      <Container className="flex h-[72px] items-center justify-between transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[scrolled]:h-16 md:h-[80px] md:group-data-[scrolled]:h-[72px] lg:h-[88px] lg:group-data-[scrolled]:h-20">
         <Link
           href="/"
           aria-label={`${tSite("name")} — ${t("home")}`}
           className={`inline-flex shrink-0 ${isHome ? "home-enter home-enter-logo" : ""}`}
         >
           <Image
-            src="/LightMode.png"
+            src="/KICONF.png"
             alt="Kalakaar Design Studios"
-            width={1774}
-            height={887}
-            className="theme-logo-light h-11 w-auto md:h-12 md:group-data-[scrolled]:h-10"
+            width={1080}
+            height={530}
+            className="theme-logo-light navbar-brand-logo"
           />
           <Image
-            src="/DarkMode.png"
+            src="/KICON-dark.png"
             alt="Kalakaar Design Studios"
-            width={1774}
-            height={887}
-            className="theme-logo-dark h-11 w-auto md:h-12 md:group-data-[scrolled]:h-10"
+            width={1342}
+            height={640}
+            className="theme-logo-dark navbar-brand-logo"
           />
         </Link>
 

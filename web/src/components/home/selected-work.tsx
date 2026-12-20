@@ -19,10 +19,10 @@ interface ProjectEntry {
   /** Secondary image offset distance (desktop). */
   secondaryOffset: string;
   /**
-   * Optional drawing → visualisation study that replaces the primary
-   * image. Only used where a verified drawing/render pair exists.
+   * Optional two-image comparison that replaces the primary image —
+   * `base` fills the frame, `reveal` wipes in from the left.
    */
-  study?: { drawing: MediaItem; render: MediaItem };
+  study?: { base: MediaItem; reveal: MediaItem };
 }
 
 const projects: ProjectEntry[] = [
@@ -46,9 +46,13 @@ const projects: ProjectEntry[] = [
     secondary: media.mithilaExt3,
     metaSide: "left",
     secondaryOffset: "lg:mt-8",
-    // Verified pair: the project's elevation drawing resolves into
-    // exterior render 2 (confirmed against the client drawings).
-    study: { drawing: media.mithilaElevation, render: media.mithilaExt2 },
+    // Verified pair: the Mithila exterior visualisation (supplied as
+    // assets/CL.jpeg) compares against a site photograph of the same
+    // project (assets/CR.jpeg).
+    study: {
+      base: media.mithilaStudyPhoto,
+      reveal: media.mithilaStudyRender,
+    },
   },
 ];
 
@@ -109,10 +113,10 @@ export async function SelectedWork() {
                   >
                     {project.study ? (
                       <DesignStudy
-                        drawing={project.study.drawing}
-                        render={project.study.render}
-                        drawingAlt={tMedia(project.study.drawing.altKey)}
-                        renderAlt={tMedia(project.study.render.altKey)}
+                        base={project.study.base}
+                        reveal={project.study.reveal}
+                        baseAlt={tMedia(project.study.base.altKey)}
+                        revealAlt={tMedia(project.study.reveal.altKey)}
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 62vw, 55vw"
                         className="sm:w-[62%]"
                       />

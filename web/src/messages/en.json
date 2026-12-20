@@ -58,7 +58,7 @@
       "statusLabel": "Status",
       "viewProject": "View project",
       "study": {
-        "compare": "Compare the elevation drawing with the architectural visualisation",
+        "compare": "Compare the architectural visualisation with the site photograph",
         "hint": "Drag to compare"
       },
       "items": {

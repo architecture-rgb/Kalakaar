@@ -2206,3 +2206,113 @@ Re-verified the shipped shell (no code changes required):
 - Confirmed no dependency-tree or tar archive files are tracked.
   The untracked `web/motion-work/blender.tar.xz` (299 MB) is now ignored;
   package manifests and lockfiles remain eligible for version control.
+
+### Asset replacement — study pair, portrait, dark logo (2026-12-19, uncommitted)
+
+- Supplied `assets/` files integrated; originals untouched.
+- **Selected Work study:** DesignStudy generalized — props renamed
+  `drawing/render` → `base/reveal`; chips now derive from each image's
+  `visualClass` and sit on the visible side of the wipe (base chip
+  right, reveal chip left). Mithila entry now pairs
+  `study-render.jpg` (= assets/CL.jpeg, matches exterior-03 render,
+  archViz chip) as the wipe-revealed left image with
+  `study-site-photo.jpg` (= assets/CR.jpeg, Mithila site photo,
+  sitePhoto chip) as the base right image. Alt text reuses existing
+  accurate keys (mithilaExt3 / mithilaSiteExt1); `study.compare`
+  aria-label updated in en/hi/hi-Deva. Drag, keyboard, scroll-scrub
+  and reduced-motion paths unchanged.
+- **Portrait:** `media.architectPortrait` now serves KDP
+  (`/images/studio/anurag-aman.jpg` overwritten with assets/KDP.jpeg,
+  900×1600, aspect override 0.812→0.5625, source field updated).
+  Reaches studio-architect, contact-hero (natural fit — full image)
+  and consultation-studio. The two aspect-[4/5] cover crops got
+  `objectPosition="center 25%"` to keep the head/shoulders in frame.
+- **Dark logo:** new `/KICON-dark.png` — assets/KICON.jpeg cropped to
+  the artwork band (1360×660) with black background converted to
+  alpha. site-header dark lockup now uses it; `.theme-logo-dark` got
+  its own `aspect-ratio: 2.06/1` + `object-fit: contain` (split from
+  the shared LightMode view-box crop). Light logo, favicons, mobile
+  drawer Wordmark and footer unchanged.
+- Verified on prod build (:3210): eslint, tsc, next build, 4/4 node
+  tests clean; 0 console errors. Study images load (CL left/reveal,
+  CR right/base), drag 0.5→0.75 and End→1.0 work, chips/aria correct
+  in en/hi/hi-Deva, no horizontal overflow at 1440/390, dark theme
+  swaps to KICON, portrait renders on /studio /contact /consultation.
+  Not committed — awaiting visual review.
+
+### KICON extended to light mode (2026-12-19, uncommitted)
+
+- site-header.tsx: BOTH theme instances now use /KICON-dark.png —
+  the exact same asset in light and dark. Old LightMode.png/DarkMode.png
+  lockups no longer referenced (files left in public/, unused).
+- globals.css: `.theme-logo-light`/`.theme-logo-dark` share
+  `object-fit: contain` + `aspect-ratio: 2.06/1` (old LightMode
+  view-box crop removed). Light instance gets
+  `background: var(--theme-inverse-surface)` + `border-radius: 8px` —
+  KICON artwork is ~96% near-white, invisible on paper without a
+  dark plate; the plate reproduces the supplied black background.
+  No filters, recolour or artwork edits.
+- Verified on prod build (:3210): same 90×44 (82×40 scrolled)
+  footprint both themes, plate only in light, theme toggle swaps
+  instantly, no overflow at 390/768, 0 console errors. Lint,
+  typecheck, build clean. Favicons untouched. Not committed.
+
+### KICONF as light-mode brand icon (2026-12-19, uncommitted)
+
+- Supplied `assets/KICONF.png` (1254×1254, dark artwork on paper,
+  ~2.08:1 lockup) processed to `/KICONF.png` (1095×550):
+  cropped to artwork bounds (x80–1175, y320–870 of source) and the
+  paper background converted to alpha via luminance threshold
+  (opaque 15.5%, transparent 83.8%). No filters/recolour; dark
+  KICON-dark.png untouched.
+- site-header.tsx: light instance now `/KICONF.png` (1095×550);
+  dark stays `/KICON-dark.png`. Previous light-mode charcoal plate
+  removed — KICONF is dark artwork needing no plate.
+- globals.css: `.theme-logo-light`/`.theme-logo-dark` each keep
+  `object-fit: contain` with own aspect-ratio (1.99/1 vs 2.06/1 —
+  supplied artworks differ slightly; heights identical so widths
+  differ ~3px, imperceptible).
+- Verified on prod build (:3210): light 95×48 @1440/768, 87×44 @390;
+  dark 98×48/87×44; instant theme-toggle swap light→dark→light with
+  correct asset each time, no reload/flash; 0 console errors; no
+  horizontal overflow. Screenshots: kiconf-{light,dark}-desktop.png,
+  kicon-{dark,light}-mobile.png (repo root, untracked). Lint,
+  typecheck, build clean. Favicon untouched. Not committed.
+
+### Navbar height & brand icon scale-up (2026-12-19, uncommitted)
+
+- User pointed the light logo at the supplied filename: public now
+  serves the processed KICONF derivative at `/KICONF.png` (1095×550,
+  transparent); `KICON-light.png` duplicate removed. Dark stays
+  `/KICON-dark.png` — both untouched artwork-wise.
+- site-header.tsx only: header height now responsive —
+  `h-[68px]` mobile / `md:h-[76px]` tablet / `lg:h-20` desktop;
+  scrolled `h-16` / `md:h-[70px]` / `lg:h-[76px]`. Logo heights —
+  `h-12` mobile / `md:h-[54px]` / `lg:h-14`; scrolled `h-11` /
+  `md:h-12` / `lg:h-[52px]`. Aspect ratios preserved via CSS
+  (1.99 vs 2.06 — ~4px width delta between themes, heights equal).
+- Verified on prod build (:3210): 390px header 69/logo 48 (scrolled
+  65/44), 768px 77/54, 1024px 81/56, 1440px 81/56 (scrolled 77/52);
+  burger stays centred (40×40), mobile menu opens full-screen, no
+  horizontal overflow anywhere, light/dark swap correct. Lint,
+  typecheck, build clean; 0 console errors. Screenshots navbar-*.png
+  at repo root (untracked). Not committed.
+
+### Navbar logo size tokenised (2026-12-19, uncommitted)
+
+- globals.css `:root`: new primary controls
+  `--navbar-logo-height-{desktop:68px, tablet:62px, mobile:56px}`
+  with explanatory comment; scrolled state derives via
+  `calc(var - 8px)`. `.navbar-brand-logo` class applies the var per
+  breakpoint (768/1024) incl. `header[data-scrolled]` overrides —
+  all logo sizing now lives in globals.css; site-header carries no
+  hardcoded logo heights.
+- Assets re-cropped tighter so the var controls *visible* artwork:
+  KICONF.png 1080×530, KICON-dark.png 1342×640 (~8px margins).
+  Header heights raised to match: h-[72px]/md:h-[80px]/lg:h-[88px],
+  scrolled h-16/md:h-[72px]/lg:h-20.
+- Verified on prod build (:3210): logo renders at exactly the var
+  values — 68px @1440 (60 scrolled), 56px @390 (both themes), no
+  overflow, theme swap intact. Lint/typecheck/build clean;
+  0 console errors. Screenshots navbar-vars-*.png (repo root).
+  Not committed.
