@@ -81,10 +81,10 @@ export async function SelectedWork() {
   return (
     <section
       aria-labelledby="work-heading"
-      className="border-b border-border bg-background-secondary py-20 md:py-28"
+      className="border-b border-border bg-background-secondary py-14 md:py-20"
     >
       <Container>
-        <div className="mb-14 md:mb-20">
+        <div className="mb-10 md:mb-14">
           <SectionHeading
             eyebrow={t("eyebrow")}
             title={
@@ -96,7 +96,7 @@ export async function SelectedWork() {
           />
         </div>
 
-        <div className="flex flex-col gap-16 md:gap-20 lg:gap-24">
+        <div className="flex flex-col gap-12 md:gap-16 lg:gap-20">
           {projects.map((project, i) => {
             const slug = projectDefs.find((p) => p.id === project.id)?.slug;
             const name = t(`items.${project.id}.name`);
@@ -106,7 +106,7 @@ export async function SelectedWork() {
                 key={project.id}
                 data-reveal
                 data-reveal-delay={String((i % 4) + 1)}
-                className="border-t border-border pt-10 lg:pt-14"
+                className="border-t border-border pt-8 lg:pt-10"
               >
                 <Link
                   href={`/projects/${slug}`}

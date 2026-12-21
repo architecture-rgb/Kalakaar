@@ -18,10 +18,10 @@ export async function Approach() {
   return (
     <section
       aria-labelledby="approach-heading"
-      className="bg-inverse-surface py-20 text-inverse-foreground md:py-28"
+      className="bg-inverse-surface py-14 text-inverse-foreground md:py-20"
     >
       <Container>
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
           <div data-reveal className="lg:col-span-6">
             <p className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-inverse-foreground-secondary">
               {t("eyebrow")}
@@ -36,7 +36,7 @@ export async function Approach() {
               {t("body")}
             </p>
 
-            <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-inverse-foreground/15 pt-6">
+            <dl className="mt-8 grid max-w-lg grid-cols-3 gap-6 border-t border-inverse-foreground/15 pt-6">
               {(["idea", "drawing", "space"] as const).map((key) => (
                 <div key={key}>
                   <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-inverse-foreground-secondary">

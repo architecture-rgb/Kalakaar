@@ -5,9 +5,8 @@ import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
 import { localeAlternates } from "@/lib/seo";
 import { Hero } from "@/components/home/hero";
-import { Needs } from "@/components/home/needs";
-import { Spaces } from "@/components/home/spaces";
 import { SelectedWork } from "@/components/home/selected-work";
+import { Needs } from "@/components/home/needs";
 import { Approach } from "@/components/home/approach";
 import { Services } from "@/components/home/services";
 import { Journey } from "@/components/home/journey";
@@ -39,9 +38,8 @@ export default async function HomePage({
       {/* Remaining homepage sections share one gentle first-load fade;
           per-section scroll reveals inside are unchanged. */}
       <div className="home-rest">
-        <Needs />
-        <Spaces />
         <SelectedWork />
+        <Needs />
         <Approach />
         <Services />
         <Journey />

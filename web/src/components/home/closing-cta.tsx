@@ -16,7 +16,7 @@ export async function ClosingCta() {
   return (
     <section
       aria-labelledby="closing-heading"
-      className="bg-inverse-surface py-24 text-inverse-foreground md:py-36"
+      className="bg-inverse-surface py-16 text-inverse-foreground md:py-24"
     >
       <Container>
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end lg:gap-16">
