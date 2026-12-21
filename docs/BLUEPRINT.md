@@ -9,7 +9,8 @@ not replace client-supplied content, which lives in `docs/CLIENT-DATA.md`.
 A trilingual (English, Latin-script Hindi and Devanagari Hindi) marketing
 site for an architecture studio, with a Django REST API backend for content
 managed through Django admin.
-Primary conversion action: WhatsApp contact. No email contact anywhere.
+Primary conversion action: WhatsApp contact. Email contact limited to the
+client-approved studio `mailto:` link.
 
 ## 2. Applications
 
@@ -75,7 +76,8 @@ Primary conversion action: WhatsApp contact. No email contact anywhere.
   `en` and `hi` per the existing data contract.
 - Renders are never presented as built work. AI concept images must show:
   *"AI-generated conceptual visualization — not a completed Kalakaar project."*
-- No email contact option anywhere on the site.
+- The client-approved studio email may be published as a `mailto:` link
+  (`siteConfig.contact.email`); no other email contact options.
 
 ## 6. Contact
 

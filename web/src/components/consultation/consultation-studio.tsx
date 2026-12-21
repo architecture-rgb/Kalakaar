@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { siteConfig } from "@/config/site";
 import { consultationPortrait } from "@/content/consultation";
 import { media } from "@/content/media";
 import { Container } from "@/components/ui/container";
@@ -7,8 +8,8 @@ import { MediaFigure } from "@/components/media-figure";
 
 /**
  * Studio contact block — verified facts only: principal architect
- * name/role, studio address. No email or phone is published (rules);
- * the enquiry form above is the contact channel.
+ * name/role, the approved studio address and email from siteConfig.
+ * The enquiry form above remains the primary contact channel.
  */
 export async function ConsultationStudio() {
   const t = await getTranslations("consultation.studio");
@@ -60,7 +61,18 @@ export async function ConsultationStudio() {
                 {t("basedInLabel")}
               </dt>
               <dd className="mt-1.5 text-sm leading-relaxed text-charcoal/80">
-                {t("basedIn")}
+                {siteConfig.studio.address}
+              </dd>
+              <dt className="mt-5 text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-charcoal/50">
+                {t("emailLabel")}
+              </dt>
+              <dd className="mt-1.5 text-sm leading-relaxed">
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 transition-colors hover:decoration-charcoal"
+                >
+                  {siteConfig.contact.emailDisplay}
+                </a>
               </dd>
             </dl>
 

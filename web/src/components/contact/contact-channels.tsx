@@ -6,9 +6,8 @@ import { WhatsAppButton } from "@/components/whatsapp-button";
 import { buttonClasses } from "@/components/ui/button-classes";
 
 /**
- * Contact channels — WhatsApp (demo state until the number is
- * confirmed) and the studio phone as a tel: link. Editorial rows,
- * not cards.
+ * Contact channels — WhatsApp, studio email (mailto:) and the studio
+ * phone (tel:). Editorial rows, not cards.
  */
 export async function ContactChannels() {
   const t = await getTranslations("contact.channels");
@@ -56,10 +55,37 @@ export async function ContactChannels() {
             </div>
           </li>
 
-          {/* Phone — verified number from the client document */}
+          {/* Email — client-approved studio address */}
           <li
             data-reveal
             data-reveal-delay="1"
+            className="grid gap-5 border-b border-charcoal/15 py-10 md:grid-cols-12 md:items-center md:gap-10 md:py-12"
+          >
+            <div className="md:col-span-7">
+              <p className="text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-charcoal/50">
+                {t("email.label")}
+              </p>
+              <h3 className="mt-3 break-all font-display text-2xl font-medium leading-snug text-charcoal md:text-4xl">
+                {siteConfig.contact.emailDisplay}
+              </h3>
+              <p className="mt-3 max-w-lg text-base leading-relaxed text-charcoal/70">
+                {t("email.body")}
+              </p>
+            </div>
+            <div className="md:col-span-4 md:col-start-9">
+              <a
+                href={`mailto:${siteConfig.contact.email}`}
+                className={buttonClasses("secondary")}
+              >
+                {t("email.cta")}
+              </a>
+            </div>
+          </li>
+
+          {/* Phone — verified number from the client document */}
+          <li
+            data-reveal
+            data-reveal-delay="2"
             className="grid gap-5 border-b border-charcoal/15 py-10 md:grid-cols-12 md:items-center md:gap-10 md:py-12"
           >
             <div className="md:col-span-7">

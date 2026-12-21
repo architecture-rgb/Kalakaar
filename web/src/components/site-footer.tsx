@@ -3,6 +3,7 @@ import { io } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/config/site";
+import { mapsPlaceUrl } from "@/lib/maps";
 import { Container } from "./ui/container";
 import { Wordmark } from "./wordmark";
 import { WhatsAppButton } from "./whatsapp-button";
@@ -64,7 +65,24 @@ export async function SiteFooter() {
             </h2>
             <address className="flex flex-col gap-1 text-sm not-italic text-inverse-foreground/80">
               <span>{siteConfig.architect.name}</span>
-              <span>{tFooter("location")}</span>
+              <a
+                href={mapsPlaceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-fit transition-colors hover:text-inverse-foreground"
+              >
+                {siteConfig.studio.addressLines.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </a>
+              <a
+                href={`mailto:${siteConfig.contact.email}`}
+                className="w-fit transition-colors hover:text-inverse-foreground"
+              >
+                {siteConfig.contact.emailDisplay}
+              </a>
               <span className="text-inverse-foreground/60">{tFooter("serving")}</span>
             </address>
           </div>

@@ -16,9 +16,26 @@ export const siteConfig = {
     // Client-approved primary studio number, published as a tel: link.
     phone: "+918239146691",
     phoneDisplay: "+91 82391 46691",
+    // Client-approved studio email, published as a mailto: link.
+    email: "architecture@kalakaardesignstudios.com",
+    emailDisplay: "architecture@kalakaardesignstudios.com",
     // The client-approved WhatsApp number is only linked when configured.
     whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? null,
     whatsappMessage: process.env.NEXT_PUBLIC_WHATSAPP_MESSAGE ?? null,
+  },
+  studio: {
+    // Client-approved full studio address. Single source of truth —
+    // components render these lines; do not duplicate in messages.
+    addressLines: [
+      "382, Ar. Anurag Aman",
+      "Benta - Ayachi Nagar Rd",
+      "Darbhanga, Bihar 846001",
+      "India",
+    ],
+    address:
+      "382, Ar. Anurag Aman, Benta - Ayachi Nagar Rd, Darbhanga, Bihar 846001, India",
+    // Google Maps resolves this query to Benta - Ayachi Nagar Rd,
+    // Laheriasarai, Darbhanga (verified via Geocoding API).
   },
   api: {
     baseUrl:

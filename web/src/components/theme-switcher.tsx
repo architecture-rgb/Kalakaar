@@ -82,7 +82,7 @@ export function MobileThemeToggle() {
       title={controlLabel}
       aria-label={controlLabel}
       onClick={() => setTheme(nextTheme)}
-      className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] left-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-control-border bg-background/90 text-foreground shadow-sm backdrop-blur transition-colors hover:bg-background-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring lg:hidden"
+      className="fixed bottom-[calc(4.5rem+env(safe-area-inset-bottom))] left-5 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-control-border bg-background/90 text-foreground shadow-sm backdrop-blur transition-colors hover:bg-background-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring lg:hidden"
     >
       <ThemeIcons />
     </button>

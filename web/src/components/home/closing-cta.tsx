@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/container";
 import { buttonClasses } from "@/components/ui/button-classes";
 import { WhatsAppButton } from "@/components/whatsapp-button";
@@ -49,6 +50,12 @@ export async function ClosingCta() {
             >
               {t("ctaServices")}
             </Link>
+            <a
+              href={`mailto:${siteConfig.contact.email}`}
+              className="text-sm font-medium text-inverse-foreground/75 underline decoration-inverse-foreground/30 underline-offset-4 transition-colors hover:text-inverse-foreground hover:decoration-inverse-foreground"
+            >
+              {siteConfig.contact.emailDisplay}
+            </a>
           </div>
         </div>
       </Container>

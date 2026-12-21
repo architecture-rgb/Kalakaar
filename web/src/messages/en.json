@@ -189,6 +189,15 @@
       "ctaWhatsApp": "Discuss your project on WhatsApp",
       "ctaServices": "View services"
     },
+    "visit": {
+      "eyebrow": "Visit the studio",
+      "title": "Find us in Darbhanga.",
+      "body": "The studio is in Ayachi Nagar, Darbhanga. Site visits and consultations are planned around each project.",
+      "directions": "Get directions",
+      "viewMap": "Open in Google Maps",
+      "mapTitle": "Map showing the Kalakaar Design Studios address in Darbhanga",
+      "ctaContact": "Contact & location details"
+    },
     "needs": {
       "eyebrow": "Who we design for",
       "title": "Every space starts with a conversation.",
@@ -322,8 +331,7 @@
       "bodySecondary": "Our work includes new homes, interior design and turnkey projects. One team works across all three, helping ensure that the design is carried through during construction.",
       "facts": {
         "practice": {
-          "label": "Location",
-          "value": "Ayachi Nagar, Darbhanga, Bihar"
+          "label": "Location"
         },
         "focus": {
           "label": "Our focus",
@@ -347,8 +355,7 @@
           "value": "NIT Jaipur"
         },
         "basedIn": {
-          "label": "Based in",
-          "value": "Ayachi Nagar, Darbhanga, Bihar"
+          "label": "Based in"
         },
         "practice": {
           "label": "Role",
@@ -701,7 +708,7 @@
       "role": "Principal Architect",
       "body": "Kalakaar Design Studios is an architecture and interior design studio based in Darbhanga. Your enquiry goes directly to the studio. Tell us about your project and we'll guide you on the next steps.",
       "basedInLabel": "Based in",
-      "basedIn": "Ayachi Nagar, Darbhanga, Bihar – 846003",
+      "emailLabel": "Email",
       "imageCaption": "Ar. Anurag Aman — Founder & Principal Architect",
       "ctaStudio": "Know more about the studio"
     },
@@ -736,6 +743,11 @@
         "note": "You can contact the studio on WhatsApp using the button below.",
         "cta": "Chat on WhatsApp"
       },
+      "email": {
+        "label": "Email",
+        "body": "Prefer email? Write to the studio directly and we'll reply with the next steps.",
+        "cta": "Email the studio"
+      },
       "phone": {
         "label": "Phone",
         "body": "Call the studio to discuss your project directly.",
@@ -745,10 +757,11 @@
     "location": {
       "eyebrow": "Location",
       "title": "Based in Darbhanga. Working across India.",
-      "place": "Darbhanga, Bihar, India",
       "body": "Kalakaar Design Studios is based in Darbhanga and works on residential projects across India. Site visits and consultations are planned according to each project.",
-      "studioLabel": "Studio",
-      "studioAddress": "Ayachi Nagar, Darbhanga, Bihar – 846003"
+      "mapTitle": "Map showing the Kalakaar Design Studios address in Darbhanga",
+      "directions": "Get directions",
+      "viewMap": "Open in Google Maps",
+      "whatsappCta": "WhatsApp"
     },
     "enquiry": {
       "eyebrow": "Project enquiry",
@@ -777,7 +790,6 @@
     "tagline": "Spaces, imagined differently.",
     "explore": "Explore",
     "visit": "Visit us",
-    "location": "Darbhanga, Bihar",
     "serving": "Working with clients across India.",
     "rights": "All rights reserved."
   },

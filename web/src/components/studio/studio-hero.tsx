@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { siteConfig } from "@/config/site";
 import { media } from "@/content/media";
 import { Container } from "@/components/ui/container";
 import { MediaFigure } from "@/components/media-figure";
@@ -40,7 +41,9 @@ export async function StudioHero() {
                   {t(`facts.${key}.label`)}
                 </dt>
                 <dd className="mt-1 text-sm text-charcoal/80">
-                  {t(`facts.${key}.value`)}
+                  {key === "practice"
+                    ? siteConfig.studio.address
+                    : t(`facts.${key}.value`)}
                 </dd>
               </div>
             ))}
