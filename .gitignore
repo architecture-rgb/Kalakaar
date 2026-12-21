@@ -229,6 +229,9 @@ node_modules/
 # Netlify CLI state
 .netlify/
 
+# Unused local motion experiments (dead code, gsap-dependent)
+web/src/lib/motion/
+
 # Source and build archives
 *.tar
 *.tar.*

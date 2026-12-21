@@ -24,3 +24,6 @@
   to = "https://kalakaardesignstudios.com/:splat"
   status = 301
   force = true
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
