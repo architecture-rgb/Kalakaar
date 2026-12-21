@@ -2,6 +2,64 @@
 
 ## Completed tasks
 
+### Phase 1 — contact details, Google Maps & location experience
+
+- **Single source of truth:** `siteConfig.contact` gained `email` /
+  `emailDisplay` (`architecture@kalakaardesignstudios.com`,
+  client-approved); new `siteConfig.studio` holds the approved full
+  address ("382, Ar. Anurag Aman, Benta - Ayachi Nagar Rd, Darbhanga,
+  Bihar 846001, India") as `addressLines` + `address`. Maps URLs built in
+  `src/lib/maps.ts` (place search, directions with optional origin,
+  Embed API place-mode iframe). No coordinates hard-coded — the address
+  query resolves via Google (verified: Geocoding API → Benta - Ayachi
+  Nagar Rd, Darbhanga).
+- **Email (`mailto:`):** new row in `ContactChannels`, location-section
+  contact strip, secondary link in homepage `ClosingCta`, and a link in
+  `ConsultationStudio`; footer shows the address as a Google Maps link
+  plus the email. Navbar untouched.
+- **Maps:** new `StudioMap` component (Embed API `place` mode,
+  `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_API_KEY`, lazy iframe in a fixed-ratio
+  frame; graceful link fallback + dev warning when the key is absent).
+  `/contact` location section rebuilt: full address, interactive map,
+  Get Directions, Open in Google Maps, phone/email/WhatsApp strip.
+  New homepage `Visit` section before `ClosingCta` (address + compact
+  lazy map + directions + contact link). **Street View omitted** —
+  metadata API returned ZERO_RESULTS for the address.
+- **Directions:** `DirectionsButton` requests geolocation only on click;
+  granted → `origin=lat,lng`, denied/unavailable → destination-only.
+  Verified both paths in-browser; a real click opened Google Maps.
+- **Consistency cleanup:** `/studio` intro + architect facts and the
+  consultation studio block now render the address from `siteConfig`
+  (stale "Ayachi Nagar, Darbhanga, Bihar" message strings removed);
+  `footer.location`, `contact.location.{place,studioLabel,studioAddress}`,
+  `consultation.studio.basedIn` and the two studio fact `value` keys
+  removed from `en.json`. Site is English-only — only `en.json` exists.
+- **Rules/docs:** BLUEPRINT §1/§5, AGENTS.md content rule,
+  CLIENT-DATA.md updated for the approved email/address/maps key.
+- **Verified** on prod build (:4173): eslint, `tsc --noEmit`,
+  `next build`, 23/23 node tests clean. No horizontal overflow at
+  360/390/768/1024/1440; dark theme checked; 0 console errors. Map
+  iframe confirmed loading tiles centred on the resolved address.
+  Screenshots in `audit/phase1-*.png` (untracked). Not committed.
+- **Note:** the Maps key is a `NEXT_PUBLIC_` embed key; it appeared once
+  in terminal output during verification (curl URL echo). It is
+  referrer-restricted by design, but rotate it in Google Cloud if your
+  policy requires.
+
+### Audit — homepage length, contact email, studio address & Google Maps (audit only)
+
+- Full audit delivered at `docs/HOMEPAGE-CONTACT-LOCATION-AUDIT.md`.
+  Key findings: no email is configured or publishable yet (an address
+  exists in the client PDF but the no-email rule blocks it — client
+  confirmation + rule change required); full street address
+  "Ayachi Nagar, Darbhanga, Bihar 846003" exists in messages but no
+  maps/coordinates/Street View anywhere; homepage measures ~12,400px at
+  390px (~14.7 viewport heights, footer at ~11.5k px) and ~9,900px at
+  1440px. Three reduction options proposed (A minimal / B balanced
+  editorial — recommended / C conversion-focused); no code changed.
+  Screenshots in `audit/audit-home-*.png` (untracked). Awaiting client
+  decisions listed in the report §6 before any implementation.
+
 ### Homepage — architectural drawing → visualisation study (Selected Work)
 
 - **Asset discovery:** only Mithila Torana has both drawings and

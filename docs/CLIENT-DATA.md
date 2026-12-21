@@ -13,11 +13,12 @@ Nothing here may be presented as real on the public site.
 | Instagram handle | not provided — intentionally absent until verified | footer |
 | Architect name "Ar. Anurag Aman" | given in brief, confirm | `web/src/config/site.ts`, messages |
 | COA registration number | **missing — do not invent** | `web/src/config/site.ts` → `coaRegistration: null` |
-| Studio address / city | **partial** — "Ayachi Nagar, Darbhanga, Bihar 846003" per `ANURAG AMAN_PERSONAL INFO.pdf`; published on `/studio` intro + architect facts; footer still shows only "Darbhanga, Bihar" | `web/src/messages/*.json` (`studio.intro.facts`, `studio.architect.facts`), footer |
+| Studio address | **approved & published** — "382, Ar. Anurag Aman, Benta - Ayachi Nagar Rd, Darbhanga, Bihar 846001, India"; single source `siteConfig.studio` in `web/src/config/site.ts`; rendered on `/contact`, `/consultation`, homepage visit strip, `/studio` facts and footer (maps link) | `web/src/config/site.ts`, `web/src/lib/maps.ts` |
 | WhatsApp business number | **confirmed** — client approved +91 82391 46691 as the primary business WhatsApp; configured as `NEXT_PUBLIC_WHATSAPP_NUMBER=918239146691` in local `web/.env` (gitignored). Secondary number 8949400575 is NOT used. Meta Business verification still required only for outbound messaging (click-to-chat needs none) | `NEXT_PUBLIC_WHATSAPP_NUMBER` env; CTAs now render real `wa.me` links when set, demo badge when empty |
 | Studio phone +91 82391 46691 | **published** on `/contact` as `tel:` link (from `ANURAG AMAN_PERSONAL INFO.pdf`) | `web/src/config/site.ts` `contact.phone` |
 | WhatsApp prefilled message | missing | `NEXT_PUBLIC_WHATSAPP_MESSAGE` env |
-| Email | intentionally absent (no email contact anywhere) | — |
+| `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_API_KEY` | **set locally** (gitignored `web/.env`); powers the Maps Embed API place-mode iframe on `/contact` and the homepage visit strip. Key must keep HTTP-referrer restrictions covering the production domain. Street View metadata API returned ZERO_RESULTS for the studio address — no Street View UI is rendered | `web/.env`, `web/src/lib/maps.ts` |
+| Email | **approved & published** — `architecture@kalakaardesignstudios.com` (from `ANURAG AMAN_PERSONAL INFO.pdf`, client-approved for display); `mailto:` links on `/contact`, `/consultation`, homepage closing CTA and footer; single source `siteConfig.contact.email` | `web/src/config/site.ts` |
 
 ## Content
 
@@ -106,9 +107,7 @@ status "Ongoing – Residential Architecture" per PDF):
 (client-supplied portrait, approved for the Architect section).
 `ANURAG AMAN_PERSONAL INFO.pdf` contents verified (Step 4): full name
 ANURAG AMAN, designation PRINCIPAL ARCHITECT, firm KALAKAAR DESIGN
-STUDIOS, email architecture@kalakaardesignstudios.com (NOT published —
-no-email rule), phone +91 82391 46691 (now published as `tel:` link on `/contact` — see business-identity table), address AYACHI NAGAR, DARBHANGA, BIHAR (846003) — address now
-used on `/studio`. The PDF contains no biography, education or
+STUDIOS, email architecture@kalakaardesignstudios.com (now published as `mailto:` links — client-approved; see business-identity table), phone +91 82391 46691 (published as `tel:` link on `/contact` — see business-identity table), address 382, AR. ANURAG AMAN, BENTA - AYACHI NAGAR RD, DARBHANGA, BIHAR 846001 (client-approved full address now published via `siteConfig.studio`) The PDF contains no biography, education or
 credentials; the architect section uses only these facts plus the
 previously approved NIT Jaipur line.
 

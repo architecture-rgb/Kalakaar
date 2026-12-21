@@ -34,7 +34,7 @@ Real client website for architect Ar. Anurag Aman.
 - Other missing data: obviously fake placeholders, in seed/config files only, listed in `docs/CLIENT-DATA.md`.
 - Every image has `media_kind` (photo, render, sketch, drawing), alt text (en and hi) and source. Renders are never presented as built work.
 - AI concept images show: "AI-generated conceptual visualization — not a completed Kalakaar project."
-- No email contact option anywhere.
+- Only the client-approved studio email may be published, as a `mailto:` link via `siteConfig.contact.email`.
 
 ## Language
 - Every user-facing string lives in the en and hi message files.

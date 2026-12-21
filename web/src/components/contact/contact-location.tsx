@@ -1,10 +1,16 @@
 import { getTranslations } from "next-intl/server";
+import { siteConfig } from "@/config/site";
+import { mapsPlaceUrl } from "@/lib/maps";
 import { Container } from "@/components/ui/container";
+import { StudioMap } from "@/components/studio-map";
+import { DirectionsButton } from "@/components/directions-button";
+import { WhatsAppButton } from "@/components/whatsapp-button";
 
 /**
- * Location — restrained editorial block. Only approved facts:
- * Darbhanga, Bihar and serving clients across India. No invented
- * street address or map.
+ * Location — the approved full studio address with an interactive
+ * Google Map (Embed API), a click-gated Get Directions action and the
+ * studio's phone / email / WhatsApp contact paths. Street View is
+ * omitted: coverage at this address returned ZERO_RESULTS.
  */
 export async function ContactLocation() {
   const t = await getTranslations("contact.location");
@@ -26,26 +32,69 @@ export async function ContactLocation() {
             >
               {t("title")}
             </h2>
-          </div>
-          <div
-            data-reveal
-            data-reveal-delay="1"
-            className="flex flex-col justify-center lg:col-span-6 lg:col-start-7"
-          >
-            <p className="font-display text-2xl font-medium leading-snug text-charcoal md:text-3xl">
-              {t("place")}
-            </p>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-charcoal/75">
               {t("body")}
             </p>
-            <dl className="mt-8 max-w-lg border-t border-charcoal/15 pt-6">
-              <dt className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-charcoal/50">
-                {t("studioLabel")}
-              </dt>
-              <dd className="mt-1.5 text-sm leading-relaxed text-charcoal/80">
-                {t("studioAddress")}
-              </dd>
-            </dl>
+            <address className="mt-8 max-w-lg border-t border-charcoal/15 pt-6 text-sm not-italic leading-relaxed text-charcoal/80">
+              {siteConfig.studio.addressLines.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
+            </address>
+          </div>
+
+          <div
+            data-reveal
+            data-reveal-delay="1"
+            className="flex flex-col justify-start gap-6 lg:col-span-6 lg:col-start-7"
+          >
+            <StudioMap
+              title={t("mapTitle")}
+              frameClassName="aspect-[4/3] w-full border border-charcoal/15 lg:aspect-[5/4]"
+            />
+
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <DirectionsButton
+                label={t("directions")}
+                variant="primary"
+              />
+              <a
+                href={mapsPlaceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 transition-colors hover:decoration-charcoal"
+              >
+                {t("viewMap")}
+              </a>
+            </div>
+
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-charcoal/15 pt-5 text-sm">
+              <li>
+                <a
+                  href={`tel:${siteConfig.contact.phone}`}
+                  className="font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 transition-colors hover:decoration-charcoal"
+                >
+                  {siteConfig.contact.phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 transition-colors hover:decoration-charcoal"
+                >
+                  {siteConfig.contact.emailDisplay}
+                </a>
+              </li>
+              <li>
+                <WhatsAppButton
+                  variant="secondary"
+                  label={t("whatsappCta")}
+                  cta="contact"
+                  className="px-4 py-2 text-xs"
+                />
+              </li>
+            </ul>
           </div>
         </div>
       </Container>
