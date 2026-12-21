@@ -1,12 +1,12 @@
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/ui/container";
 
-const stepKeys = ["one", "two", "three", "four", "five"] as const;
+const stepKeys = ["one", "two", "three"] as const;
 
 /**
- * How working with Kalakaar happens — five plain-language steps from
- * first conversation to approval. A numbered ledger with hairline
- * dividers; deliberately not a flowchart.
+ * How working with Kalakaar happens — three concise steps from first
+ * conversation to handover. A numbered ledger with hairline dividers;
+ * deliberately not a flowchart.
  */
 export async function Journey() {
   const t = await getTranslations("home.journey");
@@ -14,7 +14,7 @@ export async function Journey() {
   return (
     <section
       aria-labelledby="journey-heading"
-      className="border-b border-border bg-surface py-20 md:py-28"
+      className="border-b border-border bg-surface py-14 md:py-20"
     >
       <Container>
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -36,13 +36,13 @@ export async function Journey() {
           </div>
         </div>
 
-        <ol className="mt-12 grid gap-8 border-t border-border pt-10 sm:grid-cols-2 sm:gap-x-10 lg:mt-16 lg:grid-cols-5 lg:gap-0 lg:pt-12">
+        <ol className="mt-10 grid gap-8 border-t border-border pt-8 sm:grid-cols-3 sm:gap-x-10 lg:mt-12 lg:gap-0 lg:pt-10">
           {stepKeys.map((key, i) => (
             <li
               key={key}
               data-reveal
               data-reveal-delay={String((i % 4) + 1)}
-              className="flex flex-col gap-3 lg:border-l lg:border-border lg:pl-6 lg:first:border-l-0 lg:first:pl-0"
+              className="flex flex-col gap-3 lg:border-l lg:border-border lg:pl-8 lg:first:border-l-0 lg:first:pl-0"
             >
               <span className="font-display text-4xl font-medium leading-none text-accent">
                 {String(i + 1).padStart(2, "0")}

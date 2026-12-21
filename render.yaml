@@ -1,8 +1,8 @@
 # Render Blueprint — Kalakaar Design Studios Django API.
 #
 # Deploys a single Render *Free* web service. See docs/RENDER-DEPLOYMENT.md
-# for the full runbook and docs/BACKEND-PRODUCTION-READINESS-AUDIT.md for
-# the audit that motivated this file.
+# for the full runbook and docs/PRODUCTION-READINESS-AUDIT.md (§8–§9)
+# for the audit findings that motivated this file.
 #
 # Notes:
 # - Free plan: 512 MB RAM, 0.1 CPU, spins down after 15 min idle,

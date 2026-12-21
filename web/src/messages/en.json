@@ -119,14 +119,8 @@
     "services": {
       "eyebrow": "Our services",
       "title": "One studio for the whole journey — first idea to finished space.",
-      "description": "Six services under one roof — one team can take your project from the first discussion to the final finish.",
       "featuredLabel": "Featured service",
       "turnkeyCta": "Chat about a turnkey project",
-      "turnkeyPoints": {
-        "oneTeam": "One team owns your project from design to completion.",
-        "accountability": "One point of contact — you always know who to call.",
-        "coordination": "The design team stays involved during construction."
-      },
       "servicesLink": "View all services",
       "ctaStart": "Not sure where to start? Start a project",
       "items": {
@@ -218,11 +212,6 @@
         }
       }
     },
-    "spaces": {
-      "eyebrow": "Architecture & interiors",
-      "title": "Rooms, roofs and the spaces between.",
-      "note": "A peek into the kind of spaces we design — homes, interiors and work in progress. Every image is honestly labelled: photograph, drawing or 3D visual."
-    },
     "approach": {
       "eyebrow": "Our approach",
       "title": "A space should look beautiful — and work beautifully for the people who use it.",
@@ -232,11 +221,9 @@
       "eyebrow": "How it works",
       "title": "From first chat to the final handover.",
       "steps": {
-        "one": "We get to know your needs and budget.",
-        "two": "We discuss your site and explore what's possible.",
-        "three": "We share a design proposal you can really picture.",
-        "four": "We talk through costs and construction options, clearly.",
-        "five": "Once you give the go-ahead, we start building."
+        "one": "We get to know your needs, site and budget.",
+        "two": "We share a design proposal you can really picture.",
+        "three": "You approve — one team carries it through to handover."
       }
     },
     "labels": {

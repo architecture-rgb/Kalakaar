@@ -1,0 +1,26 @@
+# Netlify deployment configuration — Kalakaar Design Studios frontend.
+#
+# The Next.js app lives in web/. Netlify auto-detects Next.js 16 and
+# installs its OpenNext adapter (@netlify/plugin-nextjs) at build time —
+# do NOT pin the adapter version (Netlify recommends auto-updates).
+# Docs: docs/NETLIFY-DEPLOYMENT.md
+
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Next.js 16 requires Node >= 20.9; pin the LTS line Netlify supports.
+  NODE_VERSION = "22"
+
+# www → apex canonical redirect. Takes effect once the www DNS record
+# points at Netlify (see docs/CLOUDFLARE-DNS-SETUP.md). Keep this as the
+# ONLY host-level redirect — do not add wildcard host rules.
+[[redirects]]
+  from = "https://www.kalakaardesignstudios.com/*"
+  to = "https://kalakaardesignstudios.com/:splat"
+  status = 301
+  force = true

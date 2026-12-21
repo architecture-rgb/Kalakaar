@@ -2,6 +2,116 @@
 
 ## Completed tasks
 
+### Phase 4A — Netlify deployment preparation (not deployed)
+
+- Confirmed architecture: Netlify Free (OpenNext adapter
+  `@netlify/plugin-nextjs`, auto-installed — do NOT pin) + Render Free
+  (`render.yaml` Blueprint at repo root) + Neon Free + Cloudflare DNS
+  (nameservers untouched).
+- Compatibility verified against Netlify's feature matrix: App Router,
+  Cache Components/PPR (all routes ◐), next-intl middleware (edge),
+  next.config redirects, robots/sitemap routes, next/image (Image CDN),
+  next/font — all supported. No adapter dependency added (zero-config
+  approach per Netlify recommendation).
+- New `netlify.toml` at repo root: `base="web"`, `command="npm run
+  build"`, `publish=".next"`, `NODE_VERSION=22`, plus a domain-level
+  `www → apex` 301 redirect (activates once www DNS points at Netlify).
+- Local validation: `netlify build --offline` ran the build command
+  cleanly under Netlify detection (base honoured, Next 16.5.1 build
+  passed). Full OpenNext bundling requires a linked site — flagged as
+  the first deploy-preview check.
+- New docs: `NETLIFY-DEPLOYMENT.md`, `RENDER-DEPLOYMENT.md` (fills the
+  previously dangling reference), `CLOUDFLARE-DNS-SETUP.md` (apex A
+  75.2.60.5 + www CNAME, DNS-only during verification, email/WordPress
+  record preservation rules), `PRODUCTION-ENVIRONMENT-INVENTORY.md`.
+- `render.yaml` comment updated to reference the real audit doc.
+  Discovered `scripts/db-backup.sh` + `backup-retention.py` exist but
+  their GitHub workflow and design doc are missing — noted in
+  RENDER-DEPLOYMENT.md.
+- Pending values documented, not invented: `NEXT_PUBLIC_API_URL` (after
+  Render service exists), `DATABASE_URL` (after Neon project), Netlify
+  site hostname for the www CNAME.
+- Verified: eslint, tsc, 4/4 node tests, `manage.py check`, 48/48 Django
+  tests, `netlify.toml` valid TOML, `next build` clean. No app code
+  changed; no commits, no deploys, no DNS/cloud changes.
+
+### Phase 3 — site-wide production-readiness audit
+
+- Full audit delivered at `docs/PRODUCTION-READINESS-AUDIT.md` (audit-only;
+  no code/config/env changes, no commits). Covers all 9 public routes +
+  API surface, 5 breakpoints both themes, SEO, performance, a11y, FE/BE
+  architecture, security and ops readiness.
+- Headline results: 0 Critical defects; 2 High (unset
+  `NEXT_PUBLIC_SITE_URL` → localhost canonicals/sitemap; 1.97 MB hero MP4
+  auto-download), 8 Medium, 6 Low, 5 Info. All checks green: eslint, tsc,
+  next build, 4/4 node test files, 48/48 Django tests (SQLite — local
+  Postgres 5433 was down), `manage.py check --deploy`, `makemigrations
+  --check`, `npm audit` clean. No horizontal overflow or broken images on
+  any route at 360–1440px.
+- Launch prerequisites identified: set frontend env vars on chosen host
+  (frontend hosting still undecided — Netlify Free remains the standing
+  recommendation), verify Maps key referrer restrictions, and two
+  referenced deploy docs are missing (`docs/RENDER-DEPLOYMENT.md`,
+  `docs/BACKEND-PRODUCTION-READINESS-AUDIT.md`).
+
+### Phase 2 — homepage restructuring (Balanced Editorial, Option B)
+
+- New section order on `/en`: Hero → Selected Work → Who We Design For
+  (Needs) → Our Approach → Services → The Journey → Visit → Closing CTA
+  → Footer. `Spaces` section removed from the homepage (component file
+  deleted; its `home.spaces` message keys removed). `ProcessReveal`
+  still mounted but disabled (`processRevealEnabled = false`, renders
+  null). Contact/Consultation/Services/Studio pages untouched.
+- **Needs** rewritten as a compact typographic ledger — three numbered
+  audience rows (new homes / renovation / commercial), hairline rules,
+  no imagery, each linking to `/consultation`.
+- **Selected Work** preserved in full — all three `DesignStudy`
+  comparison sliders + scroll/drag/keyboard interactions verified
+  (aria-valuenow 50→54 via ArrowRight, →80 via pointer drag); section
+  padding/gaps trimmed (py-20/28 → 14/20, gaps 16–24 → 12–20).
+- **Approach** keeps the charcoal treatment, philosophy dl and site
+  photos; padding trimmed (py-20/28 → 14/20, dl mt-12 → 8).
+- **Services** replaced by a compact 2×3 numbered index — six entries
+  linking to `/services` (no per-service anchors exist), Turnkey keeps
+  its featured tag; header link + consultation/WhatsApp CTAs retained.
+  `home.services.description` + `turnkeyPoints` keys removed.
+- **Journey** condensed from five steps to three concise steps
+  (`en.json` `home.journey.steps` rewritten; idea→proposal→handover
+  arc preserved).
+- **Visit** (Phase 1) reused unchanged before Closing CTA; Closing CTA
+  padding reduced (py-24/36 → 16/24). Footer and the Devanagari brand
+  line untouched. Theme switcher untouched this phase.
+- **Measured heights** (prod build :4173): 390px **12,430 → 9,631px**
+  (−22%); 1440px **~9,900 → 6,921px** (−30%); also 360px 9,823,
+  768px 8,626, 1024px 6,371. Above the 6.5–7.5k mobile aspiration —
+  the preserved hero video (~907px) and three-slider Selected Work
+  (~2,126px) alone account for ~3k; further cuts would require
+  compressing signature sections the brief said to keep.
+- **Verified:** eslint, `tsc --noEmit`, `next build`, all 4 node test
+  files pass. No horizontal overflow at 360/390/768/1024/1440; 0
+  console errors; 0 broken images; hero video present; reduced-motion
+  fallback confirmed (static 50/50 study split, slider unfocusable);
+  services links → `/en/services`, visit map/directions/email intact;
+  footer `कलाकार डिज़ाइन स्टूडियोज़` present. Dark theme checked at
+  390px (hero, approach, visit+map). Screenshots `audit/phase2-*.png`
+  (untracked). Not committed, not deployed.
+
+### Mobile theme toggle — raised clear of bottom-edge content
+
+- `MobileThemeToggle` (`theme-switcher.tsx`) bottom offset raised from
+  `1.25rem` to `7.5rem` (+ safe-area inset). Same fixed bottom-left
+  positioning model, appearance, size, icons and behaviour — only the
+  offset changed; still `lg:hidden`, desktop header toggle untouched.
+- Why 7.5rem: the footer's bottom text row sits ~88–120px above the
+  viewport bottom at max scroll, so the toggle's bottom edge must clear
+  ~120px or it covers the copyright/Devanagari brand line. Verified at
+  360×800 and 390×844 on the prod build (:4173): zero footer
+  intersections at max scroll on `/`, `/contact`, `/consultation`;
+  worst-case scroll position leaves a 68px gap above the Visit
+  section's Get Directions button (previously overlapped). Brand text
+  `कलाकार डिज़ाइन स्टूडियोज़` unchanged. Lint, typecheck, `next build`
+  clean. Screenshots `audit/toggle-fix-*.png` (untracked). Not committed.
+
 ### Phase 1 — contact details, Google Maps & location experience
 
 - **Single source of truth:** `siteConfig.contact` gained `email` /

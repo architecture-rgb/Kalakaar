@@ -14,8 +14,8 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
+/lib/
+/lib64/
 parts/
 sdist/
 var/
@@ -225,6 +225,9 @@ __marimo__/
 
 # Node.js dependencies
 node_modules/
+
+# Netlify CLI state
+.netlify/
 
 # Source and build archives
 *.tar
