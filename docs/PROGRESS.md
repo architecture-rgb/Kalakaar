@@ -2752,3 +2752,17 @@ Re-verified the shipped shell (no code changes required):
 - Verified on prod :3211 desktop+mobile: all three locations serve
   interior-03 as base + study-left as reveal; image loads
   (naturalWidth 390 @390px viewport). typecheck/lint/build clean.
+
+### SEO + AI discoverability Phase 0 audit (2026-12-21)
+
+- Audit-only pass; report at `docs/SEO-AI-DISCOVERABILITY-AUDIT.md`.
+- Confirmed live: `NEXT_PUBLIC_SITE_URL` not in effect — canonical, OG
+  image, robots sitemap URL and all sitemap.xml URLs emit
+  `http://localhost:3000` (F-SEO-01 still unfixed).
+- Confirmed live: `/hi*` legacy redirects broken — 307 to `/en/hi*` then
+  404; next.config.ts redirects are shadowed by next-intl proxy under
+  OpenNext (earlier audit's 308 claim no longer true).
+- No JSON-LD anywhere; no llms.txt/manifest; single shared OG image;
+  generic home title/description; no AI-crawler groups in robots.txt
+  (all crawlers currently allowed — verified via UA probes, all 200).
+- SSR HTML verified rich; www→apex 301 works; NAP consistent.

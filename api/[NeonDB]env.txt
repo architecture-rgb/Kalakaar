@@ -1,0 +1,2 @@
+PGUSER=root
+PGPASSWORD=npg_3xkAVF4sSJyv
