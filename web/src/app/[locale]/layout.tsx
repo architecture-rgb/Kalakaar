@@ -12,6 +12,7 @@ import { RevealObserver } from "@/components/reveal-observer";
 import { ScrollBackground } from "@/components/scroll-background";
 import { ThemeProvider } from "@/components/theme-provider";
 import { THEME_OVERRIDE_STYLE_ID, THEME_STORAGE_KEY } from "@/lib/theme";
+import { organizationJsonLd } from "@/lib/structured-data";
 import "../globals.css";
 
 const grotesk = Space_Grotesk({
@@ -78,6 +79,9 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale);
 
+  // Escape "<" so the JSON can never break out of the script element.
+  const jsonLd = JSON.stringify(organizationJsonLd()).replace(/</g, "\\u003c");
+
   return (
     <html
       lang="en"
@@ -125,6 +129,10 @@ export default async function LocaleLayout({
   console.error("Could not apply the saved theme before paint.", error);
 }`}
         </Script>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLd }}
+        />
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <ThemeProvider>

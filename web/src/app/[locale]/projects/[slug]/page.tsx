@@ -6,6 +6,7 @@ import { routing } from "@/i18n/routing";
 import { localeAlternates } from "@/lib/seo";
 import { getProjectBySlug, projects } from "@/content/projects";
 import { media } from "@/content/media";
+import { siteConfig } from "@/config/site";
 import { ProjectHero } from "@/components/project/project-hero";
 import { DesignStudy } from "@/components/ui/design-study";
 import { ProjectNarrative } from "@/components/project/project-narrative";
@@ -30,10 +31,30 @@ export async function generateMetadata({
   const project = getProjectBySlug(slug);
   if (!project) return {};
   const t = await getTranslations({ locale, namespace: `projects.${project.id}` });
+  const tMedia = await getTranslations({ locale, namespace: "home.media" });
+  const alternates = localeAlternates(locale, `/projects/${slug}`);
+  const hero = media[project.hero];
   return {
     title: t("name"),
     description: t("description"),
-    alternates: localeAlternates(locale, `/projects/${slug}`),
+    alternates,
+    openGraph: {
+      // A page-level openGraph replaces the layout's wholesale, so the
+      // shared fields are restated here.
+      siteName: siteConfig.name,
+      type: "website",
+      locale: "en_IN",
+      url:
+        typeof alternates?.canonical === "string"
+          ? alternates.canonical
+          : undefined,
+      images: [
+        {
+          url: hero.src,
+          alt: tMedia(hero.altKey),
+        },
+      ],
+    },
   };
 }
 

@@ -2,6 +2,76 @@
 
 ## Completed tasks
 
+### Stage 2 — legacy Hindi URL redirect repair (not deployed)
+
+- **Root cause:** `next.config.ts` `redirects()` never ran before the
+  next-intl middleware under the Netlify/OpenNext runtime, so `/hi*`
+  requests were intercepted by `src/proxy.ts` and 307-prefixed with
+  `/en` (`/hi` → `/en/hi` → 404). Reproduced live in Phase A; now fixed
+  by handling the legacy families inside the proxy itself.
+- **Implementation:** `web/src/proxy.ts` now checks `/hi-Deva` and `/hi`
+  prefixes before delegating to `createMiddleware(routing)` and returns
+  `NextResponse.redirect(url, 308)`. Path segments preserved, trailing
+  slashes normalised, query strings preserved via `nextUrl.clone()`.
+  The `redirects()` block was removed from `next.config.ts` (single
+  mechanism — config redirects never fire early enough on Netlify, and
+  keeping both would let `next start` mask the proxy path locally).
+  Comments in `next.config.ts`/`i18n/routing.ts` updated.
+- **Verified on production build (`next start` :4173):** `/hi`,
+  `/hi/projects`, `/hi/projects/meera-mansion`, `/hi/studio`,
+  `/hi/services`, `/hi/consultation`, `/hi/contact`, `/hi-Deva`,
+  `/hi-Deva/projects`, `/hi-Deva/studio` all → **308** to the correct
+  `/en` equivalent; query strings preserved
+  (`/hi/projects?utm_source=test` → `/en/projects?utm_source=test`);
+  every final destination returns **200**; `/en*` routes unaffected;
+  `/en/hi` still correctly 404s; no redirect loops (1 hop, `/hi/`
+  takes 2 hops via trailing-slash normalisation — both 308).
+- eslint clean, `tsc` clean for touched files (pre-existing gitignored
+  `src/lib/motion/desktop.ts` gsap errors unchanged), 23/23 node tests
+  pass, `next build` clean. No commits, no deploys.
+
+### Stage 1 — SEO/AI entity identity improvements (not deployed)
+
+- Implements backlog items 2–4 from `docs/SEO-AI-DISCOVERABILITY-PHASE-A.md`.
+- **JSON-LD:** new `web/src/lib/structured-data.ts` emits one
+  `application/ld+json` @graph site-wide from `[locale]/layout.tsx`:
+  `ProfessionalService` (@id `/#organization`) + `Person` founder
+  (@id `/#founder`, linked via `founder`/`worksFor`). All values derive
+  from `siteConfig` (name, phone, email, addressLines → PostalAddress,
+  architect name) plus approved copy (`areaServed` India, six
+  `knowsAbout` services from `/services`, jobTitle verbatim from
+  `/studio`). `logo` uses the existing square `KICON.jpeg`; no ratings,
+  hours, geo, priceRange, credentials or `sameAs` (none verified).
+  Serialization escapes `<` to prevent script breakout. Exactly one
+  block per page (verified on all 9 routes + 404).
+- **Homepage metadata:** new `home.meta` keys in `en.json`; title is
+  now "Kalakaar Design Studios — Architecture & Interior Design in
+  Darbhanga, Bihar" (literal — the layout title template does not apply
+  to the same-segment index page), description rewritten from approved
+  facts only. Canonical/hreflang unchanged.
+- **Project OG:** `[slug]/page.tsx` `generateMetadata` now sets
+  `openGraph.url` (canonical), per-project hero image and alt text;
+  `siteName`/`type`/`locale` restated because a page-level `openGraph`
+  replaces the layout's wholesale. Twitter card/image follow
+  automatically (verified).
+- **Project attribution:** investigated — no "Designed by …" wording
+  exists in approved copy; proposed wording documented in the Stage 1
+  report, awaiting client confirmation. Not implemented.
+- **Verified:** eslint clean; `tsc --noEmit` clean for all touched files
+  (8 pre-existing errors remain in gitignored, unimported
+  `src/lib/motion/desktop.ts` which references uninstalled `gsap` —
+  unrelated local artifact, temporarily moved aside for `next build`,
+  then restored); 23/23 node tests pass; `next build` clean; served HTML
+  on `next start` (:4173) confirms one valid JSON-LD block per page,
+  improved homepage title/description, correct per-project OG
+  url/image/alt, preserved canonicals/hreflang.
+- No commits, no deploys, no env/config/dependency changes.
+- **Correction (same day):** primary entity `@type` changed from
+  `ProfessionalService` to `LocalBusiness` in
+  `web/src/lib/structured-data.ts` — all properties and the
+  founder/worksFor links unchanged; re-verified one business entity per
+  page in served JSON-LD.
+
 ### Phase 4A — Netlify deployment preparation (not deployed)
 
 - Confirmed architecture: Netlify Free (OpenNext adapter
@@ -2752,3 +2822,17 @@ Re-verified the shipped shell (no code changes required):
 - Verified on prod :3211 desktop+mobile: all three locations serve
   interior-03 as base + study-left as reveal; image loads
   (naturalWidth 390 @390px viewport). typecheck/lint/build clean.
+
+### SEO + AI discoverability Phase 0 audit (2026-12-21)
+
+- Audit-only pass; report at `docs/SEO-AI-DISCOVERABILITY-AUDIT.md`.
+- Confirmed live: `NEXT_PUBLIC_SITE_URL` not in effect — canonical, OG
+  image, robots sitemap URL and all sitemap.xml URLs emit
+  `http://localhost:3000` (F-SEO-01 still unfixed).
+- Confirmed live: `/hi*` legacy redirects broken — 307 to `/en/hi*` then
+  404; next.config.ts redirects are shadowed by next-intl proxy under
+  OpenNext (earlier audit's 308 claim no longer true).
+- No JSON-LD anywhere; no llms.txt/manifest; single shared OG image;
+  generic home title/description; no AI-crawler groups in robots.txt
+  (all crawlers currently allowed — verified via UA probes, all 200).
+- SSR HTML verified rich; www→apex 301 works; NAP consistent.

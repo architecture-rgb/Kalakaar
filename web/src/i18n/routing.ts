@@ -1,7 +1,7 @@
 import { defineRouting } from "next-intl/routing";
 
 // English-only site. `/en` stays the canonical prefix (localePrefix
-// "always"); retired /hi and /hi-Deva URLs redirect in next.config.ts.
+// "always"); retired /hi and /hi-Deva URLs redirect in src/proxy.ts.
 export const routing = defineRouting({
   locales: ["en"],
   defaultLocale: "en",
