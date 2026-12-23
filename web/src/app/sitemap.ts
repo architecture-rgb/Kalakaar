@@ -12,15 +12,43 @@ const PATHS = [
   ...projects.map((p) => `/projects/${p.slug}`),
 ];
 
+/**
+ * Last substantive content/structure change per route, derived from git
+ * history of the files that render each page (page + section components
+ * + content/message files). Metadata-only commits are excluded. These
+ * are real dates, not build dates — update when a route's content
+ * genuinely changes. Routes sharing a path prefix share a date.
+ */
+const LAST_MODIFIED: Record<string, string> = {
+  "": "2026-12-21", // homepage restructure (b9934c4)
+  "/projects": "2026-12-20", // project index + case-study content (d2116dd)
+  "/studio": "2026-12-21", // studio address/Phase 1 content updates
+  "/services": "2026-12-18", // services content (0297a96)
+  "/consultation": "2026-12-21", // studio block/address updates
+  "/contact": "2026-12-21", // location section rebuild (Phase 1)
+};
+const PROJECTS_LAST_MODIFIED = "2026-12-20";
+
+function lastModifiedFor(path: string): string {
+  if (path.startsWith("/projects/")) return PROJECTS_LAST_MODIFIED;
+  return LAST_MODIFIED[path] ?? PROJECTS_LAST_MODIFIED;
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
   return routing.locales.flatMap((locale) =>
     PATHS.map((path) => ({
       url: `${base}/${locale}${path}`,
+      lastModified: lastModifiedFor(path),
       alternates: {
-        languages: Object.fromEntries(
-          routing.locales.map((l) => [l, `${base}/${l}${path}`]),
-        ),
+        languages: {
+          ...Object.fromEntries(
+            routing.locales.map((l) => [l, `${base}/${l}${path}`]),
+          ),
+          // Parity with localeAlternates(): every sitemap entry also
+          // advertises the x-default (English) URL.
+          "x-default": `${base}/en${path}`,
+        },
       },
     })),
   );

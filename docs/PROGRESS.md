@@ -2,6 +2,31 @@
 
 ## Completed tasks
 
+### Stage 4 — low-risk technical discoverability improvements (not deployed)
+
+- Implements the code-actionable items from the Stage 3 audit.
+- **Sitemap** (`web/src/app/sitemap.ts`): per-route `lastModified`
+  (real content-change dates from git history, not build dates) and
+  `x-default` hreflang alternate for parity with `localeAlternates()`.
+  9 URLs preserved.
+- **`web/public/llms.txt`**: concise factual overview — name, founder,
+  Darbhanga location, services, all public page + project URLs, render-
+  labelling note. No invented claims; supplementary aid only.
+- **Metadata** (`en.json` + `projects/page.tsx`): section titles
+  improved ("The studio & its architect", "Architecture, interiors &
+  turnkey services", "Start a project consultation", "Contact the
+  studio"); projects index gets `metaTitle` "Residential architecture
+  projects" fixing the ~100-char truncation — the visible H1 is
+  unchanged.
+- **Not done (client-dependent):** `sameAs` (awaiting canonical social
+  URLs), attribution wording, GBP/NAP, geo coords, crawler policy.
+- **Verified:** eslint clean; tsc clean for touched files (pre-existing
+  gitignored `src/lib/motion/desktop.ts` gsap errors unchanged); 23/23
+  node tests; `next build` clean; served sitemap shows 9 URLs + 9
+  lastmod + 9 x-default; `llms.txt` 200 text/plain; JSON-LD/canonicals/
+  OG intact; no visual changes.
+- No commits, pushes, or deploys.
+
 ### Stage 2 — legacy Hindi URL redirect repair (not deployed)
 
 - **Root cause:** `next.config.ts` `redirects()` never ran before the
