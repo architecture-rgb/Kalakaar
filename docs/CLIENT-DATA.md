@@ -13,7 +13,7 @@ Nothing here may be presented as real on the public site.
 | Instagram handle | not provided — intentionally absent until verified | footer |
 | Architect name "Ar. Anurag Aman" | given in brief, confirm | `web/src/config/site.ts`, messages |
 | COA registration number | **missing — do not invent** | `web/src/config/site.ts` → `coaRegistration: null` |
-| Studio address | **approved & published** — "382, Ar. Anurag Aman, Benta - Ayachi Nagar Rd, Darbhanga, Bihar 846001, India"; single source `siteConfig.studio` in `web/src/config/site.ts`; rendered on `/contact`, `/consultation`, homepage visit strip, `/studio` facts and footer (maps link) | `web/src/config/site.ts`, `web/src/lib/maps.ts` |
+| Studio address | **approved & published** — "382, Ar. Anurag Aman, Benta - Ayachi Nagar Rd, Darbhanga, Bihar 846003, India"; single source `siteConfig.studio` in `web/src/config/site.ts`; rendered on `/contact`, `/consultation`, homepage visit strip, `/studio` facts and footer (maps link). PIN corrected 846001→846003 on 2026-12-23 client confirmation (Stage 6); do not edit GBP address (working Maps pin) | `web/src/config/site.ts`, `web/src/lib/maps.ts` |
 | WhatsApp business number | **confirmed** — client approved +91 82391 46691 as the primary business WhatsApp; configured as `NEXT_PUBLIC_WHATSAPP_NUMBER=918239146691` in local `web/.env` (gitignored). Secondary number 8949400575 is NOT used. Meta Business verification still required only for outbound messaging (click-to-chat needs none) | `NEXT_PUBLIC_WHATSAPP_NUMBER` env; CTAs now render real `wa.me` links when set, demo badge when empty |
 | Studio phone +91 82391 46691 | **published** on `/contact` as `tel:` link (from `ANURAG AMAN_PERSONAL INFO.pdf`) | `web/src/config/site.ts` `contact.phone` |
 | WhatsApp prefilled message | missing | `NEXT_PUBLIC_WHATSAPP_MESSAGE` env |
@@ -107,9 +107,15 @@ status "Ongoing – Residential Architecture" per PDF):
 (client-supplied portrait, approved for the Architect section).
 `ANURAG AMAN_PERSONAL INFO.pdf` contents verified (Step 4): full name
 ANURAG AMAN, designation PRINCIPAL ARCHITECT, firm KALAKAAR DESIGN
-STUDIOS, email architecture@kalakaardesignstudios.com (now published as `mailto:` links — client-approved; see business-identity table), phone +91 82391 46691 (published as `tel:` link on `/contact` — see business-identity table), address 382, AR. ANURAG AMAN, BENTA - AYACHI NAGAR RD, DARBHANGA, BIHAR 846001 (client-approved full address now published via `siteConfig.studio`) The PDF contains no biography, education or
+STUDIOS, email architecture@kalakaardesignstudios.com (now published as `mailto:` links — client-approved; see business-identity table), phone +91 82391 46691 (published as `tel:` link on `/contact` — see business-identity table), address 382, AR. ANURAG AMAN, BENTA - AYACHI NAGAR RD, DARBHANGA, BIHAR 846001 (client-approved full address, previously published via `siteConfig.studio` — PIN since corrected to 846003, see note below) The PDF contains no biography, education or
 credentials; the architect section uses only these facts plus the
 previously approved NIT Jaipur line.
+
+**2026-12-23 address correction:** the client confirms the postal PIN is
+**846003** (superseding the 846001 recorded above; the site was updated
+to 846003 in Stage 6). The street line "382, AR. ANURAG AMAN, BENTA -
+AYACHI NAGAR RD, DARBHANGA" is unchanged. The GBP public display may
+lag — client preserves the working Maps pin.
 
 **Deliberately excluded source files** (not published to `web/public/`):
 `IMG-20241225-WA0037.jpg` (unidentified WhatsApp image — content
