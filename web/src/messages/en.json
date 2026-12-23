@@ -312,7 +312,7 @@
   },
   "studio": {
     "meta": {
-      "title": "Studio",
+      "title": "The studio & its architect",
       "description": "Kalakaar Design Studios is a residential architecture and interior design studio led by Ar. Anurag Aman in Darbhanga, Bihar."
     },
     "intro": {
@@ -472,7 +472,7 @@
   },
   "services": {
     "meta": {
-      "title": "Services",
+      "title": "Architecture, interiors & turnkey services",
       "description": "Architecture, interior design, 3D visualisation, renovation, consultancy and turnkey execution — one connected approach from Kalakaar Design Studios, Darbhanga."
     },
     "hero": {
@@ -561,7 +561,7 @@
   },
   "consultation": {
     "meta": {
-      "title": "Consultation",
+      "title": "Start a project consultation",
       "description": "Start a conversation about your architectural or interior design project with Kalakaar Design Studios, Darbhanga."
     },
     "hero": {
@@ -714,7 +714,7 @@
   },
   "contact": {
     "meta": {
-      "title": "Contact",
+      "title": "Contact the studio",
       "description": "Start a conversation with Kalakaar Design Studios — residential architecture, interior design and turnkey projects from Darbhanga, Bihar."
     },
     "hero": {
@@ -788,6 +788,7 @@
     "index": {
       "eyebrow": "Our projects",
       "title": "Homes designed for their location and the people who live in them.",
+      "metaTitle": "Residential architecture projects",
       "description": "Explore three of our current residential projects. Each one has its own design, materials and connection to its surroundings.",
       "scopeNote": "The work shown here is our current residential selection. If you are planning a renovation or a commercial space, we would still like to hear about it.",
       "categoryLabel": "Project type",

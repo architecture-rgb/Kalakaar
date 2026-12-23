@@ -13,7 +13,9 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "projects.index" });
   return {
-    title: t("title"),
+    // metaTitle is a short SERP-friendly variant; `title` remains the
+    // on-page H1 ("Homes designed for their location…").
+    title: t("metaTitle"),
     description: t("description"),
     alternates: localeAlternates(locale, "/projects"),
   };

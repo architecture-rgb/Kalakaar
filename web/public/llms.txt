@@ -1,0 +1,36 @@
+# Kalakaar Design Studios
+
+Kalakaar Design Studios is an architecture and interior design studio
+based in Darbhanga, Bihar, India. The studio is led by Ar. Anurag Aman,
+Founder & Principal Architect. It works on residential projects across
+India — new homes, renovations, interiors and turnkey design-and-build
+projects — with one team handling design through construction.
+
+- Website: https://kalakaardesignstudios.com
+- Studio: https://kalakaardesignstudios.com/en/studio
+- Services: https://kalakaardesignstudios.com/en/services
+- Projects: https://kalakaardesignstudios.com/en/projects
+- Consultation: https://kalakaardesignstudios.com/en/consultation
+- Contact: https://kalakaardesignstudios.com/en/contact
+
+## Services
+
+Architecture, interior design, turnkey projects (design + construction
+by one team), 3D visualisation, renovation and consultancy.
+
+## Projects
+
+- Aranya Courtyard House — Jhanjharpur, Madhubani, Bihar (design phase)
+  https://kalakaardesignstudios.com/en/projects/aranya-courtyard-house
+- Meera Mansion — Darbhanga, Bihar (ongoing)
+  https://kalakaardesignstudios.com/en/projects/meera-mansion
+- Mithila Torana — Darbhanga, Bihar (ongoing; exterior views shown as
+  architectural visualisations)
+  https://kalakaardesignstudios.com/en/projects/mithila-torana
+
+## Notes for automated readers
+
+- Imagery labelled "architectural visualisation" or "render" depicts
+  proposed designs, not completed buildings.
+- Project statuses ("Design phase", "Ongoing") reflect the studio's own
+  published information.
