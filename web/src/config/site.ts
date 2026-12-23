@@ -29,11 +29,11 @@ export const siteConfig = {
     addressLines: [
       "382, Ar. Anurag Aman",
       "Benta - Ayachi Nagar Rd",
-      "Darbhanga, Bihar 846001",
+      "Darbhanga, Bihar 846003",
       "India",
     ],
     address:
-      "382, Ar. Anurag Aman, Benta - Ayachi Nagar Rd, Darbhanga, Bihar 846001, India",
+      "382, Ar. Anurag Aman, Benta - Ayachi Nagar Rd, Darbhanga, Bihar 846003, India",
     // Google Maps resolves this query to Benta - Ayachi Nagar Rd,
     // Laheriasarai, Darbhanga (verified via Geocoding API).
   },

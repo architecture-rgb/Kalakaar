@@ -2,7 +2,94 @@
 
 ## Completed tasks
 
-### Stage 4 — low-risk technical discoverability improvements (not deployed)
+### Stage 6 — first-party business identity correction (2026-12-23, not deployed)
+
+- Corrected the canonical postal PIN **846001 → 846003** per client
+  confirmation (2026-12-23). Single source `web/src/config/site.ts`
+  (`studio.addressLines` + `studio.address`) — every first-party
+  surface inherits it: contact, consultation, homepage visit strip,
+  studio pages, footer, `maps.ts` URLs/embed, JSON-LD `PostalAddress`
+  (derived from `addressLines`), and `llms.txt`.
+- **`web/public/llms.txt`:** added a `Location:` line with the full
+  confirmed address and an explicit "only location" note (previously
+  no address was published there).
+- **Structured data:** no code change needed — `postalAddress()` parses
+  `addressLines`, so `postalCode` now emits 846003 automatically.
+  Verified live on prod build: one LocalBusiness + one Person per page,
+  `@id` links intact, no `sameAs`/geo/ratings added.
+- **First-party audit:** `846001` existed only in `siteConfig` (now
+  fixed) — messages files contain no PIN literals; `hi.json`/
+  `hi-Deva.json` do not exist (en.json only). Maps embed uses a place
+  query (no hard-coded coordinates) — unchanged, still resolves via
+  Google.
+- **Verified on prod build (`next start` :4173):** `/en`, `/en/contact`,
+  `/en/consultation`, `/en/studio` all render 846003 with zero 846001;
+  JSON-LD `postalCode: 846003`; llms.txt 200 text/plain; sitemap 9 URLs
+  + 9 x-default; `/hi/projects` → 308 → `/en/projects`; eslint clean;
+  tsc clean except pre-existing gitignored `motion/desktop.ts` gsap
+  errors; 23/23 node tests; `next build` clean.
+- **Remaining 846001 occurrences:** historical docs only (CLIENT-DATA
+  PDF record, PROGRESS history, Stage 3/5 audit snapshots) — intentionally
+  preserved; `.next` build cache stale until next build.
+- **Not done (client-dependent):** GBP edits (prohibited — working Maps
+  pin), `sameAs` (awaiting canonical social URLs), Patna listing
+  (unproven ownership — client checks GBP Manager), Houzz 362→382,
+  GSC/Bing manual checks, COA/legal-name/Gateway House questions.
+- Report: `docs/SEO-AI-DISCOVERABILITY-STAGE-6-REPORT.md`.
+- No commits, pushes, or deploys.
+
+### Stage 5 — off-site entity consistency & discoverability audit (2026-12-23)
+
+- Audit-only; report at
+  `docs/SEO-AI-DISCOVERABILITY-STAGE-5-AUDIT.md`. No code, account, GBP,
+  directory, DNS, GSC or Bing changes; no commits.
+- Verified live: Stage 4 deployed — `llms.txt` 200 text/plain, sitemap
+  `lastmod` + `x-default`, new titles live, JSON-LD present (no
+  `sameAs`, correctly pending client confirmation).
+- **Patna GBP listing** (`exa.ai/library/place/8k6c3c0b5wr`,
+  Rukanpur/Jyotipuram, Patna 800014, 5.0/22 reviews): publicly visible,
+  links to `kalakaardesignstudios.com/home` — a **dead path**
+  (`/home` → 307 → `/en/home` → 404, WordPress-era URL). No phone/email
+  on listing; only name + domain connect it to the Darbhanga studio —
+  relationship **unproven** (old/duplicate GBP, unrelated same-name
+  business, or abandoned profile all possible). Client must check GBP
+  Manager; no report/claim/merge action taken.
+- **Citations:** Facebook ID 1558046637824965 verified genuine —
+  resolves to "Studio Kalakaar | Darbhanga" (vanity
+  `facebook.com/voidsandvolume`); first `sameAs` candidate pending
+  client confirmation. LinkedIn, BidandBuild, plyinsight, interiola,
+  Houzz all HTTP 200.
+- **Client confirmations (2026-12-23, supersede earlier PIN
+  assumption):** correct postal PIN is **846003**, not 846001; Darbhanga
+  is the **only** business location — no Patna or New Delhi firm exists.
+  NAP divergences reassessed: directory PINs of 846003
+  (plyinsight/interiola/artsofarchitecture/Houzz) are now *correct*;
+  remaining citation issue is Houzz house number **362** (confirmed
+  382). **[superseded]** The pre-confirmation audit treated 846001 as
+  canonical and 846003 as the mismatch — reversed. Client decision:
+  leave GBP unchanged (Manager shows 846003 = correct; public display
+  lagged at 846001; PIN edits break the Maps pin — preserve the working
+  location; public GBP data may take time to reflect 846003). New Delhi
+  listing: unrecognised, discarded, suspended, marked temporarily
+  closed — no further action unless client requests. Patna listing:
+  publicly visible, links to dead `/home` path, no phone/email, only
+  shared name+domain connect it — client confirms no Patna firm;
+  relationship unproven; no claim/merge/report action taken.
+- **Site-data contradiction found:** `web/src/config/site.ts` still
+  publishes PIN 846001 (approved earlier, now superseded by 846003) —
+  flagged as a Stage 6 code fix; not changed in this docs-only task.
+- **New finding:** BidandBuild article byline "Ar. Anurag Aman **Shah**,
+  … **COA Registered**" + "Gateway House" project not on the website —
+  name variant, unverified COA claim, unlisted project; client
+  questions documented, no action.
+- GSC/Bing dashboard checks documented as client manual steps (WP URL
+  coverage, sitemap status, URL inspection, Bing verify+submit).
+- Future Stage 6 candidates: ~~published PIN 846001→846003 in
+  `siteConfig`~~ **done in Stage 6**; remaining: `sameAs`, optional
+  `geo`, project attribution, legacy WP-path redirects if GSC shows
+  equity.
+
+### Stage 4 — low-risk technical discoverability improvements (deployed)
 
 - Implements the code-actionable items from the Stage 3 audit.
 - **Sitemap** (`web/src/app/sitemap.ts`): per-route `lastModified`
@@ -27,7 +114,7 @@
   OG intact; no visual changes.
 - No commits, pushes, or deploys.
 
-### Stage 2 — legacy Hindi URL redirect repair (not deployed)
+### Stage 2 — legacy Hindi URL redirect repair (deployed)
 
 - **Root cause:** `next.config.ts` `redirects()` never ran before the
   next-intl middleware under the Netlify/OpenNext runtime, so `/hi*`
@@ -55,7 +142,7 @@
   `src/lib/motion/desktop.ts` gsap errors unchanged), 23/23 node tests
   pass, `next build` clean. No commits, no deploys.
 
-### Stage 1 — SEO/AI entity identity improvements (not deployed)
+### Stage 1 — SEO/AI entity identity improvements (deployed)
 
 - Implements backlog items 2–4 from `docs/SEO-AI-DISCOVERABILITY-PHASE-A.md`.
 - **JSON-LD:** new `web/src/lib/structured-data.ts` emits one
