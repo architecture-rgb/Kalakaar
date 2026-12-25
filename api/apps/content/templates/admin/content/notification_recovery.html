@@ -1,0 +1,74 @@
+{% extends "admin/base_site.html" %}
+{% load i18n admin_urls %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">{% trans 'Home' %}</a>
+  &rsaquo; <a href="{% url 'admin:app_list' app_label='content' %}">Content</a>
+  &rsaquo; <a href="{% url 'admin:content_consultationnotification_changelist' %}">Consultation notifications</a>
+  &rsaquo; {{ action_label }}
+</div>
+{% endblock %}
+
+{% block content %}
+<h1>{{ action_label }}</h1>
+<p class="help">{{ action_help }}</p>
+
+{% if form.errors %}
+  <p class="errornote">Please correct the errors below.</p>
+{% endif %}
+
+{% if rows %}
+<table id="result_list">
+  <thead>
+    <tr>
+      <th>Notification</th>
+      <th>Consultation</th>
+      <th>Type</th>
+      <th>Gen</th>
+      <th>Status</th>
+      <th>Last error</th>
+      <th>Ambiguous</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in rows %}
+    <tr>
+      <td>{{ row.pk }}</td>
+      <td>{{ row.consultation_id }}</td>
+      <td>{{ row.notification_type }}</td>
+      <td>{{ row.generation }}</td>
+      <td>{{ row.status }}</td>
+      <td>{{ row.last_error_code|default:"—" }}</td>
+      <td>{{ row.had_ambiguous_attempt|yesno:"yes,no" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="errornote">No notifications selected.</p>
+{% endif %}
+
+<form method="post">
+  {% csrf_token %}
+  {% for nid in notification_ids %}
+    <input type="hidden" name="notification_ids" value="{{ nid }}">
+  {% endfor %}
+
+  <fieldset class="module aligned">
+    {% for field in form %}
+      <div class="form-row">
+        {{ field.errors }}
+        {{ field.label_tag }}
+        {{ field }}
+        {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+      </div>
+    {% endfor %}
+  </fieldset>
+
+  <div class="submit-row">
+    <input type="submit" value="Confirm {{ action_label|lower }}" class="default">
+    <a href="{% url 'admin:content_consultationnotification_changelist' %}" class="button cancel-link">Cancel</a>
+  </div>
+</form>
+{% endblock %}

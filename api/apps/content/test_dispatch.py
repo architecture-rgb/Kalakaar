@@ -198,12 +198,16 @@ class RetryPolicyTests(DispatchBase):
 
     def test_old_network_error_goes_to_review(self):
         # EmailNetworkError is ambiguous — urllib cannot prove the
-        # request never reached Resend. Past the conservative retry
-        # window the row must go to manual review, not retry blindly.
+        # request never reached Resend. The idempotency window is
+        # measured from first_attempted_at: a row whose FIRST provider
+        # request was >RETRY_WINDOW ago must go to manual review.
         old = timezone.now() - (RETRY_WINDOW + timedelta(hours=1))
         n = make_notification()
         ConsultationNotification.objects.filter(pk=n.pk).update(
-            created_at=old
+            created_at=old,
+            first_attempted_at=old,
+            last_attempted_at=old,
+            attempt_count=1,
         )
         provider = FakeProvider(behavior=notif.EmailNetworkError())
         stats = self.run_dispatch(provider=provider)
@@ -254,7 +258,10 @@ class RetryPolicyTests(DispatchBase):
         old = timezone.now() - (RETRY_WINDOW + timedelta(hours=1))
         n = make_notification()
         ConsultationNotification.objects.filter(pk=n.pk).update(
-            created_at=old
+            created_at=old,
+            first_attempted_at=old,
+            last_attempted_at=old,
+            attempt_count=1,
         )
         provider = FakeProvider(behavior=notif.EmailTimeoutError())
         stats = self.run_dispatch(provider=provider)
@@ -447,14 +454,14 @@ class JustInTimeLeaseTests(DispatchBase):
             created_at=base
         )
         t0 = timezone.now()
-        kind1, pk1, lease1 = claim_next(self._config(), now=t0)
+        kind1, pk1, lease1, _ = claim_next(self._config(), now=t0)
         self.assertEqual((kind1, pk1), ("claimed", n1.pk))
         self.assertEqual(lease1, t0 + timedelta(seconds=LEASE_SECONDS))
         # Simulate time passing during the first send — but stay inside
         # n1's lease so it is NOT reclaimable. Under the old batch design
         # both rows shared the batch lease; now each claim is fresh.
         t1 = t0 + timedelta(seconds=60)
-        kind2, pk2, lease2 = claim_next(self._config(), now=t1)
+        kind2, pk2, lease2, _ = claim_next(self._config(), now=t1)
         self.assertEqual((kind2, pk2), ("claimed", n2.pk))
         self.assertEqual(lease2, t1 + timedelta(seconds=LEASE_SECONDS))
         self.assertGreater(lease2, lease1)
@@ -694,3 +701,326 @@ class CommandTests(DispatchBase):
             call_command("send_pending_notifications")
         n = ConsultationNotification.objects.get()
         self.assertEqual(n.attempt_count, 0)
+
+
+class N4TraceabilityTests(DispatchBase):
+    """Stage N4.2 — ambiguity stickiness, first-attempt anchor,
+    provider ID persistence, terminal reason, generations, cascade."""
+
+    def test_first_attempted_at_set_once_and_preserved(self):
+        n = make_notification()
+        provider = FakeProvider(behavior=provider_error(503))
+        self.run_dispatch(provider=provider)
+        n.refresh_from_db()
+        first = n.first_attempted_at
+        self.assertIsNotNone(first)
+        # Retry succeeds — first_attempted_at must NOT move.
+        ConsultationNotification.objects.filter(pk=n.pk).update(
+            next_attempt_at=None
+        )
+        provider2 = FakeProvider()
+        self.run_dispatch(provider=provider2)
+        n.refresh_from_db()
+        self.assertEqual(n.first_attempted_at, first)
+        self.assertEqual(n.status, NotificationStatus.SENT)
+
+    def test_ambiguous_then_definitive_keeps_flag_and_terminal_reason(self):
+        n = make_notification()
+        provider = FakeProvider(behavior=notif.EmailTimeoutError())
+        self.run_dispatch(provider=provider)
+        n.refresh_from_db()
+        self.assertTrue(n.had_ambiguous_attempt)
+        self.assertEqual(n.status, NotificationStatus.PENDING)
+        # Next attempt fails definitively — flag must survive.
+        ConsultationNotification.objects.filter(pk=n.pk).update(
+            next_attempt_at=None
+        )
+        provider2 = FakeProvider(behavior=provider_error(422))
+        self.run_dispatch(provider=provider2)
+        n.refresh_from_db()
+        self.assertEqual(n.status, NotificationStatus.FAILED)
+        self.assertTrue(n.had_ambiguous_attempt)
+        self.assertEqual(n.last_error_code, "provider_4xx")
+        self.assertEqual(n.terminal_reason, "provider_4xx")
+
+    def test_ambiguous_then_success_keeps_flag_and_records_provider_id(self):
+        n = make_notification()
+        provider = FakeProvider(behavior=notif.EmailNetworkError())
+        self.run_dispatch(provider=provider)
+        n.refresh_from_db()
+        self.assertTrue(n.had_ambiguous_attempt)
+        ConsultationNotification.objects.filter(pk=n.pk).update(
+            next_attempt_at=None
+        )
+        provider2 = FakeProvider()
+        self.run_dispatch(provider=provider2)
+        n.refresh_from_db()
+        self.assertEqual(n.status, NotificationStatus.SENT)
+        self.assertTrue(n.had_ambiguous_attempt)  # history preserved
+        self.assertEqual(n.provider_email_id, "re_test")
+
+    def test_provider_id_absent_on_failure_and_ambiguous(self):
+        for exc in (provider_error(503), notif.EmailTimeoutError()):
+            n = make_notification()
+            self.run_dispatch(provider=FakeProvider(behavior=exc))
+            n.refresh_from_db()
+            self.assertEqual(n.provider_email_id, "")
+
+    def test_expired_lease_within_window_reclaimed_as_ambiguous(self):
+        n = make_notification()
+        first = timezone.now() - timedelta(minutes=5)
+        ConsultationNotification.objects.filter(pk=n.pk).update(
+            status=NotificationStatus.PROCESSING,
+            attempt_count=1,
+            first_attempted_at=first,
+            lease_expires_at=timezone.now() - timedelta(seconds=1),
+        )
+        provider = FakeProvider()
+        stats = self.run_dispatch(provider=provider)
+        n.refresh_from_db()
+        self.assertEqual(stats.sent, 1)
+        self.assertEqual(n.status, NotificationStatus.SENT)
+        self.assertTrue(n.had_ambiguous_attempt)
+        # Original first-attempt anchor preserved across reclaim.
+        self.assertEqual(n.first_attempted_at, first)
+
+    def test_expired_lease_beyond_window_review_no_provider_call(self):
+        old = timezone.now() - (RETRY_WINDOW + timedelta(hours=1))
+        n = make_notification()
+        ConsultationNotification.objects.filter(pk=n.pk).update(
+            status=NotificationStatus.PROCESSING,
+            attempt_count=1,
+            first_attempted_at=old,
+            lease_expires_at=timezone.now() - timedelta(seconds=1),
+        )
+        provider = FakeProvider()
+        stats = self.run_dispatch(provider=provider)
+        n.refresh_from_db()
+        self.assertEqual(provider.calls, [])
+        self.assertEqual(n.status, NotificationStatus.REVIEW)
+        self.assertEqual(n.last_error_code, "ambiguous_expired")
+        self.assertEqual(n.terminal_reason, "ambiguous_expired")
+        self.assertTrue(n.had_ambiguous_attempt)
+
+    def test_null_lease_recovery_marks_ambiguous(self):
+        n = make_notification()
+        ConsultationNotification.objects.filter(pk=n.pk).update(
+            status=NotificationStatus.PROCESSING,
+            lease_expires_at=None,
+        )
+        provider = FakeProvider()
+        self.run_dispatch(provider=provider)
+        n.refresh_from_db()
+        self.assertEqual(n.status, NotificationStatus.SENT)
+        self.assertTrue(n.had_ambiguous_attempt)
+
+    def test_pending_ambiguous_past_window_review_without_send(self):
+        # A pending retry whose first attempt is beyond the window must
+        # go to review at CLAIM time — no provider call at all.
+        old = timezone.now() - (RETRY_WINDOW + timedelta(hours=1))
+        n = make_notification()
+        ConsultationNotification.objects.filter(pk=n.pk).update(
+            status=NotificationStatus.PENDING,
+            attempt_count=1,
+            first_attempted_at=old,
+            had_ambiguous_attempt=True,
+            next_attempt_at=None,
+        )
+        provider = FakeProvider()
+        stats = self.run_dispatch(provider=provider)
+        n.refresh_from_db()
+        self.assertEqual(provider.calls, [])
+        self.assertEqual(n.status, NotificationStatus.REVIEW)
+        self.assertEqual(n.last_error_code, "ambiguous_expired")
+        self.assertEqual(stats.review, 1)
+
+    def test_terminal_reason_cleared_on_retry_pending(self):
+        # Simulate a requeued row (N4.3 will set this up) — a pending
+        # outcome must not retain a stale terminal reason.
+        n = make_notification()
+        ConsultationNotification.objects.filter(pk=n.pk).update(
+            status=NotificationStatus.PENDING,
+            terminal_reason="max_attempts",
+        )
+        provider = FakeProvider(behavior=provider_error(503))
+        self.run_dispatch(provider=provider)
+        n.refresh_from_db()
+        self.assertEqual(n.status, NotificationStatus.PENDING)
+        self.assertEqual(n.terminal_reason, "")
+
+
+class GenerationConstraintTests(TestCase):
+    def test_second_live_row_same_type_rejected(self):
+        from django.db import IntegrityError
+
+        n = make_notification()
+        with self.assertRaises(IntegrityError):
+            ConsultationNotification.objects.create(
+                consultation=n.consultation,
+                notification_type=n.notification_type,
+                generation=2,
+            )
+
+    def test_superseded_row_frees_slot_for_next_generation(self):
+        n = make_notification()
+        ConsultationNotification.objects.filter(pk=n.pk).update(
+            status=NotificationStatus.SUPERSEDED
+        )
+        n2 = ConsultationNotification.objects.create(
+            consultation=n.consultation,
+            notification_type=n.notification_type,
+            generation=2,
+            supersedes=n,
+            superseded_notification_id=n.pk.hex,
+        )
+        self.assertEqual(n2.generation, 2)
+        # And the live row still occupies the slot exclusively.
+        from django.db import IntegrityError
+
+        with self.assertRaises(IntegrityError):
+            ConsultationNotification.objects.create(
+                consultation=n.consultation,
+                notification_type=n.notification_type,
+                generation=3,
+            )
+
+    def test_duplicate_generation_rejected(self):
+        from django.db import IntegrityError
+
+        n = make_notification()
+        ConsultationNotification.objects.filter(pk=n.pk).update(
+            status=NotificationStatus.SUPERSEDED
+        )
+        ConsultationNotification.objects.create(
+            consultation=n.consultation,
+            notification_type=n.notification_type,
+            generation=2,
+        )
+        with self.assertRaises(IntegrityError):
+            ConsultationNotification.objects.create(
+                consultation=n.consultation,
+                notification_type=n.notification_type,
+                generation=2,
+            )
+
+
+class AuditCascadeTests(TestCase):
+    def test_consultation_delete_cascades_notification_and_audit(self):
+        from django.contrib.auth import get_user_model
+
+        from .models import (
+            NotificationRequeueAudit,
+            RequeueAction,
+        )
+
+        n = make_notification()
+        user = get_user_model().objects.create_user(
+            username="auditor", password="x"
+        )
+        audit = NotificationRequeueAudit.objects.create(
+            notification=n,
+            actor=user,
+            action=RequeueAction.REQUEUE,
+            previous_status=NotificationStatus.FAILED,
+            new_status=NotificationStatus.PENDING,
+            operator_reason="test requeue",
+        )
+        consultation = n.consultation
+        consultation.delete()
+        self.assertFalse(
+            ConsultationNotification.objects.filter(pk=n.pk).exists()
+        )
+        self.assertFalse(
+            NotificationRequeueAudit.objects.filter(pk=audit.pk).exists()
+        )
+
+
+class MigrationBackfillTests(TestCase):
+    """Exercise the 0007 RunPython backfill against legacy-shaped rows."""
+
+    def _run_backfill(self):
+        import importlib.util
+        from pathlib import Path
+
+        import django.apps
+
+        path = (
+            Path(__file__).parent
+            / "migrations"
+            / "0007_notificationrequeueaudit_and_more.py"
+        )
+        spec = importlib.util.spec_from_file_location(
+            "migration_0007", path
+        )
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.backfill_n4_fields(django.apps.apps, None)
+
+    def _legacy(self, **updates):
+        n = make_notification()
+        ConsultationNotification.objects.filter(pk=n.pk).update(**updates)
+        n.refresh_from_db()
+        return n
+
+    def test_backfill_rules(self):
+        cases = [
+            # (updates, expected_ambiguous, expected_first_attempted)
+            ({"attempt_count": 0}, False, None),
+            ({"attempt_count": 2, "last_error_code": "provider_4xx"}, True, "set"),
+            ({"attempt_count": 1, "last_error_code": "timeout"}, True, "set"),
+            ({"attempt_count": 1, "last_error_code": "provider_4xx"}, False, "set"),
+            ({"attempt_count": 1, "last_error_code": ""}, True, "set"),
+            (
+                {"attempt_count": 1, "status": "sent", "last_error_code": ""},
+                False,
+                "set",
+            ),
+            # Multi-attempt sent row: intermediate outcomes unknown →
+            # ambiguity preserved even though the row was accepted.
+            (
+                {"attempt_count": 3, "status": "sent", "last_error_code": ""},
+                True,
+                "set",
+            ),
+            ({"attempt_count": 1, "status": "processing"}, True, "set"),
+            (
+                {
+                    "attempt_count": 1,
+                    "status": "review",
+                    "last_error_code": "ambiguous_expired",
+                },
+                True,
+                "set",
+            ),
+        ]
+        rows = []
+        for updates, _, _ in cases:
+            rows.append(self._legacy(**updates))
+        self._run_backfill()
+        for row, (_, expected_amb, expected_first) in zip(rows, cases):
+            row.refresh_from_db()
+            self.assertEqual(
+                row.had_ambiguous_attempt, expected_amb, row.last_error_code
+            )
+            if expected_first == "set":
+                self.assertIsNotNone(row.first_attempted_at)
+                self.assertEqual(row.first_attempted_at, row.created_at)
+            else:
+                self.assertIsNone(row.first_attempted_at)
+
+    def test_backfill_terminal_reason_only_when_supported(self):
+        failed_terminal = self._legacy(
+            status=NotificationStatus.FAILED,
+            last_error_code="max_attempts",
+            attempt_count=8,
+        )
+        failed_transient = self._legacy(
+            status=NotificationStatus.FAILED,
+            last_error_code="rate_limited",
+            attempt_count=8,
+        )
+        self._run_backfill()
+        failed_terminal.refresh_from_db()
+        failed_transient.refresh_from_db()
+        self.assertEqual(failed_terminal.terminal_reason, "max_attempts")
+        self.assertEqual(failed_transient.terminal_reason, "")
