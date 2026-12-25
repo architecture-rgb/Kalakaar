@@ -259,9 +259,12 @@ class ConsultationRequest(models.Model):
 class NotificationStatus(models.TextChoices):
     PENDING = "pending", "Pending"
     PROCESSING = "processing", "Processing"
-    SENT = "sent", "Sent"
+    SENT = "sent", "Sent (provider accepted)"
     FAILED = "failed", "Failed"
     REVIEW = "review", "Manual review"
+    # Retired generation — a superseding notification carries the live
+    # delivery intent for the same consultation/type.
+    SUPERSEDED = "superseded", "Superseded"
 
 
 class NotificationType(models.TextChoices):
@@ -317,6 +320,44 @@ class ConsultationNotification(models.Model):
     # in-flight send is never reclaimed early; expiry means the
     # dispatcher crashed and the row is eligible for recovery.
     lease_expires_at = models.DateTimeField(null=True, blank=True)
+    # Opaque Resend email ID returned on a confirmed 2xx accept.
+    # Presence means the provider definitively accepted the message —
+    # API acceptance, not inbox delivery. Empty for failed/ambiguous
+    # attempts and all pre-N4 rows.
+    provider_email_id = models.CharField(max_length=64, blank=True)
+    # Sticky historical flag: at least one provider attempt ended with
+    # an uncertain outcome (timeout, network failure, malformed 2xx,
+    # in-flight idempotent 409, unexpected error, or a crashed
+    # dispatcher's expired lease). NEVER cleared by later definitive
+    # outcomes — ambiguity is preserved, not resolved by retry success.
+    had_ambiguous_attempt = models.BooleanField(default=False)
+    # Timestamp of the FIRST provider request for this row. The Resend
+    # ~24 h idempotency window is measured from here, not created_at.
+    # Set once at first claim; never overwritten.
+    first_attempted_at = models.DateTimeField(null=True, blank=True)
+    # Why the row went terminal (max_attempts, max_age,
+    # invalid_idempotent, provider_4xx, config_error, ambiguous_expired,
+    # payload_changed) — kept separate from last_error_code so the
+    # latest attempt's class survives terminal transitions.
+    terminal_reason = models.CharField(max_length=50, blank=True)
+    # Display-only count of admin requeues on THIS row. The hard
+    # cross-generation limit is enforced on NotificationRequeueAudit
+    # rows, which a new generation cannot reset.
+    manual_requeue_count = models.PositiveIntegerField(default=0)
+    # Supersede generations: generation 1 is the original outbox row;
+    # each audited supersede creates generation+1 with a new PK (and
+    # therefore a new Resend idempotency key).
+    generation = models.PositiveIntegerField(default=1)
+    supersedes = models.ForeignKey(
+        "self",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="superseded_by",
+    )
+    # Immutable predecessor UUID snapshot (hex form, 32 chars) —
+    # survives SET_NULL and predecessor deletion for forensic reference.
+    superseded_notification_id = models.CharField(max_length=32, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -326,9 +367,17 @@ class ConsultationNotification(models.Model):
         verbose_name_plural = "consultation notifications"
         constraints = [
             models.UniqueConstraint(
+                fields=["consultation", "notification_type", "generation"],
+                name="uniq_notification_generation",
+            ),
+            # At most one LIVE notification per consultation/type —
+            # including status=sent. Only a superseded row frees the
+            # slot for the next generation.
+            models.UniqueConstraint(
                 fields=["consultation", "notification_type"],
-                name="uniq_notification_per_consultation_type",
-            )
+                condition=~models.Q(status="superseded"),
+                name="uniq_live_notification_per_consultation_type",
+            ),
         ]
         indexes = [
             models.Index(
@@ -339,3 +388,71 @@ class ConsultationNotification(models.Model):
 
     def __str__(self):
         return f"{self.notification_type} → {self.consultation_id} ({self.status})"
+
+
+class RequeueAction(models.TextChoices):
+    REQUEUE = "requeue", "Requeue"
+    SUPERSEDE = "supersede", "Supersede"
+    MARK_ACCEPTED = "mark_accepted", "Mark accepted"
+
+
+class VerificationOutcome(models.TextChoices):
+    NONE = "", "Not required"
+    ACCEPTED = "accepted", "Provider accepted"
+    CONFIRMED_NOT_ACCEPTED = (
+        "confirmed_not_accepted",
+        "Confirmed not accepted",
+    )
+    INCONCLUSIVE = "inconclusive", "Inconclusive"
+
+
+class NotificationRequeueAudit(models.Model):
+    """Append-only audit trail for manual notification recovery.
+
+    Written in the same transaction as the state change it records.
+    Read-only through admin; retention is tied to the consultation —
+    deleting a ConsultationRequest cascades notifications and their
+    audits (deliberate: recovery history must not outlive the enquiry
+    it belongs to).
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    notification = models.ForeignKey(
+        ConsultationNotification,
+        on_delete=models.CASCADE,
+        related_name="requeue_audits",
+    )
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name="notification_requeue_audits",
+    )
+    acted_at = models.DateTimeField(auto_now_add=True)
+    action = models.CharField(
+        max_length=20, choices=RequeueAction.choices
+    )
+    previous_status = models.CharField(max_length=15)
+    new_status = models.CharField(max_length=15)
+    previous_error_code = models.CharField(max_length=50, blank=True)
+    terminal_reason_snapshot = models.CharField(max_length=50, blank=True)
+    # Mandatory free-text operator justification. Operators must not
+    # paste customer PII — documented in the admin form/help text.
+    operator_reason = models.TextField(max_length=2000)
+    verification_outcome = models.CharField(
+        max_length=30,
+        choices=VerificationOutcome.choices,
+        blank=True,
+        default=VerificationOutcome.NONE,
+    )
+    # Optional reference: Resend email ID, ticket number, dashboard
+    # note identifier. Never raw customer data.
+    verification_evidence = models.CharField(max_length=200, blank=True)
+    generation_at_action = models.PositiveIntegerField(default=1)
+
+    class Meta:
+        ordering = ["-acted_at"]
+        verbose_name = "notification requeue audit"
+        verbose_name_plural = "notification requeue audits"
+
+    def __str__(self):
+        return f"{self.action} on {self.notification_id} by {self.actor_id}"

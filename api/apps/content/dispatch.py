@@ -122,10 +122,12 @@ def _count_due(now) -> int:
 
 
 def claim_next(config, now=None):
-    """Claim the single oldest due row. Returns (kind, pk, lease_until).
+    """Claim the single oldest due row.
 
-    ``kind`` is ``"claimed"``, ``"review"`` (payload drift detected and
-    flagged inside the same transaction) or ``"empty"``.
+    Returns ``(kind, pk, lease_until, review_code)`` where ``kind`` is
+    ``"claimed"``, ``"review"`` (flagged inside the same transaction —
+    payload drift or expired ambiguity window; ``review_code`` carries
+    the machine-readable reason) or ``"empty"``.
 
     Just-in-time claiming: each row is claimed in its own short
     transaction immediately before its provider call, so its lease
@@ -133,6 +135,15 @@ def claim_next(config, now=None):
     notification can never eat into a later row's lease. ``skip_locked``
     makes overlapping dispatchers safe on PostgreSQL; on SQLite it is a
     no-op (documented limitation — SQLite serializes writers anyway).
+
+    Ambiguity rules applied at claim time:
+    - A stale ``processing`` row (expired or NULL lease) means a prior
+      dispatcher may have completed the provider call but crashed
+      before writing its outcome → ``had_ambiguous_attempt`` is set.
+    - ANY row with ``had_ambiguous_attempt`` (or a stale processing
+      row) whose first attempt is older than ``RETRY_WINDOW`` goes to
+      ``review``/``ambiguous_expired`` WITHOUT a provider call — the
+      idempotency key may already have expired at Resend.
     """
     now = now or timezone.now()
     lease_until = now + timedelta(seconds=LEASE_SECONDS)
@@ -147,7 +158,37 @@ def claim_next(config, now=None):
             .first()
         )
         if row is None:
-            return "empty", None, None
+            return "empty", None, None, ""
+
+        stale_processing = row.status == NotificationStatus.PROCESSING
+        # first_attempted_at is the anchor for the ~24 h idempotency
+        # window; created_at is the conservative fallback for legacy
+        # rows that never recorded an attempt timestamp.
+        window_start = row.first_attempted_at or row.created_at
+        effectively_ambiguous = row.had_ambiguous_attempt or stale_processing
+        if effectively_ambiguous and (now - window_start) > RETRY_WINDOW:
+            # Past the conservative window: the key may have expired at
+            # Resend, so another send could duplicate a possibly
+            # accepted email. No provider call — manual review only.
+            row.status = NotificationStatus.REVIEW
+            row.last_error_code = "ambiguous_expired"
+            row.terminal_reason = "ambiguous_expired"
+            row.had_ambiguous_attempt = True
+            row.lease_expires_at = None
+            row.next_attempt_at = None
+            row.save(
+                update_fields=[
+                    "status",
+                    "last_error_code",
+                    "terminal_reason",
+                    "had_ambiguous_attempt",
+                    "lease_expires_at",
+                    "next_attempt_at",
+                    "updated_at",
+                ]
+            )
+            return "review", row.pk, None, "ambiguous_expired"
+
         expected = _payload_fingerprint(row, config)
         if row.payload_fingerprint and row.payload_fingerprint != expected:
             # Enquiry data or recipients changed after sending began —
@@ -155,32 +196,45 @@ def claim_next(config, now=None):
             # new key/payload is appropriate.
             row.status = NotificationStatus.REVIEW
             row.last_error_code = "payload_changed"
+            row.terminal_reason = "payload_changed"
             row.lease_expires_at = None
             row.save(
                 update_fields=[
                     "status",
                     "last_error_code",
+                    "terminal_reason",
                     "lease_expires_at",
                     "updated_at",
                 ]
             )
-            return "review", row.pk, None
+            return "review", row.pk, None, "payload_changed"
         row.payload_fingerprint = expected
         row.status = NotificationStatus.PROCESSING
         row.lease_expires_at = lease_until
         row.last_attempted_at = now
+        # First provider request timestamp — set once, never overwritten
+        # (stale-lease reclaims keep the ORIGINAL first attempt time so
+        # the idempotency window is measured correctly).
+        if row.attempt_count == 0:
+            row.first_attempted_at = now
         row.attempt_count += 1
+        # A reclaimed stale-processing row had an unaccounted in-flight
+        # attempt — record the ambiguity permanently.
+        if stale_processing:
+            row.had_ambiguous_attempt = True
         row.save(
             update_fields=[
                 "payload_fingerprint",
                 "status",
                 "lease_expires_at",
                 "last_attempted_at",
+                "first_attempted_at",
                 "attempt_count",
+                "had_ambiguous_attempt",
                 "updated_at",
             ]
         )
-        return "claimed", row.pk, lease_until
+        return "claimed", row.pk, lease_until, ""
 
 
 def _classify(exc) -> tuple[str, bool, bool]:
@@ -222,29 +276,42 @@ def _record_outcome(
     error_text: str = "",
     next_attempt_at=None,
     sent_at=None,
+    provider_email_id: str = "",
+    terminal_reason: str = "",
+    mark_ambiguous: bool = False,
     now=None,
 ) -> bool:
     """Write the post-send outcome, guarded by our lease.
 
     Returns False when the lease no longer matches — another dispatcher
     reclaimed the row; our result is discarded rather than clobbering
-    the new owner's state.
+    the new owner's state. ``provider_email_id`` is only written when
+    non-empty (a confirmed provider accept) — failed/ambiguous outcomes
+    never overwrite a previously recorded ID.
     """
+    fields = {
+        "status": status,
+        "lease_expires_at": None,
+        "last_error_code": error_code[:50],
+        "last_error": error_text[:ERROR_TEXT_LIMIT],
+        "next_attempt_at": next_attempt_at,
+        "sent_at": sent_at,
+        "terminal_reason": terminal_reason[:50],
+        "updated_at": now,
+    }
+    if provider_email_id:
+        fields["provider_email_id"] = provider_email_id[:64]
+    if mark_ambiguous:
+        # Sticky: once any attempt is ambiguous the flag is never
+        # cleared by later definitive outcomes.
+        fields["had_ambiguous_attempt"] = True
     updated = (
         ConsultationNotification.objects.filter(
             pk=notification_id,
             status=NotificationStatus.PROCESSING,
             lease_expires_at=lease_until,
         )
-        .update(
-            status=status,
-            lease_expires_at=None,
-            last_error_code=error_code[:50],
-            last_error=error_text[:ERROR_TEXT_LIMIT],
-            next_attempt_at=next_attempt_at,
-            sent_at=sent_at,
-            updated_at=now,
-        )
+        .update(**fields)
     )
     return updated == 1
 
@@ -252,7 +319,12 @@ def _record_outcome(
 def _outcome_for_failure(row, exc, now) -> dict:
     """Decide terminal/retry/review outcome for a failed send."""
     code, retryable, ambiguous = _classify(exc)
+    # MAX_AGE bounds total notification lifetime (created_at);
+    # RETRY_WINDOW bounds idempotency-key safety and is measured from
+    # the FIRST provider request (first_attempted_at), falling back to
+    # created_at for rows that predate the field.
     age = now - row.created_at
+    window_age = now - (row.first_attempted_at or row.created_at)
 
     if not retryable:
         return {"status": NotificationStatus.FAILED, "error_code": code}
@@ -260,7 +332,7 @@ def _outcome_for_failure(row, exc, now) -> dict:
         return {"status": NotificationStatus.FAILED, "error_code": "max_attempts"}
     if age > MAX_AGE:
         return {"status": NotificationStatus.FAILED, "error_code": "max_age"}
-    if ambiguous and age > RETRY_WINDOW:
+    if ambiguous and window_age > RETRY_WINDOW:
         return {"status": NotificationStatus.REVIEW, "error_code": "ambiguous_expired"}
     return {
         "status": NotificationStatus.PENDING,
@@ -310,13 +382,13 @@ def dispatch_due_notifications(
     # provider call, so its lease covers that call and no earlier row's
     # duration can push it toward premature reclaim.
     while stats.claimed < batch_size:
-        kind, pk, lease_until = claim_next(config)
+        kind, pk, lease_until, review_code = claim_next(config)
         if kind == "empty":
             break
         if kind == "review":
             stats.review += 1
             stats.details.append(
-                {"id": str(pk), "outcome": "review", "code": "payload_changed"}
+                {"id": str(pk), "outcome": "review", "code": review_code}
             )
             continue
         stats.claimed += 1
@@ -326,12 +398,17 @@ def dispatch_due_notifications(
         except Exception as exc:  # noqa: BLE001 - classified below
             finished_at = timezone.now()
             outcome = _outcome_for_failure(row, exc, finished_at)
+            _, _, ambiguous = _classify(exc)
             # Typed provider errors carry sanitized text; anything else
             # could embed arbitrary data, so persist the class name only.
             if isinstance(exc, notif.EmailNotificationError):
                 error_text = f"{type(exc).__name__}: {exc}"
             else:
                 error_text = type(exc).__name__
+            terminal = outcome["status"] in (
+                NotificationStatus.FAILED,
+                NotificationStatus.REVIEW,
+            )
             won = _record_outcome(
                 pk,
                 lease_until,
@@ -339,6 +416,8 @@ def dispatch_due_notifications(
                 error_code=outcome.get("error_code", _classify(exc)[0]),
                 error_text=error_text,
                 next_attempt_at=outcome.get("next_attempt_at"),
+                terminal_reason=outcome.get("error_code", "") if terminal else "",
+                mark_ambiguous=ambiguous,
                 now=finished_at,
             )
             if not won:
@@ -383,6 +462,7 @@ def dispatch_due_notifications(
             lease_until,
             status=NotificationStatus.SENT,
             sent_at=finished_at,
+            provider_email_id=result.provider_email_id,
             now=finished_at,
         )
         if not won:
