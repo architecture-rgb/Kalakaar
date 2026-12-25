@@ -1,7 +1,12 @@
 from django.contrib import admin
 from django.utils import timezone
 
-from .models import ConsultationRequest, MediaAsset, Project
+from .models import (
+    ConsultationNotification,
+    ConsultationRequest,
+    MediaAsset,
+    Project,
+)
 
 
 class GalleryInline(admin.TabularInline):
@@ -33,6 +38,26 @@ class ProjectAdmin(admin.ModelAdmin):
     readonly_fields = ("id", "created_at", "updated_at")
 
 
+class ConsultationNotificationInline(admin.TabularInline):
+    """Read-only outbox status — staff can see whether the studio alert
+    was sent without exposing delivery internals for editing."""
+
+    model = ConsultationNotification
+    extra = 0
+    can_delete = False
+    fields = (
+        "notification_type",
+        "status",
+        "attempt_count",
+        "next_attempt_at",
+        "last_attempted_at",
+        "sent_at",
+    )
+    readonly_fields = fields
+    verbose_name = "notification"
+    verbose_name_plural = "notifications"
+
+
 @admin.register(ConsultationRequest)
 class ConsultationRequestAdmin(admin.ModelAdmin):
     list_display = (
@@ -61,6 +86,7 @@ class ConsultationRequestAdmin(admin.ModelAdmin):
         "updated_at",
     )
     actions = ["mark_contacted", "mark_closed"]
+    inlines = [ConsultationNotificationInline]
     fieldsets = (
         (
             "Enquiry",

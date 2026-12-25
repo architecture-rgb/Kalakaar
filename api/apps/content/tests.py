@@ -2,7 +2,12 @@ from django.test import Client, TestCase, TransactionTestCase
 from django.urls import reverse
 from rest_framework.test import APIClient
 
-from .models import ConsultationRequest, MediaAsset, Project
+from .models import (
+    ConsultationNotification,
+    ConsultationRequest,
+    MediaAsset,
+    Project,
+)
 
 
 def localized(en="Title", hi="Title"):
@@ -382,12 +387,27 @@ class ConsultationIdempotencyConcurrencyTests(TransactionTestCase):
         errors = []
 
         def worker():
-            from django.db import connection
+            import time
+
+            from django.db import OperationalError, connection
 
             try:
                 client = APIClient()
-                r = client.post("/api/v1/consultations/", payload, format="json")
-                results.append(r.status_code)
+                # SQLite serializes writers and can raise "database table
+                # is locked" where Postgres would just block on the row
+                # lock. Retrying mirrors what real clients do (the
+                # frontend resubmits with the same idempotency key).
+                for attempt in range(3):
+                    try:
+                        r = client.post(
+                            "/api/v1/consultations/", payload, format="json"
+                        )
+                        results.append(r.status_code)
+                        break
+                    except OperationalError:
+                        if attempt == 2:
+                            raise
+                        time.sleep(0.05 * (attempt + 1))
             except Exception as exc:  # noqa: BLE001 - surface in assertion
                 errors.append(exc)
             finally:
@@ -405,6 +425,9 @@ class ConsultationIdempotencyConcurrencyTests(TransactionTestCase):
         self.assertEqual(
             ConsultationRequest.objects.filter(client_request_id=key).count(), 1
         )
+        # The IntegrityError race path must not duplicate the outbox row
+        # either — exactly one studio_alert per persisted enquiry.
+        self.assertEqual(ConsultationNotification.objects.count(), 1)
 
 
 class ThrottleProxyIdentityTests(TestCase):
@@ -603,3 +626,127 @@ class ConsultationAdminTests(TestCase):
             "Source",
         ):
             self.assertContains(response, label)
+
+
+class ConsultationNotificationOutboxTests(TestCase):
+    """Stage N1 — transactional outbox persistence for studio alerts."""
+
+    def setUp(self):
+        from django.core.cache import cache
+
+        cache.clear()
+        self.client = APIClient()
+        self.url = "/api/v1/consultations/"
+        self.valid = {
+            "name": "Notify Client",
+            "phone": "+91 82391 46691",
+            "project_type": "interior",
+        }
+
+    def _post(self, payload=None, **kwargs):
+        return self.client.post(self.url, payload or self.valid, format="json", **kwargs)
+
+    def test_new_enquiry_creates_one_pending_studio_notification(self):
+        response = self._post()
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.json(), {"status": "received"})
+        req = ConsultationRequest.objects.get()
+        notif = ConsultationNotification.objects.get()
+        self.assertEqual(notif.consultation_id, req.id)
+        self.assertEqual(notif.notification_type, "studio_alert")
+        self.assertEqual(notif.status, "pending")
+        self.assertEqual(notif.attempt_count, 0)
+        self.assertIsNone(notif.next_attempt_at)
+        self.assertIsNone(notif.sent_at)
+        self.assertIsNone(notif.last_attempted_at)
+        self.assertEqual(notif.last_error, "")
+
+    def test_notification_failure_rolls_back_enquiry(self):
+        from unittest import mock
+
+        with mock.patch(
+            "apps.content.views.create_studio_notification",
+            side_effect=RuntimeError("outbox unavailable"),
+        ):
+            with self.assertRaises(RuntimeError):
+                self._post()
+        self.assertEqual(ConsultationRequest.objects.count(), 0)
+        self.assertEqual(ConsultationNotification.objects.count(), 0)
+
+    def test_honeypot_creates_neither_enquiry_nor_notification(self):
+        response = self._post({**self.valid, "website": "http://spam.example"})
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(ConsultationRequest.objects.count(), 0)
+        self.assertEqual(ConsultationNotification.objects.count(), 0)
+
+    def test_invalid_submission_creates_neither(self):
+        bad = {k: v for k, v in self.valid.items() if k != "phone"}
+        response = self._post(bad)
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(ConsultationRequest.objects.count(), 0)
+        self.assertEqual(ConsultationNotification.objects.count(), 0)
+
+    def test_replayed_key_does_not_duplicate_notification(self):
+        key = "3f6b1a2e-9c4d-4e8f-a1b2-c3d4e5f60718"
+        first = self._post({**self.valid, "client_request_id": key})
+        second = self._post({**self.valid, "client_request_id": key})
+        self.assertEqual(first.status_code, 201)
+        self.assertEqual(second.status_code, 201)
+        self.assertEqual(ConsultationRequest.objects.count(), 1)
+        self.assertEqual(ConsultationNotification.objects.count(), 1)
+
+    def test_keyless_retries_create_separate_enquiries_by_design(self):
+        # Without a client key each POST is a distinct logical submission.
+        self._post()
+        self._post()
+        self.assertEqual(ConsultationRequest.objects.count(), 2)
+        self.assertEqual(ConsultationNotification.objects.count(), 2)
+
+    def test_second_notification_type_allowed_for_same_enquiry(self):
+        req = ConsultationRequest.objects.create(
+            name="Direct", phone="+91 9000000000", project_type="general"
+        )
+        ConsultationNotification.objects.create(
+            consultation=req, notification_type="studio_alert"
+        )
+        # A different type for the same consultation must not violate
+        # the (consultation, notification_type) uniqueness rule.
+        ConsultationNotification.objects.create(
+            consultation=req, notification_type="customer_receipt"
+        )
+        self.assertEqual(req.notifications.count(), 2)
+        # But the same type cannot be duplicated.
+        from django.db import IntegrityError, transaction
+
+        with self.assertRaises(IntegrityError):
+            with transaction.atomic():
+                ConsultationNotification.objects.create(
+                    consultation=req, notification_type="studio_alert"
+                )
+
+    def test_historical_enquiry_replay_creates_no_notification(self):
+        # Rows predating the outbox have no notification; replaying their
+        # key must return the receipt without back-filling one.
+        req = ConsultationRequest.objects.create(
+            name="Legacy",
+            phone="+91 9000000001",
+            project_type="general",
+            client_request_id="11111111-2222-3333-4444-555555555555",
+        )
+        response = self._post(
+            {**self.valid, "client_request_id": str(req.client_request_id)}
+        )
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(ConsultationRequest.objects.count(), 1)
+        self.assertEqual(ConsultationNotification.objects.count(), 0)
+
+    def test_admin_inline_registered_readonly(self):
+        from django.contrib import admin
+
+        from .admin import ConsultationNotificationInline, ConsultationRequestAdmin
+
+        self.assertIn(ConsultationNotificationInline, ConsultationRequestAdmin.inlines)
+        self.assertTrue(
+            all(f in ConsultationNotificationInline.readonly_fields
+                for f in ConsultationNotificationInline.fields)
+        )
