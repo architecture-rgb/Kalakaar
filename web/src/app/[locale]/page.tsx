@@ -3,7 +3,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { hasLocale } from "next-intl";
 import { notFound } from "next/navigation";
 import { routing } from "@/i18n/routing";
-import { localeAlternates } from "@/lib/seo";
+import { localeAlternates, siteOpenGraph } from "@/lib/seo";
 import { Hero } from "@/components/home/hero";
 import { SelectedWork } from "@/components/home/selected-work";
 import { Needs } from "@/components/home/needs";
@@ -19,10 +19,17 @@ export async function generateMetadata({
 }: PageProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "home.meta" });
+  const ts = await getTranslations({ locale, namespace: "site" });
+  const alternates = localeAlternates(locale, "");
+  const canonical =
+    typeof alternates?.canonical === "string"
+      ? alternates.canonical
+      : undefined;
   return {
     title: t("title"),
     description: t("description"),
-    alternates: localeAlternates(locale, ""),
+    alternates,
+    openGraph: siteOpenGraph(ts("name"), ts("ogImageAlt"), canonical),
   };
 }
 
