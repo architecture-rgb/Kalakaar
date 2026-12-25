@@ -3,12 +3,14 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
-const VIDEO_SRC = "/images/projects/mithila-torana/mithila-hero.mp4";
-const POSTER_SRC = "/images/projects/mithila-torana/mithila-hero-poster.jpg";
+const VIDEO_SRC = "/videos/kalakaar-film.mp4";
+const POSTER_SRC = "/videos/kalakaar-film-poster.jpg";
 
 /**
- * Hero architectural animation — plays once when the hero enters the
- * viewport, pauses when it leaves, and holds the final dusk frame.
+ * Hero film — a silent 12-second Kalakaar film tracing Mithila Torana and
+ * Aranya Courtyard House through design visualisation, then Meera Mansion —
+ * plays once when the hero enters the viewport, pauses when it leaves, and
+ * holds the final frame.
  *
  * - The video `src` is only attached on first intersection, so
  *   reduced-motion users and below-fold loads never download the MP4.
