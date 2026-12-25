@@ -187,7 +187,7 @@ class ConsultationIdempotencyTests(TestCase):
             "phone": "+91 82391 46691",
             "project_type": "interior",
         }
-        self.key = "3f6b1a2e-9c4d-4e8f-a1b2-c3d4e5f60718"
+        self.key = "3f6b1a2e-9c4d-4e8f-a1b2-c3d4e5f60718"  # gitleaks:allow — static test fixture, not a credential
 
     def test_first_submission_with_key_creates_one_row(self):
         response = self.client.post(

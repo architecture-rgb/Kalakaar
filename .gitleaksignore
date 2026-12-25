@@ -1,0 +1,25 @@
+# Known historical finding retained under remediation Option A:
+# rotated Neon credential in commit f9ab7d2 (file since removed at tip).
+# Fingerprint only — the secret value is never recorded here.
+f9ab7d20c30be6fea7ac63cde834f50ae97c6c9cdcbba816a711991311078979:api/[NeonDB]env.txt:generic-api-key:2
+
+# Same static test-fixture UUID in pre-`gitleaks:allow` historical
+# commits. Each fingerprint is commit+file+rule+line specific.
+113255c4ecc6a26d084af02dbbc5cb509f69cf1f556c00e4117781bda42c4267:api/apps/content/tests.py:generic-api-key:190
+113255c4ecc6a26d084af02dbbc5cb509f69cf1f556c00e4117781bda42c4267:web/tests/submission.test.mjs:generic-api-key:13
+1a8c047f66d674620a524d12e21c56604d7128a46e9cf25b3e8bb9012bfe63fe:api/apps/content/tests.py:generic-api-key:190
+21d13c4dc5fd7c25fee0a25de739bf3eb31b6ad06d8a89e380d2b717dead2e3b:api/apps/content/tests.py:generic-api-key:190
+21d13c4dc5fd7c25fee0a25de739bf3eb31b6ad06d8a89e380d2b717dead2e3b:web/tests/submission.test.mjs:generic-api-key:13
+32767c431995561db34f8175cf478d98acaab11f58d814377b739d5a84fc426c:web/tests/submission.test.mjs:generic-api-key:13
+532726189a1ea025fe964511aad77122e592df440b0817a24b599e728830baa1:api/apps/content/tests.py:generic-api-key:190
+532726189a1ea025fe964511aad77122e592df440b0817a24b599e728830baa1:web/tests/submission.test.mjs:generic-api-key:13
+6f0a6c6b12fa8995a9809f6820bda8045180a8bd4a52876482ce081a85ba044a:api/apps/content/tests.py:generic-api-key:190
+6f0a6c6b12fa8995a9809f6820bda8045180a8bd4a52876482ce081a85ba044a:web/tests/submission.test.mjs:generic-api-key:13
+7ae7883a705b26cbc3d6e0790c989c905256a01d9be1265b631a581b629e70f0:api/apps/content/tests.py:generic-api-key:190
+7ae7883a705b26cbc3d6e0790c989c905256a01d9be1265b631a581b629e70f0:web/tests/submission.test.mjs:generic-api-key:13
+94b120b09ec969b326a77e31c62db9ece92a782e3932b57a050aefd1034843a2:api/apps/content/tests.py:generic-api-key:190
+94b120b09ec969b326a77e31c62db9ece92a782e3932b57a050aefd1034843a2:web/tests/submission.test.mjs:generic-api-key:13
+a3fcae659c8f7f758bf576107c4c2362fc9ad973804043a73704f053c660de11:api/apps/content/tests.py:generic-api-key:190
+a3fcae659c8f7f758bf576107c4c2362fc9ad973804043a73704f053c660de11:web/tests/submission.test.mjs:generic-api-key:13
+aa3eeede4ef21a541cfdd801ea7bb20f40f2dbe21485d22e7ddc8da08949dd75:api/apps/content/tests.py:generic-api-key:190
+aa3eeede4ef21a541cfdd801ea7bb20f40f2dbe21485d22e7ddc8da08949dd75:web/tests/submission.test.mjs:generic-api-key:13
