@@ -223,6 +223,19 @@ REST_FRAMEWORK = {
 # once Meta Business credentials exist. See apps/whatsapp/services.py.
 WHATSAPP_PROVIDER = env("WHATSAPP_PROVIDER", default="mock")
 
+# Consultation notification email (Resend). Delivery stays DISABLED
+# until CONSULTATION_EMAIL_ENABLED=true AND all three values below are
+# set — see apps/content/notifications.py for the fail-closed logic.
+# RESEND_FROM_EMAIL must belong to a verified Resend sending domain.
+CONSULTATION_EMAIL_ENABLED = env.bool("CONSULTATION_EMAIL_ENABLED", default=False)
+RESEND_API_KEY = env("RESEND_API_KEY", default="")
+RESEND_FROM_EMAIL = env("RESEND_FROM_EMAIL", default="")
+CONSULTATION_NOTIFY_TO = env("CONSULTATION_NOTIFY_TO", default="")
+# Kept as a raw string: apps/content/notifications.py validates the
+# numeric range (1–60s) and raises a clear EmailConfigError on bad input
+# instead of crashing settings import or accepting unbounded timeouts.
+RESEND_TIMEOUT_SECONDS = env("RESEND_TIMEOUT_SECONDS", default="10.0")
+
 # CORS — restricted to the frontend origin(s) from env
 # https://github.com/adaltas/django-cors-headers
 
