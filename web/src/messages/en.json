@@ -354,6 +354,7 @@
         }
       },
       "perspectiveLabel": "Design approach",
+      "profiles": "Professional profiles",
       "perspective": "Good architecture starts with understanding everyday life. We look at how people use their homes, spend time together and need natural light. These needs guide the layout, materials and overall design, while keeping the location and long-term use in mind.",
       "imageCaption": "Ar. Anurag Aman — Founder & Principal Architect"
     },
@@ -782,6 +783,7 @@
     "explore": "Explore",
     "visit": "Visit us",
     "serving": "Working with clients across India.",
+    "profiles": "Profiles",
     "rights": "All rights reserved."
   },
   "projects": {

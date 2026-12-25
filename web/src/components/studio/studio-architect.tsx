@@ -3,6 +3,7 @@ import { siteConfig } from "@/config/site";
 import { media } from "@/content/media";
 import { Container } from "@/components/ui/container";
 import { MediaFigure } from "@/components/media-figure";
+import { SocialLinks } from "@/components/social-links";
 
 /**
  * The Architect — portrait plus only client-verified facts
@@ -68,6 +69,16 @@ export async function StudioArchitect() {
                 </div>
               ))}
             </dl>
+
+            <nav aria-label={t("profiles")} className="mt-8 max-w-xl">
+              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-charcoal/50">
+                {t("profiles")}
+              </p>
+              <SocialLinks
+                links={siteConfig.social.founder}
+                className="mt-3"
+              />
+            </nav>
 
             <div className="mt-10 max-w-xl border-l-2 border-terracotta/60 pl-5">
               <p className="text-[0.65rem] font-semibold uppercase tracking-[0.22em] text-charcoal/50">
