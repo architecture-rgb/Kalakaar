@@ -37,6 +37,39 @@ export const siteConfig = {
     // Google Maps resolves this query to Benta - Ayachi Nagar Rd,
     // Laheriasarai, Darbhanga (verified via Geocoding API).
   },
+  // Verified official profiles — organization (studio) and founder.
+  // Single source of truth for footer/studio links and JSON-LD sameAs.
+  social: {
+    organization: [
+      {
+        key: "houzz",
+        label: "Houzz",
+        href: "https://www.houzz.in/pro/anurag-aman/kalakaar-design-studios",
+      },
+      {
+        key: "instagram",
+        label: "Instagram",
+        href: "https://www.instagram.com/studiokalakaar/",
+      },
+    ],
+    founder: [
+      {
+        key: "linkedin",
+        label: "LinkedIn",
+        href: "https://www.linkedin.com/in/ar-anurag-aman-b85a05137",
+      },
+      {
+        key: "x",
+        label: "X",
+        href: "https://x.com/AnuragAman007",
+      },
+      {
+        key: "facebook",
+        label: "Facebook",
+        href: "https://www.facebook.com/anuragaman.shah/",
+      },
+    ],
+  },
   api: {
     baseUrl:
       process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000/api/v1",

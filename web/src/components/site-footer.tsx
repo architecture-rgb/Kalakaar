@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { siteConfig } from "@/config/site";
 import { mapsPlaceUrl } from "@/lib/maps";
 import { Container } from "./ui/container";
+import { SocialIconLinks } from "./social-links";
 import { Wordmark } from "./wordmark";
 import { WhatsAppButton } from "./whatsapp-button";
 
@@ -39,6 +40,18 @@ export async function SiteFooter() {
             <div className="pt-2">
               <WhatsAppButton variant="inverse" />
             </div>
+            <nav aria-label={tFooter("profiles")} className="pt-6">
+              <h2 className="mb-3 text-xs font-medium uppercase tracking-[0.25em] text-inverse-foreground/60">
+                {tFooter("profiles")}
+              </h2>
+              <SocialIconLinks
+                links={[
+                  ...siteConfig.social.organization,
+                  ...siteConfig.social.founder,
+                ]}
+                tone="inverse"
+              />
+            </nav>
           </div>
 
           <nav aria-label={tFooter("explore")}>

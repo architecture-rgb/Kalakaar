@@ -3,8 +3,9 @@ import { siteConfig } from "@/config/site";
 /**
  * JSON-LD entity data for the studio — single source of truth is
  * `siteConfig` plus wording already published on the site. No ratings,
- * hours, coordinates, credentials or social profiles are emitted because
- * none are verified (see docs/SEO-AI-DISCOVERABILITY-PHASE-A.md §4).
+ * hours, coordinates or credentials are emitted because none are
+ * verified (see docs/SEO-AI-DISCOVERABILITY-PHASE-A.md §4). `sameAs`
+ * carries only the official profiles published in `siteConfig.social`.
  *
  * `logo` uses KICON.jpeg — the square client-supplied brand icon already
  * in `web/public/` (1600×1600). The wide header wordmarks are not square
@@ -80,6 +81,7 @@ export function organizationJsonLd() {
           "Consultancy",
         ],
         founder: { "@id": FOUNDER_ID },
+        sameAs: siteConfig.social.organization.map((link) => link.href),
       },
       {
         "@type": "Person",
@@ -88,6 +90,7 @@ export function organizationJsonLd() {
         // Verbatim role wording already published on /studio.
         jobTitle: "Founder & Principal Architect",
         worksFor: { "@id": ORGANIZATION_ID },
+        sameAs: siteConfig.social.founder.map((link) => link.href),
       },
     ],
   };
