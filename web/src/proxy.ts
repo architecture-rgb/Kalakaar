@@ -14,8 +14,37 @@ const LEGACY_LOCALE_REDIRECTS = [
   { prefix: "/hi", destination: "/en" },
 ] as const;
 
+// Legacy WordPress query URLs indexed by Google (?author=, ?cat=,
+// ?page_id=, ?p=). On the root or locale homepage they 308 to the clean
+// /en homepage with the entire query string removed — including when
+// combined with other params. Scoped to those paths only; arbitrary
+// params elsewhere (e.g. UTM on /en/studio) are untouched.
+const LEGACY_WP_QUERY_PARAMS = ["author", "cat", "page_id", "p"] as const;
+
+function isLegacyWpHomepage(url: URL) {
+  const path = url.pathname.replace(/\/+$/, "") || "/";
+  if (path !== "/" && path !== "/en") return false;
+  return LEGACY_WP_QUERY_PARAMS.some((param) =>
+    url.searchParams.has(param),
+  );
+}
+
 export default function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (isLegacyWpHomepage(request.nextUrl)) {
+    // Canonical www HTTPS origin when configured; falls back to the
+    // request origin (e.g. localhost dev) otherwise.
+    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+    const url = siteUrl
+      ? new URL("/en", siteUrl)
+      : request.nextUrl.clone();
+    if (!siteUrl) {
+      url.pathname = "/en";
+      url.search = "";
+    }
+    return NextResponse.redirect(url, 308);
+  }
 
   for (const { prefix, destination } of LEGACY_LOCALE_REDIRECTS) {
     if (pathname === prefix || pathname.startsWith(`${prefix}/`)) {
