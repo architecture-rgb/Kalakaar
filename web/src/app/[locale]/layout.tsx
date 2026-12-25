@@ -47,14 +47,26 @@ export async function generateMetadata({
     icons: {
       icon: [
         {
-          url: "/LightModeFavicon.png",
-          type: "image/png",
-          media: "(prefers-color-scheme: light)",
+          url: "/favicon.ico",
+          sizes: "16x16 32x32 48x48",
+          type: "image/x-icon",
         },
         {
-          url: "/DarkModeFavicon.png",
+          url: "/kalakaar-favicon-192.png",
+          sizes: "192x192",
           type: "image/png",
-          media: "(prefers-color-scheme: dark)",
+        },
+        {
+          url: "/kalakaar-favicon.png",
+          sizes: "1254x1254",
+          type: "image/png",
+        },
+      ],
+      apple: [
+        {
+          url: "/kalakaar-favicon-180.png",
+          sizes: "180x180",
+          type: "image/png",
         },
       ],
     },
