@@ -52,6 +52,7 @@ class ConsultationNotificationInline(admin.TabularInline):
         "next_attempt_at",
         "last_attempted_at",
         "sent_at",
+        "last_error_code",
     )
     readonly_fields = fields
     verbose_name = "notification"

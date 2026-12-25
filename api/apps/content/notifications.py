@@ -87,7 +87,10 @@ class EmailTimeoutError(EmailNotificationError):
 
 
 class EmailNetworkError(EmailNotificationError):
-    """Connection-level failure before any HTTP response."""
+    """Connection-level failure (URLError/OSError). Ambiguous: urllib
+    cannot positively prove the request was never transmitted — the
+    failure may have occurred after Resend accepted it. Treated as an
+    ambiguous delivery by the dispatcher."""
 
 
 # --- configuration ----------------------------------------------------------
