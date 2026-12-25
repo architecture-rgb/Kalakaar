@@ -8,8 +8,27 @@ from rest_framework.response import Response
 from rest_framework.throttling import ScopedRateThrottle
 from rest_framework.views import APIView
 
-from .models import ConsultationRequest, Project
+from .models import (
+    ConsultationNotification,
+    ConsultationRequest,
+    NotificationStatus,
+    NotificationType,
+    Project,
+)
 from .serializers import ConsultationRequestSerializer, ProjectSerializer
+
+
+def create_studio_notification(consultation):
+    """Write the studio-alert outbox row for a persisted enquiry.
+
+    Module-level seam so tests can simulate delivery-infrastructure
+    failure without mocking the ORM manager.
+    """
+    return ConsultationNotification.objects.create(
+        consultation=consultation,
+        notification_type=NotificationType.STUDIO_ALERT,
+        status=NotificationStatus.PENDING,
+    )
 
 
 class ProjectFilter(django_filters.FilterSet):
@@ -92,11 +111,28 @@ class ConsultationRequestView(APIView):
             return
         super().check_throttles(request)
 
+    @staticmethod
+    def _receipt():
+        return Response({"status": "received"}, status=status.HTTP_201_CREATED)
+
+    @staticmethod
+    def _persist_with_notification(serializer):
+        """Save the enquiry AND its studio-alert outbox row atomically.
+
+        Both writes share one transaction: if either fails, neither
+        commits — a persisted enquiry always has its notification intent
+        and a failed notification never orphans an enquiry row.
+        """
+        with transaction.atomic():
+            consultation = serializer.save()
+            create_studio_notification(consultation)
+        return consultation
+
     def post(self, request):
         serializer = ConsultationRequestSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         if serializer.validated_data.get("website"):
-            return Response({"status": "received"}, status=status.HTTP_201_CREATED)
+            return self._receipt()
 
         client_request_id = serializer.validated_data.get("client_request_id")
         if client_request_id:
@@ -105,21 +141,24 @@ class ConsultationRequestView(APIView):
             ).first()
             if existing is None:
                 try:
-                    # atomic() makes the commit boundary explicit: the
-                    # receipt below is only sent after this block exits
-                    # successfully, i.e. after the row is committed.
-                    with transaction.atomic():
-                        serializer.save()
+                    # atomic() inside _persist_with_notification makes
+                    # the commit boundary explicit: the receipt below is
+                    # only sent after the enquiry AND its outbox row are
+                    # committed.
+                    self._persist_with_notification(serializer)
                 except IntegrityError:
                     # Lost a concurrent-insert race on the unique key.
-                    # Safe only if the winning row actually exists.
+                    # Safe only if the winning row actually exists — the
+                    # winner's transaction also wrote its notification.
                     if not ConsultationRequest.objects.filter(
                         client_request_id=client_request_id
                     ).exists():
                         raise
             # Created, found, or recovered from a race — identical
-            # minimal receipt either way; no PII is echoed.
-            return Response({"status": "received"}, status=status.HTTP_201_CREATED)
+            # minimal receipt either way; no PII is echoed. Replays of
+            # an existing key return before any notification is written,
+            # so retries can never duplicate outbox rows.
+            return self._receipt()
 
-        serializer.save()
-        return Response({"status": "received"}, status=status.HTTP_201_CREATED)
+        self._persist_with_notification(serializer)
+        return self._receipt()
