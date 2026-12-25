@@ -254,3 +254,73 @@ class ConsultationRequest(models.Model):
 
     def __str__(self):
         return f"{self.name} — {self.project_type} ({self.created_at:%Y-%m-%d})"
+
+
+class NotificationStatus(models.TextChoices):
+    PENDING = "pending", "Pending"
+    PROCESSING = "processing", "Processing"
+    SENT = "sent", "Sent"
+    FAILED = "failed", "Failed"
+
+
+class NotificationType(models.TextChoices):
+    STUDIO_ALERT = "studio_alert", "Studio alert"
+
+
+class ConsultationNotification(models.Model):
+    """Transactional outbox row for enquiry notifications.
+
+    Written in the SAME database transaction as the ConsultationRequest,
+    so a persisted enquiry can never lack its notification intent and a
+    rolled-back enquiry never leaves an orphan notification. Delivery is
+    a separate concern handled by a later stage — this row only records
+    that a notification is owed. It deliberately stores no enquiry PII;
+    the linked consultation holds the data.
+    """
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    consultation = models.ForeignKey(
+        ConsultationRequest,
+        on_delete=models.CASCADE,
+        related_name="notifications",
+    )
+    notification_type = models.CharField(
+        max_length=30,
+        choices=NotificationType.choices,
+        default=NotificationType.STUDIO_ALERT,
+    )
+    status = models.CharField(
+        max_length=15,
+        choices=NotificationStatus.choices,
+        default=NotificationStatus.PENDING,
+        db_index=True,
+    )
+    attempt_count = models.PositiveIntegerField(default=0)
+    # NULL means "due immediately"; the dispatcher treats null as now.
+    next_attempt_at = models.DateTimeField(null=True, blank=True)
+    last_attempted_at = models.DateTimeField(null=True, blank=True)
+    sent_at = models.DateTimeField(null=True, blank=True)
+    # Bounded: provider errors must never become a PII store.
+    last_error = models.CharField(max_length=500, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["created_at"]
+        verbose_name = "consultation notification"
+        verbose_name_plural = "consultation notifications"
+        constraints = [
+            models.UniqueConstraint(
+                fields=["consultation", "notification_type"],
+                name="uniq_notification_per_consultation_type",
+            )
+        ]
+        indexes = [
+            models.Index(
+                fields=["status", "next_attempt_at"],
+                name="notif_status_next_attempt_idx",
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.notification_type} → {self.consultation_id} ({self.status})"
