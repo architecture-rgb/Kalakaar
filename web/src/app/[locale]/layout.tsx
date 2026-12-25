@@ -13,6 +13,7 @@ import { ScrollBackground } from "@/components/scroll-background";
 import { ThemeProvider } from "@/components/theme-provider";
 import { THEME_OVERRIDE_STYLE_ID, THEME_STORAGE_KEY } from "@/lib/theme";
 import { organizationJsonLd } from "@/lib/structured-data";
+import { siteOpenGraph, siteTwitter } from "@/lib/seo";
 import "../globals.css";
 
 const grotesk = Space_Grotesk({
@@ -70,12 +71,8 @@ export async function generateMetadata({
         },
       ],
     },
-    openGraph: {
-      siteName: t("name"),
-      type: "website",
-      locale: "en_IN",
-      images: ["/images/projects/aranya-courtyard/exterior-02.jpg"],
-    },
+    openGraph: siteOpenGraph(t("name"), t("ogImageAlt")),
+    twitter: siteTwitter(t("ogImageAlt")),
   };
 }
 
