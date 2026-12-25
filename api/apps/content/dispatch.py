@@ -8,10 +8,13 @@ timestamp so a stale-reclaimed row can never be overwritten by a
 dispatcher that lost the race.
 
 Lease design: ``lease_expires_at`` is set to now + ``LEASE_SECONDS``
-(120 s) — comfortably longer than the Resend timeout (max 60 s) plus
-margin, so an in-flight send is never reclaimed early. A ``processing``
-row whose lease has expired means the dispatcher crashed; it becomes
-due for recovery through the same claim path.
+(120 s) **per notification at the moment it is claimed** — claims are
+just-in-time (one row per short transaction), so a row's lease always
+covers its own provider call (max 60 s timeout + margin) regardless of
+how long earlier rows in the batch took. A ``processing`` row whose
+lease has expired (or is NULL — anomalous, only reachable via manual
+edits) means the dispatcher crashed; it becomes due for recovery
+through the same claim path.
 
 Retry policy (see docs/CONSULTATION-NOTIFICATION-STAGE-N3-REPORT.md):
 exponential backoff, bounded attempts, max notification age, terminal
@@ -118,63 +121,66 @@ def _count_due(now) -> int:
     )
 
 
-def claim_batch(now, batch_size: int, config):
-    """Claim up to ``batch_size`` due rows. Returns (rows, lease_until).
+def claim_next(config, now=None):
+    """Claim the single oldest due row. Returns (kind, pk, lease_until).
 
-    Runs inside one short transaction: selection, fingerprint capture /
-    payload-drift detection, and the processing transition commit
-    together. ``skip_locked`` makes overlapping dispatchers safe on
-    PostgreSQL; on SQLite it is a no-op (documented limitation — SQLite
-    serializes writers anyway).
+    ``kind`` is ``"claimed"``, ``"review"`` (payload drift detected and
+    flagged inside the same transaction) or ``"empty"``.
+
+    Just-in-time claiming: each row is claimed in its own short
+    transaction immediately before its provider call, so its lease
+    (``now + LEASE_SECONDS``) always covers that call — a slow earlier
+    notification can never eat into a later row's lease. ``skip_locked``
+    makes overlapping dispatchers safe on PostgreSQL; on SQLite it is a
+    no-op (documented limitation — SQLite serializes writers anyway).
     """
+    now = now or timezone.now()
     lease_until = now + timedelta(seconds=LEASE_SECONDS)
-    claimed = []
     with transaction.atomic():
-        candidates = list(
+        row = (
             ConsultationNotification.objects.select_for_update(
                 skip_locked=True
             )
-            .filter(
-                notification_type=NotificationType.STUDIO_ALERT
-            )
+            .filter(notification_type=NotificationType.STUDIO_ALERT)
             .filter(_due_or_stale(now))
-            .order_by("created_at")[:batch_size]
+            .order_by("created_at")
+            .first()
         )
-        for row in candidates:
-            expected = _payload_fingerprint(row, config)
-            if row.payload_fingerprint and row.payload_fingerprint != expected:
-                # Enquiry data or recipients changed after sending began —
-                # stop automatic delivery; a human must decide whether a
-                # new key/payload is appropriate.
-                row.status = NotificationStatus.REVIEW
-                row.last_error_code = "payload_changed"
-                row.lease_expires_at = None
-                row.save(
-                    update_fields=[
-                        "status",
-                        "last_error_code",
-                        "lease_expires_at",
-                        "updated_at",
-                    ]
-                )
-                continue
-            row.payload_fingerprint = expected
-            row.status = NotificationStatus.PROCESSING
-            row.lease_expires_at = lease_until
-            row.last_attempted_at = now
-            row.attempt_count += 1
+        if row is None:
+            return "empty", None, None
+        expected = _payload_fingerprint(row, config)
+        if row.payload_fingerprint and row.payload_fingerprint != expected:
+            # Enquiry data or recipients changed after sending began —
+            # stop automatic delivery; a human must decide whether a
+            # new key/payload is appropriate.
+            row.status = NotificationStatus.REVIEW
+            row.last_error_code = "payload_changed"
+            row.lease_expires_at = None
             row.save(
                 update_fields=[
-                    "payload_fingerprint",
                     "status",
+                    "last_error_code",
                     "lease_expires_at",
-                    "last_attempted_at",
-                    "attempt_count",
                     "updated_at",
                 ]
             )
-            claimed.append(row.pk)
-    return claimed, lease_until
+            return "review", row.pk, None
+        row.payload_fingerprint = expected
+        row.status = NotificationStatus.PROCESSING
+        row.lease_expires_at = lease_until
+        row.last_attempted_at = now
+        row.attempt_count += 1
+        row.save(
+            update_fields=[
+                "payload_fingerprint",
+                "status",
+                "lease_expires_at",
+                "last_attempted_at",
+                "attempt_count",
+                "updated_at",
+            ]
+        )
+        return "claimed", row.pk, lease_until
 
 
 def _classify(exc) -> tuple[str, bool, bool]:
@@ -195,7 +201,9 @@ def _classify(exc) -> tuple[str, bool, bool]:
     if isinstance(exc, notif.EmailTimeoutError):
         return "timeout", True, True
     if isinstance(exc, notif.EmailNetworkError):
-        return "network_error", True, False
+        # urllib cannot prove the request never reached Resend —
+        # treat as ambiguous so the conservative retry window applies.
+        return "network_error", True, True
     if isinstance(exc, notif.EmailConfigError):
         return "config_error", False, False
     if isinstance(exc, notif.EmailProviderError):
@@ -298,15 +306,26 @@ def dispatch_due_notifications(
             timeout=config.timeout_seconds,
         )
 
-    claimed_ids, lease_until = claim_batch(now, batch_size, config)
-    stats.claimed = len(claimed_ids)
-
-    for pk in claimed_ids:
+    # Just-in-time claiming: each row is claimed immediately before its
+    # provider call, so its lease covers that call and no earlier row's
+    # duration can push it toward premature reclaim.
+    while stats.claimed < batch_size:
+        kind, pk, lease_until = claim_next(config)
+        if kind == "empty":
+            break
+        if kind == "review":
+            stats.review += 1
+            stats.details.append(
+                {"id": str(pk), "outcome": "review", "code": "payload_changed"}
+            )
+            continue
+        stats.claimed += 1
         row = ConsultationNotification.objects.get(pk=pk)
         try:
             result = notif.send_studio_alert(row, provider=provider)
         except Exception as exc:  # noqa: BLE001 - classified below
-            outcome = _outcome_for_failure(row, exc, now)
+            finished_at = timezone.now()
+            outcome = _outcome_for_failure(row, exc, finished_at)
             # Typed provider errors carry sanitized text; anything else
             # could embed arbitrary data, so persist the class name only.
             if isinstance(exc, notif.EmailNotificationError):
@@ -320,7 +339,7 @@ def dispatch_due_notifications(
                 error_code=outcome.get("error_code", _classify(exc)[0]),
                 error_text=error_text,
                 next_attempt_at=outcome.get("next_attempt_at"),
-                now=now,
+                now=finished_at,
             )
             if not won:
                 stats.lost_claim += 1
@@ -335,6 +354,7 @@ def dispatch_due_notifications(
                 stats.failed += 1
             continue
 
+        finished_at = timezone.now()
         if not result.delivered:
             # Defensive: a non-delivered result (e.g. delivery disabled
             # mid-run) must never mark the row sent — return it to
@@ -345,9 +365,9 @@ def dispatch_due_notifications(
                 status=NotificationStatus.PENDING,
                 error_code="not_delivered",
                 error_text="delivery not confirmed",
-                next_attempt_at=now
+                next_attempt_at=finished_at
                 + timedelta(seconds=_backoff_seconds(row.attempt_count)),
-                now=now,
+                now=finished_at,
             )
             if not won:
                 stats.lost_claim += 1
@@ -362,8 +382,8 @@ def dispatch_due_notifications(
             pk,
             lease_until,
             status=NotificationStatus.SENT,
-            sent_at=now,
-            now=now,
+            sent_at=finished_at,
+            now=finished_at,
         )
         if not won:
             stats.lost_claim += 1

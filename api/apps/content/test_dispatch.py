@@ -13,7 +13,7 @@ from .dispatch import (
     LEASE_SECONDS,
     MAX_ATTEMPTS,
     RETRY_WINDOW,
-    claim_batch,
+    claim_next,
     dispatch_due_notifications,
 )
 from .models import (
@@ -196,6 +196,27 @@ class RetryPolicyTests(DispatchBase):
         self.assertEqual(n.status, NotificationStatus.PENDING)
         self.assertEqual(n.last_error_code, "network_error")
 
+    def test_old_network_error_goes_to_review(self):
+        # EmailNetworkError is ambiguous — urllib cannot prove the
+        # request never reached Resend. Past the conservative retry
+        # window the row must go to manual review, not retry blindly.
+        old = timezone.now() - (RETRY_WINDOW + timedelta(hours=1))
+        n = make_notification()
+        ConsultationNotification.objects.filter(pk=n.pk).update(
+            created_at=old
+        )
+        provider = FakeProvider(behavior=notif.EmailNetworkError())
+        stats = self.run_dispatch(provider=provider)
+        n.refresh_from_db()
+        self.assertEqual(n.status, NotificationStatus.REVIEW)
+        self.assertEqual(n.last_error_code, "ambiguous_expired")
+        self.assertEqual(len(provider.calls), 1)
+        # And it must never be automatically retried again.
+        stats2 = self.run_dispatch(provider=FakeProvider())
+        self.assertEqual(stats2.claimed, 0)
+        n.refresh_from_db()
+        self.assertEqual(n.status, NotificationStatus.REVIEW)
+
     def test_timeout_ambiguous_retries_within_window(self):
         n, _ = self._run_with_error(notif.EmailTimeoutError())
         self.assertEqual(n.status, NotificationStatus.PENDING)
@@ -287,6 +308,47 @@ class PayloadIntegrityTests(DispatchBase):
         self.assertEqual(n.last_error_code, "payload_changed")
         self.assertEqual(provider2.calls, [])
 
+    def test_drifted_first_row_reviewed_later_row_still_sent(self):
+        # Just-in-time claiming must not let a payload-drifted row
+        # stall the run: A (older, drifted fingerprint) → review with
+        # no provider call; B → claimed and sent in the SAME dispatch.
+        a = make_notification()
+        b = make_notification()
+        base = timezone.now()
+        ConsultationNotification.objects.filter(pk=a.pk).update(
+            created_at=base - timedelta(minutes=1)
+        )
+        ConsultationNotification.objects.filter(pk=b.pk).update(
+            created_at=base
+        )
+        # Stale stored fingerprint on A → drift detected at claim time.
+        ConsultationNotification.objects.filter(pk=a.pk).update(
+            payload_fingerprint="0" * 64
+        )
+        provider = FakeProvider()
+        stats = self.run_dispatch(provider=provider)
+
+        a.refresh_from_db()
+        b.refresh_from_db()
+        self.assertEqual(a.status, NotificationStatus.REVIEW)
+        self.assertEqual(a.last_error_code, "payload_changed")
+        self.assertIsNone(a.lease_expires_at)
+        self.assertEqual(b.status, NotificationStatus.SENT)
+        self.assertIsNotNone(b.sent_at)
+        # Exactly one provider call — for B only.
+        self.assertEqual(len(provider.calls), 1)
+        self.assertEqual(
+            provider.calls[0]["idempotency_key"], f"studio-alert/{b.pk}"
+        )
+        self.assertEqual(stats.sent, 1)
+        self.assertEqual(stats.review, 1)
+        # Nothing left wedged in processing.
+        self.assertFalse(
+            ConsultationNotification.objects.filter(
+                status=NotificationStatus.PROCESSING
+            ).exists()
+        )
+
     def test_same_payload_retries_with_same_key_and_body(self):
         n = make_notification()
         provider = FakeProvider(behavior=provider_error(503))
@@ -366,27 +428,71 @@ class NotDeliveredTests(DispatchBase):
         self.assertIsNone(n.sent_at)
 
 
+class JustInTimeLeaseTests(DispatchBase):
+    """Each claim must get a fresh lease at claim time — a slow earlier
+    send can never consume a later row's lease budget."""
+
+    def _config(self):
+        with override_settings(**self.cfg):
+            return notif.studio_alert_config()
+
+    def test_each_claim_gets_fresh_lease(self):
+        n1 = make_notification()
+        n2 = make_notification()
+        base = timezone.now()
+        ConsultationNotification.objects.filter(pk=n1.pk).update(
+            created_at=base - timedelta(minutes=1)
+        )
+        ConsultationNotification.objects.filter(pk=n2.pk).update(
+            created_at=base
+        )
+        t0 = timezone.now()
+        kind1, pk1, lease1 = claim_next(self._config(), now=t0)
+        self.assertEqual((kind1, pk1), ("claimed", n1.pk))
+        self.assertEqual(lease1, t0 + timedelta(seconds=LEASE_SECONDS))
+        # Simulate time passing during the first send — but stay inside
+        # n1's lease so it is NOT reclaimable. Under the old batch design
+        # both rows shared the batch lease; now each claim is fresh.
+        t1 = t0 + timedelta(seconds=60)
+        kind2, pk2, lease2 = claim_next(self._config(), now=t1)
+        self.assertEqual((kind2, pk2), ("claimed", n2.pk))
+        self.assertEqual(lease2, t1 + timedelta(seconds=LEASE_SECONDS))
+        self.assertGreater(lease2, lease1)
+
+
 class LeaseGuardTests(DispatchBase):
     def test_outcome_discarded_if_lease_lost(self):
         # Simulate a second dispatcher reclaiming between our claim and
-        # outcome write by expiring our lease mid-flight.
+        # outcome write by expiring our lease mid-flight — once only,
+        # so the row can then be legitimately reclaimed and sent.
         n = make_notification()
         provider = FakeProvider()
         real_send = provider.send
+        stolen = []
 
-        def steal_lease(**kwargs):
+        def steal_lease_once(**kwargs):
             result = real_send(**kwargs)
-            ConsultationNotification.objects.filter(
-                pk=n.pk
-            ).update(lease_expires_at=timezone.now() - timedelta(seconds=1))
+            if not stolen:
+                stolen.append(True)
+                ConsultationNotification.objects.filter(
+                    pk=n.pk
+                ).update(lease_expires_at=timezone.now() - timedelta(seconds=1))
             return result
 
-        provider.send = steal_lease
+        provider.send = steal_lease_once
         stats = self.run_dispatch(provider=provider)
-        # Our sent-outcome write is guarded by the lease → discarded.
+        # First outcome write is lease-guarded → discarded; the expired
+        # row is then reclaimed and sent under the same idempotency key
+        # and identical payload (Resend dedupes — no duplicate email).
         self.assertEqual(stats.lost_claim, 1)
+        self.assertEqual(stats.sent, 1)
+        self.assertEqual(len(provider.calls), 2)
+        self.assertEqual(
+            provider.calls[0]["idempotency_key"],
+            provider.calls[1]["idempotency_key"],
+        )
         n.refresh_from_db()
-        self.assertEqual(n.status, NotificationStatus.PROCESSING)
+        self.assertEqual(n.status, NotificationStatus.SENT)
 
 
 class ConcurrencyClaimTests(TransactionTestCase):
@@ -483,6 +589,100 @@ class ConcurrencyClaimTests(TransactionTestCase):
             6,
             f"unsent rows: {codes}",
         )
+
+    @unittest.skipUnless(
+        connection.vendor == "postgresql",
+        "requires PostgreSQL row-level locking (skip_locked)",
+    )
+    def test_slow_first_send_does_not_endanger_later_rows(self):
+        """Regression: with just-in-time claims, a row blocked in a slow
+        provider call keeps its own fresh lease; an overlapping
+        dispatcher legitimately claims and sends the NEXT row without
+        touching the in-flight one — and neither is sent twice."""
+        import threading
+        import time
+
+        n1 = make_notification()
+        n2 = make_notification()
+        base = timezone.now()
+        ConsultationNotification.objects.filter(pk=n1.pk).update(
+            created_at=base - timedelta(minutes=1)
+        )
+        ConsultationNotification.objects.filter(pk=n2.pk).update(
+            created_at=base
+        )
+
+        release = threading.Event()
+        sends = []
+        send_lock = threading.Lock()
+        provider_errors = []
+
+        class BlockingProvider:
+            """First send blocks until released; later sends pass."""
+
+            def __init__(self):
+                self.blocked_once = False
+
+            def send(self, **kwargs):
+                if not self.blocked_once:
+                    self.blocked_once = True
+                    release.wait(timeout=30)
+                with send_lock:
+                    sends.append(kwargs["idempotency_key"])
+                return send_ok()
+
+        class RecordingProvider:
+            def send(self, **kwargs):
+                with send_lock:
+                    sends.append(kwargs["idempotency_key"])
+                return send_ok()
+
+        cfg = {**ENABLED, "RESEND_TIMEOUT_SECONDS": "10.0"}
+
+        def dispatch_a():
+            try:
+                with override_settings(**cfg):
+                    dispatch_due_notifications(
+                        batch_size=10, provider=BlockingProvider()
+                    )
+            except Exception as exc:  # noqa: BLE001
+                provider_errors.append(exc)
+            finally:
+                from django.db import connections
+
+                connections.close_all()
+
+        # Dispatcher A claims the older row and blocks inside send.
+        ta = threading.Thread(target=dispatch_a)
+        ta.start()
+        deadline = time.time() + 30
+        while time.time() < deadline:
+            n1.refresh_from_db()
+            if n1.status == NotificationStatus.PROCESSING:
+                break
+            time.sleep(0.02)
+        self.assertEqual(n1.status, NotificationStatus.PROCESSING)
+
+        # While A is still blocked, dispatcher B runs a full pass: it
+        # must claim and send n2 (fresh lease) and must NOT touch n1.
+        with override_settings(**cfg):
+            stats_b = dispatch_due_notifications(
+                batch_size=10, provider=RecordingProvider()
+            )
+        self.assertEqual(stats_b.sent, 1)
+        n1.refresh_from_db()
+        n2.refresh_from_db()
+        self.assertEqual(n1.status, NotificationStatus.PROCESSING)
+        self.assertEqual(n2.status, NotificationStatus.SENT)
+
+        # Release A's in-flight send; it completes n1 exactly once.
+        release.set()
+        ta.join(timeout=60)
+        self.assertFalse(provider_errors, provider_errors)
+        n1.refresh_from_db()
+        self.assertEqual(n1.status, NotificationStatus.SENT)
+        self.assertEqual(len(sends), len(set(sends)))
+        self.assertEqual(len(sends), 2)
 
 
 class CommandTests(DispatchBase):

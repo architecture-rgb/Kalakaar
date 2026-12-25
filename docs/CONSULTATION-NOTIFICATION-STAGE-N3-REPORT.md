@@ -11,7 +11,7 @@ Scope: claim due outbox rows safely under overlapping cron runs, call the N2 Res
 - `api/apps/content/models.py` — 3 new fields + status choice
 - `api/apps/content/migrations/0006_consultationnotification_last_error_code_and_more.py` (new)
 - `api/apps/content/admin.py` — `last_error_code` added to the read-only inline
-- `api/apps/content/test_dispatch.py` (new) — 28 tests
+- `api/apps/content/test_dispatch.py` (new) — 32 tests
 
 ## Model changes (migration 0006)
 
@@ -31,18 +31,19 @@ cron → send_pending_notifications
          └─ dispatch_due_notifications(batch_size, provider?, dry_run?)
               ├─ studio_alert_config() → None ⇒ disabled: return, no claims
               ├─ _count_due(now)        → stats.due
-              ├─ claim_batch()          → ONE short transaction.atomic():
+              ├─ claim_next()            → ONE short transaction.atomic() PER ROW:
               │     select_for_update(skip_locked=True)
               │     filter studio_alert AND (pending AND due) OR (processing AND lease expired)
-              │     order by created_at LIMIT batch_size
-              │     per row: fingerprint check → drift? REVIEW : claim
-              │       (status=processing, lease=now+120s, attempt_count+=1,
-              │        last_attempted_at=now, fingerprint stored)
+              │     order by created_at LIMIT 1
+              │     fingerprint check → drift? REVIEW : claim
+              │       (status=processing, lease=claim_time+120s, attempt_count+=1,
+              │        last_attempted_at=claim_time, fingerprint stored)
               │     COMMIT  ← locks released before any network I/O
               └─ per claimed row (autocommit, no transaction held):
                     send_studio_alert(row, provider)
-                    ├─ success → _record_outcome(SENT, sent_at) guarded by lease
+                    ├─ success → _record_outcome(SENT, sent_at=completion_time) guarded by lease
                     └─ typed exception → _classify → retry/review/failed
+                          (next_attempt_at = completion_time + backoff)
 ```
 
 Provider calls happen strictly after the claim transaction commits — verified by a test asserting `connection.in_atomic_block is False` inside `provider.send` (run under `TransactionTestCase` so the assertion isn't masked by the test wrapper transaction).
@@ -51,8 +52,10 @@ Provider calls happen strictly after the claim transaction commits — verified 
 
 - **Due predicate:** `status=pending AND (next_attempt_at IS NULL OR next_attempt_at <= now)` **or** `status=processing AND (lease_expires_at IS NULL OR lease_expires_at < now)` (crash recovery). A `processing` row with a NULL lease is anomalous — claims always set a lease and outcomes clear lease+status together — so it can only arise from manual DB edits; treating it as recoverable prevents a permanently wedged row without affecting normal lease behavior.
 - **`skip_locked=True`** inside a single short transaction makes overlapping cron executions safe on PostgreSQL — each dispatcher only sees rows no one else holds. SQLite does not implement the required row-locking behavior (`select_for_update`/`skip_locked` are no-ops there), so the overlapping-dispatcher concurrency test is intentionally **PostgreSQL-only** (`skipUnless(connection.vendor == "postgresql")`); on SQLite it is skipped rather than falsely claiming equivalent locking semantics.
-- **Lease = 120 s** (`LEASE_SECONDS`), vs maximum Resend timeout 60 s — >2× margin, so an ordinary in-flight request is never reclaimed. A `processing` row whose lease expired means the dispatcher died mid-send.
+- **Just-in-time claiming:** rows are claimed one at a time (`claim_next`, `LIMIT 1`), each in its own short transaction immediately before its provider call — not as a batch. This guarantees every row's lease covers its own send: a slow earlier notification can never consume a later row's lease budget (the failure mode of a shared batch lease, where row N's 120 s lease could expire while still queued behind earlier sends).
+- **Lease = 120 s** (`LEASE_SECONDS`) from the row's own claim time, vs maximum Resend timeout 60 s — >2× margin, so an ordinary in-flight request is never reclaimed. A `processing` row whose lease expired means the dispatcher died mid-send. Lease limit: a provider call that legitimately exceeds ~120 s (impossible via the enforced 60 s timeout, but possible via a hung process) becomes reclaimable — the lease-guarded outcome write then prevents the stale dispatcher from corrupting state, and the same idempotency key + identical payload make any duplicate provider-side attempt dedupe safely.
 - **Outcome writes are lease-guarded:** `_record_outcome` updates only `WHERE pk=? AND status=processing AND lease_expires_at=<our lease>`. If a second dispatcher reclaimed the row (lease changed), our late result is discarded (`lost_claim`) rather than clobbering the new owner's state — this also prevents a zombie dispatcher that finished a slow send from overwriting a fresh claim.
+- **Per-notification timestamps:** `sent_at`, `next_attempt_at` (retry scheduling) and `updated_at` are all written from the row's own provider-completion time (`timezone.now()` captured after `send_studio_alert` returns/raises), not the dispatch invocation time — so backoff and age calculations reflect when each send actually finished, even late in a long batch.
 
 ## Retry policy
 
@@ -62,7 +65,7 @@ Backoff: `min(30 * 2^(attempt-1), 3600)` seconds (30 s → 1 h cap). Bounds: `MA
 |---|---|---|---|
 | `EmailRateLimitError` (429) | `rate_limited` | yes | no |
 | `EmailProviderError` 5xx | `provider_5xx` | yes | no |
-| `EmailNetworkError` | `network_error` | yes | no |
+| `EmailNetworkError` | `network_error` | yes | **yes** |
 | `EmailTimeoutError` | `timeout` | yes | **yes** |
 | `EmailMalformedResponseError` | `malformed_response` | yes | **yes** |
 | `EmailConcurrentIdempotentError` (409 in-flight) | `concurrent_idempotent` | yes | yes |
@@ -72,6 +75,8 @@ Backoff: `min(30 * 2^(attempt-1), 3600)` seconds (30 s → 1 h cap). Bounds: `MA
 | anything else | `unexpected_error` | yes | yes |
 | `DeliveryResult(delivered=False)` | `not_delivered` | yes (defensive) | no |
 
+`EmailNetworkError` is ambiguous: `urllib` `URLError`/`OSError` cannot positively prove the request was never transmitted (the failure may occur after Resend accepted it), so it shares the conservative retry window — past `RETRY_WINDOW` it transitions to `review`/`ambiguous_expired` rather than retrying blindly.
+
 The last row is defensive only: `send_studio_alert` returns `delivered=False` solely when delivery is disabled, which the dispatcher already short-circuits before claiming — but if that path ever became reachable, the row returns to `pending` with backoff and is **never** marked `sent` without a confirmed provider accept.
 
 Terminal states: `failed` (definitive error, max attempts, max age) and `review` (ambiguity past the window, or payload drift). Every transition preserves the machine-readable `last_error_code`; `next_attempt_at` is cleared on terminal states.
@@ -80,7 +85,7 @@ Terminal states: `failed` (definitive error, max attempts, max age) and `review`
 
 Resend retains `Idempotency-Key` for ~24 h. Retries always reuse `studio-alert/<notification-pk>` **and the identical payload** (enforced by the fingerprint, below), so a retry inside the window cannot double-send.
 
-- **Ambiguous** = the provider may have accepted the message (timeout, malformed 2xx, concurrent-idempotent 409): retried with the same key+payload.
+- **Ambiguous** = the provider may have accepted the message (timeout, network/transport failure, malformed 2xx, concurrent-idempotent 409): retried with the same key+payload.
 - **Definitive** = provider explicitly rejected (4xx, invalid-idempotent 409, config) → `failed`, no retry.
 - **`RETRY_WINDOW = 20 h`** — conservative deadline below the ~24 h retention. An ambiguous failure whose notification is older than 20 h stops automatic retry → `review`/`ambiguous_expired`. Rationale: past this point the key may have expired, so a retry could create a *second* email for an enquiry that was actually delivered; a human must check Resend's dashboard before deciding.
 - `MAX_AGE = 23 h` caps everything regardless of class.
@@ -117,12 +122,12 @@ Manual intervention therefore requires controlled operational access (Django she
 
 | Suite | Result |
 |---|---|
-| Backend, SQLite | **117 tests — 116 passed, 1 skipped** (the PostgreSQL-only concurrency test) |
-| Backend, PostgreSQL 16 (throwaway container) | **117/117 OK**, clean teardown |
+| Backend, SQLite | **121 tests — 119 passed, 2 skipped** (the two PostgreSQL-only concurrency tests) |
+| Backend, PostgreSQL 16 (throwaway container) | **121/121 OK**, clean teardown |
 | Frontend `node --test web/tests/*.test.mjs` | **23/23 pass** |
 | `git diff --check` | clean |
 
-28 dispatcher tests cover: disabled→no claims/sends, NULL vs future `next_attempt_at`, success→sent, 429/5xx/network/timeout/malformed→retry, invalid-409 & 4xx & config→terminal, max attempts, max age, ambiguous-past-window→review, stale-lease reclaim (expired→sent, active→untouched, NULL-lease anomaly→recovered), `delivered=False`→never-sent defensive path, payload drift→review + identical-payload retry, no resend after sent, lease-guarded outcome discard, overlapping-dispatcher concurrency (2 threads, each row sent exactly once — real `skip_locked` on PG16; skipped on SQLite where row locking doesn't exist), provider-outside-transaction, enquiry intact after failure, no PII in `last_error`, and command dry-run/disabled.
+32 dispatcher tests cover: disabled→no claims/sends, NULL vs future `next_attempt_at`, success→sent, 429/5xx/network/timeout/malformed→retry, old-network-error→`ambiguous_expired` review without re-arming, invalid-409 & 4xx & config→terminal, max attempts, max age, ambiguous-past-window→review, stale-lease reclaim (expired→sent, active→untouched, NULL-lease anomaly→recovered), just-in-time per-claim lease freshness, `delivered=False`→never-sent defensive path, payload drift→review + identical-payload retry + drifted-first-row does not stall later sends in the same run, no resend after sent, lease-guarded outcome discard + safe reclaim under the same idempotency key, overlapping-dispatcher concurrency (each row sent exactly once — real `skip_locked` on PG16; skipped on SQLite where row locking doesn't exist), slow-first-send regression proving a later row is claimed with a fresh lease while an earlier send is still in flight (PG16), provider-outside-transaction, accurate per-notification `sent_at`/retry timestamps, enquiry intact after failure, no PII in `last_error`, and command dry-run/disabled.
 
 All provider calls are mocked (`FakeProvider`/`CountingProvider`); zero live Resend requests.
 
