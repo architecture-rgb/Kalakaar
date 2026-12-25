@@ -5,7 +5,7 @@ needs, where it is confirmed/pending, whether it is secret, and where it
 must be configured. **Values are never reproduced here** — check the
 local `.env` files (gitignored) or the hosting dashboards.
 
-Last updated: 2026-12-21 (Phase 4A — deployment preparation).
+Last updated: 2026-12-25 (Stage 11A.2 — security cleanup validation).
 
 ---
 
@@ -14,7 +14,7 @@ Last updated: 2026-12-21 (Phase 4A — deployment preparation).
 | Variable | Production value | Status | Secret? | Notes |
 |---|---|---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | `https://kalakaardesignstudios.com` | **Confirmed** | No (public) | Canonical/OG/sitemap/robots base. Also set `metadataBase`. Must be exact — no trailing slash. |
-| `NEXT_PUBLIC_API_URL` | `https://<render-service>.onrender.com/api/v1` | **Pending** | No (public) | Only after the Render service exists. Fallback is `http://localhost:8000/api/v1` — enquiry form + WhatsApp click tracking break without it. |
+| `NEXT_PUBLIC_API_URL` | `https://<render-service>.onrender.com/api/v1` | **Confirmed** | No (public) | Production API is live — health endpoint returns HTTP 200. Fallback is `http://localhost:8000/api/v1` — enquiry form + WhatsApp click tracking break without it. |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | digits only, intl format (`91…`) | **Confirmed — exists in local `web/.env`** | No (public by design — rendered into wa.me links) | Copy value from local `.env`; do not invent. If empty the site renders an honest demo state (no wa.me links). |
 | `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_API_KEY` | existing approved key | **Confirmed — exists in local `web/.env`** | Semi — public embed key, referrer-restricted in GCP | Copy value from local `.env`; never commit or print. Only the Maps Embed API should be enabled; restrict HTTP referrers to the production domain(s). |
 | `NEXT_PUBLIC_WHATSAPP_MESSAGE` | *(unset)* | Optional | No | Global prefilled-message override. Leave unset — per-CTA contextual messages are generated. |
@@ -35,7 +35,7 @@ Codified in `render.yaml` (repository root):
 | `DJANGO_DEBUG` | `false` | Confirmed | No |
 | `DJANGO_ALLOWED_HOSTS` | `kalakaar-api.onrender.com` | Confirmed | No — append custom API domain later if added |
 | `DJANGO_TRUST_PROXY` | `true` | Confirmed | No — required behind Render's TLS edge |
-| `DATABASE_URL` | Neon pooled `postgresql://…?sslmode=require` | **Pending** — needs Neon project | **Yes** |
+| `DATABASE_URL` | Neon pooled `postgresql://…?sslmode=require` | **Confirmed** — configured in Render; role password rotated 2026-12-25 after credential-file exposure, health check returns database `ok` | **Yes** |
 | `CORS_ALLOWED_ORIGINS` | `https://kalakaardesignstudios.com` | **Pending value, domain confirmed** | No |
 | `WHATSAPP_PROVIDER` | `mock` | Confirmed | No |
 
@@ -71,3 +71,8 @@ correct for dev; production must set the real value.
 - `DJANGO_SECRET_KEY`, `DATABASE_URL`, and any future provider
   credentials are server-side secrets — Render `sync:false`/dashboard
   only, never `netlify.toml`, never committed.
+- Credentials must only ever live in gitignored local `.env*` files or
+  approved host dashboards (Render/Netlify/Neon). Never commit credential
+  dumps, `*env.txt` files, connection strings, or passwords — regardless
+  of filename. (Added after the Stage 11A.1 Neon credential exposure;
+  see docs/SECURITY-REMEDIATION-PLAN.md.)

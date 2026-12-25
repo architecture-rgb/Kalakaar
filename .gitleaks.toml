@@ -1,0 +1,13 @@
+# Gitleaks configuration — extends the default ruleset.
+# Run locally before pushing: gitleaks git --pre-commit --staged
+# or in CI: gitleaks detect --source .
+#
+# No path allowlists: every file is scanned. The only suppressions are
+#   1. inline `gitleaks:allow` comments on two static test-fixture UUIDs,
+#   2. exact finding fingerprints in .gitleaksignore (known rotated
+#      credential retained in history under remediation Option A, plus
+#      the same test fixtures in pre-comment historical commits).
+title = "Kalakaar gitleaks config"
+
+[extend]
+useDefault = true

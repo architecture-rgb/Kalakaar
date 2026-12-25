@@ -10,7 +10,7 @@ import { submitEnquiry } from "../src/lib/submission.ts";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const API = "https://api.example.com/api/v1";
-const KEY = "3f6b1a2e-9c4d-4e8f-a1b2-c3d4e5f60718";
+const KEY = "3f6b1a2e-9c4d-4e8f-a1b2-c3d4e5f60718"; // gitleaks:allow — static test fixture, not a credential
 const PAYLOAD = { name: "Test", phone: "+91 8239146691", project_type: "general" };
 
 const instantSleep = async () => {};
