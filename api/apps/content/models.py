@@ -385,6 +385,23 @@ class ConsultationNotification(models.Model):
                 name="notif_status_next_attempt_idx",
             )
         ]
+        # Recovery permissions are deliberately separate from view/change:
+        # seeing notification status never implies permission to requeue,
+        # supersede or mark-accepted.
+        permissions = [
+            (
+                "can_requeue_notification",
+                "Can requeue consultation notifications",
+            ),
+            (
+                "can_supersede_notification",
+                "Can supersede consultation notifications",
+            ),
+            (
+                "can_mark_notification_accepted",
+                "Can mark notifications as provider-accepted",
+            ),
+        ]
 
     def __str__(self):
         return f"{self.notification_type} → {self.consultation_id} ({self.status})"
@@ -447,6 +464,11 @@ class NotificationRequeueAudit(models.Model):
     # Optional reference: Resend email ID, ticket number, dashboard
     # note identifier. Never raw customer data.
     verification_evidence = models.CharField(max_length=200, blank=True)
+    # True when the operator explicitly acknowledged that this requeue
+    # authorizes a provider attempt BEYOND the automatic retry ceiling
+    # (attempt_count >= MAX_ATTEMPTS or age > MAX_AGE). The attempt_count
+    # itself is never reset — the ceiling history is preserved.
+    retry_ceiling_acknowledged = models.BooleanField(default=False)
     generation_at_action = models.PositiveIntegerField(default=1)
 
     class Meta:
