@@ -261,6 +261,7 @@ class NotificationStatus(models.TextChoices):
     PROCESSING = "processing", "Processing"
     SENT = "sent", "Sent"
     FAILED = "failed", "Failed"
+    REVIEW = "review", "Manual review"
 
 
 class NotificationType(models.TextChoices):
@@ -302,6 +303,20 @@ class ConsultationNotification(models.Model):
     sent_at = models.DateTimeField(null=True, blank=True)
     # Bounded: provider errors must never become a PII store.
     last_error = models.CharField(max_length=500, blank=True)
+    # Machine-readable outcome code (e.g. "rate_limited",
+    # "payload_changed") — safe for admin display, never PII.
+    last_error_code = models.CharField(max_length=50, blank=True)
+    # SHA-256 of the deterministic send payload, captured at first
+    # attempt. A later mismatch means the enquiry data changed after
+    # sending began — the dispatcher stops and flags for review rather
+    # than silently sending a different payload under the same
+    # Resend idempotency key.
+    payload_fingerprint = models.CharField(max_length=64, blank=True)
+    # Dispatcher lease: while status=processing this is the reclaim
+    # deadline. Comfortably longer than the provider timeout so an
+    # in-flight send is never reclaimed early; expiry means the
+    # dispatcher crashed and the row is eligible for recovery.
+    lease_expires_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
