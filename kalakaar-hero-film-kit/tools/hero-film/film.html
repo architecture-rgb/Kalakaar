@@ -1,0 +1,410 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Kalakaar hero film</title>
+<style>
+  @font-face { font-family: "KGrotesk"; src: url("./fonts/SpaceGrotesk.woff2"); font-weight: 300 700; }
+  @font-face { font-family: "KBody"; src: url("./fonts/Manrope.woff2"); font-weight: 200 800; }
+  html, body { margin: 0; background: #15130f; }
+  canvas { display: block; }
+</style>
+<canvas id="c" width="1440" height="900"></canvas>
+<script>
+"use strict";
+// Every frame is a pure function of time: renderFrame(t), t in seconds (0..12).
+const W = 1440, H = 900, DURATION = 12;
+const INK = "#15130F", CREAM = "237,229,216", ACCENT = "#CF8166";
+const ctx = document.getElementById("c").getContext("2d");
+const PUB = "../../web/public/";
+
+const SOURCES = {
+  mithila: PUB + "images/projects/mithila-torana/exterior-06.jpg",
+  aranya: PUB + "images/projects/aranya-courtyard/interior-01.jpg",
+  render: PUB + "images/projects/meera-mansion/study-left.jpg",
+  site: "./build/meera-site-aligned.jpg",
+  logo: PUB + "KICON-dark.png",
+};
+const img = {};
+
+// ---------- helpers ----------
+const clamp = (x) => Math.min(1, Math.max(0, x));
+const span = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, p) => a + (b - a) * p;
+const inOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const out = (x) => 1 - Math.pow(1 - x, 3);
+const cream = (a) => `rgba(${CREAM},${a})`;
+
+// Camera = 16:10 window on the source image, moving from a to b. Values are [centreX, centreY, width].
+function camera(a, b, p) {
+  const q = p * 0.85 + out(p) * 0.15;
+  const cx = lerp(a[0], b[0], q), cy = lerp(a[1], b[1], q), w = lerp(a[2], b[2], q);
+  return { x: cx - w / 2, y: cy - w / 3.2, w, h: w / 1.6 };
+}
+function photo(image, c, grade) {
+  ctx.save();
+  ctx.imageSmoothingQuality = "high";
+  ctx.filter = grade;
+  ctx.drawImage(image, c.x, c.y, c.w, c.h, 0, 0, W, H);
+  ctx.restore();
+}
+function scrim(strength = 0.78, from = 470) {
+  const g = ctx.createLinearGradient(0, from, 0, H);
+  g.addColorStop(0, "rgba(12,11,9,0)");
+  g.addColorStop(1, `rgba(12,11,9,${strength})`);
+  ctx.fillStyle = g;
+  ctx.fillRect(0, from, W, H - from);
+}
+function text(str, x, y, size, weight, family, color, spacing = 0, align = "left") {
+  ctx.save();
+  ctx.font = `${weight} ${size}px ${family}`;
+  ctx.letterSpacing = spacing + "px";
+  ctx.textAlign = align;
+  ctx.fillStyle = color;
+  ctx.fillText(str, x, y);
+  ctx.restore();
+}
+function riseText(str, x, y, size, q) {
+  if (q <= 0) return;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, y - size * 1.0, W, size * 1.24);
+  ctx.clip();
+  text(str, x, y + (1 - q) * size * 1.15, size, 600, "KGrotesk", cream(1), -2);
+  ctx.restore();
+}
+
+// ---------- shot 1 + 2: hero images ----------
+function projectTag(name, sub, alpha, lift = 0) {
+  if (alpha <= 0) return;
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = ACCENT;
+  ctx.fillRect(72, 742 + lift, 56, 4);
+  text(name, 70, 806 + lift, 48, 600, "KGrotesk", cream(1), -0.5);
+  text(sub, 72, 852 + lift, 28, 700, "KBody", cream(0.9), 3);
+  ctx.restore();
+}
+function shotMithila(t) {
+  photo(img.mithila, camera([1010, 560, 1760], [925, 500, 1600], span(t, 0, 2.8)),
+        "saturate(0.95) contrast(1.05) brightness(1.04)");
+  scrim();
+  projectTag("Mithila Torana", "DARBHANGA  \u00B7  DESIGN VISUALISATION", 1 - span(t, 1.85, 2.15));
+}
+function shotAranya(t) {
+  photo(img.aranya, camera([960, 540, 1720], [880, 560, 1560], span(t, 2.0, 4.9)),
+        "saturate(0.92) contrast(1.04)");
+  scrim();
+  const q = out(span(t, 2.6, 3.1));
+  projectTag("Aranya Courtyard House", "JHANJHARPUR, MADHUBANI  \u00B7  DESIGN VISUALISATION",
+             q * (1 - span(t, 4.05, 4.3)), (1 - q) * 24);
+}
+
+// ---------- shot 3: Meera Mansion (drawing -> render -> site) ----------
+// All three layers share one coordinate space: the 1920x1080 render.
+const meeraCam = (t) => camera([970, 500, 1600], [970, 478.125, 1530], span(t, 4.2, 10.4));
+
+const rect = (x0, y0, x1, y1) => [[x0, y1], [x0, y0], [x1, y0], [x1, y1], [x0, y1]];
+const LINES = []; // {pts | circle, at, dur, color, lw}  (times are seconds after DRAW_START)
+const add = (pts, at, dur, lw = 2.4, color = cream(0.95)) => LINES.push({ pts, at, dur, lw, color });
+const ring = (cx, cy, r, at, dur, lw, color) => LINES.push({ circle: [cx, cy, r], at, dur, lw, color });
+const DRAW_START = 4.2;
+
+add([[240, 918], [1700, 918]], 0.0, 0.45, 3);
+add([[488, 845], [1517, 845]], 0.1, 0.45);
+add(rect(820, 57, 1112, 845), 0.1, 0.85, 2.8);
+add(rect(488, 208, 735, 845), 0.2, 0.75, 2.8);
+add([[497, 222], [724, 222]], 0.7, 0.3, 1.6);
+add(rect(735, 247, 820, 845), 0.35, 0.55);
+add(rect(1112, 247, 1207, 845), 0.4, 0.55);
+add(rect(1207, 212, 1335, 732), 0.45, 0.6, 2.8);
+add(rect(1335, 240, 1422, 732), 0.55, 0.55);
+add(rect(1422, 302, 1484, 760), 0.65, 0.5);
+add([[1448, 318], [1448, 705]], 0.85, 0.35, 1.6);
+add([[1461, 318], [1461, 705]], 0.9, 0.35, 1.6);
+add([[1312, 732], [1517, 732]], 0.7, 0.35);
+add(rect(1395, 735, 1420, 845), 0.8, 0.35, 1.6);
+add(rect(1484, 681, 1517, 845), 0.8, 0.35, 1.6);
+// pergolas
+add([[820, 105], [725, 105], [771, 235], [820, 235]], 0.75, 0.45, 1.8);
+add([[1112, 108], [1226, 108], [1185, 235], [1112, 235]], 0.8, 0.45, 1.8);
+for (let i = 1; i <= 5; i++) {
+  const y = 105 + i * 21.6;
+  add([[725 + (y - 105) * 0.354, y], [820, y]], 0.95 + i * 0.03, 0.25, 1.2, cream(0.6));
+  add([[1112, y], [1226 - (y - 108) * 0.323, y]], 0.95 + i * 0.03, 0.25, 1.2, cream(0.6));
+}
+// the three round windows, drawn bottom to top
+[822, 595.5, 377.5].forEach((cy, i) => {
+  const at = 0.55 + i * 0.14;
+  ring(966.5, cy, 79.5, at, 0.6, 3.2, ACCENT);
+  ring(966.5, cy, 69, at + 0.12, 0.55, 1.6, ACCENT);
+  add([[966.5, cy - 69], [966.5, cy + 69]], at + 0.45, 0.25, 1.8, ACCENT);
+  add([[897.5, cy], [1035.5, cy]], at + 0.45, 0.25, 1.8, ACCENT);
+});
+// small windows and door
+[[774, 355, 803, 387], [774, 770, 803, 803], [1352, 358, 1385, 392], [1352, 565, 1385, 600]].forEach((r) => {
+  add(rect(...r), 0.95, 0.35, 1.6);
+  for (let y = r[1] + 8; y < r[3] - 4; y += 8) add([[r[0] + 4, y], [r[2] - 4, y]], 1.2, 0.2, 1, cream(0.55));
+});
+add(rect(1113, 355, 1129, 445), 1.0, 0.35, 1.6);
+add(rect(1113, 563, 1129, 652), 1.05, 0.35, 1.6);
+add(rect(1113, 788, 1150, 842), 1.1, 0.3, 1.6);
+add(rect(1158, 824, 1250, 843), 1.15, 0.3, 1.4);
+// floor slabs (levels taken from the studio's elevation sheet)
+[[277, 285], [489, 499], [711, 721]].forEach(([a, b], i) => {
+  [a, b].forEach((y) => {
+    add([[488, y], [820, y]], 0.9 + i * 0.08, 0.45, 1.1, cream(0.42));
+    add([[1112, y], [1422, y]], 0.95 + i * 0.08, 0.45, 1.1, cream(0.42));
+  });
+});
+
+function strokePartial(line, q) {
+  if (q <= 0) return;
+  ctx.strokeStyle = line.color;
+  ctx.lineWidth = line.lw;
+  ctx.beginPath();
+  if (line.circle) {
+    const [cx, cy, r] = line.circle;
+    ctx.arc(cx, cy, r, Math.PI / 2, Math.PI / 2 + Math.PI * 2 * q);
+  } else {
+    const p = line.pts;
+    const lens = p.slice(1).map((pt, i) => Math.hypot(pt[0] - p[i][0], pt[1] - p[i][1]));
+    let rest = q * lens.reduce((a, b) => a + b, 0);
+    ctx.moveTo(p[0][0], p[0][1]);
+    for (let i = 0; i < lens.length && rest > 0; i++) {
+      const f = Math.min(1, rest / lens[i]);
+      ctx.lineTo(lerp(p[i][0], p[i + 1][0], f), lerp(p[i][1], p[i + 1][1], f));
+      rest -= lens[i];
+    }
+  }
+  ctx.stroke();
+}
+
+function layerDrawing(t) {
+  const c = meeraCam(t), k = W / c.w, local = t - DRAW_START;
+  ctx.fillStyle = INK;
+  ctx.fillRect(0, 0, W, H);
+  ctx.save();
+  ctx.setTransform(k, 0, 0, k, -c.x * k, -c.y * k);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  // drafting grid
+  ctx.strokeStyle = cream(0.05);
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  for (let x = 160; x <= 1800; x += 80) { ctx.moveTo(x, -20); ctx.lineTo(x, 1100); }
+  for (let y = 38; y <= 1100; y += 80) { ctx.moveTo(150, y); ctx.lineTo(1800, y); }
+  ctx.stroke();
+  // brick hatch on the tower
+  const hatch = span(local, 0.9, 1.5);
+  if (hatch > 0) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(820, 57, 292, 788);
+    [377.5, 595.5, 822].forEach((cy) => { ctx.moveTo(1046, cy); ctx.arc(966.5, cy, 79.5, 0, Math.PI * 2); });
+    ctx.clip("evenodd");
+    ctx.strokeStyle = cream(0.17 * hatch);
+    ctx.beginPath();
+    for (let y = 72, row = 0; y < 845; y += 15, row++) {
+      ctx.moveTo(820, y); ctx.lineTo(1112, y);
+      for (let x = 820 + (row % 2) * 17; x < 1112; x += 34) { ctx.moveTo(x, y - 15); ctx.lineTo(x, y); }
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+  ctx.globalAlpha = 0.17;                                   // pencil underlay
+  LINES.forEach((l) => strokePartial(l, 1));
+  ctx.globalAlpha = 1;
+  LINES.forEach((l) => strokePartial(l, inOut(span(local, l.at, l.at + l.dur))));   // ink
+  // dimension line and level marks
+  const a = span(local, 0.9, 1.5);
+  if (a > 0) {
+    ctx.globalAlpha = a;
+    ctx.strokeStyle = cream(0.6);
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.moveTo(400, 57); ctx.lineTo(400, 918);
+    [57, 285, 499, 721, 918].forEach((y) => { ctx.moveTo(388, y + 10); ctx.lineTo(412, y - 10); });
+    ctx.stroke();
+    ctx.save();
+    ctx.translate(384, 330);
+    ctx.rotate(-Math.PI / 2);
+    text("48\u2032\u20136\u2033", 0, 0, 24, 600, "KBody", cream(0.8), 2, "center");
+    ctx.restore();
+    [[112, "MUMTY +46\u2032"], [281, "ROOF +37\u2032"], [494, "2ND FLOOR +26\u2032"], [716, "1ST FLOOR +14\u2032"]].forEach(([y, s]) => {
+      ctx.strokeStyle = ACCENT;
+      ctx.beginPath();
+      ctx.moveTo(1540, y); ctx.lineTo(1735, y);
+      ctx.moveTo(1548, y); ctx.arc(1540, y, 8, 0, Math.PI * 2);
+      ctx.stroke();
+      text(s, 1558, y - 9, 17, 700, "KBody", cream(0.75), 1.5);
+    });
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+  const fade = ctx.createRadialGradient(0, H, 0, 0, H, 660);
+  fade.addColorStop(0, "rgba(21,19,15,0.97)");
+  fade.addColorStop(0.6, "rgba(21,19,15,0.88)");
+  fade.addColorStop(1, "rgba(21,19,15,0)");
+  ctx.fillStyle = fade;
+  ctx.fillRect(0, 0, W, H);
+}
+const layerRender = (t) => photo(img.render, meeraCam(t), "brightness(1.08) saturate(0.98) contrast(1.03)");
+const layerSite = (t) => photo(img.site, meeraCam(t), "saturate(0.78) contrast(1.02) brightness(0.96) sepia(0.1)");
+
+function stageText(t) {
+  const stages = [
+    ["01", "ELEVATION DRAWING", "Drawn.", 4.75, 6.45],
+    ["02", "DESIGN VISUALISATION", "Designed.", 6.6, 8.65],
+    ["03", "ON SITE \u2014 UNDER CONSTRUCTION", "Rising.", 8.75, 99],
+  ];
+  stages.forEach(([n, kind, word, start, end]) => {
+    if (t < start || t >= end) return;
+    const q = out(span(t, start, start + 0.45));
+    ctx.save();
+    ctx.globalAlpha = 1 - span(t, end - 0.18, end);
+    ctx.globalAlpha *= span(t, start, start + 0.2);
+    text(n, 72, 696, 30, 700, "KGrotesk", "#E9A88F", 1);
+    text(kind, 132, 696, 28, 700, "KBody", cream(0.92), 3);
+    riseText(word, 66, 808, 116, q);
+    text("Meera Mansion, Darbhanga", 72, 856, 30, 500, "KBody", cream(0.88));
+    ctx.restore();
+  });
+  // three-step progress marks
+  const fills = [span(t, 4.75, 6.45), span(t, 6.6, 8.65), span(t, 8.75, 9.6)];
+  ctx.save();
+  ctx.globalAlpha = span(t, 4.75, 5.0);
+  fills.forEach((f, i) => {
+    const x = W - 72 - 3 * 64 - 2 * 12 + i * 76;
+    ctx.fillStyle = cream(0.28);
+    ctx.fillRect(x, 846, 64, 5);
+    ctx.fillStyle = ACCENT;
+    ctx.fillRect(x, 846, 64 * f, 5);
+  });
+  ctx.restore();
+}
+
+function shotMeera(t) {
+  if (t < 6.35) {
+    layerDrawing(t);
+  } else if (t < 7.05) {              // render "rises" over the drawing
+    const y = lerp(H, 0, inOut(span(t, 6.35, 7.05)));
+    layerDrawing(t);
+    ctx.save();
+    ctx.beginPath(); ctx.rect(0, y, W, H - y); ctx.clip();
+    layerRender(t);
+    ctx.restore();
+    ctx.fillStyle = ACCENT;
+    ctx.fillRect(0, y - 2, W, 4);
+  } else {                            // side-by-side wipe: render -> site
+    const x = t < 8.75 ? lerp(0, W * 0.515, inOut(span(t, 7.65, 8.2)))
+                       : lerp(W * 0.515, W, inOut(span(t, 8.75, 9.2)));
+    layerRender(t);
+    if (x > 0) {
+      ctx.save();
+      ctx.beginPath(); ctx.rect(0, 0, x, H); ctx.clip();
+      layerSite(t);
+      ctx.restore();
+      if (x < W) {
+        ctx.fillStyle = cream(1);
+        ctx.fillRect(x - 2, 0, 4, H);
+        const a = span(t, 8.0, 8.2) * (1 - span(t, 8.7, 8.9));
+        if (a > 0) {
+          ctx.save();
+          ctx.globalAlpha = a;
+          [["ON SITE", x - 24, "right"], ["DESIGN", x + 24, "left"]].forEach(([s, sx, al]) => {
+            ctx.font = "700 24px KBody"; ctx.letterSpacing = "3.5px";
+            const wide = ctx.measureText(s).width + 32;
+            ctx.fillStyle = "rgba(12,11,9,0.72)";
+            ctx.fillRect(al === "right" ? sx - wide : sx, 52, wide, 50);
+            text(s, al === "right" ? sx - 16 : sx + 16, 86, 24, 700, "KBody", cream(1), 3.5, al);
+          });
+          ctx.restore();
+        }
+      }
+    }
+  }
+  scrim(t < 6.6 ? 0.55 : 0.82, 500);
+  stageText(t);
+}
+
+// ---------- shot 4: end card ----------
+const endBg = document.createElement("canvas");
+endBg.width = W; endBg.height = H;
+function buildEndCard() {
+  const g = endBg.getContext("2d");
+  g.filter = "blur(6px) saturate(0.85)";
+  g.drawImage(img.mithila, 130, 10, 1760, 1100, -16, -10, W + 32, H + 20);
+  g.filter = "none";
+  g.fillStyle = "rgba(18,16,12,0.76)";
+  g.fillRect(0, 0, W, H);
+}
+function shotEnd(t) {
+  ctx.save();
+  ctx.globalAlpha = inOut(span(t, 9.9, 10.35));
+  ctx.drawImage(endBg, 0, 0);
+  const q = out(span(t, 10.28, 11.0));
+  ctx.globalAlpha = q;
+  const lw = 640, lh = lw * img.logo.naturalHeight / img.logo.naturalWidth;
+  ctx.drawImage(img.logo, (W - lw) / 2, 200 + (1 - q) * 22, lw, lh);
+  ctx.globalAlpha = 1;
+  const r = 72 * out(span(t, 10.55, 11.05));
+  ctx.fillStyle = ACCENT;
+  ctx.fillRect(W / 2 - r / 2, 566, r, 4);
+  ctx.globalAlpha = span(t, 10.7, 11.2);
+  text("Spaces, imagined differently.", W / 2, 646, 44, 500, "KGrotesk", cream(1), 0, "center");
+  ctx.globalAlpha = span(t, 10.9, 11.4);
+  text("ARCHITECTURE  \u00B7  INTERIOR DESIGN  \u00B7  DARBHANGA", W / 2, 710, 24, 700, "KBody", cream(0.75), 4, "center");
+  ctx.restore();
+}
+
+// ---------- transitions ----------
+function arch(p, drawNext) {
+  const e = inOut(p), r = lerp(300, 1560, e) / 2, cy = lerp(1060, -60, e);
+  const path = () => {
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - r, H + 20);
+    ctx.lineTo(W / 2 - r, cy);
+    ctx.arc(W / 2, cy, r, Math.PI, Math.PI * 2);
+    ctx.lineTo(W / 2 + r, H + 20);
+  };
+  ctx.save();
+  path();
+  ctx.clip();
+  drawNext();
+  ctx.restore();
+  ctx.save();
+  path();
+  ctx.strokeStyle = ACCENT;
+  ctx.lineWidth = 5;
+  ctx.globalAlpha = 1 - span(p, 0.8, 1);
+  ctx.stroke();
+  ctx.restore();
+}
+
+window.renderFrame = function (t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  if (t < 2.0) shotMithila(t);
+  else if (t < 2.8) { shotMithila(t); arch(span(t, 2.0, 2.8), () => shotAranya(t)); }
+  else if (t < 4.2) shotAranya(t);
+  else if (t < 4.95) { shotAranya(t); arch(span(t, 4.2, 4.95), () => shotMeera(t)); }
+  else if (t < 10.45) shotMeera(t);
+  if (t >= 9.9) shotEnd(t);
+};
+
+window.ready = (async () => {
+  await Promise.all(Object.entries(SOURCES).map(async ([k, src]) => {
+    img[k] = new Image();
+    img[k].src = src;
+    await img[k].decode();
+  }));
+  await Promise.all(["600 48px KGrotesk", "700 24px KBody"].map((f) => document.fonts.load(f)));
+  await document.fonts.ready;
+  buildEndCard();
+  window.renderFrame(0);
+  if (location.search.includes("play")) {
+    const t0 = performance.now();
+    const tick = (now) => { window.renderFrame(Math.min(DURATION, (now - t0) / 1000)); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+})();
+</script>
