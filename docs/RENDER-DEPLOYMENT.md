@@ -28,7 +28,7 @@ Companion docs: `NETLIFY-DEPLOYMENT.md` (frontend),
 | `DJANGO_ALLOWED_HOSTS` | `kalakaar-api.onrender.com` | Correct default; append custom domain if one is added later |
 | `DJANGO_TRUST_PROXY` | `true` | Correct — Render terminates TLS at its edge; required for `is_secure()`, secure cookies, `SECURE_SSL_REDIRECT` |
 | `DATABASE_URL` | `sync: false` (prompted secret) | Neon pooled `-pooler` endpoint with `?sslmode=require` |
-| `CORS_ALLOWED_ORIGINS` | `sync: false` (prompted secret) | Set to `https://kalakaardesignstudios.com` |
+| `CORS_ALLOWED_ORIGINS` | `sync: false` (prompted secret) | Set to `https://www.kalakaardesignstudios.com` |
 | `WHATSAPP_PROVIDER` | `mock` | Correct until official WhatsApp Business credentials exist |
 
 Settings-level production behaviour (verified in `config/settings.py`):
@@ -56,9 +56,10 @@ Settings-level production behaviour (verified in `config/settings.py`):
    repo. Render detects `render.yaml` at the root.
 2. Review the plan (Free) and the prompted secrets:
    - `DATABASE_URL` — Neon pooled connection string (see §3).
-   - `CORS_ALLOWED_ORIGINS` — `https://kalakaardesignstudios.com`
-     (exact origin, no trailing slash, no wildcard, no `www` — the www
-     host 301-redirects to apex at the Netlify edge before any API call).
+   - `CORS_ALLOWED_ORIGINS` — `https://www.kalakaardesignstudios.com`
+     (exact origin, no trailing slash, no wildcard — www is the
+     canonical host; the apex 301-redirects to www at the Netlify edge
+     before any API call).
 3. Deploy. The build runs collectstatic + migrate; the health check hits
    `/api/v1/health/`.
 
@@ -91,7 +92,7 @@ same env vars.
 | `DJANGO_ALLOWED_HOSTS` | `kalakaar-api.onrender.com` (+ custom domain if added) | render.yaml | Confirmed |
 | `DJANGO_TRUST_PROXY` | `true` | render.yaml | Confirmed |
 | `DATABASE_URL` | Neon pooled `postgresql://…?sslmode=require` | Render secret prompt | Pending — needs Neon project |
-| `CORS_ALLOWED_ORIGINS` | `https://kalakaardesignstudios.com` | Render secret prompt | Pending — domain confirmed |
+| `CORS_ALLOWED_ORIGINS` | `https://www.kalakaardesignstudios.com` | Render secret prompt | Pending — update: canonical host is now www |
 | `WHATSAPP_PROVIDER` | `mock` | render.yaml | Confirmed |
 | `PYTHON_VERSION` | `3.14.10` | render.yaml | Confirmed |
 | Optional overrides | `DJANGO_SECURE_HSTS_SECONDS`, `DJANGO_LOG_LEVEL`, `DJANGO_CONN_MAX_AGE` | env | Defaults are correct; change only deliberately |
@@ -112,7 +113,7 @@ production — the defaults are already correct.
 - [ ] `POST /api/v1/whatsapp/clicks/` → `201 {"status":"recorded"}`.
 - [ ] Admin: create the staff superuser (`python manage.py
       createsuperuser` via Render Shell) with a strong unique password.
-- [ ] CORS: a browser `fetch` from `https://kalakaardesignstudios.com`
+- [ ] CORS: a browser `fetch` from `https://www.kalakaardesignstudios.com`
       succeeds; from any other origin it is blocked.
 - [ ] Cold-start enquiry: submit the form after >15 min idle — the
       frontend wake-up flow should carry it through within ~60 s.

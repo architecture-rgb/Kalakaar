@@ -111,10 +111,10 @@ export default async function ProjectDetailPage({
       {study && (
         <section
           aria-labelledby="study-heading"
-          className="section-backdrop-scrim border-b border-charcoal/10 py-14 md:py-20"
+          className="section-backdrop-scrim border-b border-charcoal/10 py-8"
         >
           <Container>
-            <div className="mb-8 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
               <p className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-charcoal/55">
                 {td("studyEyebrow")}
               </p>
@@ -125,19 +125,21 @@ export default async function ProjectDetailPage({
                 {td("studyTitle")}
               </h2>
             </div>
-            <DesignStudy
-              base={study.base}
-              reveal={study.reveal}
-              baseAlt={tMedia(study.base.altKey)}
-              revealAlt={tMedia(study.reveal.altKey)}
-              sizes="(max-width: 1024px) 100vw, 90vw"
-              compareLabel={
-                project.id === "mithila"
-                  ? undefined
-                  : tStudy("comparePhotos")
-              }
-            />
-            <p className="mt-3 max-w-2xl text-xs leading-relaxed text-charcoal/60">
+            <div className="lg:w-1/3">
+              <DesignStudy
+                base={study.base}
+                reveal={study.reveal}
+                baseAlt={tMedia(study.base.altKey)}
+                revealAlt={tMedia(study.reveal.altKey)}
+                sizes="(max-width: 1024px) 100vw, 36vw"
+                compareLabel={
+                  project.id === "mithila"
+                    ? undefined
+                    : tStudy("comparePhotos")
+                }
+              />
+            </div>
+            <p className="mt-2 max-w-2xl text-xs leading-relaxed text-charcoal/60">
               {studyHasRender ? td("studyVizNote") : td("studyPhotoNote")}
             </p>
           </Container>
@@ -163,6 +165,7 @@ export default async function ProjectDetailPage({
           description={t("siteNote")}
           items={project.sitePhotos}
           dark
+          layout="masonry"
         />
       )}
       {project.drawings.length > 0 && <ProjectDrawings project={project} />}

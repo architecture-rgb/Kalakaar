@@ -52,7 +52,7 @@
       "ctaProjects": "Explore Our Work",
       "ctaConsultation": "Start a Project",
       "scope": "New homes · Renovations · Commercial spaces",
-      "imageCaption": "Three homes in Darbhanga and Madhubani"
+      "imageCaption": "Homes in Darbhanga & Madhubani"
     },
     "work": {
       "eyebrow": "Our projects",
@@ -314,7 +314,11 @@
       "mithilaSiteInt4": "Site photograph of Mithila Torana — construction in progress.",
       "mithilaPlan": "Floor plan of Mithila Torana.",
       "mithilaElevation": "Elevation drawing of Mithila Torana.",
-      "architectPortrait": "Portrait of Ar. Anurag Aman, Founder and Principal Architect."
+      "architectPortrait": "Portrait of Ar. Anurag Aman, Founder and Principal Architect.",
+      "studioInterior1": "Interior photograph of the Kalakaar Design Studios workspace.",
+      "studioInterior2": "Interior photograph of the Kalakaar Design Studios workspace.",
+      "studioInterior3": "Interior photograph of the Kalakaar Design Studios workspace.",
+      "studioCoordination": "Site photograph of the Kalakaar team coordinating work on a project."
     }
   },
   "studio": {
@@ -340,7 +344,7 @@
           "value": "Design and construction"
         }
       },
-      "imageCaption": "Aranya Courtyard House — Jhanjharpur, Madhubani"
+      "imageCaption": "Kalakaar Design Studios — interior"
     },
     "architect": {
       "eyebrow": "The architect",
@@ -436,7 +440,7 @@
         "concept": "Elevation study — Mithila Torana",
         "planning": "Floor plan — Meera Mansion",
         "visualisation": "Architectural visualisation — Mithila Torana",
-        "execution": "Site photograph — Meera Mansion, project ongoing"
+        "execution": "Site photograph — construction coordination, Kalakaar project"
       }
     },
     "execution": {
@@ -828,7 +832,7 @@
       },
       "featuresTitle": "Key features",
       "materialsTitle": "Materials used",
-      "drawingsNote": "Select a drawing to view it in a larger size.",
+      "drawingsNote": "",
       "viewDrawing": "View full-size drawing",
       "closeDrawing": "Close",
       "projectNav": "More projects",

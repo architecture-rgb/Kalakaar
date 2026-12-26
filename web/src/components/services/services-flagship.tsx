@@ -69,20 +69,17 @@ export async function ServicesFlagship() {
             </div>
           </div>
 
-          <div className="grid content-start gap-8 sm:grid-cols-2 lg:col-span-7">
+          <div className="grid content-start gap-8 sm:grid-cols-2 lg:col-span-7 lg:pt-8">
             {flagshipFigures.map((fig, i) => {
               const item = media[fig.media];
-              // Portrait site photos crop into an editorial frame so a
-              // single figure cannot dominate the band (see needs rows).
-              const portrait = item.aspect < 0.85;
               return (
                 <MediaFigure
                   key={item.src}
                   media={item}
                   alt={tMedia(item.altKey)}
                   sizes="(max-width: 640px) 100vw, 35vw"
-                  imgClassName={`w-full ${fig.offset} ${portrait ? "aspect-[4/3]" : ""}`}
-                  fit={portrait ? "cover" : "natural"}
+                  imgClassName={`aspect-[4/3] w-full ${fig.offset}`}
+                  fit="cover"
                   caption={t(`captions.${fig.captionKey}`)}
                   dark
                   revealDelay={(i % 4) + 1}

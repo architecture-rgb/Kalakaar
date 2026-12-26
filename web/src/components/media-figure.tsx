@@ -55,8 +55,10 @@ export async function MediaFigure({
    * `imgClassName`'s aspect utilities — use only for deliberate crops.
    * `natural` sizes the frame to the source's intrinsic aspect ratio
    * (`media.aspect`) so the image is never cropped or distorted.
+   * `contain` keeps the `imgClassName` frame but letterboxes the source
+   * inside it — use for drawings that must stay complete.
    */
-  fit?: "cover" | "natural";
+  fit?: "cover" | "natural" | "contain";
   /** When set (1–4), the figure gets a scroll-reveal with this stagger step. */
   revealDelay?: number;
   /** Opts the image into the shared, clipped architectural reveal. */
@@ -103,7 +105,9 @@ export async function MediaFigure({
       <div
         data-image-hover={hoverScale ? "" : undefined}
         className={`media-figure-image relative overflow-hidden bg-stone/25 ${imgClassName}`}
-        style={fit === "natural" ? { aspectRatio: media.aspect } : undefined}
+        style={
+          fit === "natural" ? { aspectRatio: media.aspect } : undefined
+        }
       >
         <Image
           src={media.src}
@@ -112,7 +116,10 @@ export async function MediaFigure({
           sizes={sizes}
           preload={priority}
           className={`object-cover${isProjectImagery ? " project-imagery" : ""}`}
-          style={{ objectFit: "cover", objectPosition }}
+          style={{
+            objectFit: fit === "contain" ? "contain" : "cover",
+            objectPosition,
+          }}
         />
         {media.visualClass && tLabels && (
           <span className="absolute right-2.5 top-2.5 bg-media-chip px-2 py-1 text-[0.6rem] font-semibold uppercase leading-tight tracking-[0.14em] text-charcoal">
@@ -134,7 +141,7 @@ export async function MediaFigure({
             dark ? "text-inverse-foreground/55" : "text-charcoal/55"
           }`}
         >
-          {caption}
+          <span className="media-caption-scrim">{caption}</span>
         </figcaption>
       )}
     </figure>

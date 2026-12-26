@@ -54,7 +54,7 @@ export async function ServicesSupporting() {
                 </div>
               </div>
 
-              <div className={`md:col-span-5 md:col-start-8 ${i === 2 ? "md:translate-x-12" : ""}`}>
+              <div className="md:col-span-5 md:col-start-8">
                 {/* Portrait site photos crop into an editorial frame so a
                     single figure cannot dominate the row (see needs rows). */}
                 <MediaFigure

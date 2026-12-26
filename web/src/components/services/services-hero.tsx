@@ -25,7 +25,7 @@ export async function ServicesHero() {
           </p>
           <h1
             id="services-hero-heading"
-            className="enter-title enter-d1 font-display text-5xl font-medium leading-[1.03] tracking-tight text-charcoal md:text-6xl lg:text-[4.1rem]"
+            className="enter-title enter-d1 font-display text-5xl font-medium leading-[1.03] tracking-tight text-charcoal max-[430px]:text-4xl md:text-6xl lg:text-[4.1rem]"
           >
             {t("title")}
           </h1>

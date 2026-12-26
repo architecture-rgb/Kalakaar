@@ -7,7 +7,6 @@ import Script from "next/script";
 import { routing } from "@/i18n/routing";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { MobileThemeToggle } from "@/components/theme-switcher";
 import { RevealObserver } from "@/components/reveal-observer";
 import { ScrollBackground } from "@/components/scroll-background";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -151,7 +150,6 @@ export default async function LocaleLayout({
             <SiteHeader />
             <main className="flex-1">{children}</main>
             <SiteFooter />
-            <MobileThemeToggle />
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>

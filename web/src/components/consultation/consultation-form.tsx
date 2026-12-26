@@ -34,7 +34,7 @@ const EMPTY: Values = {
 };
 
 const inputClasses =
-  "w-full border border-control-border bg-input-background px-4 py-3 text-base text-charcoal placeholder:text-foreground-muted transition-colors duration-200 focus:border-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring";
+  "consultation-field w-full border border-control-border bg-input-background px-4 py-3 text-base text-charcoal placeholder:text-foreground-muted transition-colors duration-200 focus:border-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring";
 
 function Field({
   id,
@@ -366,7 +366,6 @@ export function ConsultationForm() {
       </div>
 
       <div className="grid gap-8 sm:grid-cols-2">
-        <div className="max-lg:pl-16">
         <Field id="project_area" label={t("fields.area.label")}>
           <input
             id="project_area"
@@ -378,7 +377,6 @@ export function ConsultationForm() {
             className={inputClasses}
           />
         </Field>
-        </div>
 
         <Field id="project_stage" label={t("fields.stage.label")}>
           <select
@@ -398,7 +396,6 @@ export function ConsultationForm() {
         </Field>
       </div>
 
-      <div className="max-lg:pl-16">
       <Field
         id="message"
         label={t("fields.message.label")}
@@ -414,7 +411,6 @@ export function ConsultationForm() {
           className={`${inputClasses} resize-y`}
         />
       </Field>
-      </div>
 
       {(reviewWarning || formError) && (
         <div

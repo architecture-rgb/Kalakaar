@@ -55,9 +55,11 @@ export function SectionHeading({
         <p
           data-reveal
           data-reveal-delay="2"
-          className={`mt-4 max-w-xl text-base leading-relaxed ${descriptionClassName} ${
+          className={`mt-4 max-w-xl text-base leading-relaxed ${
             align === "center" ? "mx-auto" : ""
-          } ${dark ? "text-inverse-foreground/75" : "text-charcoal/70"}`}
+          } ${descriptionClassName} ${
+            dark ? "text-inverse-foreground/75" : "text-charcoal/70"
+          }`}
         >
           {description}
         </p>

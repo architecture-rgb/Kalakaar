@@ -12,12 +12,12 @@ interface ProjectEntry {
   id: (typeof projectIds)[number];
   /** Large lead image. */
   primary: MediaItem;
-  /** Secondary accent image — desktop only, offset for editorial stagger. */
+  /** Secondary accent image — top of the two-image stack. */
   secondary: MediaItem;
+  /** Second accent image — same rendered size as `secondary`, stacked below it. */
+  secondaryExtra: MediaItem;
   /** Meta column side on desktop. */
   metaSide: "left" | "right";
-  /** Secondary image offset distance (desktop). */
-  secondaryOffset: string;
   /**
    * Optional two-image comparison that replaces the primary image —
    * `base` fills the frame, `reveal` wipes in from the left.
@@ -27,22 +27,11 @@ interface ProjectEntry {
 
 const projects: ProjectEntry[] = [
   {
-    id: "aranya",
-    primary: media.aranyaExt2,
-    secondary: media.aranyaInt2,
-    metaSide: "left",
-    secondaryOffset: "lg:mt-16",
-    study: {
-      base: media.aranyaStudyRight,
-      reveal: media.aranyaStudyLeft,
-    },
-  },
-  {
     id: "meera",
     primary: media.meeraExt1,
     secondary: media.meeraExt3,
+    secondaryExtra: media.meeraInt1,
     metaSide: "right",
-    secondaryOffset: "lg:mt-20",
     study: {
       base: media.meeraStudyRight,
       reveal: media.meeraStudyLeft,
@@ -52,14 +41,25 @@ const projects: ProjectEntry[] = [
     id: "mithila",
     primary: media.mithilaExt1,
     secondary: media.mithilaExt3,
+    secondaryExtra: media.mithilaInt3,
     metaSide: "left",
-    secondaryOffset: "lg:mt-8",
     // Verified pair: the Mithila exterior visualisation (supplied as
     // assets/CL.jpeg) compares against a site photograph of the same
     // project (assets/CR.jpeg).
     study: {
       base: media.mithilaStudyPhoto,
       reveal: media.mithilaStudyRender,
+    },
+  },
+  {
+    id: "aranya",
+    primary: media.aranyaExt2,
+    secondary: media.aranyaInt2,
+    secondaryExtra: media.aranyaInt5,
+    metaSide: "right",
+    study: {
+      base: media.aranyaStudyRight,
+      reveal: media.aranyaStudyLeft,
     },
   },
 ];
@@ -93,7 +93,7 @@ export async function SelectedWork() {
               </span>
             }
             description={t("description")}
-            descriptionClassName="max-lg:pl-16"
+            descriptionClassName=""
           />
         </div>
 
@@ -114,9 +114,15 @@ export async function SelectedWork() {
                   aria-label={`${t("viewProject")}: ${name}`}
                   className="group grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-10"
                 >
-                  {/* Image group — lead photo with offset secondary accent */}
+                  {/* Image group — lead comparison with a two-image
+                      accent stack. On desktop the stack is sized to the
+                      comparison frame's exact height (62% × 16:10 vs
+                      32% width → aspect 0.8258) and split into two equal
+                      rows with the gap inside that height, so the stack's
+                      top and bottom edges match the comparison image.
+                      On mobile the pair sits in a 2-up row beneath it. */}
                   <div
-                    className={`flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between sm:gap-8 lg:col-span-8 lg:row-start-1 ${
+                    className={`flex flex-col gap-6 sm:flex-row sm:justify-between sm:gap-8 lg:col-span-8 lg:row-start-1 ${
                       metaLeft ? "lg:col-start-5" : "lg:col-start-1"
                     }`}
                   >
@@ -147,19 +153,28 @@ export async function SelectedWork() {
                         className="sm:w-[62%]"
                       />
                     )}
-                    <MediaFigure
-                      media={project.secondary}
-                      alt={tMedia(project.secondary.altKey)}
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 30vw, 24vw"
-                      imgClassName="w-full border border-border"
-                      fit="natural"
-                      imageReveal
-                      imageRevealDelay={2}
-                      hoverScale
-                      className={`hidden sm:block sm:w-[32%] ${project.secondaryOffset} ${
+                    <div
+                      className={`grid grid-cols-2 gap-4 sm:grid-cols-1 sm:grid-rows-2 sm:w-[32%] sm:self-start sm:aspect-[0.8258] ${
                         metaLeft ? "" : "sm:order-first"
                       }`}
-                    />
+                    >
+                      {[project.secondary, project.secondaryExtra].map(
+                        (accent, accentIndex) => (
+                          <MediaFigure
+                            key={accent.src}
+                            media={accent}
+                            alt={tMedia(accent.altKey)}
+                            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 30vw, 24vw"
+                            imgClassName="aspect-[4/3] w-full border border-border sm:aspect-auto sm:h-full"
+                            fit="cover"
+                            imageReveal
+                            imageRevealDelay={accentIndex + 2}
+                            hoverScale
+                            className="min-h-0"
+                          />
+                        )
+                      )}
+                    </div>
                   </div>
 
                   {/* Meta column */}

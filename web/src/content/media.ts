@@ -90,6 +90,11 @@ const ASPECT_OVERRIDES: Record<string, number> = {
   "/images/projects/meera-mansion/study-right.jpg": 1.353,
   // Architect portrait.
   "/images/studio/anurag-aman.jpg": 0.5625,
+  // Studio page — interior photographs and coordination photo.
+  "/images/studio/studio-interior-01.jpg": 1.333,
+  "/images/studio/studio-interior-02.jpg": 1.778,
+  "/images/studio/studio-interior-03.jpg": 1.778,
+  "/images/studio/studio-coordination.jpg": 0.75,
 };
 
 function item(e: Entry): MediaItem {
@@ -234,12 +239,12 @@ export const media = {
     source: "assets/ARANYA COURTYARD_L.jpeg",
   }),
   aranyaStudyRight: item({
-    src: "/images/projects/aranya-courtyard/interior-03.jpg",
+    src: "/images/projects/aranya-courtyard/interior-01.jpg",
     mediaKind: "photo",
     altKey: "aranyaStudyRight",
     visualClass: "projectPhoto",
     project: "aranya",
-    source: "web/public/images/projects/aranya-courtyard/interior-03.jpg",
+    source: "web/public/images/projects/aranya-courtyard/interior-01.jpg",
   }),
 
   // ——— Meera Mansion (photographs + site documentation) ———
@@ -674,6 +679,35 @@ export const media = {
     visualClass: "portrait",
     project: "studio",
     source: "assets/KDP.jpeg",
+  }),
+  studioInterior1: item({
+    src: "/images/studio/studio-interior-01.jpg",
+    mediaKind: "photo",
+    altKey: "studioInterior1",
+    project: "studio",
+    source: "assets/WhatsApp Image 2026-12-26 at 11.42.04.jpeg",
+  }),
+  studioInterior2: item({
+    src: "/images/studio/studio-interior-02.jpg",
+    mediaKind: "photo",
+    altKey: "studioInterior2",
+    project: "studio",
+    source: "assets/WhatsApp Image 2026-12-26 at 11.42.04 (1).jpeg",
+  }),
+  studioInterior3: item({
+    src: "/images/studio/studio-interior-03.jpg",
+    mediaKind: "photo",
+    altKey: "studioInterior3",
+    project: "studio",
+    source: "assets/WhatsApp Image 2026-12-26 at 11.42.04 (2).jpeg",
+  }),
+  studioCoordination: item({
+    src: "/images/studio/studio-coordination.jpg",
+    mediaKind: "photo",
+    altKey: "studioCoordination",
+    visualClass: "sitePhoto",
+    project: "studio",
+    source: "assets/WhatsApp Image 2026-12-26 at 11.49.05.jpeg",
   }),
 } as const satisfies Record<string, MediaItem>;
 

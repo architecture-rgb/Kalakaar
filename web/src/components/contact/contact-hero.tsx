@@ -34,7 +34,7 @@ export async function ContactHero() {
           </p>
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-7 lg:max-w-[78%]">
           <MediaFigure
             media={portrait}
             alt={tMedia(portrait.altKey)}

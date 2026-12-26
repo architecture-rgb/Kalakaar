@@ -19,7 +19,7 @@ function MetaList({ rows }: { rows: { label: string; value: string }[] }) {
             i === 0 ? "border-t border-charcoal/10 pt-3" : ""
           }`}
         >
-          <dt className="max-lg:pl-16 uppercase tracking-[0.14em] text-charcoal/50">
+          <dt className="uppercase tracking-[0.14em] text-charcoal/50">
             {row.label}
           </dt>
           <dd className="text-right text-charcoal/80">{row.value}</dd>
@@ -85,7 +85,7 @@ export async function ProjectIndex() {
   return (
     <>
       {/* A — editorial introduction */}
-      <section className="section-backdrop-scrim pb-16 pt-14 md:pb-24 md:pt-20">
+      <section className="section-backdrop-scrim pb-12 pt-12 md:pb-16 md:pt-16">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
@@ -111,133 +111,100 @@ export async function ProjectIndex() {
         </Container>
       </section>
 
-      {/* B — selected projects */}
-      <section aria-label={t("eyebrow")} className="section-backdrop-scrim pb-24 md:pb-32">
+      {/* B — selected projects: one consistent two-column composition
+          per row. The comparison image always occupies five of twelve
+          columns (the Mithila entry's original measure, now shared by
+          all three) and the text block six; rows alternate which side
+          the image sits on. */}
+      <section aria-label={t("eyebrow")} className="section-backdrop-scrim pb-16 md:pb-20">
         <Container>
           <div className="flex flex-col gap-24 md:gap-32">
-            {/* Aranya — poster entry: category line, wide lead
-                photograph, oversized title, meta column below. */}
-            <article
-              data-reveal
-              className="border-t border-charcoal/15 pt-10 md:pt-14"
-            >
-              <Link
-                href={`/projects/${aranya.slug}`}
-                className="group grid gap-8 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-10"
-              >
-                <div className="flex items-baseline justify-between gap-6 lg:col-span-12">
-                  <p className="font-display text-lg font-medium text-accent-ink">
-                    01
-                  </p>
-                  <p className="text-xs font-medium uppercase tracking-[0.2em] text-charcoal/55">
-                    {projectT.aranya("category")}
-                  </p>
-                </div>
-                <div className="lg:col-span-12">
+            {(
+              [
+                { def: meera, pt: tMeera, nn: "01", imageLeft: true },
+                { def: mithila, pt: tMithila, nn: "02", imageLeft: false },
+                { def: aranya, pt: tAranya, nn: "03", imageLeft: true },
+              ] as const
+            ).map(({ def, pt, nn, imageLeft }, index) => {
+              const study = def.study!;
+              const base = media[study.base];
+              const reveal = media[study.reveal];
+              const vizNote =
+                def.id === "mithila" ? t("vizNote") : undefined;
+              const image = (
+                <div>
                   <DesignStudy
-                    base={media.aranyaStudyRight}
-                    reveal={media.aranyaStudyLeft}
-                    baseAlt={tMedia(media.aranyaStudyRight.altKey)}
-                    revealAlt={tMedia(media.aranyaStudyLeft.altKey)}
-                    sizes="(max-width: 1024px) 100vw, 92vw"
-                    compareLabel={tStudy("comparePhotos")}
+                    base={base}
+                    reveal={reveal}
+                    baseAlt={tMedia(base.altKey)}
+                    revealAlt={tMedia(reveal.altKey)}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 92vw, 38vw"
+                    compareLabel={
+                      def.id === "mithila"
+                        ? undefined
+                        : tStudy("comparePhotos")
+                    }
                   />
+                  {vizNote && (
+                    <p className="mt-3 max-w-sm text-xs leading-relaxed text-charcoal/60">
+                      {vizNote}
+                    </p>
+                  )}
                 </div>
-                <div className="lg:col-span-7">
-                  <h2 className="font-display text-4xl font-medium leading-tight tracking-tight text-charcoal transition-colors duration-200 group-hover:text-terracotta md:text-6xl">
-                    {projectT.aranya("name")}
+              );
+              const text = (
+                <div>
+                  <div className="flex items-baseline justify-between gap-6">
+                    <p className="font-display text-lg font-medium text-accent-ink">
+                      {nn}
+                    </p>
+                    <p className="text-xs font-medium uppercase tracking-[0.2em] text-charcoal/55">
+                      {pt("category")}
+                    </p>
+                  </div>
+                  <h2 className="mt-3 font-display text-3xl font-medium leading-tight text-charcoal transition-colors duration-200 group-hover:text-terracotta md:text-4xl">
+                    {pt("name")}
                   </h2>
                   <p className="mt-5 max-w-xl text-base leading-relaxed text-charcoal/75">
-                    {projectT.aranya("description")}
+                    {pt("description")}
                   </p>
-                </div>
-                <div className="lg:col-span-4 lg:col-start-9">
-                  <MetaList rows={metaRows("aranya")} />
+                  <MetaList rows={metaRows(def.id)} />
                   <ViewProject label={t("viewProject")} />
                 </div>
-              </Link>
-            </article>
-
-            {/* Meera — feature entry: quiet meta column beside a
-                two-image composition (exterior + interior detail). */}
-            <article
-              data-reveal
-              data-reveal-delay="1"
-              className="border-t border-charcoal/15 pt-10 md:pt-14"
-            >
-              <Link
-                href={`/projects/${meera.slug}`}
-                className="group grid gap-10 lg:grid-cols-12 lg:gap-x-12"
-              >
-                <div className="lg:col-span-4 lg:row-start-1">
-                  <p className="font-display text-lg font-medium text-accent-ink">
-                    02
-                  </p>
-                  <h2 className="mt-3 font-display text-3xl font-medium leading-tight text-charcoal transition-colors duration-200 group-hover:text-terracotta md:text-4xl">
-                    {projectT.meera("name")}
-                  </h2>
-                </div>
-                <div className="lg:col-span-8 lg:col-start-5 lg:row-span-2">
-                  <DesignStudy
-                    base={media.meeraStudyRight}
-                    reveal={media.meeraStudyLeft}
-                    baseAlt={tMedia(media.meeraStudyRight.altKey)}
-                    revealAlt={tMedia(media.meeraStudyLeft.altKey)}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 58vw, 46vw"
-                    compareLabel={tStudy("comparePhotos")}
-                  />
-                </div>
-                <div className="lg:col-span-4 lg:row-start-2">
-                  <p className="max-w-sm text-sm leading-relaxed text-charcoal/75">
-                    {projectT.meera("description")}
-                  </p>
-                  <MetaList rows={metaRows("meera")} />
-                  <ViewProject label={t("viewProject")} />
-                </div>
-              </Link>
-            </article>
-
-            {/* Mithila — visualisation entry: framed render beside a
-                text-led column; the viz classification is stated in
-                words, not just the image badge. */}
-            <article
-              data-reveal
-              data-reveal-delay="2"
-              className="border-t border-charcoal/15 pt-10 md:pt-14"
-            >
-              <Link
-                href={`/projects/${mithila.slug}`}
-                className="group grid gap-10 lg:grid-cols-12 lg:gap-x-12"
-              >
-                <div className="lg:col-span-6 lg:col-start-7 lg:row-start-1">
-                  <p className="font-display text-lg font-medium text-accent-ink">
-                    03
-                  </p>
-                  <h2 className="mt-3 font-display text-3xl font-medium leading-tight text-charcoal transition-colors duration-200 group-hover:text-terracotta md:text-4xl">
-                    {projectT.mithila("name")}
-                  </h2>
-                </div>
-                <div className="lg:col-span-5 lg:row-start-1 lg:row-span-2">
-                  <DesignStudy
-                    base={media.mithilaStudyPhoto}
-                    reveal={media.mithilaStudyRender}
-                    baseAlt={tMedia(media.mithilaStudyPhoto.altKey)}
-                    revealAlt={tMedia(media.mithilaStudyRender.altKey)}
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                  />
-                  <p className="mt-3 max-w-sm text-xs leading-relaxed text-charcoal/60">
-                    {t("vizNote")}
-                  </p>
-                </div>
-                <div className="lg:col-span-6 lg:col-start-7 lg:row-start-2">
-                  <p className="max-w-md text-sm leading-relaxed text-charcoal/75">
-                    {projectT.mithila("description")}
-                  </p>
-                  <MetaList rows={metaRows("mithila")} />
-                  <ViewProject label={t("viewProject")} />
-                </div>
-              </Link>
-            </article>
+              );
+              return (
+                <article
+                  key={def.id}
+                  data-reveal
+                  data-reveal-delay={index}
+                  className="border-t border-charcoal/15 pt-10 md:pt-14"
+                >
+                  <Link
+                    href={`/projects/${def.slug}`}
+                    className="group grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-x-12"
+                  >
+                    <div
+                      className={`lg:row-start-1 ${
+                        imageLeft
+                          ? "lg:col-span-5 lg:col-start-1"
+                          : "lg:col-span-5 lg:col-start-8"
+                      }`}
+                    >
+                      {image}
+                    </div>
+                    <div
+                      className={`lg:row-start-1 ${
+                        imageLeft
+                          ? "lg:col-span-6 lg:col-start-7"
+                          : "lg:col-span-6 lg:col-start-1"
+                      }`}
+                    >
+                      {text}
+                    </div>
+                  </Link>
+                </article>
+              );
+            })}
           </div>
         </Container>
       </section>
@@ -245,7 +212,7 @@ export async function ProjectIndex() {
       {/* C — closing enquiry */}
       <section
         aria-labelledby="projects-index-closing"
-        className="bg-inverse-surface py-20 text-inverse-foreground md:py-28"
+        className="bg-inverse-surface py-16 text-inverse-foreground md:py-24"
       >
         <Container>
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-16">

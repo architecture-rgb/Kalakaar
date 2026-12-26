@@ -13,7 +13,7 @@ Last updated: 2026-12-25 (Stage 11A.2 — security cleanup validation).
 
 | Variable | Production value | Status | Secret? | Notes |
 |---|---|---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | `https://kalakaardesignstudios.com` | **Confirmed** | No (public) | Canonical/OG/sitemap/robots base. Also set `metadataBase`. Must be exact — no trailing slash. |
+| `NEXT_PUBLIC_SITE_URL` | `https://www.kalakaardesignstudios.com` | **Update required** — canonical host changed apex → www | No (public) | Canonical/OG/sitemap/robots base. Also set `metadataBase`. Must be exact — no trailing slash. Rebuild required (`NEXT_PUBLIC_*` is inlined at build time). |
 | `NEXT_PUBLIC_API_URL` | `https://<render-service>.onrender.com/api/v1` | **Confirmed** | No (public) | Production API is live — health endpoint returns HTTP 200. Fallback is `http://localhost:8000/api/v1` — enquiry form + WhatsApp click tracking break without it. |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | digits only, intl format (`91…`) | **Confirmed — exists in local `web/.env`** | No (public by design — rendered into wa.me links) | Copy value from local `.env`; do not invent. If empty the site renders an honest demo state (no wa.me links). |
 | `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_API_KEY` | existing approved key | **Confirmed — exists in local `web/.env`** | Semi — public embed key, referrer-restricted in GCP | Copy value from local `.env`; never commit or print. Only the Maps Embed API should be enabled; restrict HTTP referrers to the production domain(s). |
@@ -36,12 +36,14 @@ Codified in `render.yaml` (repository root):
 | `DJANGO_ALLOWED_HOSTS` | `kalakaar-api.onrender.com` | Confirmed | No — append custom API domain later if added |
 | `DJANGO_TRUST_PROXY` | `true` | Confirmed | No — required behind Render's TLS edge |
 | `DATABASE_URL` | Neon pooled `postgresql://…?sslmode=require` | **Confirmed** — configured in Render; role password rotated 2026-12-25 after credential-file exposure, health check returns database `ok` | **Yes** |
-| `CORS_ALLOWED_ORIGINS` | `https://kalakaardesignstudios.com` | **Pending value, domain confirmed** | No |
+| `CORS_ALLOWED_ORIGINS` | `https://www.kalakaardesignstudios.com` | **Update required** — canonical host is now www | No |
 | `WHATSAPP_PROVIDER` | `mock` | Confirmed | No |
 
-CORS note: apex origin only — `www` 301-redirects to apex at the Netlify
-edge before any API call, so `https://www.kalakaardesignstudios.com`
-does **not** need to be listed. Do not add wildcards or extra origins.
+CORS note: `www` is now the canonical host — the apex 301-redirects to
+www at the Netlify edge, so browsers always call the API from the
+`https://www.kalakaardesignstudios.com` origin. That origin **must** be
+listed (comma-separated if the apex is ever served directly too).
+Do not add wildcards or extra origins.
 
 Optional backend overrides (defaults are already correct — change only
 deliberately): `DJANGO_SECURE_HSTS_SECONDS` (0 = off),

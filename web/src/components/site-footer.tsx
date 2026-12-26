@@ -92,7 +92,7 @@ export async function SiteFooter() {
               </a>
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                className="w-fit transition-colors hover:text-inverse-foreground max-md:inline-flex max-md:min-h-11 max-md:items-center"
+                className="w-fit break-all transition-colors hover:text-inverse-foreground max-md:inline-flex max-md:min-h-11 max-md:items-center"
               >
                 {siteConfig.contact.emailDisplay}
               </a>

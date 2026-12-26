@@ -27,7 +27,7 @@ export const studioStages: StudioStage[] = [
   { key: "concept", image: "mithilaElevation", side: "left" },
   { key: "planning", image: "meeraPlan", side: "right" },
   { key: "visualisation", image: "mithilaExt2", side: "left" },
-  { key: "execution", image: "meeraSite4", side: "right" },
+  { key: "execution", image: "studioCoordination", side: "right" },
   { key: "handover", side: "left" },
 ];
 
@@ -45,11 +45,10 @@ export const studioThemes = [
  *  `captionKey` is a key under `studio.philosophy.figures`. */
 export const philosophyFigures: {
   media: MediaKey;
-  ratio: string;
   captionKey: string;
 }[] = [
-  { media: "meeraSitePlan", ratio: "aspect-[4/3]", captionKey: "meeraSitePlan" },
-  { media: "meeraSection", ratio: "aspect-[4/3]", captionKey: "meeraSection" },
+  { media: "meeraSitePlan", captionKey: "meeraSitePlan" },
+  { media: "meeraSection", captionKey: "meeraSection" },
 ];
 
 /** Design + execution evidence — one example per media classification. */
@@ -57,31 +56,9 @@ export const executionExamples: {
   /** Key under `studio.execution.legend`. */
   key: string;
   media: MediaItem;
-  span: string;
-  offset?: string;
 }[] = [
-  {
-    key: "archViz",
-    media: m("mithilaExt3"),
-    span: "lg:col-span-7",
-    offset: "",
-  },
-  {
-    key: "intViz",
-    media: m("mithilaInt3"),
-    span: "lg:col-span-5",
-    offset: "lg:mt-16",
-  },
-  {
-    key: "sitePhoto",
-    media: m("meeraSite6"),
-    span: "lg:col-span-5",
-    offset: "lg:mt-10",
-  },
-  {
-    key: "drawing",
-    media: m("meeraElevation"),
-    span: "lg:col-span-4",
-    offset: "lg:col-start-9 lg:mt-24",
-  },
+  { key: "archViz", media: m("mithilaExt3") },
+  { key: "intViz", media: m("mithilaInt3") },
+  { key: "sitePhoto", media: m("meeraSite6") },
+  { key: "drawing", media: m("meeraElevation") },
 ];

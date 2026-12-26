@@ -11,7 +11,7 @@ export async function ServicesClosing() {
   return (
     <section
       aria-labelledby="services-closing-heading"
-      className="section-backdrop-scrim py-24 md:py-32"
+      className="section-backdrop-scrim py-16 md:py-20"
     >
       <Container>
         <div data-reveal className="max-w-3xl">

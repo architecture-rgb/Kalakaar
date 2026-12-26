@@ -16,12 +16,15 @@
   # Next.js 16 requires Node >= 20.9; pin the LTS line Netlify supports.
   NODE_VERSION = "22"
 
-# www → apex canonical redirect. Takes effect once the www DNS record
-# points at Netlify (see docs/CLOUDFLARE-DNS-SETUP.md). Keep this as the
-# ONLY host-level redirect — do not add wildcard host rules.
+# apex → www canonical redirect (www is the approved canonical host).
+# Takes effect once the apex DNS record points at Netlify (see
+# docs/CLOUDFLARE-DNS-SETUP.md). The splat preserves path and query
+# string; Netlify matches the bare apex as "/" so no separate root
+# rule is needed. Keep this as the ONLY host-level redirect — do not
+# add wildcard host rules, and never redirect www back to apex.
 [[redirects]]
-  from = "https://www.kalakaardesignstudios.com/*"
-  to = "https://kalakaardesignstudios.com/:splat"
+  from = "https://kalakaardesignstudios.com/*"
+  to = "https://www.kalakaardesignstudios.com/:splat"
   status = 301
   force = true
 

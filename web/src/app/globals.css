@@ -464,6 +464,16 @@ body {
   background-image: var(--theme-glass-scrim);
 }
 
+/* Figure captions can sit over the bottom edge of offset photography.
+   In dark mode a localized ink plate keeps the caption legible on any
+   frame; in light mode the span is unstyled and rendering is unchanged. */
+:root[data-theme="dark"] .media-caption-scrim {
+  background: rgb(8 7 6 / 0.78);
+  padding: 0.12em 0.4em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 /* Sticky header — colour transitions match the previous
    `transition-colors duration-300`; the transform transition only takes
    effect below the lg breakpoint where the auto-hide applies. */
@@ -545,6 +555,30 @@ body {
     transition-duration: 160ms;
     transition-timing-function: ease;
   }
+}
+
+/* Consultation form fields — every control keeps the light-theme white
+   fill and dark ink in both themes so typed values, selects and the
+   textarea stay readable; scoped to this form only. Focus indicators
+   use the light-theme ink so they stay visible on the white fill. */
+.consultation-field {
+  background-color: #faf8f2;
+  color: #292923;
+  color-scheme: light;
+}
+.consultation-field::placeholder {
+  color: #5f5c53;
+  opacity: 1;
+}
+.consultation-field option {
+  background-color: #ffffff;
+  color: #292923;
+}
+.consultation-field:focus {
+  border-color: #292923;
+}
+.consultation-field:focus-visible {
+  --tw-ring-color: #292923;
 }
 
 /* ------------------------------------------------------------------ */

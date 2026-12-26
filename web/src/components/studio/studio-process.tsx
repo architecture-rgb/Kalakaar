@@ -32,9 +32,17 @@ export async function StudioProcess() {
           {studioStages.map((stage, i) => {
             const figure = stage.image ? media[stage.image] : null;
             // Portrait site photos (aspect < 0.85) would dominate the
-            // ledger row at natural size — crop into an editorial frame,
-            // same treatment as the homepage needs rows.
+            // ledger row at full column width — constrain them to a
+            // centred plate at natural aspect so nothing is cropped.
             const portrait = figure !== null && figure.aspect < 0.85;
+            // Drawings (aspect ~1.4) and portraits render taller than the
+            // ~16:9 reference photo at the same column width — cap their
+            // width so every stage figure keeps a comparable footprint.
+            const framed = portrait
+              ? "mx-auto w-4/5 sm:w-1/2 lg:w-1/2"
+              : figure !== null && figure.aspect < 1.55
+                ? "w-full sm:w-4/5 lg:w-4/5"
+                : "w-full";
             const textSpan = figure
               ? stage.side === "left"
                 ? "lg:col-span-5 lg:col-start-8"
@@ -73,11 +81,15 @@ export async function StudioProcess() {
                     <MediaFigure
                       media={figure}
                       alt={tMedia(figure.altKey)}
-                      sizes="(max-width: 1024px) 100vw, 45vw"
-                      imgClassName={`w-full border border-charcoal/15 ${
+                      sizes={
+                        portrait
+                          ? "(max-width: 1024px) 80vw, 30vw"
+                          : "(max-width: 1024px) 100vw, 45vw"
+                      }
+                      imgClassName={`border border-charcoal/15 ${
                         figure.mediaKind === "drawing" ? "bg-surface-elevated" : ""
-                      } ${portrait ? "aspect-[4/3]" : ""}`}
-                      fit={portrait ? "cover" : "natural"}
+                      } ${framed}`}
+                      fit="natural"
                       caption={t(`stageCaptions.${stage.key}`)}
                     />
                   </div>

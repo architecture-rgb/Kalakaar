@@ -1,11 +1,13 @@
 import { defineRouting } from "next-intl/routing";
 
-// English-only site. `/en` stays the canonical prefix (localePrefix
-// "always"); retired /hi and /hi-Deva URLs redirect in src/proxy.ts.
+// English-only site. The default locale is served without a URL prefix
+// (localePrefix "as-needed"); retired /en, /hi and /hi-Deva URLs
+// redirect in src/proxy.ts. Adding a second locale later gives it a
+// /<locale> prefix automatically.
 export const routing = defineRouting({
   locales: ["en"],
   defaultLocale: "en",
-  localePrefix: "always",
+  localePrefix: "as-needed",
   alternateLinks: false,
 });
 
