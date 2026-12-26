@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -24,6 +24,8 @@ export function SiteHeader() {
   const tSite = useTranslations("site");
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   // The choreographed homepage entrance (headline → eyebrow → brand →
   // nav → controls) applies only on the home route; other pages show
   // the header immediately.
@@ -36,10 +38,66 @@ export function SiteHeader() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Mobile/tablet auto-hide: the header slides away on downward scroll
+  // (past a small threshold) and returns on upward scroll or near the
+  // top. Desktop (>= lg) is untouched — the transform is gated to
+  // max-width: 1023.98px in globals.css and this state is forced off
+  // at desktop widths. The header is never hidden while the mobile
+  // menu overlay is open, while one of its controls has focus, or on
+  // overscroll/negative scrollY (iOS rubber-banding).
+  useEffect(() => {
+    const DESKTOP_MIN_WIDTH = 1024;
+    const TOP_ZONE = 96;
+    const DEADZONE = 8;
+
+    let lastY = window.scrollY;
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      const header = headerRef.current;
+      const menuOpen = document.getElementById("mobile-nav") !== null;
+      const focusInside = header?.contains(document.activeElement) ?? false;
+
+      if (
+        window.innerWidth >= DESKTOP_MIN_WIDTH ||
+        y <= TOP_ZONE ||
+        y < 0 ||
+        menuOpen ||
+        focusInside
+      ) {
+        setHeaderHidden(false);
+      } else {
+        const delta = y - lastY;
+        if (delta > DEADZONE) setHeaderHidden(true);
+        else if (delta < -DEADZONE) setHeaderHidden(false);
+      }
+      lastY = y;
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
     <header
+      ref={headerRef}
       data-scrolled={scrolled || undefined}
-      className="group sticky top-0 z-40 border-b border-charcoal/10 bg-navigation-background/90 backdrop-blur-md transition-colors duration-300 data-[scrolled]:border-charcoal/25"
+      data-header-hidden={headerHidden || undefined}
+      inert={headerHidden}
+      aria-hidden={headerHidden || undefined}
+      className="site-header group sticky top-0 z-40 border-b border-charcoal/10 bg-navigation-background/90 backdrop-blur-md data-[scrolled]:border-charcoal/25"
     >
       <Container className="flex h-[72px] items-center justify-between transition-[height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[scrolled]:h-16 md:h-[80px] md:group-data-[scrolled]:h-[72px] lg:h-[88px] lg:group-data-[scrolled]:h-20">
         <Link
