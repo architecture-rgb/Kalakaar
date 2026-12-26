@@ -56,8 +56,8 @@ repo is a monorepo (`web/` + `api/` + docs):
   NODE_VERSION = "22"
 
 [[redirects]]
-  from = "https://www.kalakaardesignstudios.com/*"
-  to = "https://kalakaardesignstudios.com/:splat"
+  from = "https://kalakaardesignstudios.com/*"
+  to = "https://www.kalakaardesignstudios.com/:splat"
   status = 301
   force = true
 ```
@@ -66,10 +66,9 @@ repo is a monorepo (`web/` + `api/` + docs):
   `web/`; `publish`/env paths are relative to `web/`.
 - The root `package.json` (shadcn devDep only) is ignored — no conflict.
 - The `[[redirects]]` rule is a **domain-level redirect**: it only fires
-  once `www.kalakaardesignstudios.com` is added as a domain alias pointing
-  at Netlify (see `CLOUDFLARE-DNS-SETUP.md`). If the apex is set as the
-  primary domain, Netlify also auto-redirects `www` — the explicit rule
-  is belt-and-braces and is harmless.
+  once `kalakaardesignstudios.com` is added as a domain alias pointing
+  at Netlify (see `CLOUDFLARE-DNS-SETUP.md`). `www` is the approved
+  canonical host — the apex 301s to www and www never redirects back.
 
 ## 3. Netlify project setup (one-time, manual)
 
@@ -93,7 +92,7 @@ deploys) unless noted. Full inventory with status: see
 
 | Variable | Value | Status |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | `https://kalakaardesignstudios.com` | **Confirmed — set now** |
+| `NEXT_PUBLIC_SITE_URL` | `https://www.kalakaardesignstudios.com` | **Update required** — canonical host changed from apex to www; rebuild after changing |
 | `NEXT_PUBLIC_API_URL` | `https://<render-api-host>/api/v1` | **Pending** — only after the Render service exists (do not guess) |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | value from local `web/.env` (digits only, e.g. `91…`) | **Confirmed exists locally** — copy to Netlify; never commit |
 | `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_API_KEY` | value from local `web/.env` | **Confirmed exists locally** — copy to Netlify; public-by-design embed key, still keep out of git |
@@ -114,12 +113,12 @@ Notes:
 ## 5. Custom domain setup
 
 1. Site settings → **Domain management → Add custom domain** →
-   `kalakaardesignstudios.com` (apex). Netlify verifies DNS and provides
-   the exact records to create in Cloudflare — see
+   `www.kalakaardesignstudios.com` (the canonical host). Netlify verifies
+   DNS and provides the exact records to create in Cloudflare — see
    `CLOUDFLARE-DNS-SETUP.md` for the Cloudflare-specific steps.
-2. Once the apex is live, add `www.kalakaardesignstudios.com` as a domain
-   **alias** (Netlify UI). The `netlify.toml` redirect then 301s all www
-   traffic to the apex.
+2. Once www is live, add `kalakaardesignstudios.com` (apex) as a domain
+   **alias** (Netlify UI). The `netlify.toml` redirect then 301s all apex
+   traffic to www.
 3. Netlify issues Let's Encrypt certificates automatically once DNS
    resolves — typically minutes after records propagate.
 
@@ -127,16 +126,17 @@ Notes:
 
 After first deploy + domain connection:
 
-- [ ] `https://kalakaardesignstudios.com/en` returns 200 and renders the
-      homepage (hero video, sliders, Visit section).
-- [ ] `https://www.kalakaardesignstudios.com/en` → 301 → apex.
+- [ ] `https://www.kalakaardesignstudios.com/` returns 200 and renders
+      the homepage (hero video, sliders, Visit section) — no `/en`.
+- [ ] `https://kalakaardesignstudios.com/` → 301 → `https://www.…/`.
+- [ ] `https://www.kalakaardesignstudios.com/en` → 308 → `/`.
 - [ ] View-source canonical/OG/sitemap URLs show
-      `https://kalakaardesignstudios.com` — **no localhost anywhere**.
-- [ ] `/en/consultation` submits an enquiry end-to-end (requires the API
+      `https://www.kalakaardesignstudios.com` — **no localhost, no /en**.
+- [ ] `/consultation` submits an enquiry end-to-end (requires the API
       env var + Render service live).
 - [ ] WhatsApp CTAs open `wa.me` and clicks POST to the API (check
       Django admin → WhatsApp clicks).
-- [ ] Google Maps iframe loads on `/en/contact` and the Visit section.
+- [ ] Google Maps iframe loads on `/contact` and the Visit section.
 - [ ] `robots.txt` + `sitemap.xml` reference the production domain.
 - [ ] Deploy-preview deploys work for PRs (functions + edge middleware).
 - [ ] Lighthouse pass on the deploy preview (home + one project page).

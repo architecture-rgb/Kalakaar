@@ -75,9 +75,12 @@ In Cloudflare → kalakaardesignstudios.com → **DNS → Records**:
    usually minutes on Cloudflare, allow up to 24 h.
 2. Netlify dashboard → domain status flips to **verified**; Let's
    Encrypt cert issues automatically (requires DNS-only records).
-3. `curl -I https://kalakaardesignstudios.com/en` → 200.
-4. `curl -I https://www.kalakaardesignstudios.com/en` → `301` → apex
-   (the `netlify.toml` domain redirect).
+3. `curl -I https://www.kalakaardesignstudios.com/` → 200 (canonical
+   host; public URLs carry no `/en` prefix).
+4. `curl -I https://kalakaardesignstudios.com/` → `301` → `https://www.…`
+   (the `netlify.toml` apex→www domain redirect).
+5. `curl -I https://www.kalakaardesignstudios.com/en` → `308` → `/`
+   (the `src/proxy.ts` retired-prefix redirect).
 5. Check email still works (send/receive a test message) — proves MX/TXT
    records survived.
 

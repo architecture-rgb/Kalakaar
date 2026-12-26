@@ -36,18 +36,24 @@ function lastModifiedFor(path: string): string {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  // The default locale is served without a URL prefix (localePrefix
+  // "as-needed"); only non-default locales get a /<locale> segment.
+  const urlFor = (locale: string, path: string) =>
+    locale === routing.defaultLocale
+      ? `${base}${path}`
+      : `${base}/${locale}${path}`;
   return routing.locales.flatMap((locale) =>
     PATHS.map((path) => ({
-      url: `${base}/${locale}${path}`,
+      url: urlFor(locale, path),
       lastModified: lastModifiedFor(path),
       alternates: {
         languages: {
           ...Object.fromEntries(
-            routing.locales.map((l) => [l, `${base}/${l}${path}`]),
+            routing.locales.map((l) => [l, urlFor(l, path)]),
           ),
           // Parity with localeAlternates(): every sitemap entry also
-          // advertises the x-default (English) URL.
-          "x-default": `${base}/en${path}`,
+          // advertises the x-default URL.
+          "x-default": urlFor(routing.defaultLocale, path),
         },
       },
     })),

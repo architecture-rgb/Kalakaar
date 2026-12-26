@@ -162,6 +162,9 @@ export function SiteHeader() {
           <div className="hidden xl:block">
             <WhatsAppButton variant="secondary" className="px-4 py-2 text-xs" />
           </div>
+          <div className="lg:hidden">
+            <ThemeSwitcher />
+          </div>
           <MobileNav key={pathname} />
         </div>
       </Container>

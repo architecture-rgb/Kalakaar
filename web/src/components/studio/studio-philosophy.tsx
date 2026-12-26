@@ -68,23 +68,24 @@ export async function StudioPhilosophy() {
 
           <div data-reveal data-reveal-delay="1" className="relative lg:col-span-6">
             <div className="flex flex-col gap-8">
-              {philosophyFigures.map((fig, i) => {
+              {philosophyFigures.map((fig) => {
                 const item = media[fig.media];
                 return (
-                  <div key={item.src} className={i === 1 ? "sm:ml-12 md:ml-16 lg:ml-20" : ""}>
+                  <div key={item.src}>
                     <MediaFigure
                       media={item}
                       alt={tMedia(item.altKey)}
                       sizes="(max-width: 1024px) 85vw, 40vw"
-                      imgClassName={`${fig.ratio} w-full lg:w-3/4 border border-charcoal/15 bg-surface-elevated`}
+                      imgClassName="w-full border border-charcoal/15 bg-surface-elevated lg:w-3/4"
                       caption={t(`figures.${fig.captionKey}`)}
+                      fit="natural"
                       objectPosition="center"
                     />
                   </div>
                 );
               })}
             </div>
-            <p className="mt-4 text-[0.7rem] uppercase tracking-[0.18em] text-charcoal/50 sm:mt-24">
+            <p className="mt-8 text-[0.7rem] uppercase tracking-[0.18em] text-charcoal/50">
               {t("figNote")}
             </p>
           </div>

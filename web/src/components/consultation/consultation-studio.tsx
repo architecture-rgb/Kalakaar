@@ -69,7 +69,7 @@ export async function ConsultationStudio() {
               <dd className="mt-1.5 text-sm leading-relaxed">
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 transition-colors hover:decoration-charcoal"
+                  className="break-all font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 transition-colors hover:decoration-charcoal"
                 >
                   {siteConfig.contact.emailDisplay}
                 </a>

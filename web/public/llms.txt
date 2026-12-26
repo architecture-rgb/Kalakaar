@@ -9,11 +9,11 @@ projects — with one team handling design through construction.
 - Website: https://www.kalakaardesignstudios.com
 - Location: 382, Ar. Anurag Aman, Benta - Ayachi Nagar Rd,
   Darbhanga, Bihar 846003, India (the studio's only location)
-- Studio: https://www.kalakaardesignstudios.com/en/studio
-- Services: https://www.kalakaardesignstudios.com/en/services
-- Projects: https://www.kalakaardesignstudios.com/en/projects
-- Consultation: https://www.kalakaardesignstudios.com/en/consultation
-- Contact: https://www.kalakaardesignstudios.com/en/contact
+- Studio: https://www.kalakaardesignstudios.com/studio
+- Services: https://www.kalakaardesignstudios.com/services
+- Projects: https://www.kalakaardesignstudios.com/projects
+- Consultation: https://www.kalakaardesignstudios.com/consultation
+- Contact: https://www.kalakaardesignstudios.com/contact
 
 ## Services
 
@@ -23,12 +23,12 @@ by one team), 3D visualisation, renovation and consultancy.
 ## Projects
 
 - Aranya Courtyard House — Jhanjharpur, Madhubani, Bihar (design phase)
-  https://www.kalakaardesignstudios.com/en/projects/aranya-courtyard-house
+  https://www.kalakaardesignstudios.com/projects/aranya-courtyard-house
 - Meera Mansion — Darbhanga, Bihar (ongoing)
-  https://www.kalakaardesignstudios.com/en/projects/meera-mansion
+  https://www.kalakaardesignstudios.com/projects/meera-mansion
 - Mithila Torana — Darbhanga, Bihar (ongoing; exterior views shown as
   architectural visualisations)
-  https://www.kalakaardesignstudios.com/en/projects/mithila-torana
+  https://www.kalakaardesignstudios.com/projects/mithila-torana
 
 ## Notes for automated readers
 

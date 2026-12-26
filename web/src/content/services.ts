@@ -12,8 +12,8 @@ const m = (key: MediaKey): MediaItem => media[key];
 
 export interface ServiceFigure {
   media: MediaKey;
-  /** Grid span/offset classes for the asymmetric composition. */
-  span: string;
+  /** Optional grid placement classes (used for deliberate offsets). */
+  span?: string;
   offset?: string;
   /** Key under `services.<section>.captions` in messages/*.json. */
   captionKey: string;
@@ -30,30 +30,26 @@ export const flagshipFigures: {
   captionKey: string;
 }[] = [
   { media: "meeraSite8", offset: "", captionKey: "site1" },
-  {
-    media: "mithilaSiteInt2",
-    offset: "translate-y-10 sm:translate-y-16",
-    captionKey: "site2",
-  },
+  { media: "mithilaSiteInt2", offset: "", captionKey: "site2" },
 ];
 
-/** Architecture section — exterior photographs/renders alongside
- *  real project drawings (floor plan, elevation). */
+/** Architecture section — first figure is the feature image; the
+ *  rest flow into the uniform grid below (manifest order preserved).
+ *  Four grid items in a three-column grid leave one centred orphan. */
 export const architectureFigures: ServiceFigure[] = [
-  { media: "mithilaExt4", span: "lg:col-span-7", captionKey: "archViz" },
-  { media: "aranyaExt5", span: "lg:col-span-5", offset: "lg:mt-14", captionKey: "aranyaExt" },
-  { media: "meeraExt7", span: "lg:col-span-4", captionKey: "meeraExt" },
-  { media: "meeraElevation", span: "lg:col-span-4", offset: "lg:mt-8", captionKey: "meeraElevation" },
-  { media: "mithilaPlan", span: "lg:col-span-4", captionKey: "mithilaPlan" },
+  { media: "aranyaExt5", captionKey: "aranyaExt" },
+  { media: "meeraExt7", captionKey: "meeraExt" },
+  { media: "meeraElevation", captionKey: "meeraElevation" },
+  { media: "mithilaPlan", captionKey: "mithilaPlan" },
 ];
 
 /** Interior Design section — a deliberate mix of interior
  *  photographs and interior visualisations, each labelled. */
 export const interiorFigures: ServiceFigure[] = [
-  { media: "mithilaInt1", span: "lg:col-span-7", captionKey: "intViz" },
-  { media: "aranyaInt5", span: "lg:col-span-5", offset: "lg:mt-14", captionKey: "aranyaInt" },
-  { media: "meeraInt3", span: "lg:col-span-5", captionKey: "meeraInt" },
-  { media: "mithilaInt4", span: "lg:col-span-7", offset: "lg:mt-8", captionKey: "intViz2" },
+  { media: "mithilaInt1", captionKey: "intViz" },
+  { media: "aranyaInt5", captionKey: "aranyaInt" },
+  { media: "meeraInt3", captionKey: "meeraInt" },
+  { media: "mithilaInt4", captionKey: "intViz2" },
 ];
 
 /** Supporting services — small figure per service. `media` is stored

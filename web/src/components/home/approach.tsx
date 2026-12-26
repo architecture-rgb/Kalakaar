@@ -61,29 +61,28 @@ export async function Approach() {
             >
               +
             </span>
-            <div className="grid gap-8 sm:grid-cols-[1fr_1.15fr]">
-              <MediaFigure
-                media={media.mithilaSiteInt3}
-                alt={tMedia(media.mithilaSiteInt3.altKey)}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 45vw, 26vw"
-                imgClassName="w-full"
-                fit="natural"
-                caption={tMedia("siteCaption")}
-                dark
-                maskReveal
-                maskRevealDelay={1}
-              />
-              <MediaFigure
-                media={media.meeraSite7}
-                alt={tMedia(media.meeraSite7.altKey)}
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 30vw"
-                imgClassName="w-full translate-y-8 border border-inverse-foreground/15 sm:translate-y-14"
-                fit="natural"
-                caption={tMedia("siteCaption")}
-                dark
-                maskReveal
-                maskRevealDelay={3}
-              />
+            <div className="grid grid-cols-2 gap-4 sm:gap-6">
+              {(
+                [
+                  media.mithilaSiteInt3,
+                  media.meeraSite7,
+                  media.mithilaSiteExt2,
+                  media.meeraSite1,
+                ] as const
+              ).map((siteMedia, i) => (
+                <MediaFigure
+                  key={siteMedia.src}
+                  media={siteMedia}
+                  alt={tMedia(siteMedia.altKey)}
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 45vw, 26vw"
+                  imgClassName="aspect-[4/3] w-full border border-inverse-foreground/15"
+                  fit="cover"
+                  caption={tMedia("siteCaption")}
+                  dark
+                  maskReveal
+                  maskRevealDelay={i + 1}
+                />
+              ))}
             </div>
           </div>
         </div>

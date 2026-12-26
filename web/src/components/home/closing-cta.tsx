@@ -52,7 +52,7 @@ export async function ClosingCta() {
             </Link>
             <a
               href={`mailto:${siteConfig.contact.email}`}
-              className="text-sm font-medium text-inverse-foreground/75 underline decoration-inverse-foreground/30 underline-offset-4 transition-colors hover:text-inverse-foreground hover:decoration-inverse-foreground"
+              className="break-all text-sm font-medium text-inverse-foreground/75 underline decoration-inverse-foreground/30 underline-offset-4 transition-colors hover:text-inverse-foreground hover:decoration-inverse-foreground"
             >
               {siteConfig.contact.emailDisplay}
             </a>

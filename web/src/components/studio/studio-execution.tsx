@@ -62,27 +62,29 @@ export async function StudioExecution() {
             </ul>
           </div>
 
-          <ul className="grid content-start gap-6 sm:grid-cols-2 lg:col-span-7 lg:gap-8">
-            {executionExamples.map((item, i) => (
-              <li
-                key={item.media.src}
-                data-reveal
-                data-reveal-delay={String((i % 4) + 1)}
-                className={`${item.span} ${item.offset ?? ""}`}
-              >
-                <MediaFigure
-                  media={item.media}
-                  alt={tMedia(item.media.altKey)}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 35vw"
-                  imgClassName={`w-full ${
-                    item.media.mediaKind === "drawing" ? "bg-surface-elevated" : ""
-                  }`}
-                  fit="natural"
-                  caption={t(`captions.${item.key}`)}
-                  dark
-                />
-              </li>
-            ))}
+          <ul className="grid content-start gap-5 sm:grid-cols-2 sm:gap-6 lg:col-span-7 lg:gap-6">
+            {executionExamples.map((item, i) => {
+              const isDrawing = item.media.mediaKind === "drawing";
+              return (
+                <li
+                  key={item.media.src}
+                  data-reveal
+                  data-reveal-delay={String((i % 4) + 1)}
+                >
+                  <MediaFigure
+                    media={item.media}
+                    alt={tMedia(item.media.altKey)}
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 26vw"
+                    imgClassName={`aspect-[4/3] w-full ${
+                      isDrawing ? "bg-surface-elevated" : ""
+                    }`}
+                    fit={isDrawing ? "contain" : "cover"}
+                    caption={t(`captions.${item.key}`)}
+                    dark
+                  />
+                </li>
+              );
+            })}
           </ul>
         </div>
       </Container>

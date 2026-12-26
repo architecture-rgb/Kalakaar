@@ -35,7 +35,7 @@ export async function ContactLocation() {
             <p className="mt-5 max-w-lg text-base leading-relaxed text-charcoal/75">
               {t("body")}
             </p>
-            <address className="mt-8 max-w-lg border-t border-charcoal/15 pt-6 text-sm not-italic leading-relaxed text-charcoal/80 max-lg:pl-16">
+            <address className="mt-8 max-w-lg border-t border-charcoal/15 pt-6 text-sm not-italic leading-relaxed text-charcoal/80">
               {siteConfig.studio.addressLines.map((line) => (
                 <span key={line} className="block">
                   {line}
@@ -49,7 +49,7 @@ export async function ContactLocation() {
             data-reveal-delay="1"
             className="flex flex-col justify-start gap-6 lg:col-span-6 lg:col-start-7"
           >
-            <div className="max-lg:pl-16">
+            <div>
               <StudioMap
                 title={t("mapTitle")}
                 frameClassName="aspect-[4/3] w-full border border-charcoal/15 lg:aspect-[5/4]"
@@ -83,7 +83,7 @@ export async function ContactLocation() {
               <li>
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 transition-colors hover:decoration-charcoal"
+                  className="break-all font-medium text-charcoal underline decoration-charcoal/30 underline-offset-4 transition-colors hover:decoration-charcoal"
                 >
                   {siteConfig.contact.emailDisplay}
                 </a>

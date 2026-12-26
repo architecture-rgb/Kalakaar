@@ -5,9 +5,16 @@ import { Container } from "@/components/ui/container";
 import { MediaFigure } from "@/components/media-figure";
 
 /**
- * Studio introduction — editorial opening for /studio. Uses a
- * client-supplied project photograph (Aranya Courtyard House exterior).
+ * Studio introduction — editorial opening for /studio. The figure
+ * column is a staggered trio of client-supplied studio interior
+ * photographs (left–right–left) at a shared width.
  */
+const introImages = [
+  media.studioInterior1,
+  media.studioInterior2,
+  media.studioInterior3,
+] as const;
+
 export async function StudioHero() {
   const t = await getTranslations("studio.intro");
   const tMedia = await getTranslations("home.media");
@@ -24,14 +31,14 @@ export async function StudioHero() {
           </p>
           <h1
             id="studio-intro-heading"
-            className="enter-title enter-d1 font-display text-5xl font-medium leading-[1.03] tracking-tight text-charcoal md:text-6xl lg:text-[4.1rem]"
+            className="enter-title enter-d1 font-display text-5xl font-medium leading-[1.03] tracking-tight text-charcoal max-[430px]:text-4xl md:text-6xl lg:text-[4.1rem]"
           >
             {t("title")}
           </h1>
           <p className="enter enter-d2 mt-7 max-w-lg text-base leading-relaxed text-charcoal/75 md:text-lg">
             {t("body")}
           </p>
-          <p className="enter enter-d3 mt-8 max-w-lg max-lg:pl-16 text-sm leading-relaxed text-charcoal/60">
+          <p className="enter enter-d3 mt-8 max-w-lg text-sm leading-relaxed text-charcoal/60">
             {t("bodySecondary")}
           </p>
           <dl className="enter enter-d4 mt-10 flex max-w-lg flex-wrap gap-x-8 gap-y-3 border-t border-charcoal/15 pt-6">
@@ -51,15 +58,28 @@ export async function StudioHero() {
         </div>
 
         <div className="lg:col-span-7">
-          <MediaFigure
-            media={media.aranyaExt3}
-            alt={tMedia(media.aranyaExt3.altKey)}
-            sizes="(max-width: 1024px) 100vw, 58vw"
-            imageReveal
-            imgClassName="w-full"
-            fit="natural"
-            caption={t("imageCaption")}
-          />
+          <div className="flex flex-col gap-5 sm:gap-6 lg:gap-7">
+            {introImages.map((img, i) => (
+              <div
+                key={img.src}
+                className={
+                  i === 1
+                    ? "w-full sm:ml-auto sm:w-[66%]"
+                    : "w-full sm:w-[66%]"
+                }
+              >
+                <MediaFigure
+                  media={img}
+                  alt={tMedia(img.altKey)}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  imageReveal={i === 0}
+                  imgClassName="w-full"
+                  fit="natural"
+                  caption={i === introImages.length - 1 ? t("imageCaption") : undefined}
+                />
+              </div>
+            ))}
+          </div>
         </div>
       </Container>
     </section>
