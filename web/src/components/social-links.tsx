@@ -66,9 +66,9 @@ const socialIcons: Record<string, { title: string; path: string }> = {
 };
 
 /**
- * Icon-only variant of SocialLinks for the dark footer. Icons are
- * ~20px inside a 24px tap target; labels stay available to assistive
- * tech via aria-label and the SVG <title>.
+ * Icon-only variant of SocialLinks for the dark footer. The visible
+ * glyph stays ~20px inside a 44px tap target; labels stay available to
+ * assistive tech via aria-label and the SVG <title>.
  */
 export function SocialIconLinks({
   links,
@@ -85,7 +85,7 @@ export function SocialIconLinks({
       : "text-charcoal/70 transition-colors hover:text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal!";
 
   return (
-    <ul className={`flex items-center gap-4 ${className}`}>
+    <ul className={`flex flex-wrap items-center gap-4 ${className}`}>
       {links.map((link) => {
         const icon = socialIcons[link.key];
         if (!icon) return null;
@@ -97,7 +97,7 @@ export function SocialIconLinks({
               rel="noopener noreferrer"
               aria-label={`${link.label} — opens in new tab`}
               title={link.label}
-              className={`inline-flex h-6 w-6 items-center justify-center ${linkClass}`}
+              className={`inline-flex h-11 w-11 items-center justify-center ${linkClass}`}
             >
               <svg
                 viewBox="0 0 24 24"

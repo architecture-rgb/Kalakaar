@@ -5,6 +5,7 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
+  descriptionClassName = "",
   align = "left",
   dark = false,
   level = 2,
@@ -12,6 +13,7 @@ export function SectionHeading({
   eyebrow?: string;
   title: ReactNode;
   description?: ReactNode;
+  descriptionClassName?: string;
   align?: "left" | "center";
   dark?: boolean;
   level?: 1 | 2;
@@ -53,7 +55,7 @@ export function SectionHeading({
         <p
           data-reveal
           data-reveal-delay="2"
-          className={`mt-4 max-w-xl text-base leading-relaxed ${
+          className={`mt-4 max-w-xl text-base leading-relaxed ${descriptionClassName} ${
             align === "center" ? "mx-auto" : ""
           } ${dark ? "text-inverse-foreground/75" : "text-charcoal/70"}`}
         >

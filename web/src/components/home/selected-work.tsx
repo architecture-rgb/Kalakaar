@@ -93,6 +93,7 @@ export async function SelectedWork() {
               </span>
             }
             description={t("description")}
+            descriptionClassName="max-lg:pl-16"
           />
         </div>
 

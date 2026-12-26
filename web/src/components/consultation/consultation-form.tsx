@@ -366,6 +366,7 @@ export function ConsultationForm() {
       </div>
 
       <div className="grid gap-8 sm:grid-cols-2">
+        <div className="max-lg:pl-16">
         <Field id="project_area" label={t("fields.area.label")}>
           <input
             id="project_area"
@@ -377,6 +378,7 @@ export function ConsultationForm() {
             className={inputClasses}
           />
         </Field>
+        </div>
 
         <Field id="project_stage" label={t("fields.stage.label")}>
           <select
@@ -396,6 +398,7 @@ export function ConsultationForm() {
         </Field>
       </div>
 
+      <div className="max-lg:pl-16">
       <Field
         id="message"
         label={t("fields.message.label")}
@@ -411,6 +414,7 @@ export function ConsultationForm() {
           className={`${inputClasses} resize-y`}
         />
       </Field>
+      </div>
 
       {(reviewWarning || formError) && (
         <div

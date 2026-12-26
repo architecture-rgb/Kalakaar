@@ -31,7 +31,7 @@ export async function StudioHero() {
           <p className="enter enter-d2 mt-7 max-w-lg text-base leading-relaxed text-charcoal/75 md:text-lg">
             {t("body")}
           </p>
-          <p className="enter enter-d3 mt-8 max-w-lg text-sm leading-relaxed text-charcoal/60">
+          <p className="enter enter-d3 mt-8 max-w-lg max-lg:pl-16 text-sm leading-relaxed text-charcoal/60">
             {t("bodySecondary")}
           </p>
           <dl className="enter enter-d4 mt-10 flex max-w-lg flex-wrap gap-x-8 gap-y-3 border-t border-charcoal/15 pt-6">

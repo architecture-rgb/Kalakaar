@@ -252,7 +252,7 @@ export function DesignStudy({
         </span>
       </div>
       {interactive && (
-        <p className="mt-2 text-[0.7rem] uppercase tracking-[0.18em] text-charcoal/55">
+        <p className="mt-2 max-lg:pl-16 text-[0.7rem] uppercase tracking-[0.18em] text-charcoal/55">
           {tStudy("hint")}
         </p>
       )}
