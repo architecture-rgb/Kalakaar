@@ -19,7 +19,7 @@ export async function Visit() {
   return (
     <section
       aria-labelledby="visit-heading"
-      className="border-b border-border bg-surface py-14 md:py-20"
+      className="section-glass-scrim border-b border-border bg-surface py-14 md:py-20"
     >
       <Container>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">

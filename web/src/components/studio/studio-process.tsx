@@ -17,7 +17,7 @@ export async function StudioProcess() {
   return (
     <section
       aria-labelledby="studio-process-heading"
-      className="border-y border-charcoal/10 bg-background-secondary py-20 md:py-28"
+      className="section-glass-scrim border-y border-charcoal/10 bg-background-secondary py-20 md:py-28"
     >
       <Container>
         <div className="mb-14 max-w-2xl md:mb-20">

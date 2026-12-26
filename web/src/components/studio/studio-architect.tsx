@@ -17,7 +17,7 @@ export async function StudioArchitect() {
   return (
     <section
       aria-labelledby="studio-architect-heading"
-      className="border-b border-charcoal/10 bg-background-secondary py-20 md:py-28"
+      className="section-glass-scrim border-b border-charcoal/10 bg-background-secondary py-20 md:py-28"
     >
       <Container>
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
