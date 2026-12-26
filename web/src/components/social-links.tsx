@@ -85,7 +85,7 @@ export function SocialIconLinks({
       : "text-charcoal/70 transition-colors hover:text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal!";
 
   return (
-    <ul className={`flex items-center gap-4 ${className}`}>
+    <ul className={`flex flex-wrap items-center gap-4 ${className}`}>
       {links.map((link) => {
         const icon = socialIcons[link.key];
         if (!icon) return null;

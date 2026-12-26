@@ -31,7 +31,7 @@ export async function ProjectHero({
           <p className="text-xs font-medium uppercase tracking-[0.22em] text-charcoal/55">
             {td("atAGlance")}
           </p>
-          <dl className="mt-4 flex flex-wrap gap-x-10 gap-y-3 text-sm">
+          <dl className="mt-4 flex flex-wrap gap-x-10 gap-y-3 text-sm max-lg:pl-16">
             <div>
               <dt className="uppercase tracking-[0.14em] text-charcoal/50">
                 {td("locationLabel")}

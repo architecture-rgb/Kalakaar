@@ -56,7 +56,7 @@ export async function Hero() {
           </div>
 
           <div className="flex flex-col gap-6 lg:col-start-1 lg:row-start-2 lg:pt-2">
-            <p className="home-enter home-enter-copy max-w-md text-base leading-relaxed text-foreground-secondary md:text-lg">
+            <p className="home-enter home-enter-copy max-w-md max-lg:pl-16 text-base leading-relaxed text-foreground-secondary md:text-lg">
               {t("subheading")}
             </p>
             <div className="home-enter home-enter-cta flex flex-wrap items-center gap-4">

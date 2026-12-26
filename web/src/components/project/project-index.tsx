@@ -19,7 +19,7 @@ function MetaList({ rows }: { rows: { label: string; value: string }[] }) {
             i === 0 ? "border-t border-charcoal/10 pt-3" : ""
           }`}
         >
-          <dt className="uppercase tracking-[0.14em] text-charcoal/50">
+          <dt className="max-lg:pl-16 uppercase tracking-[0.14em] text-charcoal/50">
             {row.label}
           </dt>
           <dd className="text-right text-charcoal/80">{row.value}</dd>
