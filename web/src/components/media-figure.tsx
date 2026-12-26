@@ -37,6 +37,7 @@ export async function MediaFigure({
   maskReveal = false,
   maskRevealDelay,
   hoverScale = false,
+  showBadge = true,
 }: {
   media: MediaItem;
   alt: string;
@@ -71,6 +72,8 @@ export async function MediaFigure({
   maskRevealDelay?: number;
   /** Adds restrained image feedback when this figure is inside an interactive card. */
   hoverScale?: boolean;
+  /** Shows the visualClass classification chip (default true). */
+  showBadge?: boolean;
 }) {
   const needsLabels =
     media.placeholder ||
@@ -121,7 +124,7 @@ export async function MediaFigure({
             objectPosition,
           }}
         />
-        {media.visualClass && tLabels && (
+        {showBadge && media.visualClass && tLabels && (
           <span className="absolute right-2.5 top-2.5 bg-media-chip px-2 py-1 text-[0.6rem] font-semibold uppercase leading-tight tracking-[0.14em] text-charcoal">
             {tLabels(media.visualClass)}
           </span>
