@@ -63,7 +63,7 @@ export async function SiteFooter() {
                 <li key={item.key}>
                   <Link
                     href={item.href}
-                    className="text-sm text-inverse-foreground/80 transition-colors hover:text-inverse-foreground"
+                    className="text-sm text-inverse-foreground/80 transition-colors hover:text-inverse-foreground max-md:inline-flex max-md:min-h-11 max-md:items-center"
                   >
                     {t(item.key)}
                   </Link>
@@ -82,7 +82,7 @@ export async function SiteFooter() {
                 href={mapsPlaceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-fit transition-colors hover:text-inverse-foreground"
+                className="w-fit transition-colors hover:text-inverse-foreground max-md:flex max-md:min-h-11 max-md:flex-col max-md:justify-center"
               >
                 {siteConfig.studio.addressLines.map((line) => (
                   <span key={line} className="block">
@@ -92,7 +92,7 @@ export async function SiteFooter() {
               </a>
               <a
                 href={`mailto:${siteConfig.contact.email}`}
-                className="w-fit transition-colors hover:text-inverse-foreground"
+                className="w-fit transition-colors hover:text-inverse-foreground max-md:inline-flex max-md:min-h-11 max-md:items-center"
               >
                 {siteConfig.contact.emailDisplay}
               </a>
