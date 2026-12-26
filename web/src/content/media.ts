@@ -95,6 +95,8 @@ const ASPECT_OVERRIDES: Record<string, number> = {
   "/images/studio/studio-interior-02.jpg": 1.778,
   "/images/studio/studio-interior-03.jpg": 1.778,
   "/images/studio/studio-coordination.jpg": 0.75,
+  "/images/studio/studio-site-discussion.jpg": 0.75,
+  "/images/studio/studio-site-roof.jpg": 0.5625,
 };
 
 function item(e: Entry): MediaItem {
@@ -708,6 +710,22 @@ export const media = {
     visualClass: "sitePhoto",
     project: "studio",
     source: "assets/WhatsApp Image 2026-12-26 at 11.49.05.jpeg",
+  }),
+  studioSiteDiscussion: item({
+    src: "/images/studio/studio-site-discussion.jpg",
+    mediaKind: "photo",
+    altKey: "studioSiteDiscussion",
+    visualClass: "sitePhoto",
+    project: "studio",
+    source: "assets/WhatsApp Image 2026-12-26 at 11.49.05 (2).jpeg",
+  }),
+  studioSiteRoof: item({
+    src: "/images/studio/studio-site-roof.jpg",
+    mediaKind: "photo",
+    altKey: "studioSiteRoof",
+    visualClass: "sitePhoto",
+    project: "studio",
+    source: "assets/WhatsApp Image 2026-12-26 at 11.47.25.jpeg",
   }),
 } as const satisfies Record<string, MediaItem>;
 

@@ -52,7 +52,7 @@
       "ctaProjects": "Explore Our Work",
       "ctaConsultation": "Start a Project",
       "scope": "New homes · Renovations · Commercial spaces",
-      "imageCaption": "Homes in Darbhanga & Madhubani"
+      "imageCaption": "MITHILANCHAL & PAN INDIA"
     },
     "work": {
       "eyebrow": "Our projects",
@@ -318,7 +318,9 @@
       "studioInterior1": "Interior photograph of the Kalakaar Design Studios workspace.",
       "studioInterior2": "Interior photograph of the Kalakaar Design Studios workspace.",
       "studioInterior3": "Interior photograph of the Kalakaar Design Studios workspace.",
-      "studioCoordination": "Site photograph of the Kalakaar team coordinating work on a project."
+      "studioCoordination": "Site photograph of the Kalakaar team coordinating work on a project.",
+      "studioSiteDiscussion": "Site photograph of the Kalakaar team discussing work among exposed columns and brickwork.",
+      "studioSiteRoof": "Site photograph of the Kalakaar team on a roof slab with reinforcement steel in place."
     }
   },
   "studio": {

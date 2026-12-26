@@ -76,23 +76,59 @@ export async function StudioProcess() {
                   </div>
                 </div>
 
-                {figure && (
+                {figure && stage.key === "execution" ? (
                   <div className={imgSpan}>
-                    <MediaFigure
-                      media={figure}
-                      alt={tMedia(figure.altKey)}
-                      sizes={
-                        portrait
-                          ? "(max-width: 1024px) 80vw, 30vw"
-                          : "(max-width: 1024px) 100vw, 45vw"
-                      }
-                      imgClassName={`border border-charcoal/15 ${
-                        figure.mediaKind === "drawing" ? "bg-surface-elevated" : ""
-                      } ${framed}`}
-                      fit="natural"
-                      caption={t(`stageCaptions.${stage.key}`)}
-                    />
+                    {/* Three-image editorial collage: the coordination
+                        photograph stays prominent on the left; the two
+                        newer site photographs stack in a narrow column
+                        on the right at natural aspect. */}
+                    <div className="grid grid-cols-2 gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,0.41fr)] sm:gap-5">
+                      <MediaFigure
+                        media={figure}
+                        alt={tMedia(figure.altKey)}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 30vw"
+                        imgClassName="w-full border border-charcoal/15"
+                        fit="natural"
+                        caption={t(`stageCaptions.${stage.key}`)}
+                        className="col-span-2 sm:col-span-1 sm:row-span-2"
+                      />
+                      <MediaFigure
+                        media={media.studioSiteDiscussion}
+                        alt={tMedia(media.studioSiteDiscussion.altKey)}
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 45vw, 16vw"
+                        imgClassName="w-full border border-charcoal/15"
+                        fit="natural"
+                        className="min-h-0"
+                      />
+                      <MediaFigure
+                        media={media.studioSiteRoof}
+                        alt={tMedia(media.studioSiteRoof.altKey)}
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 45vw, 16vw"
+                        imgClassName="w-full border border-charcoal/15"
+                        fit="natural"
+                        className="min-h-0"
+                      />
+                    </div>
                   </div>
+                ) : (
+                  figure && (
+                    <div className={imgSpan}>
+                      <MediaFigure
+                        media={figure}
+                        alt={tMedia(figure.altKey)}
+                        sizes={
+                          portrait
+                            ? "(max-width: 1024px) 80vw, 30vw"
+                            : "(max-width: 1024px) 100vw, 45vw"
+                        }
+                        imgClassName={`border border-charcoal/15 ${
+                          figure.mediaKind === "drawing" ? "bg-surface-elevated" : ""
+                        } ${framed}`}
+                        fit="natural"
+                        caption={t(`stageCaptions.${stage.key}`)}
+                      />
+                    </div>
+                  )
                 )}
               </li>
             );
