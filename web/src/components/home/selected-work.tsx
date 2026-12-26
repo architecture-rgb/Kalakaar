@@ -170,6 +170,7 @@ export async function SelectedWork() {
                             imageReveal
                             imageRevealDelay={accentIndex + 2}
                             hoverScale
+                            showBadge={false}
                             className="min-h-0"
                           />
                         )
