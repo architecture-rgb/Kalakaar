@@ -67,7 +67,7 @@ export function DrawingLightbox({
         aria-label={label}
       >
         {openState && (
-          <div className="relative bg-paper p-2 md:p-4">
+          <div className="section-glass-scrim relative bg-paper p-2 md:p-4">
             <button
               type="button"
               onClick={close}

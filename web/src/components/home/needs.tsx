@@ -2,12 +2,16 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
 
+const stepKeys = ["understand", "design", "deliver"] as const;
+
 /**
  * Who we design for — compact editorial ledger of the three primary
- * audiences (new homes, renovation, commercial). No imagery: the
- * Selected Work section directly above already carries the project's
- * visual evidence, so this section stays typographic and quick to
- * scan. Each row routes to the consultation page.
+ * audiences (new homes, renovation, commercial), closed by a compact
+ * three-step row covering the design-to-handover process (formerly the
+ * standalone Journey section). No imagery: the Selected Work section
+ * directly above already carries the project's visual evidence, so this
+ * section stays typographic and quick to scan. Each category routes to
+ * the consultation page.
  */
 export async function Needs() {
   const t = await getTranslations("home.needs");
@@ -17,7 +21,7 @@ export async function Needs() {
   return (
     <section
       aria-labelledby="needs-heading"
-      className="border-b border-border bg-surface py-14 md:py-20"
+      className="section-glass-scrim border-b border-border bg-surface py-14 md:py-20"
     >
       <Container>
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
@@ -73,6 +77,37 @@ export async function Needs() {
             </li>
           ))}
         </ol>
+
+        <div className="mt-10 border-t border-border pt-8 lg:mt-14">
+          <p
+            data-reveal
+            className="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-foreground-muted"
+          >
+            {t("stepsLabel")}
+          </p>
+          <ol className="mt-6 grid gap-x-10 gap-y-5 sm:grid-cols-3">
+            {stepKeys.map((key, i) => (
+              <li
+                key={key}
+                data-reveal
+                data-reveal-delay={String((i % 4) + 1)}
+                className="flex gap-4"
+              >
+                <span className="pt-0.5 font-display text-sm font-medium leading-none text-accent">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-foreground">
+                    {t(`steps.${key}.label`)}
+                  </p>
+                  <p className="mt-1 text-sm leading-relaxed text-foreground-secondary">
+                    {t(`steps.${key}.text`)}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </Container>
     </section>
   );

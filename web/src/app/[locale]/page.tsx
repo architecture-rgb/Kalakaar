@@ -9,7 +9,6 @@ import { SelectedWork } from "@/components/home/selected-work";
 import { Needs } from "@/components/home/needs";
 import { Approach } from "@/components/home/approach";
 import { Services } from "@/components/home/services";
-import { Journey } from "@/components/home/journey";
 import { Visit } from "@/components/home/visit";
 import { ClosingCta } from "@/components/home/closing-cta";
 import { ProcessReveal } from "@/components/home/process-reveal";
@@ -54,7 +53,6 @@ export default async function HomePage({
         <Needs />
         <Approach />
         <Services />
-        <Journey />
         {/* Disabled until a verified sketch/render/built triplet of one
             project exists — see docs/CLIENT-DATA.md. */}
         <ProcessReveal />

@@ -17,7 +17,7 @@ export async function ServicesInteriors() {
   return (
     <section
       aria-labelledby="services-interiors-heading"
-      className="border-y border-charcoal/10 bg-background-secondary py-20 md:py-28"
+      className="section-glass-scrim border-y border-charcoal/10 bg-background-secondary py-20 md:py-28"
     >
       <Container>
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">

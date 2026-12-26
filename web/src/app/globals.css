@@ -92,6 +92,7 @@
      ivory wash keep the footage rich; a localized hero scrim protects
      headline/copy contrast without bleaching the whole frame. */
   --theme-backdrop-scrim: rgb(240 234 222 / 0.3);
+  --theme-glass-scrim: none;
   --theme-backdrop-wash: linear-gradient(
     180deg,
     rgb(250 247 239 / 0.16) 0%,
@@ -109,7 +110,7 @@
      staying transparent over the scroll video. A warm chalk veil keeps
      footage perceptible as soft tonal texture while giving body,
      caption and metadata text a stable light surface on any frame.
-     Dark mode resolves to none: its glass sections are already approved. */
+     Dark mode resolves to its own ink veil (see the dark palette). */
   --theme-section-scrim: linear-gradient(
     180deg,
     rgb(240 234 222 / 0.85) 0%,
@@ -134,27 +135,28 @@
   --theme-logo-light-display: none;
   --theme-logo-dark-display: block;
   /* Night Courtyard — ink-dark environment; imagery carries the light.
-     Surfaces are translucent dark glass so the scroll-driven backdrop
-     stays visible through section boundaries. Alpha rises with surface
-     hierarchy: main sections are the most see-through, nav/inputs the
-     most opaque. */
-  --theme-background: rgb(12 11 9 / 0.45);
+     Surfaces stay translucent dark glass so the scroll-driven backdrop
+     remains visible. The fixed backdrop scrim is deliberately moderate;
+     readability is carried by the per-section scrims/surfaces stacked
+     on top, so the footage stays recognisable as moving tonal texture
+     instead of collapsing into flat black. */
+  --theme-background: rgb(12 11 9 / 0.5);
   --theme-background-secondary: rgb(14 13 11 / 0.55);
-  --theme-surface: rgb(17 16 14 / 0.58);
-  --theme-surface-elevated: rgb(21 19 16 / 0.66);
+  --theme-surface: rgb(17 16 14 / 0.55);
+  --theme-surface-elevated: rgb(21 19 16 / 0.6);
   --theme-foreground: #ede5d8;
   --theme-foreground-secondary: #c5bcb0;
-  --theme-foreground-muted: #a8a095;
+  --theme-foreground-muted: #bcb4a8;
   --theme-border: rgb(237 229 216 / 0.2);
   --theme-control-border: #76756f;
   --theme-accent: #cf8166;
   --theme-accent-hover: #da8b6e;
   --theme-accent-foreground: #1b1512;
-  --theme-navigation-background: rgb(11 10 8 / 0.8);
-  --theme-card-background: rgb(19 17 15 / 0.62);
-  --theme-input-background: rgb(15 14 12 / 0.75);
+  --theme-navigation-background: rgb(11 10 8 / 0.78);
+  --theme-card-background: rgb(19 17 15 / 0.6);
+  --theme-input-background: rgb(15 14 12 / 0.72);
   --theme-focus-ring: #e39e84;
-  --theme-inverse-surface: rgb(9 8 7 / 0.82);
+  --theme-inverse-surface: rgb(9 8 7 / 0.78);
   --theme-inverse-foreground: #ede5d8;
   --theme-inverse-foreground-secondary: #c5bcb0;
   --theme-action: #cf8166;
@@ -166,10 +168,61 @@
   --theme-image-filter: brightness(0.92) contrast(1.03);
   --theme-image-ring: rgb(237 229 216 / 0.12);
   --theme-media-chip: rgb(12 11 9 / 0.8);
-  --theme-backdrop-scrim: rgb(8 7 6 / 0.55);
-  --theme-backdrop-wash: none;
-  --theme-hero-scrim: none;
-  --theme-section-scrim: none;
+  --theme-backdrop-scrim: rgb(8 7 6 / 0.45);
+  /* Dark backdrop treatment — a deep ink wash over the scrim adds
+     vertical depth (darker at the top and foot of the page) while the
+     footage still reads as moving tonal texture. */
+  --theme-backdrop-wash: linear-gradient(
+    180deg,
+    rgb(9 8 7 / 0.24) 0%,
+    rgb(9 8 7 / 0.1) 34%,
+    transparent 58%,
+    rgb(9 8 7 / 0.2) 100%
+  );
+  /* Hero scrim — localized ink gradient weighted toward the copy
+     column so the headline/subcopy stay readable over the brightest
+     frames while the architectural footage stays visible elsewhere. */
+  --theme-hero-scrim: linear-gradient(
+    105deg,
+    rgb(8 7 6 / 0.6) 0%,
+    rgb(8 7 6 / 0.42) 45%,
+    rgb(8 7 6 / 0.14) 72%,
+    transparent 88%
+  );
+  /* Dark section scrim — two stacked veils: a vertical ink gradient
+     (~0.70 at the edges, ~0.78 through the centred text column via the
+     horizontal boost) keeps body text at WCAG AA on typical footage
+     while the frame stays recognisable toward the section edges. */
+  --theme-section-scrim:
+    linear-gradient(
+      180deg,
+      rgb(10 9 8 / 0.64) 0%,
+      rgb(12 11 10 / 0.7) 100%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(8 7 6 / 0.22) 14%,
+      rgb(8 7 6 / 0.22) 86%,
+      transparent 100%
+    );
+  /* Dark glass scrim — applied to surface-coloured sections
+     (bg-surface / bg-background-secondary / bg-paper) that carry text
+     but no section-backdrop-scrim. Resolves to none in light mode so
+     those sections keep their existing appearance. */
+  --theme-glass-scrim:
+    linear-gradient(
+      180deg,
+      rgb(10 9 8 / 0.46) 0%,
+      rgb(12 11 10 / 0.52) 100%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      rgb(8 7 6 / 0.14) 16%,
+      rgb(8 7 6 / 0.14) 84%,
+      transparent 100%
+    );
 }
 
 /* ------------------------------------------------------------------
@@ -403,6 +456,12 @@ body {
 
 .section-backdrop-scrim {
   background-image: var(--theme-section-scrim);
+}
+
+/* Dark-only companion to .section-backdrop-scrim for sections that use
+   a surface colour instead — resolves to none in light mode. */
+.section-glass-scrim {
+  background-image: var(--theme-glass-scrim);
 }
 
 ::selection {

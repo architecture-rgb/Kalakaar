@@ -200,8 +200,23 @@
     "needs": {
       "eyebrow": "Who we design for",
       "title": "Every space starts with a conversation.",
-      "note": "Tell us what's on your mind — we'll help you find the perfect place to begin.",
+      "note": "Tell us what's on your mind — we'll get to know your needs, site and budget, develop a design you can really picture, and stay with you through construction to handover.",
       "cta": "Start a project",
+      "stepsLabel": "How it works",
+      "steps": {
+        "understand": {
+          "label": "Understand",
+          "text": "Your needs, site and budget."
+        },
+        "design": {
+          "label": "Design",
+          "text": "A design proposal you can really picture."
+        },
+        "deliver": {
+          "label": "Deliver",
+          "text": "One team carries it through to handover."
+        }
+      },
       "items": {
         "newHome": {
           "title": "Building a new home",
@@ -221,15 +236,6 @@
       "eyebrow": "Our approach",
       "title": "A space should look beautiful — and work beautifully for the people who use it.",
       "body": "Great design starts with listening — to how you live, work and spend your days together. What you get is a space that feels right, not just a pretty picture."
-    },
-    "journey": {
-      "eyebrow": "How it works",
-      "title": "From first chat to the final handover.",
-      "steps": {
-        "one": "We get to know your needs, site and budget.",
-        "two": "We share a design proposal you can really picture.",
-        "three": "You approve — one team carries it through to handover."
-      }
     },
     "labels": {
       "archViz": "Architectural Visualisation",

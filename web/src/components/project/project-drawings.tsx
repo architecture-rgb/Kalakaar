@@ -17,7 +17,7 @@ export async function ProjectDrawings({
   const tLabels = await getTranslations("home.labels");
 
   return (
-    <section aria-labelledby="drawings-heading" className="bg-paper py-20 md:py-28">
+    <section aria-labelledby="drawings-heading" className="section-glass-scrim bg-paper py-20 md:py-28">
       <Container>
         <div className="mb-12 md:mb-16">
           <SectionHeading

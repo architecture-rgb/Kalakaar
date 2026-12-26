@@ -90,7 +90,7 @@ export function MobileNav() {
             role="dialog"
             aria-modal="true"
             aria-label={tHeader("mobileNav")}
-            className="fixed inset-0 z-50 flex flex-col bg-paper backdrop-blur-md"
+            className="section-glass-scrim fixed inset-0 z-50 flex flex-col bg-paper backdrop-blur-md"
           >
           <div className="flex h-16 shrink-0 items-center justify-between px-6">
             <Wordmark />

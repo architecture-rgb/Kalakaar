@@ -81,7 +81,7 @@ export async function SelectedWork() {
   return (
     <section
       aria-labelledby="work-heading"
-      className="border-b border-border bg-background-secondary py-14 md:py-20"
+      className="section-glass-scrim border-b border-border bg-background-secondary py-14 md:py-20"
     >
       <Container>
         <div className="mb-10 md:mb-14">
